@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
-  name: Altoviz Com Agentic Access
+  name: Altoviz Agentic Access
   operation_count: 163
   slug: altoviz-com-agentic-access
   summary_line: 163 operations · 67 acting
@@ -174,6 +178,7 @@ apis:
   slug: altoviz-com-webhooks-api
 - baseURL: https://api.altoviz.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Bank accounts API
   name: Altoviz Bank Accounts API
   slug: altoviz-com-bank-accounts-api
@@ -187,7 +192,7 @@ apis:
   description: Sale invoices API.
   name: Altoviz Sales Invoices API
   slug: altoviz-com-sales-invoices-api
-artifact_total: 40
+artifact_total: 66
 common:
 - group: agent
   href: https://artifacts.apis.io/altoviz-com/agentic-access/altoviz-com-agentic-access.yml
@@ -291,18 +296,96 @@ json_schemas:
 - name: BankTransaction
   property_count: 18
   slug: altoviz-com-bank-transaction
+- name: CashFlowResult
+  property_count: 11
+  slug: altoviz-com-cash-flow-result
+- name: Classification
+  property_count: 9
+  slug: altoviz-com-classification
+- name: Colleague
+  property_count: 15
+  slug: altoviz-com-colleague
+- name: Contact
+  property_count: 13
+  slug: altoviz-com-contact
 - name: Credit
   property_count: 51
   slug: altoviz-com-credit
+- name: CustomerCreate
+  property_count: 19
+  slug: altoviz-com-customer-create
+- name: CustomerFamily
+  property_count: 4
+  slug: altoviz-com-customer-family
+- name: Customer
+  property_count: 20
+  slug: altoviz-com-customer
+- name: EinvoicingReadyResult
+  property_count: 4
+  slug: altoviz-com-einvoicing-ready-result
+- name: Hello
+  property_count: 5
+  slug: altoviz-com-hello
+- name: HomecareServiceActivity
+  property_count: 3
+  slug: altoviz-com-homecare-service-activity
+- name: HomecareServiceTsaGroup
+  property_count: 2
+  slug: altoviz-com-homecare-service-tsa-group
 - name: Invoice
   property_count: 55
   slug: altoviz-com-invoice
+- name: OverdueCustomer
+  property_count: 6
+  slug: altoviz-com-overdue-customer
+- name: PaymentDelayResult
+  property_count: 7
+  slug: altoviz-com-payment-delay-result
+- name: ProductFamily
+  property_count: 3
+  slug: altoviz-com-product-family
 - name: Product
   property_count: 22
   slug: altoviz-com-product
+- name: PurchaseInvoice
+  property_count: 11
+  slug: altoviz-com-purchase-invoice
 - name: Quote
   property_count: 45
   slug: altoviz-com-quote
+- name: Receipt
+  property_count: 14
+  slug: altoviz-com-receipt
+- name: Settings
+  property_count: 8
+  slug: altoviz-com-settings
+- name: Supplier
+  property_count: 19
+  slug: altoviz-com-supplier
+- name: ThirdContact
+  property_count: 14
+  slug: altoviz-com-third-contact
+- name: TurnoverEvolutionResult
+  property_count: 3
+  slug: altoviz-com-turnover-evolution-result
+- name: Unit
+  property_count: 6
+  slug: altoviz-com-unit
+- name: UnpaidCommitmentBucket
+  property_count: 3
+  slug: altoviz-com-unpaid-commitment-bucket
+- name: User
+  property_count: 8
+  slug: altoviz-com-user
+- name: Vat
+  property_count: 5
+  slug: altoviz-com-vat
+- name: WebhookCreate
+  property_count: 4
+  slug: altoviz-com-webhook-create
+- name: Webhook
+  property_count: 5
+  slug: altoviz-com-webhook
 jsonld:
 - class_count: 120
   name: Altoviz Com Context
@@ -313,14 +396,14 @@ modified: '2026-11-01'
 name: Altoviz
 nav: Providers
 network: true
-overview: 'Altoviz publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Classifications API, Colleagues API, Contacts API, and 25 more. Tagged areas include Accounting, Invoicing, Software-as-a-Service, French, and Small Business.
+overview: 'Altoviz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Classifications API, Colleagues API, Contacts API, and 25 more. Tagged areas include Accounting, Invoicing, Software-as-a-Service, French, and Small Business.
 
 
   The Altoviz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Altoviz''s developer surface includes engineering blog, API reference, getting-started guide, documentation, authentication, and 15 more developer resources.'
-random_paper: 13
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -335,24 +418,47 @@ rules:
     warn: 1
   slug: altoviz-com-rules
 score:
-  band: thin
-  composite: 32.9
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.94
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 61.0
-    developer_ergonomics: 38.6
-    discoverability: 67.0
-    operational_transparency: 2.6
-  previous_composite: 37.4
+    contract_quality: 70.2
+    developer_ergonomics: 58.8
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,21 +474,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Altoviz Com Authentication
+  name: Altoviz Authentication
   slug: altoviz-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Altoviz Com Domain Security
+  name: Altoviz Domain Security
   slug: altoviz-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -40,175 +43,427 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 40.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 44
+- acting_count: 49
   human_in_the_loop: 0
   name: Telesign Agentic Access
-  operation_count: 63
+  operation_count: 77
   slug: telesign-agentic-access
-  summary_line: 63 operations · 44 acting
+  summary_line: 77 operations · 49 acting
 api_count: 28
 apis:
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: Use this API to programmatically manage your Telesign accounts and their configurations.
   name: Telesign Accounts API
+  phrasing_intents:
+  - id: cloneAccount
+    intent: Clone an account
+    question: How do I create a new account by cloning an existing one?
+  phrasing_ops: 1
   slug: accounts-api
 - baseURL: https://deact-api.telesign.com
   baseurl_source: declared
   description: 'Encoding: Accepts only UTF-8 encoded unicode characters as inputs. The Deactivated Numbers API can be used to get lists of deactivated numbers. These can be used to ensure you don''t send SMS messages '
   name: Telesign Deactivated Numbers API
+  phrasing_intents:
+  - id: getDeactNumFileList
+    intent: List deactivated number files
+    question: Which files of deactivated phone numbers are available to download?
+  - id: getDeactNumFile
+    intent: Download a deactivated number file
+    question: How do I download a file of deactivated phone numbers?
+  phrasing_ops: 2
   slug: deactivated-numbers-api
 - baseURL: https://detect.telesign.com
   baseurl_source: declared
   description: 'Email Intelligence API (1 operations): Email Intelligence - Submit an email address to evaluate.'
   name: Telesign Email Intelligence API
+  phrasing_intents:
+  - id: submitEmailAddressForEmailIntelligence
+    intent: Score an email address for fraud risk
+    question: Is this email address likely to be fraudulent?
+  phrasing_ops: 1
   slug: email-intelligence-api
 - baseURL: https://us-east-1.di-hub.telesign.com
   baseurl_source: declared
   description: The Flow Builder solution is designed to streamline the creation, execution, and management of transactional flows. By leveraging business rules and data from both internal and external sources, the F
   name: Telesign Flow Builder API
+  phrasing_intents:
+  - id: initializeTransactionalFlow
+    intent: Start a transactional flow
+    question: How do I kick off a transactional flow in Flow Builder?
+  phrasing_ops: 1
   slug: flow-builder-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The API Keys API from Telesign — 2 operation(s) for api keys.
   name: Telesign API Keys API
+  phrasing_intents:
+  - id: listRestAPIKeys
+    intent: List REST API keys
+    question: Which REST API keys exist on my account?
+  - id: post-accounts-account_id-keys-rest
+    intent: Create a REST API key
+    question: How do I generate a new REST API key for my account?
+  - id: get-accounts-account_id-keys-rest-key_id
+    intent: Get a REST API key
+    question: What are the details of one REST API key?
+  - id: delete-accounts-account_id-keys-rest-key_id
+    intent: Remove a REST API key
+    question: How do I revoke a REST API key immediately?
+  - id: patch-accounts-account_id-keys-rest-key_id
+    intent: Set or change a REST API key's expiration
+    question: Can I change when an existing REST API key expires?
+  phrasing_ops: 5
   slug: telesign-api-keys-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Bulk SMS API from Telesign — 1 operation(s) for bulk sms.
   name: Telesign Bulk SMS API
+  phrasing_intents:
+  - id: sendBulkSMS
+    intent: Send the same SMS to many recipients
+    question: How do I send the same text message to a list of phone numbers at once?
+  phrasing_ops: 1
   slug: telesign-bulk-sms-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Bulk SMS Callbacks API from Telesign — 1 operation(s) for bulk sms callbacks.
   name: Telesign Bulk SMS Callbacks API
+  phrasing_intents:
+  - id: bulkSMSCallbacks
+    intent: Receive bulk SMS delivery callbacks
+    question: How does my server receive delivery receipts for bulk SMS?
+  phrasing_ops: 1
   slug: telesign-bulk-sms-callbacks-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Calls API from Telesign — 1 operation(s) for calls.
   name: Telesign Calls API
+  phrasing_intents:
+  - id: sendVoiceVerifyCode
+    intent: Send a one-time passcode by phone call
+    question: How do I send a one-time passcode to a user's phone over a call?
+  phrasing_ops: 1
   slug: telesign-calls-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Completions API from Telesign — 1 operation(s) for completions.
   name: Telesign Completions API
+  phrasing_intents:
+  - id: reportSMSVerifyCompletion
+    intent: Report completion of an SMS verification
+    question: How do I tell Telesign I've finished verifying a user with SMS Verify?
+  phrasing_ops: 1
   slug: telesign-completions-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Delivery Reports API from Telesign — 2 operation(s) for delivery reports.
   name: Telesign Delivery Reports API
+  phrasing_intents:
+  - id: SMSVerifyCallbacks
+    intent: Receive SMS Verify delivery reports
+    question: How do I get delivery reports back from the SMS Verify API?
+  - id: unifiedVerifyCallbacks
+    intent: Receive Verify API delivery reports by POST
+    question: Can I receive delivery reports for Verify API callbacks posted to my endpoint?
+  phrasing_ops: 2
   slug: telesign-delivery-reports-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Email Intelligence Extended Response API from Telesign — 1 operation(s) for email intelligence extended response.
   name: Telesign Email Intelligence Extended Response API
+  phrasing_intents:
+  - id: submitEmailAddressForEmailIntelligenceExtendedResponse
+    intent: Evaluate an email address for risk
+    question: Is this email address likely to be a fraud risk?
+  phrasing_ops: 1
   slug: telesign-email-intelligence-extended-response-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Finalize API from Telesign — 4 operation(s) for finalize.
   name: Telesign Finalize API
+  phrasing_intents:
+  - id: endAppVerifyCall
+    intent: End an app verification call
+    question: How do I end a silent verification call that never hung up on the handset?
+  - id: reportAppVerifyCallerID
+    intent: Report an unrecognized caller ID
+    question: The silent verification call came in with a caller ID I don't recognize, how do I report it?
+  - id: reportAppVerifyTimeout
+    intent: Report a silent verification timeout
+    question: The silent verification call never reached the handset, how do I report the timeout?
+  - id: getSilentVerifyStatus
+    intent: Get silent verification final status
+    question: What is the final status of a silent verification after the carrier response?
+  phrasing_ops: 4
   slug: telesign-finalize-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Initiate API from Telesign — 2 operation(s) for initiate.
   name: Telesign Initiate API
+  phrasing_intents:
+  - id: sendAppVerifyCode
+    intent: Call a user's phone with a verification code
+    question: How do I call a user's phone and play a verification code over the line?
+  - id: createSilentVerifyRequest
+    intent: Start silent phone number verification
+    question: How do I silently verify a user's phone number without calling them?
+  phrasing_ops: 2
   slug: telesign-initiate-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Intelligence API from Telesign — 2 operation(s) for intelligence.
   name: Telesign Intelligence API
+  phrasing_intents:
+  - id: submitPhoneNumberForIntelligence
+    intent: Score a phone number for risk (deprecated)
+    question: How do I get a risk score for a phone number with the deprecated on-prem Intelligence API?
+  - id: submitPhoneNumberForIntelligenceCloud
+    intent: Score a phone number for risk (Intelligence Cloud)
+    question: How do I get a risk recommendation for a phone number with the Intelligence Cloud API?
+  phrasing_ops: 2
   slug: telesign-intelligence-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Messages API from Telesign — 1 operation(s) for messages.
   name: Telesign Messages API
+  phrasing_intents:
+  - id: sendSMSVerifyCode
+    intent: Send an SMS verification code
+    question: How do I send a one-time code to a user's phone for login verification?
+  phrasing_ops: 1
   slug: telesign-messages-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Messaging API from Telesign — 4 operation(s) for messaging.
   name: Telesign Messaging API
+  phrasing_intents:
+  - id: sendAdvancedMessage
+    intent: Send a message with advanced features
+    question: How do I send a one-time password to a user's phone with backup channels?
+  - id: checkPhoneNumberChannelCapability
+    intent: Check a phone number's channel capability
+    question: Can a given phone number receive SMS messages?
+  - id: checkPhoneNumberRBMCapability
+    intent: Check if a number can receive RCS messages
+    question: Can this phone number receive Rich Business Messages from my agent?
+  - id: getMessagingStatus
+    intent: Get the status of a messaging transaction
+    question: Has my verification code been delivered?
+  phrasing_ops: 4
   slug: telesign-messaging-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Messaging Callbacks API from Telesign — 6 operation(s) for messaging callbacks.
   name: Telesign Messaging Callbacks API
+  phrasing_intents:
+  - id: EmailCallbacks
+    intent: Receive inbound email replies
+    question: How do I capture replies from end users who sent an email to my short code?
+  - id: MMSCallbacks
+    intent: Receive inbound MMS callbacks
+    question: What does the Mobile Originated MMS callback deliver?
+  - id: RCSCallbacks
+    intent: Receive inbound RCS replies
+    question: How do I capture replies from end users who sent an RCS message to my short code?
+  - id: MsgSMSCallbacks
+    intent: Receive inbound SMS callbacks
+    question: How do I capture inbound text messages from users?
+  - id: ViberCallbacks
+    intent: Receive inbound Viber replies
+    question: How do I capture replies from end users who sent a Viber message to my short code?
+  - id: WhatsAppCallbacks
+    intent: Receive inbound WhatsApp callbacks
+    question: How do I get inbound WhatsApp messages from users?
+  phrasing_ops: 6
   slug: telesign-messaging-callbacks-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Number Masking API from Telesign — 2 operation(s) for number masking.
   name: Telesign Number Masking API
+  phrasing_intents:
+  - id: createMaskedSMSSession
+    intent: Create an SMS-only masked session
+    question: How do I set up anonymous SMS messaging between two users?
+  - id: createMaskedVoiceSMSSession
+    intent: Create a SMS-and-voice masked session
+    question: How do I create a masked session that supports both SMS and voice?
+  phrasing_ops: 2
   slug: telesign-number-masking-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The One-time passcodes API from Telesign — 1 operation(s) for one-time passcodes.
   name: Telesign One-time passcodes API
+  phrasing_intents:
+  - id: sendSmartVerifyCode
+    intent: Send a smart one-time passcode
+    question: Should the one-time passcode go by SMS or by voice?
+  phrasing_ops: 1
   slug: telesign-one-time-passcodes-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Phone ID API from Telesign — 3 operation(s) for phone id.
   name: Telesign Phone ID API
+  phrasing_intents:
+  - id: submitPhoneNumberForIdentity
+    intent: Look up a phone number's carrier and location
+    question: How do I find out which carrier a phone number belongs to?
+  - id: submitPhoneNumberForLiveStatus
+    intent: Check a phone number's active status
+    question: Is this phone number still active or disconnected?
+  - id: submitPhoneNumberForIdentityAlt
+    intent: Look up a phone number's carrier and location (POST body)
+    question: Can I send the phone number in the request body instead of the path?
+  phrasing_ops: 3
   slug: telesign-phone-id-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Phone ID Contact API from Telesign — 1 operation(s) for phone id contact.
   name: Telesign Phone ID Contact API
+  phrasing_intents:
+  - id: getContactDetailsForPhoneNumber
+    intent: Get contact details for a phone number
+    question: Who is the subscriber behind a phone number?
+  phrasing_ops: 1
   slug: telesign-phone-id-contact-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Phone ID Number Deactivation API from Telesign — 1 operation(s) for phone id number deactivation.
   name: Telesign Phone ID Number Deactivation API
+  phrasing_intents:
+  - id: getPhoneNumberDeactStatus
+    intent: Check whether a phone number was deactivated
+    question: Has a phone number been disconnected, and by which carrier?
+  phrasing_ops: 1
   slug: telesign-phone-id-number-deactivation-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Protect API Authentication API from Telesign — 1 operation(s) for protect api authentication.
   name: Telesign Protect API Authentication API
+  phrasing_intents:
+  - id: initiateAuthentication
+    intent: Generate an access token for Protect Platform
+    question: How do I get an access token to call Protect Platform services?
+  phrasing_ops: 1
   slug: telesign-protect-api-authentication-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Recordings API from Telesign — 2 operation(s) for recordings.
   name: Telesign Recordings API
+  phrasing_intents:
+  - id: getRecordingsListByDateRange
+    intent: List call recordings by date range
+    question: Can I pull all call recordings made between two dates?
+  - id: getRecordingsListByCallID
+    intent: List recordings for a call
+    question: Where do I get the audio recordings for one call?
+  - id: deleteRecordings
+    intent: Delete a call's recordings and transcripts
+    question: Can I delete all recordings and transcripts for a call?
+  phrasing_ops: 3
   slug: telesign-recordings-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The SMS API from Telesign — 3 operation(s) for sms.
   name: Telesign SMS API
+  phrasing_intents:
+  - id: sendSMS
+    intent: Send a text message to a phone number
+    question: How do I send a one-time password to a user's phone?
+  - id: getSMSStatus
+    intent: Check the delivery status of an SMS
+    question: Has the text message I sent been delivered?
+  - id: reportSMSCompletion
+    intent: Report that a user received an SMS
+    question: How do I tell Telesign the user actually received the text?
+  phrasing_ops: 3
   slug: telesign-sms-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The SMS Callbacks API from Telesign — 1 operation(s) for sms callbacks.
   name: Telesign SMS Callbacks API
+  phrasing_intents:
+  - id: SMSDeliveryReports
+    intent: Receive SMS delivery reports
+    question: How does Telesign notify me when an SMS is delivered?
+  phrasing_ops: 1
   slug: telesign-sms-callbacks-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Templates API from Telesign — 2 operation(s) for templates.
   name: Telesign Templates API
+  phrasing_intents:
+  - id: getAllMsgTemplates
+    intent: List messaging templates
+    question: What messaging templates are available for my omnichannel account?
+  - id: createMsgTemplate
+    intent: Create a messaging template
+    question: How do I save a reusable message template for SMS or email?
+  - id: getMsgTemplate
+    intent: Get a messaging template
+    question: What does a specific SMS template contain?
+  - id: deleteMsgTemplate
+    intent: Delete a messaging template
+    question: How do I remove a message template I no longer use?
+  phrasing_ops: 4
   slug: telesign-templates-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Templates Callbacks API from Telesign — 1 operation(s) for templates callbacks.
   name: Telesign Templates Callbacks API
+  phrasing_intents:
+  - id: templatesCallbacks
+    intent: Receive template management callbacks
+    question: How does Telesign notify me when a message template is created?
+  phrasing_ops: 1
   slug: telesign-templates-callbacks-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Transaction Status API from Telesign — 2 operation(s) for transaction status.
   name: Telesign Transaction Status API
+  phrasing_intents:
+  - id: getAppVerifyStatus
+    intent: Check an App Verify voice call status
+    question: Has the App Verify voice call I started been answered?
+  - id: getSMSVerifyStatus
+    intent: Check an SMS Verify status
+    question: Did the SMS verification code I sent reach the user?
+  phrasing_ops: 2
   slug: telesign-transaction-status-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Verification Process API from Telesign — 3 operation(s) for verification process.
   name: Telesign Verification Process API
+  phrasing_intents:
+  - id: createVerificationProcess
+    intent: Start a phone verification process
+    question: How do I send a one-time passcode to a user's phone for verification?
+  - id: getVerificationProcess
+    intent: Get a verification process
+    question: What is the current state of a verification process I started?
+  - id: updateVerificationProcess
+    intent: Finalize a verification process
+    question: How do I mark a verification as complete after the user enters their OTP?
+  phrasing_ops: 3
   slug: telesign-verification-process-api
 - baseURL: https://accounts.telesign.com
   baseurl_source: declared
   description: The Voice API from Telesign — 1 operation(s) for voice.
   name: Telesign Voice API
+  phrasing_intents:
+  - id: sendVoiceAction
+    intent: Send a voice action
+    question: How do I send a voice action to a customer over Telesign Voice?
+  phrasing_ops: 1
   slug: telesign-voice-api
-artifact_total: 92
+artifact_total: 104
 asyncapis:
 - description: ''
   name: Telesign Webhooks
@@ -554,6 +809,26 @@ common:
   title: ''
   type: OpenAPI
   url: https://developer.telesign.com/enterprise/openapi/voice-verify-api.json
+- group: commercial
+  href: https://artifacts.apis.io/telesign/terms/telesign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/telesign-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/telesign/privacy/telesign-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/telesign-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/telesign/compliance/telesign-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/telesign-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/telesign/data-license/telesign-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/telesign-data-license.yml
 description: Telesign provides a comprehensive suite of communications and security APIs enabling businesses to verify phone numbers, send SMS, omnichannel and voice messages, and assess fraud risk. The developer portal publishes 22 OpenAPI contracts (65 operations) covering SMS Verify, Voice Verify, Silent Verify, App Verify and the multi-channel Verify API; Messaging (SMS, WhatsApp, Viber, RCS, MMS, email), Voice, Number Masking and Bulk SMS; Phone ID, Intelligence Cloud and Email Intelligence risk signals; and Accounts, Deactivated Numbers, Flow Builder and Protect Platform management surfaces, plus an RFC 9727 API catalog and callback (webhook) payload contracts.
 examples:
 - key_count: 4
@@ -596,6 +871,15 @@ json_schemas:
 - name: DeactResFileList
   property_count: 3
   slug: telesign-deact-res-file-list
+- name: DeliveryStatusNotification
+  property_count: 3
+  slug: telesign-delivery-status-notification
+- name: EmailMsgCallbackDetails
+  property_count: 1
+  slug: telesign-email-msg-callback-details
+- name: Error
+  property_count: 2
+  slug: telesign-error
 - name: FinalizeAVResponse
   property_count: 6
   slug: telesign-finalize-av-response
@@ -641,6 +925,9 @@ json_schemas:
 - name: PatchVerificationStateResponse
   property_count: 1
   slug: telesign-patch-verification-state-response
+- name: postBulkSMSResponse
+  property_count: 4
+  slug: telesign-post-bulk-smsresponse
 - name: postEmailIDRequestBody
   property_count: 5
   slug: telesign-post-email-idrequest-body
@@ -683,18 +970,42 @@ json_schemas:
 - name: sendVoiceCodeResponse
   property_count: 6
   slug: telesign-send-voice-code-response
+- name: SharedMsgCallbackDetails
+  property_count: 2
+  slug: telesign-shared-msg-callback-details
+- name: SharedNonEmailDetails
+  property_count: 1
+  slug: telesign-shared-non-email-details
 - name: SharedResponseFields
   property_count: 2
   slug: telesign-shared-response-fields
 - name: sharedResponseSchema
   property_count: 4
   slug: telesign-shared-response-schema
+- name: Shared
+  property_count: 1
+  slug: telesign-shared
 - name: SIMSwapResponse
   property_count: 4
   slug: telesign-simswap-response
+- name: Status
+  property_count: 3
+  slug: telesign-status
 - name: SVResponse
   property_count: 2
   slug: telesign-svresponse
+- name: TemplateCreationDetails
+  property_count: 6
+  slug: telesign-template-creation-details
+- name: TemplateRecord
+  property_count: 7
+  slug: telesign-template-record
+- name: Template
+  property_count: 1
+  slug: telesign-template
+- name: WAppMsgCallbackDetails
+  property_count: 1
+  slug: telesign-wapp-msg-callback-details
 json_structures:
 - name: Telesign Messaging Structure
   property_count: 0
@@ -716,18 +1027,18 @@ modified: '2026-10-07'
 name: Telesign
 nav: Providers
 network: true
-overview: 'Telesign publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Deactivated Numbers API, Email Intelligence API, and 28 more. Tagged areas include Authentication, Communications, Fraud Prevention, Phone Intelligence, and SMS.
+overview: 'Telesign publishes 28 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Accounts API, Deactivated Numbers API, Email Intelligence API, and 28 more. Tagged areas include Authentication, Communications, Fraud Prevention, Phone Intelligence, and SMS.
 
 
   The Telesign catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Telesign''s developer surface includes changelog, SDKs, authentication, pricing, engineering blog, documentation, API reference, and 71 more developer resources.'
+  Telesign''s developer surface includes changelog, SDKs, authentication, pricing, engineering blog, documentation, API reference, and 75 more developer resources.'
 plans:
 - name: Telesign Plans Pricing
   plan_count: 3
   slug: telesign-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 16
   name: Telesign Rate Limits
@@ -757,28 +1068,45 @@ rules:
   slug: telesign-rules
 score:
   band: exemplar
-  composite: 76.9
+  composite: 78.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 20.4
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 75.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.58
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 44
     catalog_earned: 82.5
     catalog_earned_first_party: 24.0
     catalog_gap: 32.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 77.5
+    contract_quality: 81.3
     developer_ergonomics: 75.6
-    discoverability: 84.2
-    operational_transparency: 92.1
+    discoverability: 91.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.0
+  previous_composite: 78.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -795,8 +1123,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cms Blue Button Agentic Access
+  name: CMS Blue Button 2.0 Agentic Access
   operation_count: 8
   slug: cms-blue-button-agentic-access
   summary_line: 8 operations
@@ -63,6 +67,7 @@ apis:
   slug: cms-blue-button-explanationofbenefit-api
 - baseURL: https://api.bluebutton.cms.gov/v2/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: FHIR capability statement.
   name: CMS Blue Button 2.0 Metadata API
   slug: cms-blue-button-metadata-api
@@ -151,12 +156,27 @@ common:
   title: ''
   type: FinOps
   url: finops/cms-blue-button-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/cms-blue-button/terms/cms-blue-button-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cms-blue-button-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cms-blue-button/eligibility/cms-blue-button-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cms-blue-button-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cms-blue-button/data-license/cms-blue-button-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cms-blue-button-data-license.yml
 created: '2026-07-11'
 description: Blue Button 2.0 is the Centers for Medicare & Medicaid Services (CMS) API that lets Medicare beneficiaries share their Parts A, B, and D claims data with applications they trust. It is a FHIR R4 API conforming to the CARIN Blue Button Implementation Guide (CARIN Consumer Directed Payer Data Exchange), serving ExplanationOfBenefit, Patient, and Coverage resources for 60+ million people with Medicare. Access is patient-facing - each beneficiary authorizes an app through an OAuth 2.0 authorization-code flow (with mandatory PKCE) on Medicare.gov, choosing whether to share demographic data. A self-serve sandbox with synthetic enrollee data is open to everyone; production credentials are free but require CMS approval of the application.
 finops:
 - has_sources: true
   method: generated
-  name: Cms Blue Button Finops
+  name: CMS Blue Button 2.0 Finops
   primary_unit: ''
   service_category: Healthcare Data
   slug: cms-blue-button-finops
@@ -167,21 +187,21 @@ modified: '2026-07-11'
 name: CMS Blue Button 2.0
 nav: Providers
 network: true
-overview: 'CMS Blue Button 2.0 publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coverage API, ExplanationOfBenefit API, Metadata API, and 2 more. Tagged areas include Blue Button, CARIN, Medicare, FHIR, and Claims Data.
+overview: 'CMS Blue Button 2.0 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Coverage API, ExplanationOfBenefit API, Metadata API, and 2 more. Tagged areas include Blue Button, CARIN, Medicare, FHIR, and Claims Data.
 
 
   The CMS Blue Button 2.0 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CMS Blue Button 2.0''s developer surface includes authentication, documentation, sandbox, getting-started guide, and 8 more developer resources.'
+  CMS Blue Button 2.0''s developer surface includes authentication, documentation, sandbox, getting-started guide, and 11 more developer resources.'
 plans:
-- name: Cms Blue Button Plans Pricing
+- name: CMS Blue Button 2.0 Plans Pricing
   plan_count: 2
   slug: cms-blue-button-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Cms Blue Button Rate Limits
+  name: CMS Blue Button 2.0 Rate Limits
   slug: cms-blue-button-rate-limits
 rules:
 - authorship: generated
@@ -198,9 +218,20 @@ rules:
   slug: cms-blue-button-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 12.1
+      score: 7.8
+      weight: 0.15
+    base: 37.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.45
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -208,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 49.7
+    contract_quality: 54.1
     developer_ergonomics: 47.6
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 34.8
+    operational_transparency: 11.9
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -227,9 +258,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/cms-blue-button/cms-blue-button-2026-07-25T205758.png
 security:
 - kind: authentication
-  name: Cms Blue Button Authentication
+  name: CMS Blue Button 2.0 Authentication
   slug: cms-blue-button-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cms Blue Button Domain Security
+  name: CMS Blue Button 2.0 Domain Security
   slug: cms-blue-button-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cms-blue-button

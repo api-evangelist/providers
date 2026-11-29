@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -42,17 +45,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.0
-  scored_at: '2026-11-06'
+  score: 55.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 146
+- acting_count: 147
   human_in_the_loop: 2
   name: Clickup Agentic Access
-  operation_count: 248
+  operation_count: 251
   slug: clickup-agentic-access
-  summary_line: 248 operations · 146 acting · 2 human-in-the-loop
+  summary_line: 251 operations · 147 acting · 2 human-in-the-loop
 api_count: 14
 apis:
 - baseURL: https://api.clickup.com
@@ -1092,6 +1096,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/clickup-api/clickup-public-api/collection/rekuqnj/clickup-api-v2-reference
+- group: commercial
+  href: https://artifacts.apis.io/clickup/terms/clickup-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickup-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickup/privacy/clickup-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickup-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickup/eligibility/clickup-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickup-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clickup/ai-preferences/clickup-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clickup-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickup/data-license/clickup-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickup-data-license.yml
 created: '2026-05-03'
 description: 'ClickUp is a work management platform — tasks, Lists, Folders, Spaces, Docs, Chat, Goals, time tracking, dashboards and automations in one Workspace. It ships a public REST API in two concurrent versions: v2 (138 operations, the broad surface) and v3 (35 operations, Chat, Docs, attachments, audit logs and ACLs), both published as first-party OpenAPI documents and advertised through an RFC 9727 api-catalog at developer.clickup.com. Authentication is a single Authorization header carrying either a personal token or an OAuth 2.0 access token authorized per Workspace; there are no OAuth scopes. Webhooks are HMAC-SHA256 signed. ClickUp also runs a remote MCP server at mcp.clickup.com with its own OAuth authorization server, PKCE and dynamic client registration, exposing 48 documented tools. Rate limits are per token and set by the Workspace plan. There is no sandbox, no idempotency mechanism and no published deprecation policy.'
 features:
@@ -1262,13 +1291,13 @@ modified: '2026-09-17'
 name: Clickup
 nav: Providers
 network: true
-overview: 'Clickup publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorization API, Comments API, Custom Fields API, and 31 more. Tagged areas include Project Management, Work Management, Productivity, Collaboration, and Task.
+overview: 'Clickup publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Authorization API, Comments API, Custom Fields API, and 31 more. Tagged areas include Project Management, Work Management, Productivity, Collaboration, and Task.
 
 
   The Clickup catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Clickup''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 46 more developer resources.'
+  Clickup''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 51 more developer resources.'
 plans:
 - name: Clickup Plans Pricing
   plan_count: 6
@@ -1276,7 +1305,7 @@ plans:
 - name: Clickup Price Estimates
   plan_count: 0
   slug: clickup-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Clickup Rate Limits
@@ -1312,28 +1341,45 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 73.7
+  composite: 72.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.68
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 79.5
     catalog_earned_first_party: 24.0
     catalog_gap: 35.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 63.7
+    contract_quality: 63.9
     developer_ergonomics: 68.5
     discoverability: 80.0
-    operational_transparency: 85.5
+    operational_transparency: 79.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.5
+  previous_composite: 72.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1350,8 +1396,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

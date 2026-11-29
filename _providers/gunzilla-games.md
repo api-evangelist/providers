@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The public Ethereum-compatible JSON-RPC endpoint for the GUNZ L1 chain, an Avalanche subnet running Subnet-EVM. It inherits the full EVM API surface of an Ethereum node (eth_*, net_*, web3_*), plus th
@@ -190,6 +194,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gunzilla-games-llms.txt
+- group: other
+  href: https://artifacts.apis.io/gunzilla-games/privacy/gunzilla-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gunzilla-games-privacy-policy.yml
 created: '2026-08-04'
 description: 'Gunzilla Games is a AAA game developer founded in 2020 with studios in Frankfurt, Kyiv and London, best known for the cyberpunk battle-royale shooter Off The Grid. Alongside the game the studio operates GUNZ, a permissioned Avalanche L1 (subnet) blockchain purpose-built for game developers, with GUN as its native gas coin. The public technical surface is EVM-shaped: a public Ethereum/Subnet-EVM JSON-RPC node at rpc.gunzchain.io (chain ID 43419), a mirrored Avalanche-hosted RPC, and the GUNZScan block explorer at gunzscan.io, which exposes a Blockscout REST v2 API, an Etherscan-compatible module/action API, an open GraphQL endpoint and a WebSocket subscription surface. A gated marketplace/minting API sits behind api.gunztoken.io.'
 image: https://storage.gunbygunz.com/gunz_symbol_320x320.png
@@ -204,17 +213,28 @@ overview: 'Gunzilla Games is listed with 2 APIs on the [APIs.io](https://apis.io
   The Gunzilla Games catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Gunzilla Games'' developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 23 more developer resources.'
-random_paper: 0
+  Gunzilla Games'' developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 24 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Gunzilla Games Rate Limits
   slug: gunzilla-games-rate-limits
 score:
   band: developing
-  composite: 44.7
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 43.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.36
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -222,13 +242,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 51.0
     developer_ergonomics: 54.2
-    discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 44.7
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 45.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -239,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

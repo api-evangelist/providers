@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 756
-  human_in_the_loop: 18
+- acting_count: 754
+  human_in_the_loop: 10
   name: Pure Storage Agentic Access
-  operation_count: 1309
+  operation_count: 1306
   slug: pure-storage-agentic-access
-  summary_line: 1309 operations · 756 acting · 18 human-in-the-loop
+  summary_line: 1306 operations · 754 acting · 10 human-in-the-loop
 api_count: 3
 apis:
 - description: Kubernetes-native data services platform from Pure Storage. Portworx exposes its API surface through Custom Resource Definitions managed by the libopenstorage operator and the portworx/apis CRDs, enab
@@ -699,7 +703,7 @@ apis:
   description: A FlashArray can contain up to 24 separate file systems, each with a number of directories that can be exported via supported protocols. Clients, using Active Directory or LDAP, can connect and access
   name: Pure Storage Filesystems API
   slug: pure-storage-filesystems-api
-artifact_total: 408
+artifact_total: 468
 collections:
 - collection_type: open
   name: FlashArray REST API
@@ -1447,6 +1451,186 @@ json_schemas:
 - name: Policy
   property_count: 4
   slug: flashblade-rest-api-policy
+- name: ActiveDirectoryPatch_2
+  property_count: 7
+  slug: pure-storage-active-directory-patch-2
+- name: ActiveDirectoryPatch
+  property_count: 2
+  slug: pure-storage-active-directory-patch
+- name: ActiveDirectoryPost_2
+  property_count: 11
+  slug: pure-storage-active-directory-post-2
+- name: ActiveDirectoryPost
+  property_count: 9
+  slug: pure-storage-active-directory-post
+- name: AdminPatch_2
+  property_count: 7
+  slug: pure-storage-admin-patch-2
+- name: AdminPost_2
+  property_count: 5
+  slug: pure-storage-admin-post-2
+- name: AdminPost
+  property_count: 3
+  slug: pure-storage-admin-post
+- name: AdminSetting
+  property_count: 3
+  slug: pure-storage-admin-setting
+- name: AdminSettingsGetResponse
+  property_count: 3
+  slug: pure-storage-admin-settings-get-response
+- name: AdminSettings
+  property_count: 5
+  slug: pure-storage-admin-settings
+- name: AlertWatcher_2
+  property_count: 4
+  slug: pure-storage-alert-watcher-2
+- name: AlertWatcherPatch
+  property_count: 1
+  slug: pure-storage-alert-watcher-patch
+- name: AlertWatcherPost_2
+  property_count: 1
+  slug: pure-storage-alert-watcher-post-2
+- name: AlertWatcherPost
+  property_count: 1
+  slug: pure-storage-alert-watcher-post
+- name: AlertWatcherResponse
+  property_count: 1
+  slug: pure-storage-alert-watcher-response
+- name: ApiClient_2
+  property_count: 9
+  slug: pure-storage-api-client-2
+- name: ApiClientPatch
+  property_count: 1
+  slug: pure-storage-api-client-patch
+- name: ApiClientPost
+  property_count: 5
+  slug: pure-storage-api-client-post
+- name: ApiClientResponse
+  property_count: 1
+  slug: pure-storage-api-client-response
+- name: ApiClientsPost
+  property_count: 5
+  slug: pure-storage-api-clients-post
+- name: ApiClientsResponse
+  property_count: 1
+  slug: pure-storage-api-clients-response
+- name: AppGetResponse
+  property_count: 4
+  slug: pure-storage-app-get-response
+- name: AppNodeGetResponse
+  property_count: 4
+  slug: pure-storage-app-node-get-response
+- name: AppResponse
+  property_count: 1
+  slug: pure-storage-app-response
+- name: App
+  property_count: 7
+  slug: pure-storage-app
+- name: ArrayConnection_2
+  property_count: 12
+  slug: pure-storage-array-connection-2
+- name: ArrayConnectionPatch
+  property_count: 9
+  slug: pure-storage-array-connection-patch
+- name: ArrayConnectionPathGetResponse_2
+  property_count: 4
+  slug: pure-storage-array-connection-path-get-response-2
+- name: ArrayConnectionPost_2
+  property_count: 13
+  slug: pure-storage-array-connection-post-2
+- name: ArrayConnectionPost
+  property_count: 6
+  slug: pure-storage-array-connection-post
+- name: AuditGetResponse_2
+  property_count: 3
+  slug: pure-storage-audit-get-response-2
+- name: AuditGetResponse
+  property_count: 5
+  slug: pure-storage-audit-get-response
+- name: AuditsGetResponse
+  property_count: 3
+  slug: pure-storage-audits-get-response
+- name: BladeGetResponse_2
+  property_count: 3
+  slug: pure-storage-blade-get-response-2
+- name: BladeGetResponse
+  property_count: 4
+  slug: pure-storage-blade-get-response
+- name: BucketReplicaLinkGetResponse_2
+  property_count: 3
+  slug: pure-storage-bucket-replica-link-get-response-2
+- name: BucketReplicaLinkGetResponse
+  property_count: 5
+  slug: pure-storage-bucket-replica-link-get-response
+- name: BucketReplicaLinkPost
+  property_count: 2
+  slug: pure-storage-bucket-replica-link-post
+- name: BucketReplicaLinkResponse
+  property_count: 2
+  slug: pure-storage-bucket-replica-link-response
+- name: BucketReplicaLink
+  property_count: 14
+  slug: pure-storage-bucket-replica-link
+- name: CertificateGroupCertificateResponse
+  property_count: 1
+  slug: pure-storage-certificate-group-certificate-response
+- name: CertificateGroupUseGetResponse
+  property_count: 4
+  slug: pure-storage-certificate-group-use-get-response
+- name: ConnectionRelationshipPerformanceReplicationGetResp
+  property_count: 4
+  slug: pure-storage-connection-relationship-performance-replication-get-resp
+- name: LogTargetsFileSystemsGetResponse
+  property_count: 3
+  slug: pure-storage-log-targets-file-systems-get-response
+- name: LogTargetsFileSystemsPost
+  property_count: 5
+  slug: pure-storage-log-targets-file-systems-post
+- name: LogTargetsFileSystemsResponse
+  property_count: 1
+  slug: pure-storage-log-targets-file-systems-response
+- name: LogTargetsFileSystems
+  property_count: 5
+  slug: pure-storage-log-targets-file-systems
+- name: LogTargetsObjectStoreGetResponse
+  property_count: 4
+  slug: pure-storage-log-targets-object-store-get-response
+- name: LogTargetsObjectStorePost
+  property_count: 5
+  slug: pure-storage-log-targets-object-store-post
+- name: LogTargetsObjectStoreResponse
+  property_count: 1
+  slug: pure-storage-log-targets-object-store-response
+- name: LogTargetsObjectStore
+  property_count: 5
+  slug: pure-storage-log-targets-object-store
+- name: LoginBannerGetResponse
+  property_count: 1
+  slug: pure-storage-login-banner-get-response
+- name: LoginPost_2
+  property_count: 2
+  slug: pure-storage-login-post-2
+- name: LoginPost
+  property_count: 2
+  slug: pure-storage-login-post
+- name: OauthGrantType
+  property_count: 0
+  slug: pure-storage-oauth-grant-type
+- name: OauthSubjectToken
+  property_count: 0
+  slug: pure-storage-oauth-subject-token
+- name: OauthSubjectTokenType
+  property_count: 0
+  slug: pure-storage-oauth-subject-token-type
+- name: TestResultRemoteExecutionGet
+  property_count: 4
+  slug: pure-storage-test-result-remote-execution-get
+- name: TestResultWithResourceAndErrorContextPartialResourceResponse
+  property_count: 5
+  slug: pure-storage-test-result-with-resource-and-error-context-partial-resource-response
+- name: TestResultWithResourceGetResponse
+  property_count: 3
+  slug: pure-storage-test-result-with-resource-get-response
 - name: Alert
   property_count: 16
   slug: pure1-cloud-api-alert
@@ -1610,7 +1794,7 @@ modified: '2026-05-19'
 name: Pure Storage
 nav: Providers
 network: true
-overview: 'Pure Storage publishes 130 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Directory API, Administrators API, Alert Watchers API, and 127 more. Tagged areas include Storage, Data Storage, Flash Storage, Enterprise Storage, and Cloud Storage.
+overview: 'Pure Storage publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 130 APIs, including Active Directory API, Administrators API, Alert Watchers API, and 127 more. Tagged areas include Storage, Data Storage, Flash Storage, Enterprise Storage, and Cloud Storage.
 
 
   The Pure Storage catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -1621,7 +1805,7 @@ plans:
 - name: Pure Storage Plans Pricing
   plan_count: 1
   slug: pure-storage-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Pure Storage Rate Limits
@@ -1652,9 +1836,26 @@ rules:
   slug: pure-storage-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -1662,18 +1863,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 63.9
+    contract_quality: 70.3
     developer_ergonomics: 69.0
     discoverability: 57.1
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.0
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1687,8 +1888,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

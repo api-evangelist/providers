@@ -16,37 +16,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: true
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Mydentify Public Api Agentic Access
+  name: Mydentify Public API Agentic Access
   operation_count: 14
   slug: mydentify-public-api-agentic-access
   summary_line: 14 operations · 6 acting
@@ -54,11 +58,13 @@ api_count: 1
 apis:
 - baseURL: https://mydentify.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Directories API from Mydentify Public API — 2 operation(s) for directories.
   name: Mydentify Public API Directories API
   slug: mydentify-public-api-directories-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Directories.json API from Mydentify Public API — 1 operation(s) for directories.json.
   name: Mydentify Public API Directories.json API
   slug: mydentify-public-api-directories-json-api
@@ -74,11 +80,13 @@ apis:
   slug: mydentify-public-api-leaderboards-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Leaderboards.json API from Mydentify Public API — 1 operation(s) for leaderboards.json.
   name: Mydentify Public API Leaderboards.json API
   slug: mydentify-public-api-leaderboards-json-api
 - baseURL: https://mydentify.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Product Categories.json API from Mydentify Public API — 1 operation(s) for product categories.json.
   name: Mydentify Public API Product Categories.json API
   slug: mydentify-public-api-product-categories-json-api
@@ -218,25 +226,45 @@ common:
   title: ''
   type: Conformance
   url: conformance/mydentify-public-api-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/mydentify-public-api/terms/mydentify-public-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mydentify-public-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mydentify-public-api/privacy/mydentify-public-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mydentify-public-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mydentify-public-api/eligibility/mydentify-public-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mydentify-public-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mydentify-public-api/ai-preferences/mydentify-public-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mydentify-public-api-ai-preferences.yml
 created: '2026-07-27'
 description: 'Public, keyless REST API for Mydentify — a permanent product directory with weekly community-signaled product leaderboards. The OpenAPI 3.1 contract covers intent-based product discovery, the curated startup/SaaS/AI directory catalog with Directory Score and link-type metadata, a portable product-category taxonomy mapped to G2/Capterra/Product Hunt, and a diagnostic-first product submission workflow: a non-destructive dry run, an idempotency-keyed durable import with a resumable SSE event stream, an AI-readiness rubric report, duplicate resolution, editorial manual review and backlink-verified publication. Mydentify also ships an unusually complete agent-native discovery surface — an APIs.json index, an RFC 9727 API Catalog, site-wide and per-resource llms.txt, an ai.txt usage policy, robots.txt Content Signals, and three published agentskills.io skills.'
 examples:
 - key_count: 17
-  name: Mydentify Public Api Directories Response
+  name: Mydentify Public API Directories Response
   slug: mydentify-public-api-directories-response
 - key_count: 5
-  name: Mydentify Public Api Health Response
+  name: Mydentify Public API Health Response
   slug: mydentify-public-api-health-response
 - key_count: 7
-  name: Mydentify Public Api Imports Dry Run Response
+  name: Mydentify Public API Imports Dry Run Response
   slug: mydentify-public-api-imports-dry-run-response
 - key_count: 3
-  name: Mydentify Public Api Product Categories Response
+  name: Mydentify Public API Product Categories Response
   slug: mydentify-public-api-product-categories-response
 finops:
 - has_sources: true
   method: derived
-  name: Mydentify Public Api Finops
+  name: Mydentify Public API Finops
   primary_unit: product listing
   service_category: ''
   slug: mydentify-public-api-finops
@@ -247,21 +275,21 @@ modified: '2026-08-09'
 name: Mydentify Public API
 nav: Providers
 network: true
-overview: 'Mydentify Public API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Directories API, Directories.json API, Imports API, and 3 more. Tagged areas include Product Discovery, startup directories, Leaderboards, Research, and Software-as-a-Service.
+overview: 'Mydentify Public API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Directories API, Directories.json API, Imports API, and 3 more. Tagged areas include Product Discovery, startup directories, Leaderboards, Research, and Software-as-a-Service.
 
 
   The Mydentify Public API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mydentify Public API''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, and 20 more developer resources.'
+  Mydentify Public API''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Mydentify Public Api Plans Pricing
+- name: Mydentify Public API Plans Pricing
   plan_count: 6
   slug: mydentify-public-api-plans-pricing
-- name: Mydentify Public Api Price Estimates
+- name: Mydentify Public API Price Estimates
   plan_count: 0
   slug: mydentify-public-api-price-estimates
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -277,23 +305,40 @@ rules:
   slug: mydentify-public-api-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.33
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 48.0
+    contract_quality: 54.4
     developer_ergonomics: 64.3
-    discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 51.2
+    discoverability: 71.4
+    operational_transparency: 11.9
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +354,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/mydentify-public-api/mydentify-public-api-2026-09-02T150703.png
 security:
 - kind: authentication
-  name: Mydentify Public Api Authentication
+  name: Mydentify Public API Authentication
   slug: mydentify-public-api-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Mydentify Public Api Domain Security
+  name: Mydentify Public API Domain Security
   slug: mydentify-public-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4
@@ -345,7 +390,7 @@ tags:
 - Software-as-a-Service
 - Developer Tools
 - Agent-Native
-- Llms.txt
+- llms.txt
 - Agent Skills
 - Directories
 website: https://mydentify.com

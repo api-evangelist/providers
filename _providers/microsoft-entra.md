@@ -22,35 +22,39 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
-  human_in_the_loop: 0
+- acting_count: 1178
+  human_in_the_loop: 14
   name: Microsoft Entra Agentic Access
-  operation_count: 28
+  operation_count: 2756
   slug: microsoft-entra-agentic-access
-  summary_line: 28 operations · 17 acting
-api_count: 1
+  summary_line: 2756 operations · 1178 acting · 14 human-in-the-loop
+api_count: 2
 apis:
 - description: API for identity risk detection, investigation, and remediation.
   name: Microsoft Entra ID Protection API
@@ -96,24 +100,570 @@ apis:
   slug: agent-id
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Register and manage application objects that define application configuration including credentials, permissions, and sign-in settings
-  name: Microsoft Entra Applications API
-  slug: microsoft-entra-applications-api
+  description: The auditLogs.auditLogRoot API from Microsoft Entra — 1 operation(s) for auditlogs.auditlogroot.
+  name: Microsoft Entra Audit Logs.audit Log Root API
+  phrasing_intents:
+  - id: auditLogs.auditLogRoot.GetAuditLogRoot
+    intent: Get the audit log root
+    question: What audit log entries are available in Entra ID?
+  - id: auditLogs.auditLogRoot.UpdateAuditLogRoot
+    intent: Update the audit log root
+    question: Can I change the audit log root to point at a different directory audit?
+  phrasing_ops: 2
+  slug: microsoft-entra-auditlogs-auditlogroot-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Manage groups for organizing users, devices, and other principals including Microsoft 365 groups, security groups, and distribution lists
-  name: Microsoft Entra Groups API
-  slug: microsoft-entra-groups-api
+  description: The auditLogs.directoryAudit API from Microsoft Entra — 3 operation(s) for auditlogs.directoryaudit.
+  name: Microsoft Entra Audit Logs.directory Audit API
+  phrasing_intents:
+  - id: auditLogs.ListDirectoryAudits
+    intent: List directory audit logs
+    question: Who changed a user's password in my Entra tenant?
+  - id: auditLogs.CreateDirectoryAudits
+    intent: Create a directory audit log entry
+    question: Can I add a fake audit log entry for testing?
+  - id: auditLogs.GetDirectoryAudits
+    intent: Get a directory audit log entry
+    question: What happened in a specific directory audit log entry?
+  - id: auditLogs.UpdateDirectoryAudits
+    intent: Update a directory audit log entry
+    question: Can I correct a directory audit log entry after it was logged?
+  - id: auditLogs.DeleteDirectoryAudits
+    intent: Delete a directory audit log entry
+    question: Can I remove a directory audit log entry?
+  - id: auditLogs.directoryAudits.GetCount-fedb
+    intent: Count directory audit logs
+    question: How many directory audit log entries exist?
+  phrasing_ops: 6
+  slug: microsoft-entra-auditlogs-directoryaudit-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Manage user accounts in the directory including creation, updates, profile management, and lifecycle operations
-  name: Microsoft Entra Users API
-  slug: microsoft-entra-users-api
+  description: The auditLogs.provisioningObjectSummary API from Microsoft Entra — 3 operation(s) for auditlogs.provisioningobjectsummary.
+  name: Microsoft Entra Audit Logs.provisioning Object Summary API
+  phrasing_intents:
+  - id: auditLogs.ListProvisioning
+    intent: List provisioning activity summary events
+    question: What provisioning actions has my Entra tenant recorded?
+  - id: auditLogs.CreateProvisioning
+    intent: Record a provisioning activity summary event
+    question: How do I log a provisioning action for audit purposes?
+  - id: auditLogs.GetProvisioning
+    intent: Get a provisioning activity summary event
+    question: What happened in a specific provisioning cycle?
+  - id: auditLogs.UpdateProvisioning
+    intent: Update a provisioning activity summary event
+    question: Can I correct the status of a provisioning summary event?
+  - id: auditLogs.DeleteProvisioning
+    intent: Delete a provisioning activity summary event
+    question: Can I remove a provisioning summary event from the audit log?
+  - id: auditLogs.provisioning.GetCount-2f99
+    intent: Count provisioning activity summary events
+    question: How many provisioning summary events exist?
+  phrasing_ops: 6
+  slug: microsoft-entra-auditlogs-provisioningobjectsummary-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Manage service principal objects that represent application instances in a tenant for authentication and authorization
-  name: Microsoft Entra Service Principals API
-  slug: microsoft-entra-service-principals-api
+  description: The auditLogs.signIn API from Microsoft Entra — 6 operation(s) for auditlogs.signin.
+  name: Microsoft Entra Audit Logs.sign In API
+  phrasing_intents:
+  - id: auditLogs.ListSignIns
+    intent: List sign-in events
+    question: Who signed in to the tenant recently?
+  - id: auditLogs.CreateSignIns
+    intent: Record a sign-in event
+    question: Can I push a fake sign-in event into the audit logs?
+  - id: auditLogs.GetSignIns
+    intent: Get a sign-in event
+    question: What happened in a specific sign-in event?
+  - id: auditLogs.UpdateSignIns
+    intent: Update a sign-in event
+    question: Can I change the status of a sign-in event?
+  - id: auditLogs.DeleteSignIns
+    intent: Delete a sign-in event
+    question: Can I remove a sign-in event from the audit logs?
+  - id: auditLogs.signIns.GetCount-9ee4
+    intent: Count sign-ins
+    question: How many sign-ins has the tenant had?
+  - id: auditLogs.signIns.confirmCompromised
+    intent: Mark sign-ins as risky
+    question: Can I mark flagged sign-ins as actually risky?
+  - id: auditLogs.signIns.confirmSafe
+    intent: Mark sign-ins as safe
+    question: Can I mark a risky sign-in as safe?
+  phrasing_ops: 9
+  slug: microsoft-entra-auditlogs-signin-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The copilot.copilotReportRoot API from Microsoft Entra — 4 operation(s) for copilot.copilotreportroot.
+  name: Microsoft Entra Copilot.copilot Report Root API
+  phrasing_intents:
+  - id: copilot.GetReports
+    intent: List Copilot usage reports
+    question: What Copilot usage reports are available?
+  - id: copilot.UpdateReports
+    intent: Update Copilot reports
+    question: Can I update the Copilot reports navigation property?
+  - id: copilot.DeleteReports
+    intent: Delete Copilot reports
+    question: Can I delete Copilot usage reports?
+  - id: copilot.reports.getMicrosoft365CopilotUsageUserDetail
+    intent: Get Copilot user usage detail
+    question: How many Copilot users are active each day?
+  - id: copilot.reports.getMicrosoft365CopilotUserCountSummary
+    intent: Summarize Copilot user counts
+    question: How many Copilot users do we have in total?
+  - id: copilot.reports.getMicrosoft365CopilotUserCountTrend
+    intent: Show Copilot user count trend
+    question: Is Copilot user adoption growing over time?
+  phrasing_ops: 6
+  slug: microsoft-entra-copilot-copilotreportroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The deviceManagement.deviceManagementReports API from Microsoft Entra — 23 operation(s) for devicemanagement.devicemanagementreports.
+  name: Microsoft Entra Device Management.device Management Reports API
+  phrasing_intents:
+  - id: deviceManagement.GetReports
+    intent: Get the device management reports container
+    question: Where are the device management reports endpoint and export jobs?
+  - id: deviceManagement.UpdateReports
+    intent: Update report settings
+    question: How do I change the settings of device management reports through the API?
+  - id: deviceManagement.DeleteReports
+    intent: Delete the device management reports container
+    question: Can I delete the device management reports navigation property?
+  - id: deviceManagement.reports.ListExportJobs
+    intent: List device management report export jobs
+    question: Which export jobs have been run to export device management reports?
+  - id: deviceManagement.reports.CreateExportJobs
+    intent: Export a device management report
+    question: How do I export a compliance or configuration report from Intune?
+  - id: deviceManagement.reports.GetExportJobs
+    intent: Get a device management report export job
+    question: Has my device management report export finished?
+  - id: deviceManagement.reports.UpdateExportJobs
+    intent: Update a device management report export job
+    question: Can I change the status of a device management report export job?
+  - id: deviceManagement.reports.DeleteExportJobs
+    intent: Delete a device management report export job
+    question: Can I delete a finished device management report export job?
+  phrasing_ops: 28
+  slug: microsoft-entra-devicemanagement-devicemanagementreports-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The education.reportsRoot API from Microsoft Entra — 13 operation(s) for education.reportsroot.
+  name: Microsoft Entra Education.reports Root API
+  phrasing_intents:
+  - id: education.GetReports
+    intent: Get the education reports root
+    question: Where can I see the root of the education reports?
+  - id: education.UpdateReports
+    intent: Update Education Reports
+    question: How do I update student assignment and speaker submissions in Education Reports?
+  - id: education.DeleteReports
+    intent: Delete the education reports root
+    question: Can I delete the education reports root?
+  - id: education.reports.ListReadingAssignmentSubmissions
+    intent: List reading assignment submissions
+    question: Which reading assignments has a student submitted?
+  - id: education.reports.CreateReadingAssignmentSubmissions
+    intent: Submit a reading assignment
+    question: How do I submit a student's reading assignment?
+  - id: education.reports.GetReadingAssignmentSubmissions
+    intent: Get a reading assignment submission
+    question: What did a student read in a submitted reading assignment?
+  - id: education.reports.UpdateReadingAssignmentSubmissions
+    intent: Update a reading assignment submission
+    question: Can I edit a student's reading assignment submission?
+  - id: education.reports.DeleteReadingAssignmentSubmissions
+    intent: Delete a reading assignment submission
+    question: Can I delete a student's reading assignment submission?
+  phrasing_ops: 27
+  slug: microsoft-entra-education-reportsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.accessPackageCatalog API from Microsoft Entra — 155 operation(s) for identitygovernance.accesspackagecatalog.
+  name: Microsoft Entra Identity Governance.access Package Catalog API
+  slug: microsoft-entra-identitygovernance-accesspackagecatalog-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.accessReviewSet API from Microsoft Entra — 131 operation(s) for identitygovernance.accessreviewset.
+  name: Microsoft Entra Identity Governance.access Review Set API
+  slug: microsoft-entra-identitygovernance-accessreviewset-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.appConsentApprovalRoute API from Microsoft Entra — 13 operation(s) for identitygovernance.appconsentapprovalroute.
+  name: Microsoft Entra Identity Governance.app Consent Approval Route API
+  phrasing_intents:
+  - id: identityGovernance.GetAppConsent
+    intent: Get the app consent settings
+    question: What app consent settings are configured for my tenant?
+  - id: identityGovernance.UpdateAppConsent
+    intent: Update the app consent settings
+    question: How do I change the app consent settings?
+  - id: identityGovernance.DeleteAppConsent
+    intent: Reset the app consent settings
+    question: Can I clear the app consent settings entirely?
+  - id: identityGovernance.appConsent.ListAppConsentRequests
+    intent: List app consent requests
+    question: Which apps have admin consent requests waiting?
+  - id: identityGovernance.appConsent.CreateAppConsentRequests
+    intent: Request admin consent for an app
+    question: How do I ask admins to consent to an app's permissions?
+  - id: identityGovernance.appConsent.GetAppConsentRequests
+    intent: Get an app consent request
+    question: What scopes are included in a specific admin consent request?
+  - id: identityGovernance.appConsent.UpdateAppConsentRequests
+    intent: Update an app consent request
+    question: Can I change the scopes on an existing admin consent request?
+  - id: identityGovernance.appConsent.DeleteAppConsentRequests
+    intent: Delete an app consent request
+    question: Can I withdraw an admin consent request?
+  phrasing_ops: 26
+  slug: microsoft-entra-identitygovernance-appconsentapprovalroute-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.entitlementManagement API from Microsoft Entra — 781 operation(s) for identitygovernance.entitlementmanagement.
+  name: Microsoft Entra Identity Governance.entitlement Management API
+  slug: microsoft-entra-identitygovernance-entitlementmanagement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.identityGovernance API from Microsoft Entra — 1 operation(s) for identitygovernance.identitygovernance.
+  name: Microsoft Entra Identity Governance.identity Governance API
+  phrasing_intents:
+  - id: identityGovernance.identityGovernance.GetIdentityGovernance
+    intent: Get the identity governance container
+    question: What does the identity governance container expose?
+  - id: identityGovernance.identityGovernance.UpdateIdentityGovernance
+    intent: Update the identity governance container
+    question: How do I change the access reviews section of the identity governance container?
+  phrasing_ops: 2
+  slug: microsoft-entra-identitygovernance-identitygovernance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.lifecycleWorkflowsContainer API from Microsoft Entra — 377 operation(s) for identitygovernance.lifecycleworkflowscontainer.
+  name: Microsoft Entra Identity Governance.lifecycle Workflows Container API
+  slug: microsoft-entra-identitygovernance-lifecycleworkflowscontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.privilegedAccessRoot API from Microsoft Entra — 71 operation(s) for identitygovernance.privilegedaccessroot.
+  name: Microsoft Entra Identity Governance.privileged Access Root API
+  slug: microsoft-entra-identitygovernance-privilegedaccessroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.termsOfUseContainer API from Microsoft Entra — 23 operation(s) for identitygovernance.termsofusecontainer.
+  name: Microsoft Entra Identity Governance.terms Of Use Container API
+  phrasing_intents:
+  - id: identityGovernance.GetTermsOfUse
+    intent: Get the terms of use container
+    question: What terms of use settings are configured for my tenant?
+  - id: identityGovernance.UpdateTermsOfUse
+    intent: Update the terms of use container
+    question: How do I change the terms of use settings in my tenant?
+  - id: identityGovernance.DeleteTermsOfUse
+    intent: Delete the terms of use container
+    question: Can I delete the terms of use container from my tenant?
+  - id: identityGovernance.termsOfUse.ListAgreementAcceptances
+    intent: List terms of use acceptances
+    question: Which users have accepted our terms of use?
+  - id: identityGovernance.termsOfUse.CreateAgreementAcceptances
+    intent: Record a user's terms of use acceptance
+    question: How do I record that a user accepted our terms of use?
+  - id: identityGovernance.termsOfUse.GetAgreementAcceptances
+    intent: Get one terms of use acceptance
+    question: What did a specific user accept in our terms of use?
+  - id: identityGovernance.termsOfUse.UpdateAgreementAcceptances
+    intent: Update a terms of use acceptance
+    question: How do I change the state of an existing terms of use acceptance?
+  - id: identityGovernance.termsOfUse.DeleteAgreementAcceptances
+    intent: Delete a terms of use acceptance
+    question: Can I remove a single user's terms of use acceptance?
+  phrasing_ops: 48
+  slug: microsoft-entra-identitygovernance-termsofusecontainer-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.identityProtectionRoot API from Microsoft Entra — 1 operation(s) for identityprotection.identityprotectionroot.
+  name: Microsoft Entra Identity Protection.identity Protection Root API
+  phrasing_intents:
+  - id: identityProtection.identityProtectionRoot.GetIdentityProtectionRoot
+    intent: Get the identity protection root
+    question: What risk detections and risky users does Entra ID Protection track?
+  - id: identityProtection.identityProtectionRoot.UpdateIdentityProtectionRoot
+    intent: Update the identity protection root
+    question: How do I update the identity protection root with risk detections?
+  phrasing_ops: 2
+  slug: microsoft-entra-identityprotection-identityprotectionroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.riskDetection API from Microsoft Entra — 3 operation(s) for identityprotection.riskdetection.
+  name: Microsoft Entra Identity Protection.risk Detection API
+  phrasing_intents:
+  - id: identityProtection.ListRiskDetections
+    intent: List risk detections
+    question: Which risky sign-ins has Identity Protection detected?
+  - id: identityProtection.CreateRiskDetections
+    intent: Report a custom risk detection
+    question: How do I add a custom risk detection for a user?
+  - id: identityProtection.GetRiskDetections
+    intent: Get a risk detection
+    question: What details are recorded for one risk detection?
+  - id: identityProtection.UpdateRiskDetections
+    intent: Update a risk detection
+    question: Can I change the risk state of a detection?
+  - id: identityProtection.DeleteRiskDetections
+    intent: Delete a risk detection
+    question: Can I remove a risk detection I added?
+  - id: identityProtection.riskDetections.GetCount-ee19
+    intent: Count risk detections
+    question: How many risk detections exist?
+  phrasing_ops: 6
+  slug: microsoft-entra-identityprotection-riskdetection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.riskyServicePrincipal API from Microsoft Entra — 8 operation(s) for identityprotection.riskyserviceprincipal.
+  name: Microsoft Entra Identity Protection.risky Service Principal API
+  phrasing_intents:
+  - id: identityProtection.ListRiskyServicePrincipals
+    intent: List risky service principals
+    question: Which service principals are flagged as risky?
+  - id: identityProtection.CreateRiskyServicePrincipals
+    intent: Flag a service principal as risky
+    question: How do I mark a service principal as risky?
+  - id: identityProtection.GetRiskyServicePrincipals
+    intent: Get a risky service principal
+    question: What risk level and state does a specific service principal have?
+  - id: identityProtection.UpdateRiskyServicePrincipals
+    intent: Update a risky service principal
+    question: Can I change the risk level of a flagged service principal?
+  - id: identityProtection.DeleteRiskyServicePrincipals
+    intent: Dismiss a risky service principal
+    question: How do I dismiss a risky service principal?
+  - id: identityProtection.riskyServicePrincipals.ListHistory
+    intent: List risk history of a service principal
+    question: What risk events have happened to a service principal over time?
+  - id: identityProtection.riskyServicePrincipals.CreateHistory
+    intent: Record a risk event for a service principal
+    question: How do I log a risk event against a service principal?
+  - id: identityProtection.riskyServicePrincipals.GetHistory
+    intent: Get a risk history event
+    question: What details are in one risk history event?
+  phrasing_ops: 14
+  slug: microsoft-entra-identityprotection-riskyserviceprincipal-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.riskyUser API from Microsoft Entra — 9 operation(s) for identityprotection.riskyuser.
+  name: Microsoft Entra Identity Protection.risky User API
+  phrasing_intents:
+  - id: identityProtection.ListRiskyUsers
+    intent: List risky users
+    question: Which users are flagged as risky by Identity Protection?
+  - id: identityProtection.CreateRiskyUsers
+    intent: Add a risky user
+    question: How do I record a user as risky manually?
+  - id: identityProtection.GetRiskyUsers
+    intent: Get a risky user
+    question: What risk level and state is a particular risky user in?
+  - id: identityProtection.UpdateRiskyUsers
+    intent: Update a risky user
+    question: Can I change the risk level of an existing risky user?
+  - id: identityProtection.DeleteRiskyUsers
+    intent: Remove a risky user
+    question: How do I remove a risky user from the list?
+  - id: identityProtection.riskyUsers.ListHistory
+    intent: List a risky user's history
+    question: What actions have been taken on a risky user over time?
+  - id: identityProtection.riskyUsers.CreateHistory
+    intent: Add a history entry for a risky user
+    question: How do I log an action taken on a risky user?
+  - id: identityProtection.riskyUsers.GetHistory
+    intent: Get a risky user history entry
+    question: What did a specific action on a risky user record?
+  phrasing_ops: 15
+  slug: microsoft-entra-identityprotection-riskyuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityProtection.servicePrincipalRiskDetection API from Microsoft Entra — 3 operation(s) for identityprotection.serviceprincipalriskdetection.
+  name: Microsoft Entra Identity Protection.service Principal Risk Detection API
+  phrasing_intents:
+  - id: identityProtection.ListServicePrincipalRiskDetections
+    intent: List service principal risk detections
+    question: Which service principal risk detections have been recorded?
+  - id: identityProtection.CreateServicePrincipalRiskDetections
+    intent: Record a service principal risk detection
+    question: How do I log a detected risk on a service principal?
+  - id: identityProtection.GetServicePrincipalRiskDetections
+    intent: Get a service principal risk detection
+    question: What risk level and state is a service principal risk detection in?
+  - id: identityProtection.UpdateServicePrincipalRiskDetections
+    intent: Update a service principal risk detection
+    question: How do I change the risk state of a service principal risk detection?
+  - id: identityProtection.DeleteServicePrincipalRiskDetections
+    intent: Delete a service principal risk detection
+    question: How do I remove a service principal risk detection?
+  - id: identityProtection.servicePrincipalRiskDetections.GetCount-1bc5
+    intent: Count service principal risk detections
+    question: How many service principal risk detections exist?
+  phrasing_ops: 6
+  slug: microsoft-entra-identityprotection-serviceprincipalriskdetection-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.authenticationMethodsRoot API from Microsoft Entra — 8 operation(s) for reports.authenticationmethodsroot.
+  name: Microsoft Entra Reports.authentication Methods Root API
+  phrasing_intents:
+  - id: reports.GetAuthenticationMethods
+    intent: List authentication methods report
+    question: Which users have registered each authentication method?
+  - id: reports.UpdateAuthenticationMethods
+    intent: Update the authentication methods report
+    question: Can I update the authentication methods report?
+  - id: reports.DeleteAuthenticationMethods
+    intent: Delete the authentication methods report
+    question: Can I delete the authentication methods report container?
+  - id: reports.authenticationMethods.usersRegisteredByFeature-07f2
+    intent: Count users by authentication feature
+    question: How many users are capable of multi-factor authentication?
+  - id: reports.authenticationMethods.usersRegisteredByFeature-b345
+    intent: Count users by feature for a user type and role
+    question: How many users of a given type and role are registered for each authentication feature?
+  - id: reports.authenticationMethods.usersRegisteredByMethod-d25d
+    intent: Count users registered per authentication method
+    question: How many users have registered each authentication method, like phone, email or FIDO2?
+  - id: reports.authenticationMethods.usersRegisteredByMethod-fb94
+    intent: Count users by method for a user type and role
+    question: How many users of a given type and role are registered for each method?
+  - id: reports.authenticationMethods.ListUserRegistrationDetails
+    intent: List user registration details
+    question: Which users have registered which authentication methods?
+  phrasing_ops: 13
+  slug: microsoft-entra-reports-authenticationmethodsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.partners API from Microsoft Entra — 21 operation(s) for reports.partners.
+  name: Microsoft Entra Reports.partners API
+  slug: microsoft-entra-reports-partners-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.printUsageByPrinter API from Microsoft Entra — 6 operation(s) for reports.printusagebyprinter.
+  name: Microsoft Entra Reports.print Usage By Printer API
+  phrasing_intents:
+  - id: reports.ListDailyPrintUsageByPrinter
+    intent: Summarize daily printing per printer
+    question: How much has each printer printed across my tenant each day?
+  - id: reports.CreateDailyPrintUsageByPrinter
+    intent: Create a daily print usage record
+    question: How do I add a new daily print usage summary for a printer?
+  - id: reports.GetDailyPrintUsageByPrinter
+    intent: Get a daily print usage record
+    question: How many pages did a specific printer use each day?
+  - id: reports.UpdateDailyPrintUsageByPrinter
+    intent: Update a daily print usage record
+    question: How do I correct the page count on a daily print usage record?
+  - id: reports.DeleteDailyPrintUsageByPrinter
+    intent: Delete a daily print usage record
+    question: Can I remove a daily print usage record?
+  - id: reports.dailyPrintUsageByPrinter.GetCount-73e4
+    intent: Count daily print usage by printer
+    question: How many daily print usage records by printer exist?
+  - id: reports.ListMonthlyPrintUsageByPrinter
+    intent: Summarize monthly printing per printer
+    question: Which printers used the most pages each month?
+  - id: reports.CreateMonthlyPrintUsageByPrinter
+    intent: Create a monthly print usage record
+    question: How do I add a new monthly print usage summary for a printer?
+  phrasing_ops: 12
+  slug: microsoft-entra-reports-printusagebyprinter-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.printUsageByUser API from Microsoft Entra — 6 operation(s) for reports.printusagebyuser.
+  name: Microsoft Entra Reports.print Usage By User API
+  phrasing_intents:
+  - id: reports.ListDailyPrintUsageByUser
+    intent: List daily print usage by user
+    question: How many pages has each user printed each day?
+  - id: reports.CreateDailyPrintUsageByUser
+    intent: Create a daily print usage summary
+    question: Can I add a new daily print usage record for a user?
+  - id: reports.GetDailyPrintUsageByUser
+    intent: Get a daily print usage summary
+    question: How many pages did one user print each day?
+  - id: reports.UpdateDailyPrintUsageByUser
+    intent: Update a daily print usage summary
+    question: Can I change the user on an existing daily print usage record?
+  - id: reports.DeleteDailyPrintUsageByUser
+    intent: Delete a daily print usage summary
+    question: Can I remove a daily print usage record?
+  - id: reports.dailyPrintUsageByUser.GetCount-e839
+    intent: Count daily print usage summaries
+    question: How many daily print usage records exist?
+  - id: reports.ListMonthlyPrintUsageByUser
+    intent: List monthly print usage by user
+    question: How many pages has each user printed per month?
+  - id: reports.CreateMonthlyPrintUsageByUser
+    intent: Create a monthly print usage summary
+    question: Can I add a new monthly print usage record for a user?
+  phrasing_ops: 12
+  slug: microsoft-entra-reports-printusagebyuser-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.reportRoot API from Microsoft Entra — 1 operation(s) for reports.reportroot.
+  name: Microsoft Entra Reports.report Root API
+  phrasing_intents:
+  - id: reports.reportRoot.GetReportRoot
+    intent: Get the reports container
+    question: What does the reports container hold?
+  - id: reports.reportRoot.UpdateReportRoot
+    intent: Update the reports container
+    question: How do I update the reports container?
+  phrasing_ops: 2
+  slug: microsoft-entra-reports-reportroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.reportRoot.Functions API from Microsoft Entra — 102 operation(s) for reports.reportroot.functions.
+  name: Microsoft Entra Reports.report Root.Functions API
+  slug: microsoft-entra-reports-reportroot-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The reports.securityReportsRoot API from Microsoft Entra — 4 operation(s) for reports.securityreportsroot.
+  name: Microsoft Entra Reports.security Reports Root API
+  phrasing_intents:
+  - id: reports.GetSecurity
+    intent: Get the security reports container
+    question: What does the security reports container hold for attack simulation and training?
+  - id: reports.UpdateSecurity
+    intent: Update the security reports container
+    question: How do I update the security reports container?
+  - id: reports.DeleteSecurity
+    intent: Delete the security reports container
+    question: Can I delete the security reports container?
+  - id: reports.security.getAttackSimulationRepeatOffenders
+    intent: List repeat offenders in attack simulations
+    question: Which users keep falling for phishing simulations?
+  - id: reports.security.getAttackSimulationSimulationUserCoverage
+    intent: Report simulation coverage per user
+    question: What percentage of users have taken the attack simulation?
+  - id: reports.security.getAttackSimulationTrainingUserCoverage
+    intent: Report training coverage per user
+    question: Which users have completed the security training?
+  phrasing_ops: 6
+  slug: microsoft-entra-reports-securityreportsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.backupRestoreRoot API from Microsoft Entra — 2 operation(s) for solutions.backuprestoreroot.
+  name: Microsoft Entra Solutions.backup Restore Root API
+  phrasing_intents:
+  - id: solutions.backupRestore.GetReports
+    intent: List backup restore reports
+    question: What backup restore reports are available in my tenant?
+  - id: solutions.backupRestore.UpdateReports
+    intent: Update backup restore reports
+    question: Can I update the backup restore reports in my tenant?
+  - id: solutions.backupRestore.DeleteReports
+    intent: Delete backup restore reports
+    question: How do I delete the backup restore reports from my tenant?
+  - id: solutions.backupRestore.reports.getStatisticsByPolicy
+    intent: Get backup policy statistics
+    question: What statistics are available for a backup policy?
+  phrasing_ops: 4
+  slug: microsoft-entra-solutions-backuprestoreroot-api
 arazzos:
 - description: Find a user by UPN, read its profile, and list its group memberships.
   name: Microsoft Entra Audit User Memberships
@@ -157,7 +707,7 @@ arazzos:
 - description: Add a fresh client secret to an app, then remove the old one.
   name: Microsoft Entra Rotate Application Secret
   slug: microsoft-entra-rotate-application-secret-workflow
-artifact_total: 184
+artifact_total: 286
 collections:
 - collection_type: postman
   name: Microsoft Entra Microsoft Graph Identity API
@@ -484,6 +1034,16 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/microsoft-entra-application-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-entra/terms/microsoft-entra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-entra-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-entra/deprecation/microsoft-entra-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-entra-deprecation-policy.yml
 created: '2024-01-01'
 description: Microsoft Entra (formerly Azure Active Directory) is Microsoft's family of identity and network access products, providing authentication, authorization, directory, identity governance, external identities, verifiable credentials and secure access services. Its APIs are exposed mainly through Microsoft Graph, the Microsoft identity platform (OAuth 2.0 / OpenID Connect) and a hosted MCP server for enterprise data.
 examples:
@@ -633,6 +1193,9 @@ json_schemas:
 - name: AssignedLicense
   property_count: 2
   slug: microsoft-entra-assignedlicense
+- name: Base collection pagination and count responses
+  property_count: 2
+  slug: microsoft-entra-base-collection-pagination-count-response
 - name: DirectoryObjectCollectionResponse
   property_count: 4
   slug: microsoft-entra-directory-object-collection-response
@@ -726,6 +1289,237 @@ json_schemas:
 - name: KeyCredential
   property_count: 7
   slug: microsoft-entra-keycredential
+- name: microsoft.graph.accessPackageAssignmentPolicy
+  property_count: 18
+  slug: microsoft-entra-microsoft-graph-access-package-assignment-policy
+- name: microsoft.graph.accessPackageAssignmentRequest
+  property_count: 15
+  slug: microsoft-entra-microsoft-graph-access-package-assignment-request
+- name: microsoft.graph.accessPackageCatalog
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-access-package-catalog
+- name: microsoft.graph.accessPackageResourceEnvironment
+  property_count: 11
+  slug: microsoft-entra-microsoft-graph-access-package-resource-environment
+- name: microsoft.graph.accessPackageResource
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-access-package-resource
+- name: microsoft.graph.accessPackage
+  property_count: 13
+  slug: microsoft-entra-microsoft-graph-access-package
+- name: microsoft.graph.accessReviewHistoryDefinition
+  property_count: 12
+  slug: microsoft-entra-microsoft-graph-access-review-history-definition
+- name: microsoft.graph.accessReviewHistoryInstance
+  property_count: 9
+  slug: microsoft-entra-microsoft-graph-access-review-history-instance
+- name: microsoft.graph.accessReviewInstanceDecisionItem
+  property_count: 18
+  slug: microsoft-entra-microsoft-graph-access-review-instance-decision-item
+- name: microsoft.graph.accessReviewInstance
+  property_count: 12
+  slug: microsoft-entra-microsoft-graph-access-review-instance
+- name: microsoft.graph.accessReviewScheduleDefinition
+  property_count: 17
+  slug: microsoft-entra-microsoft-graph-access-review-schedule-definition
+- name: microsoft.graph.accessReviewStage
+  property_count: 8
+  slug: microsoft-entra-microsoft-graph-access-review-stage
+- name: microsoft.graph.agreementAcceptance
+  property_count: 15
+  slug: microsoft-entra-microsoft-graph-agreement-acceptance
+- name: microsoft.graph.agreementFileLocalization
+  property_count: 10
+  slug: microsoft-entra-microsoft-graph-agreement-file-localization
+- name: microsoft.graph.agreementFile
+  property_count: 10
+  slug: microsoft-entra-microsoft-graph-agreement-file
+- name: microsoft.graph.agreementFileVersion
+  property_count: 9
+  slug: microsoft-entra-microsoft-graph-agreement-file-version
+- name: microsoft.graph.agreement
+  property_count: 10
+  slug: microsoft-entra-microsoft-graph-agreement
+- name: microsoft.graph.appConsentApprovalRoute
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-app-consent-approval-route
+- name: microsoft.graph.appConsentRequest
+  property_count: 6
+  slug: microsoft-entra-microsoft-graph-app-consent-request
+- name: microsoft.graph.approval
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-approval
+- name: microsoft.graph.approvalStage
+  property_count: 9
+  slug: microsoft-entra-microsoft-graph-approval-stage
+- name: archivedPrintJob
+  property_count: 11
+  slug: microsoft-entra-microsoft-graph-archived-print-job
+- name: attackSimulationRepeatOffender
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-attack-simulation-repeat-offender
+- name: attackSimulationSimulationUserCoverage
+  property_count: 6
+  slug: microsoft-entra-microsoft-graph-attack-simulation-simulation-user-coverage
+- name: attackSimulationTrainingUserCoverage
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-attack-simulation-training-user-coverage
+- name: microsoft.graph.auditLogRoot
+  property_count: 5
+  slug: microsoft-entra-microsoft-graph-audit-log-root
+- name: backupPolicyReport
+  property_count: 4
+  slug: microsoft-entra-microsoft-graph-backup-policy-report
+- name: microsoft.graph.backupReport
+  property_count: 2
+  slug: microsoft-entra-microsoft-graph-backup-report
+- name: microsoft.graph.copilotReportRoot
+  property_count: 2
+  slug: microsoft-entra-microsoft-graph-copilot-report-root
+- name: microsoft.graph.customCalloutExtension
+  property_count: 7
+  slug: microsoft-entra-microsoft-graph-custom-callout-extension
+- name: microsoft.graph.customDataProvidedResourceUploadSession
+  property_count: 9
+  slug: microsoft-entra-microsoft-graph-custom-data-provided-resource-upload-session
+- name: microsoft.graph.deviceManagementExportJob
+  property_count: 12
+  slug: microsoft-entra-microsoft-graph-device-management-export-job
+- name: microsoft.graph.deviceManagementReports
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-device-management-reports
+- name: microsoft.graph.directoryAudit
+  property_count: 13
+  slug: microsoft-entra-microsoft-graph-directory-audit
+- name: microsoft.graph.directoryObject
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-directory-object
+- name: microsoft.graph.entitlementManagement
+  property_count: 19
+  slug: microsoft-entra-microsoft-graph-entitlement-management
+- name: microsoft.graph.group
+  property_count: 82
+  slug: microsoft-entra-microsoft-graph-group
+- name: microsoft.graph.identityGovernance.run
+  property_count: 19
+  slug: microsoft-entra-microsoft-graph-identity-governance-run
+- name: identityGovernance
+  property_count: 8
+  slug: microsoft-entra-microsoft-graph-identity-governance
+- name: microsoft.graph.identityGovernance.taskReport
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-identity-governance-task-report
+- name: microsoft.graph.identityGovernance.userProcessingResult
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-identity-governance-user-processing-result
+- name: microsoft.graph.identityGovernance.workflow
+  property_count: 27
+  slug: microsoft-entra-microsoft-graph-identity-governance-workflow
+- name: identityProtectionRoot
+  property_count: 5
+  slug: microsoft-entra-microsoft-graph-identity-protection-root
+- name: microsoft.graph.partners.billing.azureUsage
+  property_count: 4
+  slug: microsoft-entra-microsoft-graph-partners-billing-azure-usage
+- name: microsoft.graph.partners.billing.billingReconciliation
+  property_count: 4
+  slug: microsoft-entra-microsoft-graph-partners-billing-billing-reconciliation
+- name: microsoft.graph.partners.billing.billing
+  property_count: 7
+  slug: microsoft-entra-microsoft-graph-partners-billing-billing
+- name: microsoft.graph.partners.billing.manifest
+  property_count: 12
+  slug: microsoft-entra-microsoft-graph-partners-billing-manifest
+- name: microsoft.graph.partners.billing.operation
+  property_count: 5
+  slug: microsoft-entra-microsoft-graph-partners-billing-operation
+- name: microsoft.graph.partners
+  property_count: 3
+  slug: microsoft-entra-microsoft-graph-partners
+- name: microsoft.graph.printUsageByPrinter
+  property_count: 15
+  slug: microsoft-entra-microsoft-graph-print-usage-by-printer
+- name: microsoft.graph.printUsageByUser
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-print-usage-by-user
+- name: microsoft.graph.privilegedAccessGroupAssignmentScheduleInstance
+  property_count: 13
+  slug: microsoft-entra-microsoft-graph-privileged-access-group-assignment-schedule-instance
+- name: microsoft.graph.privilegedAccessGroupAssignmentScheduleRequest
+  property_count: 21
+  slug: microsoft-entra-microsoft-graph-privileged-access-group-assignment-schedule-request
+- name: microsoft.graph.privilegedAccessGroupAssignmentSchedule
+  property_count: 15
+  slug: microsoft-entra-microsoft-graph-privileged-access-group-assignment-schedule
+- name: microsoft.graph.privilegedAccessGroupEligibilityScheduleInstance
+  property_count: 11
+  slug: microsoft-entra-microsoft-graph-privileged-access-group-eligibility-schedule-instance
+- name: microsoft.graph.provisioningObjectSummary
+  property_count: 18
+  slug: microsoft-entra-microsoft-graph-provisioning-object-summary
+- name: microsoft.graph.readingAssignmentSubmission
+  property_count: 23
+  slug: microsoft-entra-microsoft-graph-reading-assignment-submission
+- name: microsoft.graph.readingCoachPassage
+  property_count: 11
+  slug: microsoft-entra-microsoft-graph-reading-coach-passage
+- name: microsoft.graph.reflectCheckInResponse
+  property_count: 12
+  slug: microsoft-entra-microsoft-graph-reflect-check-in-response
+- name: microsoft.graph.relyingPartyDetailedSummary
+  property_count: 13
+  slug: microsoft-entra-microsoft-graph-relying-party-detailed-summary
+- name: reportRoot
+  property_count: 8
+  slug: microsoft-entra-microsoft-graph-report-root
+- name: report
+  property_count: 2
+  slug: microsoft-entra-microsoft-graph-report
+- name: microsoft.graph.reportsRoot
+  property_count: 6
+  slug: microsoft-entra-microsoft-graph-reports-root
+- name: microsoft.graph.riskDetection
+  property_count: 21
+  slug: microsoft-entra-microsoft-graph-risk-detection
+- name: microsoft.graph.riskyServicePrincipalHistoryItem
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-risky-service-principal-history-item
+- name: microsoft.graph.riskyServicePrincipal
+  property_count: 12
+  slug: microsoft-entra-microsoft-graph-risky-service-principal
+- name: microsoft.graph.riskyUserHistoryItem
+  property_count: 14
+  slug: microsoft-entra-microsoft-graph-risky-user-history-item
+- name: microsoft.graph.riskyUser
+  property_count: 11
+  slug: microsoft-entra-microsoft-graph-risky-user
+- name: microsoft.graph.securityReportsRoot
+  property_count: 2
+  slug: microsoft-entra-microsoft-graph-security-reports-root
+- name: microsoft.graph.servicePrincipalRiskDetection
+  property_count: 22
+  slug: microsoft-entra-microsoft-graph-service-principal-risk-detection
+- name: microsoft.graph.signIn
+  property_count: 31
+  slug: microsoft-entra-microsoft-graph-sign-in
+- name: microsoft.graph.speakerAssignmentSubmission
+  property_count: 21
+  slug: microsoft-entra-microsoft-graph-speaker-assignment-submission
+- name: microsoft.graph.termsOfUseContainer
+  property_count: 4
+  slug: microsoft-entra-microsoft-graph-terms-of-use-container
+- name: microsoft.graph.userConsentRequest
+  property_count: 10
+  slug: microsoft-entra-microsoft-graph-user-consent-request
+- name: microsoft.graph.userRegistrationDetails
+  property_count: 17
+  slug: microsoft-entra-microsoft-graph-user-registration-details
+- name: userRegistrationFeatureSummary
+  property_count: 5
+  slug: microsoft-entra-microsoft-graph-user-registration-feature-summary
+- name: microsoft.graph.user
+  property_count: 139
+  slug: microsoft-entra-microsoft-graph-user
 - name: ODataReference
   property_count: 1
   slug: microsoft-entra-odata-reference
@@ -871,13 +1665,13 @@ modified: '2026-11-05'
 name: Microsoft Entra
 nav: Providers
 network: true
-overview: 'Microsoft Entra publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Groups API, Users API, and 15 more. Tagged areas include Identity and Access Management, Authentication, Azure AD, Entra, and Identity.
+overview: 'Microsoft Entra publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Audit Logs.audit Log Root API, Audit Logs.directory Audit API, Audit Logs.provisioning Object Summary API, and 39 more. Tagged areas include Identity and Access Management, Authentication, Azure AD, Entra, and Identity.
 
 
   The Microsoft Entra catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Entra''s developer surface includes documentation, authentication, developer portal, getting-started guide, engineering blog, support, changelog, and 58 more developer resources.'
+  Microsoft Entra''s developer surface includes documentation, authentication, developer portal, getting-started guide, engineering blog, support, changelog, and 60 more developer resources.'
 plans:
 - name: Microsoft Entra Plans Pricing
   plan_count: 10
@@ -903,16 +1697,16 @@ rules:
     warn: 4
   slug: microsoft-entra-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 84
   extends:
   - spectral:oas
   name: Microsoft Entra API Rules
-  rule_count: 71
+  rule_count: 43
   severity_counts:
-    error: 65
+    error: 35
     hint: 0
-    info: 2
-    warn: 4
+    info: 3
+    warn: 5
   slug: microsoft-entra-rules
 - authorship: generated
   effective_rule_count: 58
@@ -933,23 +1727,40 @@ scopes:
   summary_line: 13 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 73.9
+  composite: 72.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.02
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 87.0
     catalog_earned_first_party: 24.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 13.9
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 68.9
+    contract_quality: 66.2
     developer_ergonomics: 67.3
-    discoverability: 73.3
-    operational_transparency: 84.2
-  previous_composite: 60.0
+    discoverability: 86.7
+    operational_transparency: 83.3
+  previous_composite: 72.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -957,7 +1768,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 4
+      total: 65
     mcp: first-party
     skills: derived
   regulatory:
@@ -966,9 +1777,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

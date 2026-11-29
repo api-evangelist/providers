@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -117,6 +121,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gdevelop-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/gdevelop/terms/gdevelop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gdevelop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gdevelop/privacy/gdevelop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gdevelop-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/gdevelop/ai-preferences/gdevelop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gdevelop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gdevelop/data-license/gdevelop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gdevelop-data-license.yml
 created: '2026-07-17'
 description: GDevelop is an open-source, no-code, cross-platform 2D/3D and multiplayer game engine designed for everyone. Creators build games visually with a drag-and-drop event system (with optional JavaScript to extend behavior) and export in one click to web browsers, Android, iOS, Steam, and desktop. GDevelop offers a web editor and a downloadable desktop app, an asset store, cloud project storage, leaderboards, and multiplayer features, and is developed in the open on GitHub (4ian/GDevelop). It ships with a documented JavaScript runtime (GDJS), an extensive wiki, and a games platform for publishing and monetizing creations. Added to the API Evangelist network as a Seedcamp portfolio company and enriched via the pipeline.
 image: https://cdn.sanity.io/images/a389kcxn/gdevelop/bb7347a19cd361ee11790de1f9e055c660cec223-2107x2160.png?h=600&w=800&fit=crop
@@ -128,13 +152,24 @@ network: true
 overview: 'GDevelop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Game Engine, Game Development, No-Code, and Open Source.
 
 
-  GDevelop''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 11 more developer resources.'
-random_paper: 14
+  GDevelop''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 15 more developer resources.'
+random_paper: 22
 score:
   band: emerging
   composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 26.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.74
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -142,21 +177,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 55.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   previous_composite: 25.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,7 +201,7 @@ score:
 screenshot: https://apis.io/screenshots/gdevelop/gdevelop-2026-07-25T215513.png
 security:
 - kind: domain-security
-  name: Gdevelop Domain Security
+  name: GDevelop Domain Security
   slug: gdevelop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: gdevelop

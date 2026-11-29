@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Beamer REST API provides programmatic access to changelog posts, user management, segmentation, and notification feeds. Key endpoints include unread count retrieval, post creation and management, '
@@ -175,6 +179,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/beamer-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/beamer/terms/beamer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beamer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beamer/privacy/beamer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beamer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beamer/compliance/beamer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/beamer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/beamer/eligibility/beamer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beamer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/beamer/data-license/beamer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beamer-data-license.yml
 created: '2026-03-29'
 description: Beamer is a changelog and notification center tool for announcing product updates, new features, and API changes to end users. It provides an embeddable feed widget, push notifications, email digests, and a public changelog page. The Beamer REST API enables programmatic management of posts, users, segments, and notification delivery. Beamer and Userflow now operate as one company, and Beamer's knowledge base has moved to help.userflow.com/beamer. The REST API is versioned at https://api.getbeamer.com/v0, documents 49 operations across posts, comments, reactions, feature requests, users, NPS, team and GDPR erasure, and authenticates with a single account-scoped API key sent in the Beamer-Api-Key header. Four webhook event types are published. No OpenAPI document, Postman collection or MCP server is served on any Beamer host.
 features:
@@ -221,7 +250,7 @@ overview: 'Beamer is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Beamer catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Beamer''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, signup flow, changelog, and 20 more developer resources.'
+  Beamer''s developer surface includes engineering blog, documentation, getting-started guide, support, pricing, signup flow, changelog, and 25 more developer resources.'
 plans:
 - name: Beamer Plans Pricing
   plan_count: 11
@@ -229,16 +258,27 @@ plans:
 - name: Beamer Price Estimates
   plan_count: 0
   slug: beamer-price-estimates
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Beamer Rate Limits
   slug: beamer-rate-limits
 score:
   band: strong
-  composite: 61.4
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 56.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.9
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -246,13 +286,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 86.8
-  previous_composite: 61.4
+    operational_transparency: 78.6
+  previous_composite: 59.9
   provenance:
     conformance: derived
     mcp: derived
@@ -266,8 +306,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

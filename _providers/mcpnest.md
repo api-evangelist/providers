@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Gateway API for MCPNest workspace tools.
@@ -157,6 +161,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://mcpnest.io/terms
+- group: commercial
+  href: https://artifacts.apis.io/mcpnest/terms/mcpnest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mcpnest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mcpnest/privacy/mcpnest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcpnest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mcpnest/eligibility/mcpnest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mcpnest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mcpnest/ai-preferences/mcpnest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mcpnest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mcpnest/data-license/mcpnest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mcpnest-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -202,12 +231,12 @@ overview: 'MCPNest is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The MCPNest catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MCPNest''s developer surface includes changelog, authentication, sandbox, getting-started guide, documentation, pricing, and 17 more developer resources.'
+  MCPNest''s developer surface includes changelog, authentication, sandbox, getting-started guide, documentation, pricing, and 22 more developer resources.'
 plans:
-- name: Mcpnest Plans Pricing
+- name: MCPNest Plans Pricing
   plan_count: 5
   slug: mcpnest-plans-pricing
-random_paper: 18
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -222,24 +251,35 @@ rules:
     warn: 0
   slug: mcpnest-rules
 score:
-  band: thin
-  composite: 35.3
+  band: developing
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 45.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 33.3
-    contract_quality: 24.7
-    developer_ergonomics: 33.3
+    contract_quality: 27.4
+    developer_ergonomics: 47.6
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 45.2
+    operational_transparency: 28.6
+  previous_composite: 45.4
   provenance:
     conformance: first-party
     contracts:
@@ -257,21 +297,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mcpnest/mcpnest-2026-11-03T135408.png
 security:
 - kind: authentication
-  name: Mcpnest Authentication
+  name: MCPNest Authentication
   slug: mcpnest-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mcpnest Domain Security
+  name: MCPNest Domain Security
   slug: mcpnest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mcpnest

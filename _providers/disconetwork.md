@@ -12,21 +12,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,8 +58,8 @@ apis:
 - description: 'The server-to-server conversion intake used by advertisers who cannot run the Web SDK. A POST carries an event name, the publisher account id and one of three customer identifiers (raw email, SHA-256 '
   name: Disco Event API
   slug: disconetwork-event-api
-- baseURL: https://partners.disconetwork.com
-  baseurl_source: declared
+- baseURL: https://api.disconetwork.com
+  baseurl_source: contract
   description: The Discobeat API from Disconetwork — 3 operation(s) for discobeat.
   name: Disconetwork Discobeat API
   slug: disconetwork-discobeat-api
@@ -253,6 +258,26 @@ common:
   title: ''
   type: Blog
   url: https://disconetwork.com/press
+- group: commercial
+  href: https://artifacts.apis.io/disconetwork/terms/disconetwork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/disconetwork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/disconetwork/privacy/disconetwork-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/disconetwork-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/disconetwork/eligibility/disconetwork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/disconetwork-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/disconetwork/data-license/disconetwork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/disconetwork-data-license.yml
 created: '2026-07-17'
 description: 'Disco (disconetwork.com, Disco Technology Inc.) is a commerce media network focused on the post-purchase moment. It helps ecommerce brands and platforms monetize order-confirmation, order-tracking, checkout, email and app surfaces by placing relevant partner offers in front of shoppers, and gives advertisers a performance channel to reach buyers at the point of purchase. Its product suite spans DiscoOffers (publisher monetization), DiscoBeat (a headless, white-labeled commerce media API for SaaS platforms), DiscoMix (non-endemic demand for retail media networks) and OffersAI (the ranking and personalization engine). Disco publishes a real developer surface: a partner-integration OpenAPI at docs.disconetwork.com, two versions of a Reporting API with downloadable OpenAPI 3.0.3 specs and Postman collections, a documented DiscoBeat Channel API, a JavaScript Web SDK, and an llms.txt. Backed by Felicis.'
 finops:
@@ -269,18 +294,18 @@ modified: '2026-08-12'
 name: Disconetwork
 nav: Providers
 network: true
-overview: 'Disconetwork publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discobeat API, Events API, Recommendations API, and 2 more. Tagged areas include Company, Commerce Media, Retail Media, Post-Purchase, and Advertising.
+overview: 'Disconetwork publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Discobeat API, Events API, Recommendations API, and 2 more. Tagged areas include Company, Commerce Media, Retail Media, Post-Purchase, and Advertising.
 
 
   The Disconetwork catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Disconetwork''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, changelog, authentication, and 28 more developer resources.'
+  Disconetwork''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, changelog, authentication, and 32 more developer resources.'
 plans:
 - name: Disconetwork Plans Pricing
   plan_count: 0
   slug: disconetwork-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 1
   name: Disconetwork Rate Limits
@@ -300,23 +325,46 @@ rules:
   slug: disconetwork-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.73
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.4
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 56.8
+    contract_quality: 57.6
     developer_ergonomics: 77.5
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 45.8
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,10 +380,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

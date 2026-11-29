@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 63
+- acting_count: 62
   human_in_the_loop: 0
-  name: Refuel Ai Agentic Access
+  name: Refuel Agentic Access
   operation_count: 109
   slug: refuel-ai-agentic-access
-  summary_line: 109 operations · 63 acting
+  summary_line: 109 operations · 62 acting
 api_count: 3
 apis:
 - description: Autolabel is the open-source Python library (pip install refuel-autolabel) to label, clean, and enrich text datasets with any LLM (OpenAI, Anthropic, Google, HuggingFace, vLLM, Refuel-hosted). It is a
@@ -351,7 +355,7 @@ description: Refuel is an AI data-labeling and data-enrichment platform that use
 finops:
 - has_sources: true
   method: derived
-  name: Refuel Ai Finops
+  name: Refuel Finops
   primary_unit: ''
   service_category: ''
   slug: refuel-ai-finops
@@ -366,7 +370,7 @@ modified: '2026-09-16'
 name: Refuel
 nav: Providers
 network: true
-overview: 'Refuel publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Access API, Csp Reports API, and 17 more. Tagged areas include Artificial Intelligence, LLM, Data Labeling, Data Enrichment, and Autolabel.
+overview: 'Refuel publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Applications API, Access API, Csp Reports API, and 17 more. Tagged areas include Artificial Intelligence, LLM, Data Labeling, Data Enrichment, and Autolabel.
 
 
   The Refuel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -374,13 +378,13 @@ overview: 'Refuel publishes 20 API contracts indexed on the [APIs.io](https://ap
 
   Refuel''s developer surface includes pricing, sandbox, authentication, documentation, API reference, getting-started guide, support, and 34 more developer resources.'
 plans:
-- name: Refuel Ai Plans Pricing
+- name: Refuel Plans Pricing
   plan_count: 3
   slug: refuel-ai-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Refuel Ai Rate Limits
+  name: Refuel Rate Limits
   slug: refuel-ai-rate-limits
 rules:
 - authorship: generated
@@ -397,23 +401,40 @@ rules:
   slug: refuel-ai-rules
 score:
   band: strong
-  composite: 65.0
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.34
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 56.8
     developer_ergonomics: 70.8
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 63.8
+    operational_transparency: 33.3
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -430,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -439,19 +460,19 @@ score:
 screenshot: https://apis.io/screenshots/refuel-ai/refuel-ai-2026-08-17T080415.png
 security:
 - kind: authentication
-  name: Refuel Ai Authentication
+  name: Refuel Authentication
   slug: refuel-ai-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Refuel Ai Domain Security
+  name: Refuel Domain Security
   slug: refuel-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Refuel Ai Vulnerability Disclosure
+  name: Refuel Vulnerability Disclosure
   slug: refuel-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Refuel Ai Trust Center
+  name: Refuel Trust Center
   slug: refuel-ai-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 4

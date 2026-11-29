@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 62.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 474
+- acting_count: 500
   human_in_the_loop: 16
-  name: Medianfi Com Agentic Access
-  operation_count: 897
+  name: medianfi-com Agentic Access
+  operation_count: 946
   slug: medianfi-com-agentic-access
-  summary_line: 897 operations · 474 acting · 16 human-in-the-loop
+  summary_line: 946 operations · 500 acting · 16 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.medianfi.com/api/v1
@@ -338,8 +342,13 @@ apis:
   description: The Webhooks API from medianfi-com — 3 operation(s) for webhooks.
   name: medianfi-com Webhooks API
   slug: medianfi-com-webhooks-api
-artifact_total: 74
+artifact_total: 135
 common:
+- group: agent
+  href: https://artifacts.apis.io/medianfi-com/mcp/medianfi-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/medianfi-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/medianfi-com/agentic-access/medianfi-com-agentic-access.yml
   title: ''
@@ -457,28 +466,241 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://medianfi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/medianfi-com/terms/medianfi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medianfi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medianfi-com/privacy/medianfi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medianfi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medianfi-com/eligibility/medianfi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medianfi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/medianfi-com/ai-preferences/medianfi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/medianfi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/medianfi-com/data-license/medianfi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medianfi-com-data-license.yml
 created: '2026-10-30'
 description: Median provides AI‑enhanced bookkeeping, reporting, and financial analysis for startups and growing businesses. Their platform automates transaction categorization, daily ledger updates, and generates real‑time financial reports, while real accountants review the AI‑driven work. Founded by Jacob Sheldon and a technical co‑founder, Median aims to simplify finance operations with a blend of software and expert oversight, offering services like tax filing, cash‑flow forecasting, and fractional CFO support.
+finops:
+- has_sources: true
+  method: derived
+  name: medianfi-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: medianfi-com-finops
+  template: false
 image: https://medianfi.com/og-image.png
 json_schemas:
+- name: AccountantAssignmentResponse
+  property_count: 2
+  slug: medianfi-com-accountant-assignment-response
+- name: AccountantAssignmentsListResponse
+  property_count: 3
+  slug: medianfi-com-accountant-assignments-list-response
+- name: AccountantDocumentMatchBulkMutationResponse
+  property_count: 2
+  slug: medianfi-com-accountant-document-match-bulk-mutation-response
+- name: AccountantDocumentMatchCandidatesResponse
+  property_count: 2
+  slug: medianfi-com-accountant-document-match-candidates-response
+- name: AccountantDocument
+  property_count: 23
+  slug: medianfi-com-accountant-document
+- name: AccountantDocumentUnmatchResponse
+  property_count: 2
+  slug: medianfi-com-accountant-document-unmatch-response
+- name: AccountingClassProposalBulkActionResponse
+  property_count: 2
+  slug: medianfi-com-accounting-class-proposal-bulk-action-response
+- name: AccountingClassProposalsListResponse
+  property_count: 2
+  slug: medianfi-com-accounting-class-proposals-list-response
+- name: AccountingTagNameInput
+  property_count: 1
+  slug: medianfi-com-accounting-tag-name-input
+- name: AccountingTagResponse
+  property_count: 2
+  slug: medianfi-com-accounting-tag-response
+- name: AccountingTagsListResponse
+  property_count: 2
+  slug: medianfi-com-accounting-tags-list-response
 - name: AgentClientFacts
   property_count: 8
   slug: medianfi-com-agent-client-facts
+- name: ApproveAccountingClassProposalInput
+  property_count: 2
+  slug: medianfi-com-approve-accounting-class-proposal-input
+- name: ApprovedServiceClientKeyRequestResponse
+  property_count: 2
+  slug: medianfi-com-approved-service-client-key-request-response
+- name: AttributionResult
+  property_count: 6
+  slug: medianfi-com-attribution-result
+- name: AuthResponse
+  property_count: 2
+  slug: medianfi-com-auth-response
+- name: BankAccountResponse
+  property_count: 2
+  slug: medianfi-com-bank-account-response
+- name: BankAccountsListResponse
+  property_count: 3
+  slug: medianfi-com-bank-accounts-list-response
 - name: BooksOverview
   property_count: 9
   slug: medianfi-com-books-overview
+- name: BulkAccountingClassProposalActionInput
+  property_count: 0
+  slug: medianfi-com-bulk-accounting-class-proposal-action-input
+- name: BusinessEventListMeta
+  property_count: 2
+  slug: medianfi-com-business-event-list-meta
+- name: BusinessEventWire
+  property_count: 18
+  slug: medianfi-com-business-event-wire
+- name: CheckoutSubscriptionResponse
+  property_count: 20
+  slug: medianfi-com-checkout-subscription-response
+- name: CompanyMemberResponse
+  property_count: 2
+  slug: medianfi-com-company-member-response
+- name: CompanyMembersListResponse
+  property_count: 3
+  slug: medianfi-com-company-members-list-response
+- name: CompanyResponse
+  property_count: 2
+  slug: medianfi-com-company-response
+- name: CreateAccountantAssignmentInput
+  property_count: 2
+  slug: medianfi-com-create-accountant-assignment-input
+- name: CreateAccountingClassInput
+  property_count: 4
+  slug: medianfi-com-create-accounting-class-input
+- name: CreateBankAccountInput
+  property_count: 8
+  slug: medianfi-com-create-bank-account-input
+- name: CreateBusinessEventRequest
+  property_count: 9
+  slug: medianfi-com-create-business-event-request
+- name: CreateConsolidationGroupInput
+  property_count: 4
+  slug: medianfi-com-create-consolidation-group-input
+- name: CreateCreditNoteInput
+  property_count: 8
+  slug: medianfi-com-create-credit-note-input
+- name: CreateLegalEntityInput
+  property_count: 6
+  slug: medianfi-com-create-legal-entity-input
+- name: CreateManualFxRateInput
+  property_count: 10
+  slug: medianfi-com-create-manual-fx-rate-input
+- name: CreateServiceApiKeyInput
+  property_count: 3
+  slug: medianfi-com-create-service-api-key-input
+- name: DataRepairLedgerResponse
+  property_count: 2
+  slug: medianfi-com-data-repair-ledger-response
+- name: DataRepairRequest
+  property_count: 4
+  slug: medianfi-com-data-repair-request
+- name: DocumentMatchAllocationsInput
+  property_count: 1
+  slug: medianfi-com-document-match-allocations-input
+- name: IssueCreditNoteInput
+  property_count: 4
+  slug: medianfi-com-issue-credit-note-input
+- name: OpenServiceClientKeyRequestInput
+  property_count: 4
+  slug: medianfi-com-open-service-client-key-request-input
+- name: OpenedServiceClientKeyRequestResponse
+  property_count: 2
+  slug: medianfi-com-opened-service-client-key-request-response
+- name: PasskeyRegistrationOptionsResponse
+  property_count: 2
+  slug: medianfi-com-passkey-registration-options-response
+- name: PasswordlessSessionResponse
+  property_count: 2
+  slug: medianfi-com-passwordless-session-response
 - name: PracticePacketV1
   property_count: 20
   slug: medianfi-com-practice-packet-v1
+- name: PrivateTaxPlanResponse
+  property_count: 2
+  slug: medianfi-com-private-tax-plan-response
+- name: PrivateTaxPlanScenarioResponse
+  property_count: 2
+  slug: medianfi-com-private-tax-plan-scenario-response
 - name: QuickBooksChartPushPreview
   property_count: 7
   slug: medianfi-com-quick-books-chart-push-preview
+- name: QuickBooksDocumentCandidates
+  property_count: 6
+  slug: medianfi-com-quick-books-document-candidates
+- name: ReplaceEntityAccessInput
+  property_count: 0
+  slug: medianfi-com-replace-entity-access-input
+- name: ReplaceTransactionTagsInput
+  property_count: 2
+  slug: medianfi-com-replace-transaction-tags-input
+- name: RevokedServiceClientKeyResponse
+  property_count: 2
+  slug: medianfi-com-revoked-service-client-key-response
+- name: SavePrivateTaxPlanScenarioInput
+  property_count: 3
+  slug: medianfi-com-save-private-tax-plan-scenario-input
+- name: ServiceApiKeyListResponse
+  property_count: 2
+  slug: medianfi-com-service-api-key-list-response
+- name: ServiceClientKeyRequestStatusResponse
+  property_count: 2
+  slug: medianfi-com-service-client-key-request-status-response
+- name: ServiceTokenExchangeResponse
+  property_count: 2
+  slug: medianfi-com-service-token-exchange-response
 - name: SubLedgerLiabilitiesView
   property_count: 12
   slug: medianfi-com-sub-ledger-liabilities-view
 - name: TherapistMetricsEnvelopeResponse
   property_count: 2
   slug: medianfi-com-therapist-metrics-envelope-response
+- name: TransactionTagAssignmentResponse
+  property_count: 2
+  slug: medianfi-com-transaction-tag-assignment-response
+- name: UpdateAccountingClassInput
+  property_count: 4
+  slug: medianfi-com-update-accounting-class-input
+- name: UpdateBankAccountInput
+  property_count: 4
+  slug: medianfi-com-update-bank-account-input
+- name: UpdateBusinessEventRequest
+  property_count: 5
+  slug: medianfi-com-update-business-event-request
+- name: UpdateCommsSettingsInput
+  property_count: 2
+  slug: medianfi-com-update-comms-settings-input
+- name: UpdateCompanyInput
+  property_count: 29
+  slug: medianfi-com-update-company-input
+- name: UpdateCompanyMemberInput
+  property_count: 1
+  slug: medianfi-com-update-company-member-input
+- name: UpdateCreditNoteInput
+  property_count: 4
+  slug: medianfi-com-update-credit-note-input
+- name: UpdateWeeklyEmailSettingsInput
+  property_count: 8
+  slug: medianfi-com-update-weekly-email-settings-input
 jsonld:
 - class_count: 120
   name: Medianfi Com Context
@@ -489,18 +711,18 @@ modified: '2026-10-30'
 name: medianfi-com
 nav: Providers
 network: true
-overview: 'medianfi-com publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accountant Assignments API, Accountant Documents API, Accountant Portal API, and 55 more. Tagged areas include Finance, Bookkeeping, Artificial Intelligence, Startups, and Accounting.
+overview: 'medianfi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Accountant Assignments API, Accountant Documents API, Accountant Portal API, and 55 more. Tagged areas include Finance, Bookkeeping, Artificial Intelligence, Startups, and Accounting.
 
 
   The medianfi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  medianfi-com''s developer surface includes getting-started guide, authentication, documentation, pricing, engineering blog, and 20 more developer resources.'
+  medianfi-com''s developer surface includes getting-started guide, authentication, documentation, pricing, engineering blog, and 26 more developer resources.'
 plans:
-- name: Medianfi Com Plans Pricing
+- name: medianfi-com Plans Pricing
   plan_count: 3
   slug: medianfi-com-plans-pricing
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -515,22 +737,39 @@ rules:
     warn: 5
   slug: medianfi-com-rules
 score:
-  band: developing
-  composite: 49.6
+  band: strong
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 48.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.86
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 74.8
+    artifact_dirs: 35
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 58.7
-    developer_ergonomics: 28.0
-    discoverability: 73.2
+    contract_quality: 60.7
+    developer_ergonomics: 42.3
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -538,7 +777,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.2
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -547,28 +786,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 58
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 100.0
 screenshot: https://apis.io/screenshots/medianfi-com/medianfi-com-2026-11-03T135426.png
 security:
 - kind: authentication
-  name: Medianfi Com Authentication
+  name: medianfi-com Authentication
   slug: medianfi-com-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Medianfi Com Domain Security
+  name: medianfi-com Domain Security
   slug: medianfi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

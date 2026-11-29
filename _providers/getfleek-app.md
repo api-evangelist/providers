@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for Fleek subscription and rewards platform
@@ -50,6 +54,11 @@ apis:
   slug: getfleek-app-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/getfleek-app/mcp/getfleek-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/getfleek-app-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/getfleek-app/plans/getfleek-app-plans-pricing.yml
   title: ''
@@ -132,6 +141,26 @@ common:
   title: ''
   type: Contact
   url: https://getfleek.app/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/getfleek-app/terms/getfleek-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getfleek-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getfleek-app/privacy/getfleek-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getfleek-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getfleek-app/eligibility/getfleek-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getfleek-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/getfleek-app/data-license/getfleek-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getfleek-app-data-license.yml
 created: '2026-10-30'
 description: Fleek is a subscription and rewards platform that helps consumers discover, track, and manage recurring services across various categories. With over 6 million users and 1,500+ merchant partners, Fleek offers a unified dashboard to monitor renewals, cancel subscriptions, and earn rewards. The service is used by banks, fintechs, and enterprises to quickly launch subscription and rewards programs, providing a seamless integration for both consumers and businesses.
 json_schemas:
@@ -154,12 +183,12 @@ overview: 'getfleek-app is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The getfleek-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  getfleek-app''s developer surface includes signup flow, documentation, engineering blog, and 15 more developer resources.'
+  getfleek-app''s developer surface includes signup flow, documentation, engineering blog, and 20 more developer resources.'
 plans:
-- name: Getfleek App Plans Pricing
+- name: getfleek-app Plans Pricing
   plan_count: 4
   slug: getfleek-app-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -174,24 +203,35 @@ rules:
     warn: 0
   slug: getfleek-app-rules
 score:
-  band: emerging
-  composite: 23.4
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 29.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.21
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 57.4
     catalog_earned_first_party: 12.0
     catalog_gap: 57.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 19.7
-    contract_quality: 19.0
-    developer_ergonomics: 6.0
-    discoverability: 60.7
+    contract_quality: 21.2
+    developer_ergonomics: 11.9
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 28.5
+  previous_composite: 29.2
   provenance:
     conformance: derived
     contracts:
@@ -199,23 +239,24 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/getfleek-app/getfleek-app-2026-11-03T132711.png
 security:
 - kind: domain-security
-  name: Getfleek App Domain Security
+  name: getfleek-app Domain Security
   slug: getfleek-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: getfleek-app

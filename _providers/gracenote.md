@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.2
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 0
@@ -726,7 +730,7 @@ modified: '2026-09-12'
 name: Gracenote
 nav: Providers
 network: true
-overview: 'Gracenote publishes 78 API contracts indexed on the [APIs.io](https://apis.io/) network, including Celebrities API, Lineups API, Movies API, and 75 more. Tagged areas include Artificial Intelligence, Automotive, Content Metadata, Entertainment, and MCP.
+overview: 'Gracenote publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 78 APIs, including Celebrities API, Lineups API, Movies API, and 75 more. Tagged areas include Artificial Intelligence, Automotive, Content Metadata, Entertainment, and MCP.
 
 
   The Gracenote catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -757,9 +761,26 @@ rules:
   slug: gracenote-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.98
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -767,13 +788,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 46.0
+    contract_quality: 52.7
     developer_ergonomics: 66.1
     discoverability: 73.3
-    operational_transparency: 21.1
-  previous_composite: 45.4
+    operational_transparency: 21.4
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -790,8 +811,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

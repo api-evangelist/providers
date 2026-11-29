@@ -1,12 +1,14 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 25
   human_in_the_loop: 0
-  name: Amazon Cloudsearch Agentic Access
-  operation_count: 6
+  name: Amazon CloudSearch Agentic Access
+  operation_count: 26
   slug: amazon-cloudsearch-agentic-access
-  summary_line: 6 operations · 4 acting
-api_count: 1
+  summary_line: 26 operations · 25 acting
+api_count: 3
 apis:
 - baseURL: https://cloudsearch.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -62,7 +68,7 @@ apis:
   description: The Cloudsearch Operations API from Amazon CloudSearch — 21 operation(s) for cloudsearch operations.
   name: Amazon CloudSearch Cloudsearch Operations API
   slug: amazon-cloudsearch-operations-api
-artifact_total: 56
+artifact_total: 69
 collections:
 - collection_type: open
   name: Amazon CloudSearch Domains API
@@ -71,6 +77,95 @@ collections:
   name: Amazon CloudSearch Domains Index Fields API
   slug: open-amazon-cloudsearch-index-fields-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloudsearch/finops/amazon-cloudsearch-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-cloudsearch-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-cloudsearch/rate-limits/amazon-cloudsearch-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-cloudsearch-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudsearch/rules/amazon-cloudsearch-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloudsearch-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudsearch/rules/amazon-cloudsearch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloudsearch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudsearch/rules/amazon-cloudsearch-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-cloudsearch-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudsearch/vocabulary/amazon-cloudsearch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-cloudsearch-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudsearch/data-model/amazon-cloudsearch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-cloudsearch-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-cloudsearch/changelog/amazon-cloudsearch-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-cloudsearch-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-cloudsearch/conventions/amazon-cloudsearch-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-cloudsearch-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/cloudsearch/latest/developerguide/document-history.html
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudsearch/hosts/amazon-cloudsearch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-cloudsearch-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudsearch/vendors/amazon-cloudsearch-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-cloudsearch-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-cloudsearch/packages/amazon-cloudsearch-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-cloudsearch-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://aws.amazon.com/console/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/cloudsearch/whats-new/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: auth
+  href: https://artifacts.apis.io/amazon-cloudsearch/authentication/amazon-cloudsearch-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-cloudsearch-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-cloudsearch/plans/amazon-cloudsearch-plans-pricing.yml
   title: ''
@@ -140,10 +235,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/cloudsearch/
-- group: start
-  title: ''
   type: SignUp
   url: https://signin.aws.amazon.com/signup?request_type=register
 - group: operate
@@ -206,6 +297,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-cloudsearch-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-cloudsearch/terms/amazon-cloudsearch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-cloudsearch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-cloudsearch/compliance/amazon-cloudsearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-cloudsearch-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-cloudsearch/ai-preferences/amazon-cloudsearch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-cloudsearch-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon CloudSearch is a managed search service that makes it easy to set up, manage, and scale a search solution for your website or application. Supports full-text search, Boolean search, faceted search, autocomplete, geospatial search, and 34 languages.
 examples:
@@ -252,7 +358,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Cloudsearch Finops
+  name: Amazon CloudSearch Finops
   primary_unit: 1,000 batch upload requests
   service_category: ''
   slug: amazon-cloudsearch-finops
@@ -268,9 +374,39 @@ integrations:
 - description: Cache search results at CloudFront edge for lower latency.
   name: Amazon CloudFront
 json_schemas:
+- name: DeleteIndexFieldRequest
+  property_count: 2
+  slug: amazon-cloudsearch-delete-index-field-request
+- name: DeleteIndexFieldResponse
+  property_count: 1
+  slug: amazon-cloudsearch-delete-index-field-response
+- name: DescribeAnalysisSchemesRequest
+  property_count: 3
+  slug: amazon-cloudsearch-describe-analysis-schemes-request
+- name: DescribeAvailabilityOptionsRequest
+  property_count: 2
+  slug: amazon-cloudsearch-describe-availability-options-request
+- name: DescribeDomainEndpointOptionsRequest
+  property_count: 2
+  slug: amazon-cloudsearch-describe-domain-endpoint-options-request
+- name: DescribeExpressionsRequest
+  property_count: 3
+  slug: amazon-cloudsearch-describe-expressions-request
+- name: DescribeIndexFieldsRequest
+  property_count: 3
+  slug: amazon-cloudsearch-describe-index-fields-request
+- name: DescribeIndexFieldsResponse
+  property_count: 1
+  slug: amazon-cloudsearch-describe-index-fields-response
+- name: DescribeSuggestersRequest
+  property_count: 3
+  slug: amazon-cloudsearch-describe-suggesters-request
 - name: Amazon CloudSearch Domain
   property_count: 11
   slug: amazon-cloudsearch-domain
+- name: UpdateAvailabilityOptionsRequest
+  property_count: 2
+  slug: amazon-cloudsearch-update-availability-options-request
 - name: CreateDomainRequest
   property_count: 1
   slug: cloudsearch-create-domain-request
@@ -336,18 +472,22 @@ modified: '2026-06-20'
 name: Amazon CloudSearch
 nav: Providers
 network: true
-overview: 'Amazon CloudSearch publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Domains API, Index Fields API, and Cloudsearch Operations API. Tagged areas include Amazon Web Services, CloudSearch, Search, Full-Text Search, and Managed.
+overview: 'Amazon CloudSearch is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Domains API, Index Fields API, and Cloudsearch Operations API. Tagged areas include Amazon Web Services, Cloud Search, Search, Full-Text Search, and Managed.
 
 
-  The Amazon CloudSearch catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon CloudSearch catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon CloudSearch''s developer surface includes developer portal, documentation, support, engineering blog, developer console, signup flow, YouTube channel, and 23 more developer resources.'
+  Amazon CloudSearch''s developer surface includes changelog, sandbox, getting-started guide, authentication, developer portal, documentation, support, and 44 more developer resources.'
 plans:
-- name: Amazon Cloudsearch Plans Pricing
+- name: Amazon CloudSearch Plans Pricing
   plan_count: 2
   slug: amazon-cloudsearch-plans-pricing
-random_paper: 8
+random_paper: 10
+rate_limits:
+- limit_count: 5
+  name: Amazon CloudSearch Rate Limits
+  slug: amazon-cloudsearch-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -360,6 +500,18 @@ rules:
     info: 2
     warn: 3
   slug: amazon-cloudsearch-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Amazon CloudSearch API Rules
+  rule_count: 56
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-cloudsearch-rules
 - authorship: generated
   effective_rule_count: 65
   extends:
@@ -374,67 +526,88 @@ rules:
   slug: amazon-cloudsearch-spectral-rules
 score:
   band: exemplar
-  composite: 69.1
+  composite: 81.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 74.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.67
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 77.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 38.0
+    artifact_dirs: 42
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 68.8
-    developer_ergonomics: 59.5
+    contract_quality: 79.8
+    developer_ergonomics: 78.6
     discoverability: 80.4
-    operational_transparency: 28.9
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.7
+  previous_composite: 81.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 33.3
-      total: 3
+      marker_coverage: 75.0
+      total: 4
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 50.0
 screenshot: https://apis.io/screenshots/amazon-cloudsearch/amazon-cloudsearch-2026-07-25T195949.png
 security:
+- kind: authentication
+  name: Amazon CloudSearch Authentication
+  slug: amazon-cloudsearch-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Cloudsearch Domain Security
+  name: Amazon CloudSearch Domain Security
   slug: amazon-cloudsearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Cloudsearch Vulnerability Disclosure
+  name: Amazon CloudSearch Vulnerability Disclosure
   slug: amazon-cloudsearch-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Cloudsearch Trust Center
+  name: Amazon CloudSearch Trust Center
   slug: amazon-cloudsearch-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-cloudsearch
 tags:
 - Amazon Web Services
-- CloudSearch
+- Cloud Search
 - Search
 - Full-Text Search
 - Managed

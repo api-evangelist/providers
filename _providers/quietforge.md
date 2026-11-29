@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://qf-api.quietforge-studio.workers.dev
@@ -173,7 +177,7 @@ modified: '2026-10-03'
 name: Quietforge Studio
 nav: Providers
 network: true
-overview: 'Quietforge Studio publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Quietforge Document Conversion API, Quietforge x402 Service Index API, Quietforge Puzzle Generation API, and 3 more. Tagged areas include Artificial Intelligence, Document Processing, x402, Micropayments, and MCP.
+overview: 'Quietforge Studio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Quietforge Document Conversion API, Quietforge x402 Service Index API, Quietforge Puzzle Generation API, and 3 more. Tagged areas include Artificial Intelligence, Document Processing, x402, Micropayments, and MCP.
 
 
   The Quietforge Studio catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -181,10 +185,10 @@ overview: 'Quietforge Studio publishes 6 API contracts indexed on the [APIs.io](
 
   Quietforge Studio''s developer surface includes pricing, authentication, documentation, code examples, and 15 more developer resources.'
 plans:
-- name: Quietforge Plans Pricing
+- name: Quietforge Studio Plans Pricing
   plan_count: 16
   slug: quietforge-plans-pricing
-random_paper: 3
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -200,28 +204,45 @@ rules:
   slug: quietforge-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.61
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 54.6
-    developer_ergonomics: 21.4
+    contract_quality: 55.8
+    developer_ergonomics: 31.0
     discoverability: 81.7
     operational_transparency: 0.0
-  previous_composite: 35.4
+  previous_composite: 34.6
   provenance:
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 9
     mcp: first-party
   regulatory:
@@ -229,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -239,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/quietforge/quietforge-2026-10-11T113050.png
 security:
 - kind: authentication
-  name: Quietforge Authentication
+  name: Quietforge Studio Authentication
   slug: quietforge-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Quietforge Domain Security
+  name: Quietforge Studio Domain Security
   slug: quietforge-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: quietforge

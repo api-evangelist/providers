@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.na.electroneek.com
@@ -172,6 +176,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://electroneek.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/electroneek/terms/electroneek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/electroneek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/electroneek/privacy/electroneek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/electroneek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/electroneek/compliance/electroneek-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/electroneek-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/electroneek/eligibility/electroneek-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/electroneek-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/electroneek/ai-preferences/electroneek-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/electroneek-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/electroneek/data-license/electroneek-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/electroneek-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -222,8 +256,8 @@ overview: 'ElectroNeek Robotics is listed with 1 API on the [APIs.io](https://ap
   The ElectroNeek Robotics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ElectroNeek Robotics'' developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 17
+  ElectroNeek Robotics'' developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, pricing, signup flow, and 27 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -238,24 +272,35 @@ rules:
     warn: 0
   slug: electroneek-rules
 score:
-  band: thin
-  composite: 29.0
+  band: developing
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 42.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.58
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 19.7
-    contract_quality: 24.9
-    developer_ergonomics: 20.2
-    discoverability: 75.8
-    operational_transparency: 13.2
-  previous_composite: 41.0
+    contract_quality: 27.6
+    developer_ergonomics: 40.5
+    discoverability: 86.7
+    operational_transparency: 23.8
+  previous_composite: 44.6
   provenance:
     conformance: derived
     contracts:
@@ -269,25 +314,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/electroneek/electroneek-2026-11-03T131402.png
 security:
 - kind: domain-security
-  name: Electroneek Domain Security
+  name: ElectroNeek Robotics Domain Security
   slug: electroneek-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Electroneek Vulnerability Disclosure
+  name: ElectroNeek Robotics Vulnerability Disclosure
   slug: electroneek-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Electroneek Trust Center
+  name: ElectroNeek Robotics Trust Center
   slug: electroneek-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: electroneek

@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 56.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
-  human_in_the_loop: 5
+  human_in_the_loop: 2
   name: Workato Agentic Access
   operation_count: 60
   slug: workato-agentic-access
-  summary_line: 60 operations · 40 acting · 5 human-in-the-loop
+  summary_line: 60 operations · 40 acting · 2 human-in-the-loop
 api_count: 4
 apis:
 - description: The Workato Embedded Partner APIs enable partners to programmatically create and manage customers, recipes, connections, and other assets within the Workato Embedded platform. These APIs support provi
@@ -56,51 +60,224 @@ apis:
   baseurl_source: spec
   description: Data tables are structured storage within Workato for persisting and querying records used in recipe automation.
   name: Workato Data Tables API
+  phrasing_intents:
+  - id: listDataTables
+    intent: List data tables in the workspace
+    question: What data tables exist in my workspace?
+  - id: createDataTable
+    intent: Create a data table
+    question: How do I create a new data table with columns?
+  - id: getDataTable
+    intent: Get a data table
+    question: What are the details of one data table?
+  - id: updateDataTable
+    intent: Update a data table's name, folder or schema
+    question: Can I rename an existing data table or move it to another folder?
+  - id: deleteDataTable
+    intent: Delete a data table and its records
+    question: How do I permanently delete a data table?
+  - id: truncateDataTable
+    intent: Empty all records from a data table
+    question: Can I clear every row out of a data table without deleting it?
+  phrasing_ops: 6
   slug: workato-data-tables-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: AI agents (genies) that can be configured with skills, knowledge bases, and instructions to automate complex workflows.
   name: Workato Genies API
+  phrasing_intents:
+  - id: listGenies
+    intent: List AI agents (genies)
+    question: Which AI agents exist in my workspace?
+  - id: createGenie
+    intent: Create an AI agent (genie)
+    question: How do I create a new AI agent with its own instructions?
+  - id: getGenie
+    intent: Get an AI agent (genie)
+    question: What are the current settings of a specific genie?
+  - id: updateGenie
+    intent: Update an AI agent (genie)
+    question: Can I change the instructions or AI provider of an existing genie?
+  - id: deleteGenie
+    intent: Delete an AI agent (genie)
+    question: How do I permanently delete an AI agent?
+  - id: startGenie
+    intent: Start an AI agent (genie)
+    question: How do I activate an AI agent so it can handle requests?
+  - id: stopGenie
+    intent: Stop an AI agent (genie)
+    question: How do I deactivate an AI agent so it stops handling requests?
+  - id: assignSkillsToGenie
+    intent: Assign skills to a genie
+    question: How do I give an AI agent new recipe-backed skills?
+  phrasing_ops: 13
   slug: workato-genies-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: Knowledge bases provide AI agents with contextual data from configured data sources such as documents, tables, and external systems.
   name: Workato Knowledge Bases API
+  phrasing_intents:
+  - id: listKnowledgeBases
+    intent: List knowledge bases
+    question: Which knowledge bases exist in my workspace?
+  - id: createKnowledgeBase
+    intent: Create a knowledge base
+    question: How do I give an AI agent a knowledge base of company documentation?
+  - id: getKnowledgeBase
+    intent: Get a knowledge base
+    question: What sources are configured on a particular knowledge base?
+  - id: updateKnowledgeBase
+    intent: Update a knowledge base
+    question: How do I change the data sources on an existing knowledge base?
+  - id: deleteKnowledgeBase
+    intent: Delete a knowledge base
+    question: How do I permanently remove a knowledge base?
+  - id: listKnowledgeBaseDataSources
+    intent: List a knowledge base's data sources
+    question: Which data sources feed a given knowledge base?
+  - id: listKnowledgeBaseRecipes
+    intent: List recipes in a knowledge base
+    question: Which recipes are associated with a knowledge base?
+  phrasing_ops: 7
   slug: workato-knowledge-bases-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: MCP servers expose Workato API endpoints as tools accessible to AI agents via the Model Context Protocol.
   name: Workato MCP Servers API
+  phrasing_intents:
+  - id: listMcpServers
+    intent: List MCP servers
+    question: Which MCP servers expose my API collections to AI agents?
+  - id: createMcpServer
+    intent: Create an MCP server
+    question: How do I create an MCP server that AI agents can use to discover my tools?
+  - id: getMcpServer
+    intent: Get an MCP server
+    question: What authentication method and tools does a specific MCP server use?
+  - id: updateMcpServer
+    intent: Update an MCP server
+    question: Can I change the authentication method of an existing MCP server?
+  - id: deleteMcpServer
+    intent: Delete an MCP server
+    question: How do I permanently delete an MCP server?
+  - id: renewMcpServerToken
+    intent: Renew an MCP server's token
+    question: How do I rotate the authentication token of an MCP server?
+  - id: assignToolsToMcpServer
+    intent: Assign tools to an MCP server
+    question: How do I expose my API collections as tools to AI agents?
+  - id: moveMcpServerToFolder
+    intent: Move an MCP server to a folder
+    question: Can I move an MCP server to a different folder?
+  phrasing_ops: 8
   slug: workato-mcp-servers-api
 - baseURL: https://event-streams.workato.com
   baseurl_source: spec
   description: Endpoints for publishing messages to event topics and consuming messages from event topics.
   name: Workato Messages API
+  phrasing_intents:
+  - id: consumeMessages
+    intent: Read messages from an event topic
+    question: How do I read messages from an event topic?
+  - id: publishMessage
+    intent: Publish one message to an event topic
+    question: How do I publish a single message to an event topic?
+  - id: publishBatchMessages
+    intent: Publish many messages to an event topic
+    question: Can I publish up to 100 messages to a topic in one request?
+  phrasing_ops: 3
   slug: workato-messages-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: Security policies that govern rate limits, quotas, and IP access controls for MCP servers.
   name: Workato Policies API
+  phrasing_intents:
+  - id: getMcpServerPolicies
+    intent: Get an MCP server's security policies
+    question: What rate limit and IP access controls are set on my MCP server?
+  - id: updateMcpServerPolicies
+    intent: Update an MCP server's security policies
+    question: How do I raise the rate limit on an MCP server?
+  phrasing_ops: 2
   slug: workato-policies-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: Recipes are automated workflows that connect applications and services. Manage recipe lifecycle including creation, activation, and versioning.
   name: Workato Recipes API
+  phrasing_intents:
+  - id: listRecipes
+    intent: List recipes in the workspace
+    question: Which recipes are running in my workspace right now?
+  - id: createRecipe
+    intent: Create a recipe
+    question: How do I create a new recipe from code?
+  - id: getRecipe
+    intent: Get a recipe
+    question: What is the code and configuration of a recipe?
+  - id: updateRecipe
+    intent: Update a recipe
+    question: How do I change a recipe's name or code?
+  - id: deleteRecipe
+    intent: Delete a recipe
+    question: How do I permanently delete a recipe?
+  - id: startRecipe
+    intent: Start a recipe
+    question: How do I activate a recipe so it starts processing events?
+  - id: stopRecipe
+    intent: Stop a recipe
+    question: How do I pause a recipe so it stops processing events?
+  - id: copyRecipe
+    intent: Copy a recipe
+    question: How do I duplicate an existing recipe?
+  phrasing_ops: 12
   slug: workato-recipes-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: Skills are recipe-backed capabilities that can be assigned to AI agents to give them actionable tools.
   name: Workato Skills API
+  phrasing_intents:
+  - id: listSkills
+    intent: List agentic skills in the workspace
+    question: Which agentic skills are available in my workspace?
+  - id: createSkill
+    intent: Convert a recipe into an agentic skill
+    question: How do I turn an existing recipe into an agentic skill?
+  - id: getSkill
+    intent: Get an agentic skill
+    question: What are the details of a specific agentic skill?
+  phrasing_ops: 3
   slug: workato-skills-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: Tools are individual API endpoints or actions exposed through an MCP server and available to AI agents.
   name: Workato Tools API
+  phrasing_intents:
+  - id: listMcpServerTools
+    intent: List tools on an MCP server
+    question: Which tools are assigned to my MCP server?
+  - id: updateMcpServerTool
+    intent: Update a tool's description on an MCP server
+    question: How do I help AI agents understand when to use a tool on my MCP server?
+  - id: removeMcpServerTool
+    intent: Remove a tool from an MCP server
+    question: Can I take a tool off my MCP server so agents stop using it?
+  phrasing_ops: 3
   slug: workato-tools-api
 - baseURL: https://www.workato.com
   baseurl_source: spec
   description: Identity provider user groups used to control access to MCP servers.
   name: Workato User Groups API
+  phrasing_intents:
+  - id: assignUserGroupsToMcpServer
+    intent: Grant user groups access to an MCP server
+    question: How do I let certain users access an MCP server by their identity provider groups?
+  - id: removeUserGroupsFromMcpServer
+    intent: Revoke user group access from an MCP server
+    question: How do I stop certain users from accessing an MCP server?
+  - id: listMcpUserGroups
+    intent: List user groups available for MCP servers
+    question: Which identity provider user groups can I assign to an MCP server?
+  phrasing_ops: 3
   slug: workato-user-groups-api
 arazzos:
 - description: Publish a batch of messages to a topic, then consume them back.
@@ -690,6 +867,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workato-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/workato/terms/workato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workato/compliance/workato-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workato-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/workato/eligibility/workato-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workato-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/workato/ai-preferences/workato-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/workato-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/workato/data-license/workato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workato-data-license.yml
 created: '2025-06-05T00:00:00.000Z'
 description: Workato is an enterprise automation and integration platform that enables organizations to integrate their apps and automate business workflows without extensive coding. It provides a low-code/no-code interface for creating integrations between cloud applications, on-premises systems, and databases. The platform now layers Enterprise MCP, Workato Genies AI agents, Agent Studio, and Workato Embedded on top of its iPaaS foundation, with API Edge Gateway for on-premises deployment and RBAC 2.0 with environment- and project-scoped roles.
 examples:
@@ -1180,18 +1382,18 @@ modified: '2026-05-22'
 name: Workato
 nav: Providers
 network: true
-overview: 'Workato publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Tables API, Genies API, Knowledge Bases API, and 8 more. Tagged areas include AI Agents, API Management, Automation, B2B, and Embedded iPaaS.
+overview: 'Workato publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Data Tables API, Genies API, Knowledge Bases API, and 8 more. Tagged areas include AI Agents, API Management, Automation, B2B, and Embedded iPaaS.
 
 
   The Workato catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Workato''s developer surface includes getting-started guide, authentication, pricing, engineering blog, changelog, developer portal, documentation, and 98 more developer resources.'
+  Workato''s developer surface includes getting-started guide, authentication, pricing, engineering blog, changelog, developer portal, documentation, and 103 more developer resources.'
 plans:
 - name: Workato Plans Pricing
   plan_count: 4
   slug: workato-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 6
   name: Workato Rate Limits
@@ -1246,23 +1448,40 @@ rules:
   slug: workato-spectral-rules
 score:
   band: exemplar
-  composite: 69.2
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.36
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 45.5
-    contract_quality: 70.6
-    developer_ergonomics: 70.8
-    discoverability: 65.0
-    operational_transparency: 55.3
-  previous_composite: 70.4
+    contract_quality: 72.8
+    developer_ergonomics: 76.8
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1283,8 +1502,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

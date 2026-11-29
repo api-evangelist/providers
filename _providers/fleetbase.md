@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
@@ -208,7 +212,7 @@ modified: '2026-06-21'
 name: Fleetbase
 nav: Providers
 network: true
-overview: 'Fleetbase publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Drivers API, Fleets API, and 7 more. Tagged areas include Logistics, Fleet Management, Supply Chain, Last Mile Delivery, and Open Source.
+overview: 'Fleetbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Contacts API, Drivers API, Fleets API, and 7 more. Tagged areas include Logistics, Fleet Management, Supply Chain, Last Mile Delivery, and Open Source.
 
 
   The Fleetbase catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -240,6 +244,23 @@ rules:
 score:
   band: thin
   composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.43
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -249,12 +270,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.9
+    contract_quality: 52.1
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 28.4
   provenance:
     agentic_access: derived
@@ -268,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

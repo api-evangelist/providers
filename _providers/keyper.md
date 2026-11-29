@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.keyper.io/access
@@ -159,6 +163,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/keyper-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/keyper/terms/keyper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/keyper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/keyper/privacy/keyper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keyper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/keyper/eligibility/keyper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/keyper-eligibility.yml
 created: '2026-07-17'
 description: keyper is an Austrian technology company providing connected ticketing and digital access solutions. Its developer platform lets ticketing systems, resellers and access control systems (ACS) deliver e-tickets and exchange access data through the keyper Access API, Connect Provider / Reseller APIs, Ticket Delivery API, native Android and iOS SDKs, and embeddable web components (seatmaps and checkout). The Access API sends entry transactions for keys (ticket barcodes) and their permissions (events), and returns the Grant / Block permission whitelist an access control system enforces at the gate. keyper serves sports, arts and culture organisations across Austria and Central Europe and is backed by Speedinvest.
 image: https://www.keyper.com/wp-content/uploads/keyper-logo.png
@@ -167,14 +186,14 @@ modified: '2026-07-19'
 name: Keyper
 nav: Providers
 network: true
-overview: 'Keyper publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Permissions API and Transactions API. Tagged areas include Company, Ticketing, Access Control, Event, and Developer Platform.
+overview: 'Keyper publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Permissions API and Transactions API. Tagged areas include Company, Ticketing, Access Control, Event, and Developer Platform.
 
 
   The Keyper catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Keyper''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 16 more developer resources.'
-random_paper: 8
+  Keyper''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 19 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -190,9 +209,26 @@ rules:
   slug: keyper-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.37
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -200,12 +236,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 14.5
+    contract_quality: 16.5
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -214,7 +250,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 34.3
+  previous_composite: 36.4
   provenance:
     conformance: derived
     contracts:
@@ -229,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

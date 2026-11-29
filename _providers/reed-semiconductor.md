@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Reed Semiconductor website at www.reedsemi.com: the route index of the site''s content management system, catalogued as one site surface rather than as se'
@@ -152,6 +156,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/reed-semiconductor-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/reed-semiconductor/privacy/reed-semiconductor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reed-semiconductor-privacy-policy.yml
 created: '2026-08-26'
 description: 'Reed Semiconductor Corp. is a fabless power-management semiconductor company founded in 2019 and headquartered in Rhode Island, USA, with offices in Taipei, Shenzhen and Bengaluru. The name stands for Robust, Efficient, Eco-friendly and Dense power solutions. It designs multiphase DC-DC controllers, smart power stages, half-bridge power stages, point-of-load converters, power modules, intermediate bus converters, eFuses and power multiplexers for data center and AI/HPC accelerators, 48V and 12V distribution, communication and datacom equipment, automotive ADAS and infotainment, industrial systems and personal electronics. Reed does not operate a developer program, but its WordPress/WooCommerce corporate site exposes real machine-readable surfaces: an anonymous WooCommerce Store API serving the 99-part parametric product catalog across 81 application and technology categories, the WordPress content API, and an OAuth 2.1 protected Model Context Protocol server published through
   RFC 8414 and RFC 9728 metadata at the apex domain.'
@@ -168,12 +177,12 @@ network: true
 overview: 'Reed Semiconductor is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Power Management, Electronic Components, and Data Center.
 
 
-  Reed Semiconductor''s developer surface includes engineering blog, support, signup flow, authentication, and 18 more developer resources.'
+  Reed Semiconductor''s developer surface includes engineering blog, support, signup flow, authentication, and 19 more developer resources.'
 plans:
 - name: Reed Semiconductor Plans Pricing
   plan_count: 0
   slug: reed-semiconductor-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Reed Semiconductor Rate Limits
@@ -185,20 +194,31 @@ scopes:
   summary_line: 1 scope · authorization_code/refresh_token/device_code
 score:
   band: emerging
-  composite: 24.3
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.75
+      facet: regulatory
+      mean: 13.2
+      score: 31.5
+      weight: 0.15
+    base: 21.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.83
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 26.2
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -208,7 +228,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.6
+  previous_composite: 23.8
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -217,10 +237,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 31.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

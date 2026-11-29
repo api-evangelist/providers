@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.prod.spyderbat.com/api/v1
@@ -335,6 +339,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/spyderbat-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/spyderbat/privacy/spyderbat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spyderbat-privacy-policy.yml
 created: '2026-08-29'
 description: Spyderbat is an Austin, Texas cloud-native runtime security company whose platform delivers cloud detection and response (CDR) for Linux servers, containers and Kubernetes. A lightweight eBPF-based Nano Agent captures kernel-level process, connection, container and Kubernetes activity and streams it into Spyderbat's causal-graph backend, where Spydertraces link related processes, network connections and red flags into scored, attack-path units that analysts can replay at any point in the past. The platform spans Scout (behavioral detection and custom flags), Flashback (time-travel investigations), Guardian (workload and ruleset policies that lock down critical workloads), suppression, notifications, dashboards and SIEM forwarding. Everything the console does is backed by a public REST API at api.prod.spyderbat.com, documented by a published OpenAPI 3.0.1 contract of 197 operations across 30 resource groups, authenticated with a bearer API key bound to an RBAC role. Spyderbat
   also ships a remote Model Context Protocol server, the open-source spyctl CLI, spydertop, and an event forwarder for SIEM integration.
@@ -356,18 +365,18 @@ modified: '2026-10-06'
 name: Spyderbat
 nav: Providers
 network: true
-overview: 'Spyderbat publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adhoc Search API, Agent Action API, Agent API, and 26 more. Tagged areas include Company, Security, Cloud Security, Runtime Security, and Cloud Detection and Response.
+overview: 'Spyderbat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Adhoc Search API, Agent Action API, Agent API, and 26 more. Tagged areas include Company, Security, Cloud Security, Runtime Security, and Cloud Detection and Response.
 
 
   The Spyderbat catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spyderbat''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 24 more developer resources.'
+  Spyderbat''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 25 more developer resources.'
 plans:
 - name: Spyderbat Plans Pricing
   plan_count: 0
   slug: spyderbat-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Spyderbat Rate Limits
@@ -387,23 +396,40 @@ rules:
   slug: spyderbat-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.61
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 61.7
     developer_ergonomics: 56.5
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 40.7
+    operational_transparency: 26.2
+  previous_composite: 41.6
   provenance:
     conformance: derived
     contracts:
@@ -418,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

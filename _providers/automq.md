@@ -12,21 +12,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Automq Agentic Access
+  name: AutoMQ Agentic Access
   operation_count: 10
   slug: automq-agentic-access
   summary_line: 10 operations
@@ -69,6 +74,7 @@ apis:
   slug: automq-robots-txt-api
 - baseURL: https://www.automq.com
   baseurl_source: spec
+  conformant_ops: 2
   description: The .well Known API from AutoMQ — 6 operation(s) for .well known.
   name: AutoMQ .well Known API
   slug: automq-well-known-api
@@ -213,12 +219,37 @@ common:
   title: ''
   type: TrustCenter
   url: https://trust.automq.com/
+- group: commercial
+  href: https://artifacts.apis.io/automq/terms/automq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automq/privacy/automq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/automq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/automq/compliance/automq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/automq-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/automq/eligibility/automq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automq-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/automq/data-license/automq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/automq-data-license.yml
 created: '2026-10-13'
 description: AutoMQ is a cloud-native, Kafka-compatible streaming platform that replaces Kafka broker local disks with shared S3-compatible object storage, offered as open source and as AutoMQ Cloud (BYOC). Developers use the Kafka protocol directly; AutoMQ Cloud resources are managed through an official Terraform provider, and the company publishes a public discovery OpenAPI, llms.txt and a documentation MCP server.
 finops:
 - has_sources: true
   method: derived
-  name: Automq Finops
+  name: AutoMQ Finops
   primary_unit: gib
   service_category: ''
   slug: automq-finops
@@ -245,18 +276,18 @@ modified: '2026-10-13'
 name: AutoMQ
 nav: Providers
 network: true
-overview: 'AutoMQ publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ai Info API, Llms Full.txt API, Llms.txt API, and 2 more. Tagged areas include Company, Kafka, Streaming, Event Streaming, and Object Storage.
+overview: 'AutoMQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Ai Info API, Llms Full.txt API, Llms.txt API, and 2 more. Tagged areas include Company, Kafka, Streaming, Event Streaming, and Object Storage.
 
 
   The AutoMQ catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AutoMQ''s developer surface includes support, changelog, getting-started guide, documentation, engineering blog, pricing, and 24 more developer resources.'
+  AutoMQ''s developer surface includes support, changelog, getting-started guide, documentation, engineering blog, pricing, and 29 more developer resources.'
 plans:
-- name: Automq Plans Pricing
+- name: AutoMQ Plans Pricing
   plan_count: 5
   slug: automq-plans-pricing
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -272,30 +303,41 @@ rules:
   slug: automq-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 49.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.08
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 66.8
     catalog_earned_first_party: 12.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 52.4
-    developer_ergonomics: 23.8
-    discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 48.2
+    contract_quality: 54.4
+    developer_ergonomics: 35.7
+    discoverability: 76.7
+    operational_transparency: 19.0
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 5
     mcp: first-party
   regulatory:
@@ -303,10 +345,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -314,7 +356,7 @@ score:
 screenshot: https://apis.io/screenshots/automq/automq-2026-11-03T121411.png
 security:
 - kind: domain-security
-  name: Automq Domain Security
+  name: AutoMQ Domain Security
   slug: automq-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: automq

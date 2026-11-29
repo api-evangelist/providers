@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for AlgoVesta services, providing endpoints for analytics, webhooks and trading automation.
@@ -49,6 +53,7 @@ apis:
   slug: algovesta-api
 - baseURL: https://api.algovesta.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'AlgoVesta API as documented publicly: 22 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: AlgoVesta API
   slug: algovesta-com-api
@@ -160,6 +165,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AlgoVesta
+- group: commercial
+  href: https://artifacts.apis.io/algovesta-com/terms/algovesta-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/algovesta-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/algovesta-com/eligibility/algovesta-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/algovesta-com-eligibility.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation lists API endpoints but provides no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -200,15 +215,15 @@ overview: 'AlgoVesta is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The AlgoVesta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AlgoVesta''s developer surface includes authentication, support, signup flow, pricing, getting-started guide, engineering blog, and 17 more developer resources.'
+  AlgoVesta''s developer surface includes authentication, support, signup flow, pricing, getting-started guide, engineering blog, and 19 more developer resources.'
 plans:
-- name: Algovesta Com Plans Pricing
+- name: AlgoVesta Plans Pricing
   plan_count: 5
   slug: algovesta-com-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Algovesta Com Rate Limits
+  name: AlgoVesta Rate Limits
   slug: algovesta-com-rate-limits
 rules:
 - authorship: generated
@@ -224,29 +239,46 @@ rules:
     warn: 2
   slug: algovesta-com-rules
 scopes:
-- name: Algovesta Com Scopes
+- name: AlgoVesta Scopes
   scope_count: 0
   slug: algovesta-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.4
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 20.6
+      score: 39.8
+      weight: 0.15
+    base: 37.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.99
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 21.9
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 39.0
+    contract_quality: 24.4
+    developer_ergonomics: 31.0
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -260,25 +292,25 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Algovesta Com Authentication
+  name: AlgoVesta Authentication
   slug: algovesta-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Algovesta Com Domain Security
+  name: AlgoVesta Domain Security
   slug: algovesta-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Algovesta Com Vulnerability Disclosure
+  name: AlgoVesta Vulnerability Disclosure
   slug: algovesta-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: algovesta-com

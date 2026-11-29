@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 13
 apis:
 - baseURL: https://index.affectiva.com
@@ -284,6 +288,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/affectiva-eaas-video_segments-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/affectiva/terms/affectiva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affectiva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affectiva/privacy/affectiva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affectiva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/affectiva/eligibility/affectiva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affectiva-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/affectiva/ai-preferences/affectiva-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/affectiva-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/affectiva/data-license/affectiva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/affectiva-data-license.yml
 created: '2026-09-12'
 description: Affectiva is an Emotion AI company founded out of the MIT Media Lab and headquartered in Boston, Massachusetts. Its AFFDEX science analyzes spontaneous facial expressions and speech to measure emotion, attention and cognitive state, trained on what the company describes as the world's largest emotion data set — 17.4M face videos and 8B facial frames gathered across 90 countries over 18 years. The technology is sold into media analytics (ad testing, entertainment content testing, qualitative research), in-cabin automotive sensing for driver and occupant monitoring, and academic behavioral research. Affectiva was acquired by Smart Eye AB in 2021 and its commercial product line has since been folded into the iMotions brand. Its developer surface is the Affectiva Facial Coding API — a cloud "EaaS" (Emotion as a Service) platform documented by thirteen Swagger 2.0 contracts at index.affectiva.com/swagger, plus the browser-side affdex.js Emotion SDK distributed from the company CDN
   and an Automotive SDK available on request.
@@ -293,13 +322,13 @@ modified: '2026-09-12'
 name: Affectiva
 nav: Providers
 network: true
-overview: 'Affectiva publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotations API, data collection projects API, Entries API, and 11 more. Tagged areas include Company, Emotion AI, Artificial Intelligence, Machine Learning, and Computer Vision.
+overview: 'Affectiva publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Annotations API, data collection projects API, Entries API, and 11 more. Tagged areas include Company, Emotion AI, Artificial Intelligence, Machine Learning, and Computer Vision.
 
 
   The Affectiva catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Affectiva''s developer surface includes authentication, API reference, documentation, support, engineering blog, and 31 more developer resources.'
+  Affectiva''s developer surface includes authentication, API reference, documentation, support, engineering blog, and 36 more developer resources.'
 plans:
 - name: Affectiva Plans Pricing
   plan_count: 0
@@ -324,9 +353,26 @@ rules:
   slug: affectiva-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.35
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -334,12 +380,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 43.9
+    contract_quality: 47.4
     developer_ergonomics: 44.6
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +393,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.0
+  previous_composite: 38.4
   provenance:
     conformance: derived
     contracts:
@@ -362,9 +408,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

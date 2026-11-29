@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Agenticfabricationnetwork Ai Agentic Access
+  name: Agentic Fabrication Network Agentic Access
   operation_count: 14
   slug: agenticfabricationnetwork-ai-agentic-access
   summary_line: 14 operations · 7 acting
@@ -59,6 +63,7 @@ apis:
   slug: agenticfabricationnetwork-ai-attestations-api
 - baseURL: https://agenticfabricationnetwork.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Capabilities API from Agentic Fabrication Network — 1 operation(s) for capabilities.
   name: Agentic Fabrication Network Capabilities API
   slug: agenticfabricationnetwork-ai-capabilities-api
@@ -89,6 +94,7 @@ apis:
   slug: agenticfabricationnetwork-ai-quotes-api
 - baseURL: https://agenticfabricationnetwork.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ufp API from Agentic Fabrication Network — 1 operation(s) for ufp.
   name: Agentic Fabrication Network Ufp API
   slug: agenticfabricationnetwork-ai-ufp-api
@@ -187,6 +193,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://agenticfabricationnetwork.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/agenticfabricationnetwork-ai/terms/agenticfabricationnetwork-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agenticfabricationnetwork-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agenticfabricationnetwork-ai/privacy/agenticfabricationnetwork-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agenticfabricationnetwork-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agenticfabricationnetwork-ai/eligibility/agenticfabricationnetwork-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agenticfabricationnetwork-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/agenticfabricationnetwork-ai/data-license/agenticfabricationnetwork-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agenticfabricationnetwork-ai-data-license.yml
 created: '2026-11-01'
 description: Agentic Fabrication Network (AFN) provides an agent‑native procurement platform that lets AI agents quote, order, and track custom fabricated parts such as 3D prints, CNC‑machined components, sheet metal, and laser‑cut items. It aggregates manufacturers, offers real‑time pricing, ETAs, and visual previews, all via a single RESTful API that follows the Universal Fabrication Protocol (UFP). Developers can integrate quoting, refining, checkout, and order tracking with one API call, enabling seamless AI‑driven manufacturing workflows.
 image: https://agenticfabricationnetwork.ai/favicon.svg
@@ -223,21 +249,21 @@ modified: '2026-11-01'
 name: Agentic Fabrication Network
 nav: Providers
 network: true
-overview: 'Agentic Fabrication Network publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Attestations API, Capabilities API, and 6 more. Tagged areas include Artificial Intelligence, Manufacturing, Fabrication, Marketplace, and Procurement.
+overview: 'Agentic Fabrication Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Attestations API, Capabilities API, and 6 more. Tagged areas include Artificial Intelligence, Manufacturing, Fabrication, Marketplace, and Procurement.
 
 
   The Agentic Fabrication Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentic Fabrication Network''s developer surface includes authentication, documentation, API reference, support, and 16 more developer resources.'
+  Agentic Fabrication Network''s developer surface includes authentication, documentation, API reference, support, and 20 more developer resources.'
 plans:
-- name: Agenticfabricationnetwork Ai Plans Pricing
+- name: Agentic Fabrication Network Plans Pricing
   plan_count: 0
   slug: agenticfabricationnetwork-ai-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Agenticfabricationnetwork Ai Rate Limits
+  name: Agentic Fabrication Network Rate Limits
   slug: agenticfabricationnetwork-ai-rate-limits
 rules:
 - authorship: generated
@@ -253,29 +279,52 @@ rules:
     warn: 0
   slug: agenticfabricationnetwork-ai-rules
 scopes:
-- name: Agenticfabricationnetwork Ai Scopes
+- name: Agentic Fabrication Network Scopes
   scope_count: 0
   slug: agenticfabricationnetwork-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.27
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 19.7
-    contract_quality: 58.9
-    developer_ergonomics: 33.8
-    discoverability: 65.0
+    contract_quality: 66.4
+    developer_ergonomics: 49.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 40.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,21 +340,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agenticfabricationnetwork Ai Authentication
+  name: Agentic Fabrication Network Authentication
   slug: agenticfabricationnetwork-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agenticfabricationnetwork Ai Domain Security
+  name: Agentic Fabrication Network Domain Security
   slug: agenticfabricationnetwork-ai-domain-security
   summary_line: TLSv1.3
 skill_count: 1

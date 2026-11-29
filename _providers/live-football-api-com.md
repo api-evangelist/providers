@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Real-time football scores, lineups, standings and statistics via a simple REST API.
@@ -48,7 +52,7 @@ apis:
 - description: 'live-football-api-com API as documented publicly: 68 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: live-football-api-com API
   slug: live-football-api-com-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: operate
   href: https://artifacts.apis.io/live-football-api-com/rate-limits/live-football-api-com-rate-limits.yml
@@ -184,6 +188,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://live-football-api.com/
+- group: commercial
+  href: https://artifacts.apis.io/live-football-api-com/terms/live-football-api-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/live-football-api-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/live-football-api-com/eligibility/live-football-api-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/live-football-api-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/live-football-api-com/ai-preferences/live-football-api-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/live-football-api-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/live-football-api-com/data-license/live-football-api-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/live-football-api-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The provider's documentation is publicly readable but does not publish any machine‑readable OpenAPI, AsyncAPI, GraphQL SDL, or other contract.
@@ -194,6 +218,14 @@ coverage:
   state: unreadable
 created: '2026-10-30'
 description: Live Football API provides real-time football scores, lineups, standings and statistics for over 1,400 leagues including Premier League, La Liga, and Champions League. Offered by FORCESCRIPTS LTD, a UK-registered software company delivering sports data. Developers can access up-to-date match information, player stats, and league tables, with a free trial and plans starting at $9.99.
+finops:
+- has_sources: true
+  method: derived
+  name: live-football-api-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: live-football-api-com-finops
+  template: true
 image: https://www.live-football-api.com/assets/uploads/blog/2026/09/f1e93661f3f58e5cfc5d2fab.webp
 json_schemas:
 - name: GetApiV1TeamMatchesResponse
@@ -230,15 +262,15 @@ overview: 'live-football-api-com is listed with 2 APIs on the [APIs.io](https://
   The live-football-api-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  live-football-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
+  live-football-api-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
-- name: Live Football Api Com Plans Pricing
+- name: live-football-api-com Plans Pricing
   plan_count: 13
   slug: live-football-api-com-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Live Football Api Com Rate Limits
+  name: live-football-api-com Rate Limits
   slug: live-football-api-com-rate-limits
 rules:
 - authorship: generated
@@ -254,29 +286,46 @@ rules:
     warn: 1
   slug: live-football-api-com-rules
 scopes:
-- name: Live Football Api Com Scopes
+- name: live-football-api-com Scopes
   scope_count: 0
   slug: live-football-api-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.0
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 47.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 76.8
     catalog_earned_first_party: 24.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 25.2
-    developer_ergonomics: 36.9
-    discoverability: 48.2
-    operational_transparency: 39.5
-  previous_composite: 51.5
+    contract_quality: 25.9
+    developer_ergonomics: 54.8
+    discoverability: 55.4
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     conformance: first-party
     contracts:
@@ -290,10 +339,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -301,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/live-football-api-com/live-football-api-com-2026-11-03T134933.png
 security:
 - kind: authentication
-  name: Live Football Api Com Authentication
+  name: live-football-api-com Authentication
   slug: live-football-api-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Live Football Api Com Domain Security
+  name: live-football-api-com Domain Security
   slug: live-football-api-com-domain-security
   summary_line: TLSv1.3
 slug: live-football-api-com

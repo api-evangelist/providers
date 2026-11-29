@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.4
-  scored_at: '2026-11-06'
+  score: 62.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
   name: Goody Agentic Access
-  operation_count: 23
+  operation_count: 28
   slug: goody-agentic-access
-  summary_line: 23 operations · 7 acting
+  summary_line: 28 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://api.ongoody.com
@@ -235,6 +239,31 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/goody/overview
+- group: commercial
+  href: https://artifacts.apis.io/goody/terms/goody-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goody-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goody/privacy/goody-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goody-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goody/compliance/goody-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/goody-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/goody/eligibility/goody-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goody-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goody/ai-preferences/goody-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goody-ai-preferences.yml
 - group: company
   title: ''
   type: Website
@@ -401,13 +430,13 @@ modified: '2026-07-19'
 name: Goody
 nav: Providers
 network: true
-overview: 'Goody publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brands API, Cards API, Collections API, and 13 more. Tagged areas include Company, Retail, Gifting, Gift Cards, and E-Commerce.
+overview: 'Goody publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Brands API, Cards API, Collections API, and 13 more. Tagged areas include Company, Retail, Gifting, Gift Cards, and E-Commerce.
 
 
   The Goody catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Goody''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 30 more developer resources.'
+  Goody''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Goody Plans Pricing
   plan_count: 3
@@ -415,7 +444,7 @@ plans:
 - name: Goody Price Estimates
   plan_count: 0
   slug: goody-price-estimates
-random_paper: 18
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -436,23 +465,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.9
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.72
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 56.1
     developer_ergonomics: 67.3
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 63.3
+    operational_transparency: 26.2
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -468,9 +514,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

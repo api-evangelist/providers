@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Connexion is a contract-first Python web framework that loads an OpenAPI specification and routes requests to Python handlers based on operationId. It performs request validation, parameter parsing, a
@@ -104,6 +108,16 @@ common:
   title: ''
   type: Blog
   url: https://github.com/spec-first/connexion/releases.atom
+- group: commercial
+  href: https://artifacts.apis.io/connexion/terms/connexion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/connexion-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/connexion/data-license/connexion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/connexion-data-license.yml
 created: '2026-03-25'
 description: 'Connexion is an open source Python framework that automatically handles HTTP requests based on OpenAPI specifications. Connexion 3 provides AsyncApp, FlaskApp, and ConnexionMiddleware as primary entry points, with built-in routing, request and response validation, parameter parsing, security enforcement, content negotiation, error handling, lifespan, and Swagger UI integration. Connexion takes a contract-first, design-first approach: the OpenAPI specification is the source of truth and Python handlers are resolved from operationId or via configurable resolvers.'
 finops:
@@ -123,21 +137,32 @@ network: true
 overview: 'Connexion is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include API Design, ASGI, Design-First, Developer Tools, and Flask.
 
 
-  Connexion''s developer surface includes documentation, changelog, engineering blog, and 10 more developer resources.'
+  Connexion''s developer surface includes documentation, changelog, engineering blog, and 12 more developer resources.'
 plans:
 - name: Connexion Plans Pricing
   plan_count: 3
   slug: connexion-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Connexion Rate Limits
   slug: connexion-rate-limits
 score:
   band: emerging
-  composite: 13.1
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 15.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.21
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -145,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 13.1
+    operational_transparency: 26.2
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

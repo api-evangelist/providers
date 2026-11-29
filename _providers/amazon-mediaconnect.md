@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
-  human_in_the_loop: 2
-  name: Amazon Mediaconnect Agentic Access
-  operation_count: 50
+- acting_count: 65
+  human_in_the_loop: 4
+  name: Amazon MediaConnect Agentic Access
+  operation_count: 109
   slug: amazon-mediaconnect-agentic-access
-  summary_line: 50 operations · 36 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 109 operations · 65 acting · 4 human-in-the-loop
+api_count: 18
 apis:
 - baseURL: https://mediaconnect.amazonaws.com
   baseurl_source: declared
@@ -138,7 +142,7 @@ apis:
   description: The Mediaconnect Sources API from Amazon MediaConnect — 2 operation(s) for mediaconnect sources.
   name: Amazon MediaConnect Mediaconnect Sources API
   slug: amazon-mediaconnect-sources-api
-artifact_total: 752
+artifact_total: 853
 collections:
 - collection_type: postman
   name: AWS MediaConnect Bridges API
@@ -189,6 +193,115 @@ collections:
   name: AWS MediaConnect Bridges Tags API
   slug: open-amazon-mediaconnect-tags-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/rules/amazon-mediaconnect-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconnect-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/rules/amazon-mediaconnect-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconnect-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/rules/amazon-mediaconnect-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mediaconnect-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/json-ld/amazon-mediaconnect-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediaconnect-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/json-ld/amazon-mediaconnect-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mediaconnect-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/vocabulary/amazon-mediaconnect-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mediaconnect-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/data-model/amazon-mediaconnect-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mediaconnect-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/conventions/amazon-mediaconnect-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mediaconnect-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/errors/amazon-mediaconnect-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mediaconnect-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mediaconnect/conformance/amazon-mediaconnect-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mediaconnect-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconnect/llms/amazon-mediaconnect-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mediaconnect-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-mediaconnect/well-known/amazon-mediaconnect-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mediaconnect-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mediaconnect/well-known/amazon-mediaconnect-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mediaconnect-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/hosts/amazon-mediaconnect-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mediaconnect-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/vendors/amazon-mediaconnect-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mediaconnect-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediaconnect/packages/amazon-mediaconnect-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-mediaconnect-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mediaconnect/packages/amazon-mediaconnect-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-mediaconnect-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://aws.amazon.com/about-aws/whats-new/media-services/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-mediaconnect/plans/amazon-mediaconnect-plans-pricing.yml
   title: ''
@@ -296,6 +409,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mediaconnect-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mediaconnect/terms/amazon-mediaconnect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mediaconnect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/privacy/amazon-mediaconnect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-mediaconnect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/compliance/amazon-mediaconnect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-mediaconnect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mediaconnect/eligibility/amazon-mediaconnect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-mediaconnect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-mediaconnect/ai-preferences/amazon-mediaconnect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-mediaconnect-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Elemental MediaConnect is a high-quality transport service for live video that provides the reliability, security, and visibility customers expect from traditional satellite and fiber services. It enables broadcasters to build live video workflows in the cloud with reliable transport of broadcast-quality content using protocols including Zixi, RIST, SRT, RTP, and RTP with FEC.
 examples:
@@ -947,13 +1085,310 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Mediaconnect Finops
+  name: Amazon MediaConnect Finops
   primary_unit: running flow hour
   service_category: ''
   slug: amazon-mediaconnect-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mediaconnect.png
 json_schemas:
+- name: AddBridgeOutputsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-bridge-outputs-request
+- name: AddBridgeSourcesRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-bridge-sources-request
+- name: AddFlowMediaStreamsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-media-streams-request
+- name: AddFlowMediaStreamsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-media-streams-response
+- name: AddFlowOutputsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-outputs-request
+- name: AddFlowSourcesRequest
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-sources-request
+- name: AddFlowSourcesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-add-flow-sources-response
+- name: BatchGetDestinationEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-batch-get-destination-endpoint-response
+- name: BatchGetRouterNetworkInterfaceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-batch-get-router-network-interface-response
+- name: BatchGetSourceEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-batch-get-source-endpoint-response
+- name: CreateBridgeRequest
+  property_count: 7
+  slug: amazon-mediaconnect-create-bridge-request
+- name: CreateFlowRequest
+  property_count: 15
+  slug: amazon-mediaconnect-create-flow-request
+- name: CreateGatewayRequest
+  property_count: 3
+  slug: amazon-mediaconnect-create-gateway-request
+- name: CreateRouterInputRequest
+  property_count: 12
+  slug: amazon-mediaconnect-create-router-input-request
+- name: CreateRouterNetworkInterfaceRequest
+  property_count: 5
+  slug: amazon-mediaconnect-create-router-network-interface-request
+- name: CreateRouterOutputRequest
+  property_count: 11
+  slug: amazon-mediaconnect-create-router-output-request
+- name: DeleteBridgeRequest
+  property_count: 1
+  slug: amazon-mediaconnect-delete-bridge-request
+- name: DeleteFlowResponse
+  property_count: 2
+  slug: amazon-mediaconnect-delete-flow-response
+- name: DeleteGatewayRequest
+  property_count: 1
+  slug: amazon-mediaconnect-delete-gateway-request
+- name: DeleteGatewayResponse
+  property_count: 1
+  slug: amazon-mediaconnect-delete-gateway-response
+- name: DeleteRouterInputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-delete-router-input-response
+- name: DeleteRouterNetworkInterfaceResponse
+  property_count: 3
+  slug: amazon-mediaconnect-delete-router-network-interface-response
+- name: DeleteRouterOutputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-delete-router-output-response
+- name: DeregisterDestinationEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-destination-endpoint-response
+- name: DeregisterGatewayInstanceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-gateway-instance-request
+- name: DeregisterGatewayInstanceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-gateway-instance-response
+- name: DeregisterSourceEndpointResponse
+  property_count: 2
+  slug: amazon-mediaconnect-deregister-source-endpoint-response
+- name: DescribeBridgeRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-bridge-request
+- name: DescribeFlowSourceMetadataResponse
+  property_count: 5
+  slug: amazon-mediaconnect-describe-flow-source-metadata-response
+- name: DescribeGatewayRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-gateway-request
+- name: DescribeOfferingRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-offering-request
+- name: DescribeOfferingResponse
+  property_count: 1
+  slug: amazon-mediaconnect-describe-offering-response
+- name: DescribeReservationRequest
+  property_count: 1
+  slug: amazon-mediaconnect-describe-reservation-request
+- name: DescribeReservationResponse
+  property_count: 1
+  slug: amazon-mediaconnect-describe-reservation-response
+- name: DisconnectEndpointsResponse
+  property_count: 4
+  slug: amazon-mediaconnect-disconnect-endpoints-response
+- name: GrantFlowEntitlementsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-grant-flow-entitlements-request
+- name: GrantFlowEntitlementsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-grant-flow-entitlements-response
+- name: ListBridgesRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-bridges-request
+- name: ListBridgesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-bridges-response
+- name: ListDestinationEndpointsRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-destination-endpoints-request
+- name: ListDestinationEndpointsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-destination-endpoints-response
+- name: ListEntitlementsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-entitlements-request
+- name: ListEntitlementsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-entitlements-response
+- name: ListFlowsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-flows-request
+- name: ListFlowsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-flows-response
+- name: ListGatewayInstancesRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-gateway-instances-request
+- name: ListGatewayInstancesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-gateway-instances-response
+- name: ListGatewaysRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-gateways-request
+- name: ListGatewaysResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-gateways-response
+- name: ListOfferingsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-offerings-request
+- name: ListOfferingsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-offerings-response
+- name: ListReservationsRequest
+  property_count: 2
+  slug: amazon-mediaconnect-list-reservations-request
+- name: ListReservationsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-reservations-response
+- name: ListRouterNetworkInterfacesRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-router-network-interfaces-request
+- name: ListRouterNetworkInterfacesResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-router-network-interfaces-response
+- name: ListSourceEndpointsRequest
+  property_count: 3
+  slug: amazon-mediaconnect-list-source-endpoints-request
+- name: ListSourceEndpointsResponse
+  property_count: 2
+  slug: amazon-mediaconnect-list-source-endpoints-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-mediaconnect-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-mediaconnect-list-tags-for-resource-response
+- name: PurchaseOfferingRequest
+  property_count: 3
+  slug: amazon-mediaconnect-purchase-offering-request
+- name: PurchaseOfferingResponse
+  property_count: 1
+  slug: amazon-mediaconnect-purchase-offering-response
+- name: RegisterDestinationEndpointRequest
+  property_count: 5
+  slug: amazon-mediaconnect-register-destination-endpoint-request
+- name: RegisterSourceEndpointRequest
+  property_count: 5
+  slug: amazon-mediaconnect-register-source-endpoint-request
+- name: RemoveBridgeOutputRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-bridge-output-request
+- name: RemoveBridgeSourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-bridge-source-request
+- name: RemoveFlowMediaStreamRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-media-stream-request
+- name: RemoveFlowMediaStreamResponse
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-media-stream-response
+- name: RemoveFlowOutputRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-output-request
+- name: RemoveFlowSourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-source-request
+- name: RemoveFlowSourceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-remove-flow-source-response
+- name: RestartRouterInputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-restart-router-input-response
+- name: RestartRouterOutputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-restart-router-output-response
+- name: RevokeFlowEntitlementRequest
+  property_count: 2
+  slug: amazon-mediaconnect-revoke-flow-entitlement-request
+- name: StartFlowResponse
+  property_count: 2
+  slug: amazon-mediaconnect-start-flow-response
+- name: StartRouterInputResponse
+  property_count: 5
+  slug: amazon-mediaconnect-start-router-input-response
+- name: StartRouterOutputResponse
+  property_count: 5
+  slug: amazon-mediaconnect-start-router-output-response
+- name: StopRouterInputResponse
+  property_count: 3
+  slug: amazon-mediaconnect-stop-router-input-response
+- name: TagGlobalResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-tag-global-resource-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-tag-resource-request
+- name: TakeRouterInputResponse
+  property_count: 5
+  slug: amazon-mediaconnect-take-router-input-response
+- name: UntagGlobalResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-untag-global-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-untag-resource-request
+- name: UpdateBridgeOutputRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-bridge-output-request
+- name: UpdateBridgeRequest
+  property_count: 4
+  slug: amazon-mediaconnect-update-bridge-request
+- name: UpdateBridgeSourceRequest
+  property_count: 4
+  slug: amazon-mediaconnect-update-bridge-source-request
+- name: UpdateDestinationEndpointRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-destination-endpoint-request
+- name: UpdateFlowEntitlementRequest
+  property_count: 6
+  slug: amazon-mediaconnect-update-flow-entitlement-request
+- name: UpdateFlowMediaStreamRequest
+  property_count: 7
+  slug: amazon-mediaconnect-update-flow-media-stream-request
+- name: UpdateFlowMediaStreamResponse
+  property_count: 2
+  slug: amazon-mediaconnect-update-flow-media-stream-response
+- name: UpdateFlowOutputRequest
+  property_count: 24
+  slug: amazon-mediaconnect-update-flow-output-request
+- name: UpdateFlowRequest
+  property_count: 7
+  slug: amazon-mediaconnect-update-flow-request
+- name: UpdateFlowSourceRequest
+  property_count: 23
+  slug: amazon-mediaconnect-update-flow-source-request
+- name: UpdateFlowSourceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-update-flow-source-response
+- name: UpdateGatewayInstanceRequest
+  property_count: 2
+  slug: amazon-mediaconnect-update-gateway-instance-request
+- name: UpdateGatewayInstanceResponse
+  property_count: 2
+  slug: amazon-mediaconnect-update-gateway-instance-response
+- name: UpdateRouterInputRequest
+  property_count: 9
+  slug: amazon-mediaconnect-update-router-input-request
+- name: UpdateRouterNetworkInterfaceRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-router-network-interface-request
+- name: UpdateRouterOutputRequest
+  property_count: 8
+  slug: amazon-mediaconnect-update-router-output-request
+- name: UpdateSourceEndpointRequest
+  property_count: 3
+  slug: amazon-mediaconnect-update-source-endpoint-request
 - name: __boolean
   property_count: 0
   slug: mediaconnect-api-__boolean
@@ -2418,26 +2853,30 @@ jsonld:
   name: Amazon Mediaconnect Api Context
   property_count: 170
   slug: amazon-mediaconnect-api-context
+- class_count: 120
+  name: Amazon Mediaconnect Context
+  property_count: 178
+  slug: amazon-mediaconnect-context
 layout: provider
 modified: '2026-09-16'
 name: Amazon MediaConnect
 nav: Providers
 network: true
-overview: 'Amazon MediaConnect publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bridges API, Entitlements API, Flows API, and 15 more. Tagged areas include Amazon Web Services, Broadcasting, Live Streaming, Media, and Media Transport.
+overview: 'Amazon MediaConnect is listed with 18 APIs on the [APIs.io](https://apis.io/) network, including Bridges API, Entitlements API, Flows API, and 15 more. Tagged areas include Amazon Web Services, Broadcasting, Live Streaming, Media, and Media Transport.
 
 
-  The Amazon MediaConnect catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MediaConnect catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MediaConnect''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MediaConnect''s developer surface includes signup flow, changelog, getting-started guide, authentication, developer portal, documentation, support, and 45 more developer resources.'
 plans:
-- name: Amazon Mediaconnect Plans Pricing
+- name: Amazon MediaConnect Plans Pricing
   plan_count: 10
   slug: amazon-mediaconnect-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Amazon Mediaconnect Rate Limits
+  name: Amazon MediaConnect Rate Limits
   slug: amazon-mediaconnect-rate-limits
 rules:
 - authorship: generated
@@ -2452,6 +2891,18 @@ rules:
     warn: 4
   slug: amazon-mediaconnect-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon MediaConnect API Rules
+  rule_count: 60
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-mediaconnect-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -2464,39 +2915,58 @@ rules:
     warn: 15
   slug: amazon-mediaconnect-spectral-rules
 score:
-  band: strong
-  composite: 63.5
+  band: exemplar
+  composite: 75.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.63
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 43
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 65.7
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 61.9
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 84.8
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 75.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 55.6
-      total: 18
+      marker_coverage: 94.7
+      total: 19
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2504,19 +2974,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-mediaconnect/amazon-mediaconnect-2026-06-20T171739.png
 security:
 - kind: authentication
-  name: Amazon Mediaconnect Authentication
+  name: Amazon MediaConnect Authentication
   slug: amazon-mediaconnect-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Mediaconnect Domain Security
+  name: Amazon MediaConnect Domain Security
   slug: amazon-mediaconnect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Mediaconnect Vulnerability Disclosure
+  name: Amazon MediaConnect Vulnerability Disclosure
   slug: amazon-mediaconnect-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Mediaconnect Trust Center
+  name: Amazon MediaConnect Trust Center
   slug: amazon-mediaconnect-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-mediaconnect

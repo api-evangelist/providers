@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public facing API for managing virtual events.
@@ -155,6 +159,11 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://www.goldcast.io/mcp
+- group: other
+  href: https://artifacts.apis.io/goldcast/privacy/goldcast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goldcast-privacy-policy.yml
 created: '2026-10-29'
 description: Goldcast is an AI‑first video content platform that enables B2B companies to create, host, and manage webinars, virtual events, and on‑demand video experiences. Leveraging AI, Goldcast offers tools for content repurposing, automated highlights, analytics, and integration with marketing workflows, helping businesses engage audiences at scale.
 image: https://www.goldcast.io/images/og-images/homepage.png
@@ -169,37 +178,48 @@ overview: 'Goldcast is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Goldcast catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Goldcast''s developer surface includes authentication, support, getting-started guide, documentation, pricing, engineering blog, and 18 more developer resources.'
+  Goldcast''s developer surface includes authentication, support, getting-started guide, documentation, pricing, engineering blog, and 19 more developer resources.'
 plans:
 - name: Goldcast Plans Pricing
   plan_count: 1
   slug: goldcast-plans-pricing
-random_paper: 9
+random_paper: 17
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 47.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.03
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 31.0
-    discoverability: 67.0
-    operational_transparency: 25.0
+    developer_ergonomics: 50.0
+    discoverability: 78.6
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.4
+  previous_composite: 49.0
   provenance:
     conformance: first-party
     mcp: unknown
@@ -208,10 +228,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

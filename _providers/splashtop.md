@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -117,6 +121,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/splashtop-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/splashtop/terms/splashtop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splashtop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splashtop/privacy/splashtop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/splashtop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/splashtop/compliance/splashtop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/splashtop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/splashtop/eligibility/splashtop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/splashtop-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/splashtop/data-license/splashtop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/splashtop-data-license.yml
 created: '2026-07-17'
 description: Splashtop is a secure remote access, remote support, and endpoint management company founded in 2006 by four MIT-educated engineers (Mark Lee, Robert Ha, Thomas Deng, and Philip Sheu). Its platform lets individuals, IT teams, and managed service providers connect to computers and devices from anywhere with high-performance streaming (up to 4K at 60fps) and strong security. The product suite spans Remote Access for individuals and teams, Remote Support for IT and MSPs, Autonomous Endpoint Management with real-time patch deployment, and Enterprise offerings with SSO, alongside security products including antivirus, endpoint detection and response, and Foxpass Wi-Fi/access controls. Splashtop serves 30+ million users across 800+ million sessions, reached unicorn status in 2021, and is ISO/IEC 27001:2022, SOC 2 Type 2, CSA STAR, GDPR, HIPAA, and PCI compliant. It documents a REST API for business/MSP integrations and publishes a live service status page.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/splashtop.png
@@ -128,13 +157,24 @@ network: true
 overview: 'Splashtop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Remote Access, Remote Support, and Remote Desktop.
 
 
-  Splashtop''s developer surface includes documentation, support, engineering blog, pricing, and 14 more developer resources.'
-random_paper: 6
+  Splashtop''s developer surface includes documentation, support, engineering blog, pricing, and 19 more developer resources.'
+random_paper: 2
 score:
   band: thin
-  composite: 27.0
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 27.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.41
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -142,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 48.2
-    operational_transparency: 28.9
-  previous_composite: 27.0
+    operational_transparency: 28.6
+  previous_composite: 29.4
   provenance:
     conformance: first-party
   regulatory:
@@ -167,8 +207,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

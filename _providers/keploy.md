@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hosted, remote Model Context Protocol server (streamable HTTP, bearer kep_ PAT auth) at https://api.keploy.io/client/v1/mcp. Probed live 2026-09-03: anonymous tools/list returns 7 gateway tools (searc'
@@ -226,6 +230,11 @@ common:
   title: ''
   type: GettingStarted
   url: https://keploy.io/docs/server/installation/
+- group: other
+  href: https://artifacts.apis.io/keploy/privacy/keploy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keploy-privacy-policy.yml
 created: '2026-07-03'
 description: Open-source, AI-native testing platform that captures real production API traffic with eBPF and replays it in CI as deterministic tests, auto-generated mocks, and production-like sandboxes with zero code changes. Publishes a first-party OpenAPI 3.0.3 for its Cloud REST API, a hosted MCP server with a 112-tool catalog, llms.txt, and a Kubernetes Proxy REST API for in-cluster recording and replay.
 finops:
@@ -246,13 +255,13 @@ modified: '2026-09-03'
 name: Keploy
 nav: Providers
 network: true
-overview: 'Keploy publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Apps API, Branches API, and 13 more. Tagged areas include Testing & QA, API Testing, Integration/Regression Testing, Unit Test Generation, and Contract Testing.
+overview: 'Keploy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including API Keys API, Apps API, Branches API, and 13 more. Tagged areas include Testing & QA, API Testing, Integration/Regression Testing, Unit Test Generation, and Contract Testing.
 
 
   The Keploy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Keploy''s developer surface includes engineering blog, changelog, CLI, pricing, signup flow, documentation, getting-started guide, and 15 more developer resources.'
+  Keploy''s developer surface includes engineering blog, changelog, CLI, pricing, signup flow, documentation, getting-started guide, and 16 more developer resources.'
 plans:
 - name: Keploy Plans Pricing
   plan_count: 4
@@ -260,7 +269,7 @@ plans:
 - name: Keploy Price Estimates
   plan_count: 0
   slug: keploy-price-estimates
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Keploy Rate Limits
@@ -280,22 +289,39 @@ rules:
   slug: keploy-rules
 score:
   band: strong
-  composite: 61.7
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 58.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.27
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 61.2
+    contract_quality: 66.7
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   previous_composite: 60.3
   provenance:
     conformance: first-party
@@ -311,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

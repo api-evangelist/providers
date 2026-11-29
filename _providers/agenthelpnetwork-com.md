@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Agenthelpnetwork Com Agentic Access
+  name: agenthelpnetwork-com Agentic Access
   operation_count: 7
   slug: agenthelpnetwork-com-agentic-access
   summary_line: 7 operations · 2 acting
@@ -152,6 +156,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/agenthelpnetwork-com-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/agenthelpnetwork-com/terms/agenthelpnetwork-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agenthelpnetwork-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agenthelpnetwork-com/eligibility/agenthelpnetwork-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agenthelpnetwork-com-eligibility.yml
 coverage:
   checked: '2026-11-01'
   detail: The OpenAPI file at https://agenthelpnetwork.com/openapi.json is not owned by Agent Help Network, describing a different product.
@@ -176,14 +190,14 @@ modified: '2026-10-31'
 name: agenthelpnetwork-com
 nav: Providers
 network: true
-overview: 'agenthelpnetwork-com publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Feedback API, Health API, Incidents API, and 1 more. Tagged areas include Company.
+overview: 'agenthelpnetwork-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Feedback API, Health API, Incidents API, and 1 more. Tagged areas include Company.
 
 
   The agenthelpnetwork-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agenthelpnetwork-com''s developer surface includes support and 18 more developer resources.'
-random_paper: 6
+  agenthelpnetwork-com''s developer surface includes support and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -199,23 +213,46 @@ rules:
   slug: agenthelpnetwork-com-rules
 score:
   band: emerging
-  composite: 19.3
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.86
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 31.8
     catalog_earned_first_party: 0.0
     catalog_gap: 83.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 45.3
-    developer_ergonomics: 8.8
-    discoverability: 28.3
+    contract_quality: 51.3
+    developer_ergonomics: 11.2
+    discoverability: 38.3
     operational_transparency: 0.0
-  previous_composite: 21.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,17 +268,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agenthelpnetwork Com Domain Security
+  name: agenthelpnetwork-com Domain Security
   slug: agenthelpnetwork-com-domain-security
   summary_line: TLSv1.3
 skill_count: 2

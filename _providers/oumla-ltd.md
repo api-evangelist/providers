@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sandbox.oumla.com
@@ -258,6 +262,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://oumla.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/oumla-ltd/privacy/oumla-ltd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oumla-ltd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oumla-ltd/compliance/oumla-ltd-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/oumla-ltd-compliance.yml
 created: '2026-07-17'
 description: Oumla is a Saudi-based provider of enterprise-grade digital asset infrastructure for regulated institutions. Its Core API delivers MPC-based wallet and address management, portfolio and native-balance queries, on-chain transaction tracking, smart-contract templates plus deployment and read/write interactions, and tokenization (collections, issue, mint, burn) for tokenized securities, fund units, sukuk, and NFTs. Products span Digital Assets Infrastructure (custody, policy engines, lifecycle), Capital Markets Tokenization, the Oumla Financial Chain for Shariah-compliant interbank settlement, and Bahith blockchain monitoring and compliance analytics built for Saudi data sovereignty. Authentication is via the x-api-key header; long-running mutations run as async workflows. Oumla is SOC 2 Type II and ISO 27001 certified.
 image: https://oumla.com/logo.png
@@ -266,14 +280,14 @@ modified: '2026-07-20'
 name: Oumla
 nav: Providers
 network: true
-overview: 'Oumla publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ltd Addresses API, Ltd Assets API, Ltd Contract Interactions API, and 9 more. Tagged areas include Company, Blockchain, Digital Assets, Wallet Infrastructure, and Custody.
+overview: 'Oumla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Ltd Addresses API, Ltd Assets API, Ltd Contract Interactions API, and 9 more. Tagged areas include Company, Blockchain, Digital Assets, Wallet Infrastructure, and Custody.
 
 
   The Oumla catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Oumla''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, changelog, support, and 19 more developer resources.'
-random_paper: 23
+  Oumla''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, changelog, support, and 21 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -289,22 +303,39 @@ rules:
   slug: oumla-ltd-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.24
+      facet: regulatory
+      mean: 19.5
+      score: 17.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 57.0
+    contract_quality: 62.2
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +344,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 47.2
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     contracts:
@@ -328,9 +359,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 23.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +369,11 @@ score:
 screenshot: https://apis.io/screenshots/oumla-ltd/oumla-ltd-2026-08-07T191043.png
 security:
 - kind: authentication
-  name: Oumla Ltd Authentication
+  name: Oumla Authentication
   slug: oumla-ltd-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Oumla Ltd Domain Security
+  name: Oumla Domain Security
   slug: oumla-ltd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

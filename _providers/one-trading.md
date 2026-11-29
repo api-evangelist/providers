@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: wss://streams.fast.onetrading.com
@@ -52,11 +56,13 @@ apis:
   slug: one-trading-funding-api
 - baseURL: https://api.onetrading.com/fast
   baseurl_source: declared
+  conformant_ops: 2
   description: Futures positions, funding and portfolio endpoints
   name: One Trading Futures API
   slug: one-trading-futures-api
 - baseURL: https://api.onetrading.com/fast
   baseurl_source: declared
+  conformant_ops: 9
   description: Public market-data endpoints (no authentication)
   name: One Trading Public API
   slug: one-trading-public-api
@@ -211,14 +217,14 @@ modified: '2026-09-16'
 name: One Trading
 nav: Providers
 network: true
-overview: 'One Trading publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket Streams API, Funding API, Futures API, and 2 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Trading, and Derivatives.
+overview: 'One Trading publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including WebSocket Streams API, Funding API, Futures API, and 2 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Trading, and Derivatives.
 
 
   The One Trading catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   One Trading''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 19 more developer resources.'
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -234,9 +240,26 @@ rules:
   slug: one-trading-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.02
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -244,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 23.9
+    contract_quality: 24.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 34.0
+    operational_transparency: 11.9
+  previous_composite: 33.0
   provenance:
     conformance: derived
     contracts:
@@ -265,9 +288,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

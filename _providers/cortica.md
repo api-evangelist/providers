@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cortica/
+- group: commercial
+  href: https://artifacts.apis.io/cortica/terms/cortica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cortica-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cortica/privacy/cortica-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cortica-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cortica/eligibility/cortica-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cortica-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cortica/ai-preferences/cortica-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cortica-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cortica/data-license/cortica-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cortica-data-license.yml
 coverage:
   checked: '2026-08-11'
   detail: Cortica Ltd is an Israeli Autonomous AI venture builder whose technology reaches the market only through spin-outs and joint ventures (Autobrains, Corsight, Corsound, SeeTrue, CordiGuide, Qualisense), and cortica.com is a three-page WordPress marketing site — its full sitemap is the homepage, a privacy policy, a terms page, 24 reposted press mentions and 6 portfolio pages, with no developer portal, no docs host and no api./docs./developer. subdomain resolving in DNS; the only 200-returning JSON API on the domain is the stock WordPress CMS backend at /wp-json/ (namespaces wp/v2, oembed/1.0, contact-form-7/v1, objectcache/v1, wp-site-health/v1, wp-block-editor/v1, wp-abilities/v1 — all core or plugin, none a product API), and every OpenAPI, GraphQL, llms.txt and /.well-known/ probe returned 404.
@@ -94,12 +123,23 @@ name: Cortica
 nav: Providers
 network: true
 overview: Cortica is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Computer Vision, Machine Learning, and Autonomous Systems.
-random_paper: 21
+random_paper: 13
 score:
   band: minimal
-  composite: 8.7
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 11.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.03
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,7 +147,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -121,15 +161,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 8.7
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

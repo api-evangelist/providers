@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,11 +11,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Google Quantum Ai Agentic Access
+  name: Google Quantum AI Agentic Access
   operation_count: 27
   slug: google-quantum-ai-agentic-access
   summary_line: 27 operations · 12 acting
@@ -108,7 +113,7 @@ apis:
   description: Measurement results returned by completed jobs.
   name: Google Quantum AI Results API
   slug: google-quantum-ai-results-api
-artifact_total: 60
+artifact_total: 71
 collections:
 - collection_type: postman
   name: Google Quantum Engine Calibrations API
@@ -150,6 +155,58 @@ collections:
   name: Google Quantum Engine API
   slug: open-quantum-engine-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-quantum-ai/rules/google-quantum-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-quantum-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-quantum-ai/rules/google-quantum-ai-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-quantum-ai-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-quantum-ai/vocabulary/google-quantum-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-quantum-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-quantum-ai/data-model/google-quantum-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-quantum-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-quantum-ai/conformance/google-quantum-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-quantum-ai-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/google-quantum-ai/hosts/google-quantum-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-quantum-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-quantum-ai/integrations/google-quantum-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-quantum-ai-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-quantum-ai/packages/google-quantum-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-quantum-ai-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://quantumai.google/cirq/dev/support
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://quantumai.google/roadmap
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://quantumai.google/reference/cc/qsim
 - group: company
   title: ''
   type: Website
@@ -254,10 +311,6 @@ common:
   title: ''
   type: Training
   url: https://quantumai.google/learn
-- group: company
-  title: ''
-  type: Blog
-  url: https://blog.google/technology/google-deepmind/google-quantum-ai/
 - group: company
   title: ''
   type: Twitter
@@ -414,19 +467,52 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Google Quantum Ai Finops
+  name: Google Quantum AI Finops
   primary_unit: processor-minute
   service_category: Quantum Computing
   slug: google-quantum-ai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-quantum-ai.png
 json_schemas:
+- name: ListQuantumCalibrationsResponse
+  property_count: 2
+  slug: google-quantum-ai-list-quantum-calibrations-response
+- name: ListQuantumProcessorsResponse
+  property_count: 2
+  slug: google-quantum-ai-list-quantum-processors-response
+- name: ListQuantumReservationBudgetsResponse
+  property_count: 2
+  slug: google-quantum-ai-list-quantum-reservation-budgets-response
+- name: ListQuantumReservationGrantsResponse
+  property_count: 2
+  slug: google-quantum-ai-list-quantum-reservation-grants-response
+- name: ListQuantumReservationsResponse
+  property_count: 2
+  slug: google-quantum-ai-list-quantum-reservations-response
+- name: ListQuantumTimeSlotsResponse
+  property_count: 2
+  slug: google-quantum-ai-list-quantum-time-slots-response
+- name: QuantumCalibration
+  property_count: 3
+  slug: google-quantum-ai-quantum-calibration
 - name: QuantumJob
   property_count: 9
   slug: google-quantum-ai-quantum-job
+- name: QuantumProcessor
+  property_count: 6
+  slug: google-quantum-ai-quantum-processor
 - name: QuantumProgram
   property_count: 7
   slug: google-quantum-ai-quantum-program
+- name: QuantumReservationGrant
+  property_count: 4
+  slug: google-quantum-ai-quantum-reservation-grant
+- name: QuantumReservation
+  property_count: 4
+  slug: google-quantum-ai-quantum-reservation
+- name: QuantumResult
+  property_count: 2
+  slug: google-quantum-ai-quantum-result
 jsonld:
 - class_count: 27
   name: Google Quantum Ai Context
@@ -437,21 +523,21 @@ modified: '2026-05-25'
 name: Google Quantum AI
 nav: Providers
 network: true
-overview: 'Google Quantum AI publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calibrations API, Jobs API, Processors API, and 12 more. Tagged areas include Quantum Computing, Quantum, Hardware, NISQ, and Error Correction.
+overview: 'Google Quantum AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Calibrations API, Jobs API, Processors API, and 12 more. Tagged areas include Quantum Computing, Quantum, Hardware, NISQ, and Error Correction.
 
 
   The Google Quantum AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Quantum AI''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, training material, engineering blog, and 49 more developer resources.'
+  Google Quantum AI''s developer surface includes support, API reference, authentication, developer portal, documentation, getting-started guide, signup flow, and 59 more developer resources.'
 plans:
-- name: Google Quantum Ai Plans Pricing
+- name: Google Quantum AI Plans Pricing
   plan_count: 3
   slug: google-quantum-ai-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
-- limit_count: 0
-  name: Google Quantum Ai Rate Limits
+- limit_count: 2
+  name: Google Quantum AI Rate Limits
   slug: google-quantum-ai-rate-limits
 rules:
 - authorship: generated
@@ -478,44 +564,63 @@ rules:
     warn: 4
   slug: google-quantum-ai-rules
 scopes:
-- name: Google Quantum Ai Scopes
+- name: Google Quantum AI Scopes
   scope_count: 1
   slug: google-quantum-ai-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.06
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 59.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.5
+    artifact_dirs: 32
+    catalog_earned: 72.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 13.6
-    contract_quality: 63.3
-    developer_ergonomics: 67.9
+    access_clarity: 40.4
+    contract_governance: 31.8
+    contract_quality: 68.9
+    developer_ergonomics: 72.6
     discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 53.7
+    operational_transparency: 57.1
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -523,13 +628,13 @@ score:
 screenshot: https://apis.io/screenshots/google-quantum-ai/google-quantum-ai-2026-06-20T182227.png
 security:
 - kind: authentication
-  name: Google Quantum Ai Authentication
+  name: Google Quantum AI Authentication
   slug: google-quantum-ai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Google Quantum Ai Domain Security
+  name: Google Quantum AI Domain Security
   slug: google-quantum-ai-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS
 slug: google-quantum-ai
 tags:
 - Quantum Computing

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.8
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Partner-gated Upload/Download integration that pushes ACORD-based application and submission data from an agency management system (AMS) into the Semsee platform for multi-carrier quoting. No public, '
@@ -104,6 +108,11 @@ common:
   title: ''
   type: Blog
   url: https://semsee.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/semsee/compliance/semsee-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/semsee-compliance.yml
 created: '2026-06-25'
 description: Semsee is a digital small-commercial insurance quoting platform built on the SEMCI (Single Entry, Multiple Company Interface) principle, connecting independent agents to 50+ carriers and MGAs across multiple lines of business via API and RPA integrations. The platform handles submissions, multi-carrier quoting, proposals, and binding. Semsee exposes a partner Upload/Download (AMS) integration capability and SSO rather than a public, self-serve developer API. Semsee was acquired by iBynd in March 2026.
 finops:
@@ -124,10 +133,10 @@ modified: '2026-06-25'
 name: Semsee
 nav: Providers
 network: true
-overview: 'Semsee publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Submissions API, Quotes API, Carriers API, and 1 more. Tagged areas include Insurance, Insurtech, Commercial Insurance, Quoting, and Submissions.
+overview: 'Semsee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Submissions API, Quotes API, Carriers API, and 1 more. Tagged areas include Insurance, Insurtech, Commercial Insurance, Quoting, and Submissions.
 
 
-  Semsee''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  Semsee''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
 plans:
 - name: Semsee Plans Pricing
   plan_count: 3
@@ -139,9 +148,20 @@ rate_limits:
   slug: semsee-rate-limits
 score:
   band: emerging
-  composite: 22.5
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.26
+      facet: regulatory
+      mean: 16.6
+      score: 14.9
+      weight: 0.15
+    base: 23.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.37
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
@@ -149,13 +169,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 29.7
+    contract_quality: 33.2
     developer_ergonomics: 16.2
     discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 22.5
+    operational_transparency: 14.3
+  previous_composite: 23.4
   provenance:
     mcp: first-party
   regulatory:
@@ -164,8 +184,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

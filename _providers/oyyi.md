@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Fake Data, image/video conversion, optimization, pdf optimization and thumbnail generation
@@ -66,10 +70,21 @@ name: oyyi
 nav: Providers
 network: true
 overview: oyyi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Development and Public APIs.
-random_paper: 2
+random_paper: 16
 score:
   band: minimal
-  composite: 3.3
+  composite: 2.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.38
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -85,15 +100,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 3.3
+  previous_composite: 2.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -102,7 +118,7 @@ score:
 screenshot: https://apis.io/screenshots/oyyi/oyyi-2026-08-07T191221.png
 security:
 - kind: domain-security
-  name: Oyyi Domain Security
+  name: oyyi Domain Security
   slug: oyyi-domain-security
   summary_line: no transport/DNS hardening detected
 slug: oyyi

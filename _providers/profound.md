@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.2
-  scored_at: '2026-11-06'
+  score: 57.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
@@ -568,6 +572,21 @@ common:
   title: ''
   type: Contact
   url: mailto:team@tryprofound.com
+- group: other
+  href: https://artifacts.apis.io/profound/privacy/profound-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/profound-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/profound/deprecation/profound-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/profound-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/profound/compliance/profound-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/profound-compliance.yml
 created: '2026-07-17'
 description: Profound is a marketing platform for the AI era and a leading platform for Answer Engine Optimization (AEO). Operated by Cooper Square Technologies Inc. (dba Profound) in New York, it helps brands measure and improve how they are represented across AI answer engines and assistants — ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews and AI Mode, Copilot, and Grok — through answer-engine insights, agent analytics, prompt volumes, shopping visibility, and content optimization. Profound publishes a 125-operation OpenAPI 3.1 for its External API at api.tryprofound.com, runs a separate Agent Analytics Ingestion API, ships official Python and TypeScript SDKs, and operates a hosted remote MCP server at mcp.tryprofound.com with OAuth 2.1 and a conformant A2A agent card. API access is included on the Enterprise plan on request. Profound is SOC 2 and HIPAA aligned and publishes a responsible-disclosure policy. Backed by Kleiner Perkins.
 finops:
@@ -588,13 +607,13 @@ modified: '2026-09-16'
 name: Profound
 nav: Providers
 network: true
-overview: 'Profound publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Beta API, Bot Traffic Reports API, and 13 more. Tagged areas include Company, Artificial Intelligence, Answer Engine Optimization, AI Search, and Generative Engine Optimization.
+overview: 'Profound publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Agents API, Beta API, Bot Traffic Reports API, and 13 more. Tagged areas include Company, Artificial Intelligence, Answer Engine Optimization, AI Search, and Generative Engine Optimization.
 
 
   The Profound catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Profound''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Profound''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Profound Plans Pricing
   plan_count: 3
@@ -602,7 +621,7 @@ plans:
 - name: Profound Price Estimates
   plan_count: 0
   slug: profound-price-estimates
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Profound Rate Limits
@@ -627,23 +646,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: exemplar
-  composite: 71.3
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 64.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.41
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 54.7
+    contract_quality: 62.2
     developer_ergonomics: 81.0
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 70.0
+    operational_transparency: 71.4
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -660,8 +696,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

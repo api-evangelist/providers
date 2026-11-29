@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Candle history and live market data for foreign exchange (FX) and precious metals, with one‑second OHLC candles and live quote streams.
@@ -175,6 +179,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/adona-robot
+- group: commercial
+  href: https://artifacts.apis.io/adona-robot-com/terms/adona-robot-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adona-robot-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adona-robot-com/privacy/adona-robot-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adona-robot-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adona-robot-com/eligibility/adona-robot-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adona-robot-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/adona-robot-com/data-license/adona-robot-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adona-robot-com-data-license.yml
 created: '2026-10-30'
 description: Adona Robot Sàrl provides a market data API delivering one‑second OHLC candles and a live quote stream for foreign exchange (FX) and precious metals. The service is sold by capacity, starting at CHF 500 per month, with redistribution allowed. It offers tiered plans (Starter, Growth, Scale, Enterprise) and is hosted at api.adona-robot.com. The company is based in Switzerland, emphasizing low‑latency data, easy integration via OpenAPI, and comprehensive documentation.
 image: https://adona-robot.com/brand/adona-robot-logo-1024.png
@@ -214,15 +238,15 @@ overview: 'adona-robot-com is listed with 2 APIs on the [APIs.io](https://apis.i
   The adona-robot-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  adona-robot-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 21 more developer resources.'
+  adona-robot-com''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Adona Robot Com Plans Pricing
+- name: adona-robot-com Plans Pricing
   plan_count: 0
   slug: adona-robot-com-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Adona Robot Com Rate Limits
+  name: adona-robot-com Rate Limits
   slug: adona-robot-com-rate-limits
 rules:
 - authorship: generated
@@ -238,23 +262,34 @@ rules:
     warn: 1
   slug: adona-robot-com-rules
 score:
-  band: thin
-  composite: 29.6
+  band: developing
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    base: 41.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.44
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 23.0
-    developer_ergonomics: 37.4
-    discoverability: 56.7
-    operational_transparency: 15.8
+    contract_quality: 25.2
+    developer_ergonomics: 56.4
+    discoverability: 76.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -263,7 +298,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 40.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.4
   provenance:
     conformance: derived
     contracts:
@@ -278,10 +319,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -289,15 +330,15 @@ score:
 screenshot: https://apis.io/screenshots/adona-robot-com/adona-robot-com-2026-11-03T120309.png
 security:
 - kind: authentication
-  name: Adona Robot Com Authentication
+  name: adona-robot-com Authentication
   slug: adona-robot-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Adona Robot Com Domain Security
+  name: adona-robot-com Domain Security
   slug: adona-robot-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Adona Robot Com Vulnerability Disclosure
+  name: adona-robot-com Vulnerability Disclosure
   slug: adona-robot-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: adona-robot-com

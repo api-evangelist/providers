@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 177
   human_in_the_loop: 2
-  name: Fatheron Dev Agentic Access
-  operation_count: 357
+  name: fatheron-dev Agentic Access
+  operation_count: 361
   slug: fatheron-dev-agentic-access
-  summary_line: 357 operations · 177 acting · 2 human-in-the-loop
+  summary_line: 361 operations · 177 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.fatheron.dev
@@ -150,7 +154,7 @@ apis:
   description: The webhooks API from fatheron-dev — 3 operation(s) for webhooks.
   name: fatheron-dev Webhooks API
   slug: fatheron-dev-webhooks-api
-artifact_total: 34
+artifact_total: 49
 common:
 - group: agent
   href: https://artifacts.apis.io/fatheron-dev/agentic-access/fatheron-dev-agentic-access.yml
@@ -259,6 +263,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fatheron.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/fatheron-dev/terms/fatheron-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fatheron-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fatheron-dev/privacy/fatheron-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fatheron-dev-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -274,18 +288,63 @@ created: '2026-10-30'
 description: Fat Heron provides a platform for developers to ship mail, DNS, identity, billing, and lander services at breakneck speed. It offers compute, storage, and voice capabilities on the roadmap, with agency whitelabel coming later. Built for solo projects, consultancies, and freelancers using LLMs and agents, it emphasizes security and scale by default.
 image: https://fatheron.dev/media/fat-heron-icon.png
 json_schemas:
+- name: BuildersWaitlistRequest
+  property_count: 4
+  slug: fatheron-dev-builders-waitlist-request
+- name: CatalogFunnelEventRequest
+  property_count: 3
+  slug: fatheron-dev-catalog-funnel-event-request
+- name: CreateLeadRequest
+  property_count: 6
+  slug: fatheron-dev-create-lead-request
+- name: ImapConnectBody
+  property_count: 6
+  slug: fatheron-dev-imap-connect-body
+- name: LanderHitRequest
+  property_count: 5
+  slug: fatheron-dev-lander-hit-request
 - name: MerchCheckoutRequest
   property_count: 13
   slug: fatheron-dev-merch-checkout-request
+- name: OAuthStartBody
+  property_count: 3
+  slug: fatheron-dev-oauth-start-body
+- name: ProjectCreate
+  property_count: 3
+  slug: fatheron-dev-project-create
+- name: ProjectUpdate
+  property_count: 3
+  slug: fatheron-dev-project-update
+- name: PublicOptOutRequest
+  property_count: 3
+  slug: fatheron-dev-public-opt-out-request
 - name: PurchaseGiftRequest
   property_count: 10
   slug: fatheron-dev-purchase-gift-request
+- name: PushSubscriptionCreate
+  property_count: 6
+  slug: fatheron-dev-push-subscription-create
 - name: PutPgpPrivateKeyBackupRequest
   property_count: 10
   slug: fatheron-dev-put-pgp-private-key-backup-request
 - name: RegisterAcquireRequest
   property_count: 12
   slug: fatheron-dev-register-acquire-request
+- name: SandboxManifest
+  property_count: 4
+  slug: fatheron-dev-sandbox-manifest
+- name: SandboxPromoteRequest
+  property_count: 2
+  slug: fatheron-dev-sandbox-promote-request
+- name: SandboxSimulateRequest
+  property_count: 2
+  slug: fatheron-dev-sandbox-simulate-request
+- name: StartJobBody
+  property_count: 4
+  slug: fatheron-dev-start-job-body
+- name: SupportInboundEmail
+  property_count: 6
+  slug: fatheron-dev-support-inbound-email
 - name: UpdateMailboxRequest
   property_count: 17
   slug: fatheron-dev-update-mailbox-request
@@ -302,17 +361,17 @@ modified: '2026-10-30'
 name: fatheron-dev
 nav: Providers
 network: true
-overview: 'fatheron-dev publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builders API, Catalog API, Domainers API, and 17 more. Tagged areas include Platform, Developer Tools, Identity, and Mail.
+overview: 'fatheron-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Builders API, Catalog API, Domainers API, and 17 more. Tagged areas include Platform, Developer Tools, Identity, and Mail.
 
 
   The fatheron-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  fatheron-dev''s developer surface includes signup flow, documentation, API reference, getting-started guide, and 19 more developer resources.'
-random_paper: 19
+  fatheron-dev''s developer surface includes signup flow, documentation, API reference, getting-started guide, and 21 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Fatheron Dev Rate Limits
+  name: fatheron-dev Rate Limits
   slug: fatheron-dev-rate-limits
 rules:
 - authorship: generated
@@ -328,29 +387,52 @@ rules:
     warn: 1
   slug: fatheron-dev-rules
 scopes:
-- name: Fatheron Dev Scopes
+- name: fatheron-dev Scopes
   scope_count: 0
   slug: fatheron-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.7
+  band: developing
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 38.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.46
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 29
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 55.1
-    developer_ergonomics: 16.1
-    discoverability: 57.1
-    operational_transparency: 11.8
-  previous_composite: 40.0
+    contract_quality: 57.9
+    developer_ergonomics: 30.4
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,22 +448,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 screenshot: https://apis.io/screenshots/fatheron-dev/fatheron-dev-2026-11-03T131908.png
 security:
 - kind: authentication
-  name: Fatheron Dev Authentication
+  name: fatheron-dev Authentication
   slug: fatheron-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fatheron Dev Domain Security
+  name: fatheron-dev Domain Security
   slug: fatheron-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

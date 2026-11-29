@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
-  name: Getaccept Agentic Access
+  name: GetAccept Agentic Access
   operation_count: 86
   slug: getaccept-agentic-access
   summary_line: 86 operations · 39 acting
@@ -53,61 +57,271 @@ apis:
   baseurl_source: declared
   description: You can upload already signed documents to the document archive to make them searchable and use in your contract management process.
   name: GetAccept Archive API
+  phrasing_intents:
+  - id: UploadToArchive
+    intent: Archive an already signed document
+    question: How do I archive a signed contract into the contract management system?
+  phrasing_ops: 1
   slug: getaccept-archive-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: You can upload an attachment and reuse it in many documents.
   name: GetAccept Attachments API
+  phrasing_intents:
+  - id: ListAttachments
+    intent: List uploaded document attachments
+    question: Which files have I uploaded to attach to documents?
+  - id: UploadAttachment
+    intent: Upload a file to attach to documents
+    question: How do I upload a file so I can attach it to a document?
+  phrasing_ops: 2
   slug: getaccept-attachments-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: Authentication with the GetAccept API can be made using JWT tokens (JSON Web Tokens) or OAuth 2.0 Authorization Framework http://oauth.net/2/ All requests must be made via HTTPS. All configuration URL
   name: GetAccept Authentication API
+  phrasing_intents:
+  - id: Authenticate
+    intent: Get an access token with email and password
+    question: How do I get an access token for the API using my email and password?
+  - id: RefreshToken
+    intent: Refresh an access token before it expires
+    question: Can I get a new access token before the current one runs out?
+  - id: SwitchEntity
+    intent: Switch to a different entity using a refresh token
+    question: How do I switch my API token to a different entity?
+  - id: RevokeToken
+    intent: Revoke an access token early
+    question: How do I invalidate an access token before it expires?
+  - id: TestAuthentication
+    intent: Test my API token and check the current user
+    question: Which user and entity does my current token belong to?
+  phrasing_ops: 5
   slug: getaccept-authentication-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: Communication templates allow you to customize email and SMS messages sent to recipients.
   name: GetAccept Communication Templates API
+  phrasing_intents:
+  - id: GetCommunicationTemplates
+    intent: List communication templates
+    question: Which communication templates are available for sending emails?
+  - id: CreateCommunicationTemplate
+    intent: Create a communication template
+    question: How do I create a new communication template for sending emails?
+  - id: GetCommunicationTemplate
+    intent: Get a communication template
+    question: How do I look up one communication template?
+  - id: UpdateCommunicationTemplate
+    intent: Update a communication template
+    question: How do I change the email template text of an existing communication template?
+  phrasing_ops: 4
   slug: getaccept-communication-templates-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: Everything related to contacts
   name: GetAccept Contacts API
+  phrasing_intents:
+  - id: ListContacts
+    intent: List contacts
+    question: Who are the contacts saved in my account?
+  - id: CreateContact
+    intent: Create a contact
+    question: How do I add a new person to my contacts?
+  - id: DeleteContact
+    intent: Delete a contact
+    question: Can I delete a contact that is still on an active document?
+  phrasing_ops: 3
   slug: getaccept-contacts-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: Custom Data enables you to define and use your own document properties as a complement to the default properties.
   name: GetAccept Custom Data API
+  phrasing_intents:
+  - id: GetEntityCustomData
+    intent: Get the entity's custom data properties
+    question: What custom data fields are set up for my company?
+  - id: AddEntityCustomDataProperty
+    intent: Add a custom data property to the entity
+    question: How do I add a custom field to my company's settings?
+  - id: DeleteEntityCustomDataProperty
+    intent: Delete an entity custom data property
+    question: How do I remove a custom data field from my company?
+  - id: GetDocumentCustomData
+    intent: Get a document's custom data properties
+    question: What custom data is attached to a specific document?
+  - id: AddDocumentCustomDataProperty
+    intent: Add a custom data property to a document
+    question: How do I attach a custom field to a document?
+  - id: DeleteDocumentCustomDataProperty
+    intent: Delete a custom data property from a document
+    question: How do I remove a custom field from a document?
+  - id: GetDocumentCustomDataProperty
+    intent: Get one custom data property on a document
+    question: What value does one custom field on a document hold?
+  - id: UpdateDocumentCustomDataProperty
+    intent: Update a custom data property on a document
+    question: How do I change the value of a custom field on a document?
+  phrasing_ops: 8
   slug: getaccept-custom-data-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: Everything related to documents
   name: GetAccept Documents API
+  phrasing_intents:
+  - id: ListDocuments
+    intent: List documents
+    question: Which documents have I created in GetAccept?
+  - id: CreateDocument
+    intent: Create and send a document
+    question: How do I create a new proposal document and send it to a client?
+  - id: GetDocumentByExternalId
+    intent: Get a document by external ID
+    question: How do I find a document using the external ID I stored?
+  - id: DeleteDocument
+    intent: Delete a document
+    question: How do I delete a document I no longer need?
+  - id: GetDocumentDetails
+    intent: Get a document's details
+    question: What are the details of a specific document?
+  - id: UpdateDocument
+    intent: Update a document's properties
+    question: How do I change the value or tags on an existing document?
+  - id: GetDocumentAttachments
+    intent: List a document's attachments
+    question: Which attachments are attached to a document?
+  - id: UploadFileToDocumentAttachment
+    intent: Upload a file to a document attachment
+    question: How do I add a file to an existing attachment on a document?
+  phrasing_ops: 30
   slug: getaccept-documents-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: Additional endpoints used in various integrations.
   name: GetAccept Others API
+  phrasing_intents:
+  - id: ListFolders
+    intent: List folders
+    question: Which folders exist in my account?
+  - id: GetFolderDetails
+    intent: Get a folder's subfolders and path
+    question: What subfolders are in a given folder?
+  - id: ListNotifications
+    intent: List my notifications
+    question: What notifications have I received?
+  - id: CreateRejectedSubscription
+    intent: Subscribe to document rejection events
+    question: How do I get notified when a recipient rejects a document?
+  - id: CreateReviewedSubscription
+    intent: Subscribe to document review events
+    question: Can I be told when a recipient reviews a document?
+  - id: CreateSignedSubscription
+    intent: Subscribe to document signing events
+    question: How do I get notified when a document is signed by all parties?
+  phrasing_ops: 6
   slug: getaccept-others-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: 'To simplify the process of checking a documents status and make it more efficient in an integrated application, you can enable API Webhooks. Enable webhooks as a user with administrator privileges in '
   name: GetAccept Subscriptions API
+  phrasing_intents:
+  - id: ListSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions exist for my entity?
+  - id: CreateSubscription
+    intent: Subscribe to document events
+    question: How do I get a webhook when a document is signed?
+  - id: GetSubscriptionErrors
+    intent: Get webhook subscription errors
+    question: What errors have my active subscriptions hit recently?
+  - id: ListSubscriptionEvents
+    intent: List available subscription events
+    question: Which document events can I subscribe to?
+  - id: TestSubscription
+    intent: Simulate a webhook event
+    question: Can I fire a fake subscription event without sending a real webhook?
+  - id: DeleteSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook subscription?
+  - id: GetSubscriptionDetails
+    intent: Get a webhook subscription
+    question: What URL and events does a specific subscription target?
+  phrasing_ops: 7
   slug: getaccept-subscriptions-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: GetAccept has extensive support for creating templates in different formats. You can use form fields to receive input data from a recipient or word files to merge custom data into a document.
   name: GetAccept Templates API
+  phrasing_intents:
+  - id: ListEmailTemplates
+    intent: List email templates
+    question: What email templates are available on my account?
+  - id: CreateEmailTemplate
+    intent: Create an email template
+    question: How do I create a new email template with HTML code?
+  - id: GetEmailTemplateDetails
+    intent: Get an email template
+    question: What HTML code is in a particular email template?
+  - id: UpdateEmailTemplate
+    intent: Update an email template
+    question: Can I change the HTML code of an existing email template?
+  - id: ListTemplates
+    intent: List document templates
+    question: Which document templates are available in GetAccept?
+  - id: GetTemplateCustomImages
+    intent: List custom images on a template
+    question: What custom images are attached to a template?
+  - id: ListFields
+    intent: List fields on a template
+    question: What fields are defined on a template?
+  - id: ListTemplateFieldRoles
+    intent: List field roles on a template
+    question: Which roles are assigned to each field on a template?
+  phrasing_ops: 10
   slug: getaccept-templates-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: General user methods for creating, listing of users, single user details and statistics and managing existing users.
   name: GetAccept Users API
+  phrasing_intents:
+  - id: ListTeams
+    intent: List teams in the entity
+    question: Which teams exist in my GetAccept entity?
+  - id: ListUsers
+    intent: List active users
+    question: Who are the active users in my entity?
+  - id: CreateUser
+    intent: Create a user contact
+    question: How do I add a new contact to my entity?
+  - id: DeleteUser
+    intent: Delete a user
+    question: How do I remove a user from my entity?
+  - id: GetUserDetails
+    intent: Get a user's details
+    question: What are the details of a specific user?
+  - id: GetUserStatistics
+    intent: Get a user's statistics
+    question: What statistics are available for a user?
+  phrasing_ops: 6
   slug: getaccept-users-api
 - baseURL: https://api.getaccept.com/v1
   baseurl_source: declared
   description: You can upload videos and reuse it in many documents.
   name: GetAccept Videos API
+  phrasing_intents:
+  - id: UploadVideo
+    intent: Upload a video for documents
+    question: How do I upload a video file so I can attach it to a document?
+  - id: GetVideoJobStatus
+    intent: Check a video's processing status
+    question: Has my uploaded video finished processing?
+  - id: ListVideos
+    intent: List videos on the account
+    question: Which videos are available on my account?
+  - id: GetVideo
+    intent: Get a video by ID
+    question: How do I fetch one video by its ID?
+  phrasing_ops: 4
   slug: getaccept-videos-api
 artifact_total: 36
 asyncapis:
@@ -328,12 +542,37 @@ common:
   title: ''
   type: Packages
   url: packages/getaccept-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/getaccept/terms/getaccept-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getaccept-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getaccept/privacy/getaccept-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getaccept-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getaccept/compliance/getaccept-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/getaccept-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/getaccept/eligibility/getaccept-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getaccept-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getaccept/ai-preferences/getaccept-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getaccept-ai-preferences.yml
 created: '2026-07-17'
 description: GetAccept is a digital sales room and sales enablement platform that helps revenue teams design, send, promote, track, and e-sign sales documents in one place — combining sales collateral, proposals, contract management, document tracking, and legally binding electronic signatures. The GetAccept REST API (v1, base https://api.getaccept.com/v1) exposes 86 operations across documents, e-signature, recipients, contacts, templates, users, videos, custom data, communication templates, and webhook subscriptions, secured with OAuth2 (authorization code) or bearer tokens. GetAccept is backed by Bessemer Venture Partners and Y Combinator.
 finops:
 - has_sources: true
   method: derived
-  name: Getaccept Finops
+  name: GetAccept Finops
   primary_unit: user
   service_category: ''
   slug: getaccept-finops
@@ -344,21 +583,21 @@ modified: '2026-10-06'
 name: GetAccept
 nav: Providers
 network: true
-overview: 'GetAccept publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archive API, Attachments API, Authentication API, and 9 more. Tagged areas include Company, Cloud, Sales Enablement, E-Signature, and Digital Sales Room.
+overview: 'GetAccept publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Archive API, Attachments API, Authentication API, and 9 more. Tagged areas include Company, Cloud, Sales Enablement, E-Signature, and Digital Sales Room.
 
 
   The GetAccept catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  GetAccept''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 32 more developer resources.'
+  GetAccept''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 37 more developer resources.'
 plans:
-- name: Getaccept Plans Pricing
+- name: GetAccept Plans Pricing
   plan_count: 3
   slug: getaccept-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Getaccept Rate Limits
+  name: GetAccept Rate Limits
   slug: getaccept-rate-limits
 rules:
 - authorship: generated
@@ -374,28 +613,45 @@ rules:
     warn: 11
   slug: getaccept-rules
 scopes:
-- name: Getaccept Scopes
+- name: GetAccept Scopes
   scope_count: 1
   slug: getaccept-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 68.5
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 62.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.09
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 64.8
+    contract_quality: 64.7
     developer_ergonomics: 58.9
     discoverability: 66.1
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   previous_composite: 67.1
   provenance:
     agentic_access: derived
@@ -420,9 +676,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -430,15 +686,15 @@ score:
 screenshot: https://apis.io/screenshots/getaccept/getaccept-2026-07-25T215711.png
 security:
 - kind: authentication
-  name: Getaccept Authentication
+  name: GetAccept Authentication
   slug: getaccept-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Getaccept Domain Security
+  name: GetAccept Domain Security
   slug: getaccept-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Getaccept Trust Center
+  name: GetAccept Trust Center
   slug: getaccept-trust-center
   summary_line: SOC 2 Type II, GDPR, CCPA, eIDAS (EU Regulation No 910/2014), ESIGN Act, UETA, Electronic Communications Act 2000
 skill_count: 2

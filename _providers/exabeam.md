@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.2
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-11-28'
 api_count: 13
 apis:
 - description: Manage users, roles, and permissions within the Exabeam platform.
@@ -208,6 +212,21 @@ common:
   title: ''
   type: Packages
   url: packages/exabeam-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/exabeam/terms/exabeam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exabeam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exabeam/privacy/exabeam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exabeam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exabeam/compliance/exabeam-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/exabeam-compliance.yml
 created: '2026-07-17'
 description: Exabeam is a cybersecurity company that delivers faster, more accurate threat detection, investigation, and response (TDIR) through its AI-driven security operations platform. The platform combines cloud-native SIEM (security information and event management), user and entity behavioral analytics (UEBA), log management and collection, correlation and detection rules, and automated investigation workflows so security operations center (SOC) teams can monitor, triage, and respond to threats at scale. Exabeam exposes a REST API surface through its developer hub (developers.exabeam.com, hosted on ReadMe) covering access control, audit, authentication, cloud and site log collectors, context management, correlation rules, detection management, MITRE ATT&CK mappings, search, service health and consumption, threat center, and use cases. APIs are served from eight regional gateway hosts on the exabeam.cloud domain and secured with OAuth2 (API key and secret issued in the console). Exabeam
   also publishes an MCP server for agent-based access.
@@ -224,8 +243,8 @@ network: true
 overview: 'Exabeam is listed with 13 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Security, SIEM, and UEBA.
 
 
-  Exabeam''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 21 more developer resources.'
-random_paper: 3
+  Exabeam''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 24 more developer resources.'
+random_paper: 21
 scopes:
 - name: Exabeam Scopes
   scope_count: 3
@@ -233,23 +252,34 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.3
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 33.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.23
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 76.7
-    operational_transparency: 28.9
-  previous_composite: 34.2
+    operational_transparency: 28.6
+  previous_composite: 38.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -259,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

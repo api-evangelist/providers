@@ -1,0 +1,185 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: platform
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 7.2
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: GraphQL API for Minairal e-commerce/shop platform.
+  name: Minairal GraphQL API
+  slug: minairal-graphql-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/minairal-com/llms/minairal-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/minairal-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/minairal-com/well-known/minairal-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/minairal-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/minairal-com/hosts/minairal-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/minairal-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/minairal-com/vendors/minairal-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/minairal-com-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://minairal.com/news
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://minairal.com/guides/tap-water-koh-samui-thailand
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/minairal
+- group: auth
+  href: https://artifacts.apis.io/minairal-com/security/minairal-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/minairal-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://minairal.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://minairal.com/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://minairal.com/contact
+created: '2026-11-18'
+description: Minairal Co., Ltd. is a Thai company that designs, manufactures, installs, and services mineral‑enriched drinking water systems across Thailand. It provides on‑site water generation for homes, hotels, offices, and businesses, reducing reliance on bottled water. The company operates multiple stores and a network of technicians in eight cities, offering free one‑week trials and a focus on sustainability and water quality.
+image: https://minairal.com/assets/img/team.jpg
+layout: provider
+modified: '2026-11-18'
+name: Minairal
+nav: Providers
+network: true
+overview: 'Minairal is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Water dispensers, Atmospheric water generators, Reverse Osmosis, Hotel water systems, and Office water systems.
+
+
+  Minairal''s developer surface includes documentation, engineering blog, support, and 8 more developer resources.'
+random_paper: 13
+score:
+  band: minimal
+  composite: 9.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 11.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.2
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.7
+    discoverability: 75.0
+    operational_transparency: 4.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - thailand
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - southeast-asia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 9.2
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Minairal Domain Security
+  slug: minairal-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: minairal-com
+tags:
+- Water dispensers
+- Atmospheric water generators
+- Reverse Osmosis
+- Hotel water systems
+- Office water systems
+- Villa water systems
+- Thailand
+website: https://minairal.com/
+---

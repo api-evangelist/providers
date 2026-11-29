@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -185,7 +189,7 @@ modified: '2026-05-19'
 name: Grafana Tempo
 nav: Providers
 network: true
-overview: 'Grafana Tempo publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Echo API, Metrics API, Ready API, and 3 more. Tagged areas include Distributed Tracing, Grafana, Microservices, Observability, and Open Source.
+overview: 'Grafana Tempo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Echo API, Metrics API, Ready API, and 3 more. Tagged areas include Distributed Tracing, Grafana, Microservices, Observability, and Open Source.
 
 
   The Grafana Tempo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -196,7 +200,7 @@ plans:
 - name: Grafana Tempo Plans Pricing
   plan_count: 3
   slug: grafana-tempo-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Grafana Tempo Rate Limits
@@ -215,7 +219,18 @@ rules:
   slug: grafana-tempo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 31.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.37
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.7
@@ -225,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 44.5
+    contract_quality: 50.4
     developer_ergonomics: 23.8
     discoverability: 66.7
-    operational_transparency: 13.2
-  previous_composite: 30.9
+    operational_transparency: 11.9
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

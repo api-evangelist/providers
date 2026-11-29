@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The EarthCam API provides programmatic access to EarthCam's live webcam network, construction monitoring feeds, visual intelligence data, and AI-powered analytics. Endpoints include search, camera lis
@@ -87,6 +91,31 @@ common:
   title: ''
   type: Website
   url: https://earthcam.com/
+- group: commercial
+  href: https://artifacts.apis.io/earthcam/terms/earthcam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/earthcam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/earthcam/privacy/earthcam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/earthcam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/earthcam/eligibility/earthcam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/earthcam-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/earthcam/ai-preferences/earthcam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/earthcam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/earthcam/data-license/earthcam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/earthcam-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: EarthCam does not provide a public developer program or API documentation; the site offers only a private /api/ endpoint that returns 403.
@@ -103,41 +132,52 @@ modified: '2026-10-28'
 name: EarthCam
 nav: Providers
 network: true
-overview: 'EarthCam is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Webcam, Construction, visual-data, and Artificial Intelligence.
+overview: 'EarthCam is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Webcam, Construction, Visual Data, and Artificial Intelligence.
 
 
-  EarthCam''s developer surface includes support, getting-started guide, and 7 more developer resources.'
+  EarthCam''s developer surface includes support, getting-started guide, and 12 more developer resources.'
 plans:
-- name: Earthcam Plans Pricing
+- name: EarthCam Plans Pricing
   plan_count: 0
   slug: earthcam-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Earthcam Rate Limits
+  name: EarthCam Rate Limits
   slug: earthcam-rate-limits
 scopes:
-- name: Earthcam Scopes
+- name: EarthCam Scopes
   scope_count: 0
   slug: earthcam-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 16.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.71
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 67.0
+    developer_ergonomics: 16.7
+    discoverability: 67.9
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -145,7 +185,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 15.4
+  previous_composite: 16.7
   provenance:
     conformance: unknown
     mcp: derived
@@ -154,9 +194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,11 +205,11 @@ score:
 screenshot: https://apis.io/screenshots/earthcam/earthcam-2026-11-03T131217.png
 security:
 - kind: authentication
-  name: Earthcam Authentication
+  name: EarthCam Authentication
   slug: earthcam-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Earthcam Domain Security
+  name: EarthCam Domain Security
   slug: earthcam-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: earthcam
@@ -177,7 +217,7 @@ tags:
 - Company
 - Webcam
 - Construction
-- visual-data
+- Visual Data
 - Artificial Intelligence
 website: https://earthcam.com/
 ---

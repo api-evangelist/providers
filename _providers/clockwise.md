@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Clockwise AI calendar optimization platform, providing programmatic access to focus time management, meeting preferences, scheduling links, and team calendar coordination features.
@@ -45,6 +49,30 @@ apis:
   slug: clockwise-rest-api
 artifact_total: 6
 common:
+- group: design
+  href: https://artifacts.apis.io/clockwise/json-ld/clockwise-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/clockwise-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/clockwise/hosts/clockwise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/clockwise-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/clockwise/integrations/clockwise-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/clockwise-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/clockwise/vendors/clockwise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/clockwise-vendors.yml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.getclockwise.com/app/plans-and-billingi
 - group: other
   title: ''
   type: ParentCompany
@@ -58,10 +86,6 @@ common:
   title: ''
   type: Website
   url: https://www.getclockwise.com
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://support.getclockwise.com/hc/en-us
 - group: build
   title: ''
   type: GitHubOrg
@@ -70,18 +94,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/clockwise-inc.
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.getclockwise.com/blog
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://www.getclockwise.com/pricing
-- group: operate
-  title: ''
-  type: StatusPage
-  url: https://status.getclockwise.com/
 - group: other
   title: ''
   type: X
@@ -101,6 +113,18 @@ common:
   title: ''
   type: FinOps
   url: finops/clockwise-finops.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Every getclockwise.com URL (including /developers, /pricing, /blog) now redirects to a "Clockwise's Next Chapter" shutdown notice, and api.getclockwise.com, support.getclockwise.com and status.getclockwise.com no longer respond.
+  evidence:
+  - status: 200
+    url: https://www.getclockwise.com/developers
+  - status: 0
+    url: https://api.getclockwise.com/openapi.yml
+  - status: 0
+    url: https://status.getclockwise.com/
+  reason: defunct
+  state: none
 created: '2026-06-13'
 description: Clockwise was an AI-powered calendar optimization platform that helped individuals, teams, and organizations protect focus time, reduce meeting overload, and coordinate scheduling intelligently. The platform provided REST APIs for managing focus time blocks, meeting preferences, smart scheduling links, and team calendar coordination. Clockwise was acquired by Salesforce and shut down on March 27, 2026.
 finops:
@@ -122,18 +146,18 @@ modified: '2026-08-21'
 name: Clockwise
 nav: Providers
 network: true
-overview: 'Clockwise is listed with 1 API on the [APIs.io](https://apis.io/) network: REST API. Tagged areas include Calendar, Artificial Intelligence, Scheduling, Focus Time, and Productivity.
+overview: 'Clockwise is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Calendar, Artificial Intelligence, Scheduling, Focus Time, and Productivity.
 
 
   The Clockwise catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Clockwise''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Clockwise''s developer surface includes pricing and 13 more developer resources.'
 plans:
 - name: Clockwise Plans Pricing
   plan_count: 4
   slug: clockwise-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Clockwise Rate Limits
@@ -142,7 +166,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
@@ -158,14 +182,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

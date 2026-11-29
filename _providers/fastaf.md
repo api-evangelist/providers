@@ -13,36 +13,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: documented
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 50.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
-  name: Fastaf Agentic Access
+  name: FastAF Agentic Access
   operation_count: 59
   slug: fastaf-agentic-access
   summary_line: 59 operations · 21 acting · 1 human-in-the-loop
@@ -183,7 +188,7 @@ apis:
   description: The Linked In API from FastAF — 1 operation(s) for linked in.
   name: FastAF Linked In API
   slug: fastaf-linked-in-api
-artifact_total: 40
+artifact_total: 41
 common:
 - group: agent
   href: https://artifacts.apis.io/fastaf/agentic-access/fastaf-agentic-access.yml
@@ -307,6 +312,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fastaf.co/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/fastaf/terms/fastaf-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fastaf-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fastaf/privacy/fastaf-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fastaf-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fastaf/eligibility/fastaf-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fastaf-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fastaf/ai-preferences/fastaf-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fastaf-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fastaf/data-license/fastaf-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fastaf-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -324,6 +354,14 @@ coverage:
   state: gated
 created: '2026-10-24'
 description: FastAF provides web scraping and SERP APIs designed for developers and AI agents. Their platform offers a suite of endpoints covering Amazon product data, Google search results, Google Maps, news, shopping, LinkedIn, YouTube, job listings, and more. Users can sign up for a free tier with two successful calls per account, and the service includes detailed documentation, pricing plans, and a dashboard for managing API keys. FastAF emphasizes easy integration with curl, JavaScript, and Python examples, and supports multiple languages for international users.
+finops:
+- has_sources: true
+  method: derived
+  name: FastAF Finops
+  primary_unit: ''
+  service_category: ''
+  slug: fastaf-finops
+  template: true
 image: https://fastaf.co/_astro/og.D07nbNKl_1Cdovp.png
 json_schemas:
 - name: ApiKey
@@ -352,15 +390,15 @@ modified: '2026-10-24'
 name: FastAF
 nav: Providers
 network: true
-overview: 'FastAF publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI API, Amazon API, and 24 more. Tagged areas include Web Scraping, SERP, Developer Tools, and AI Integration.
+overview: 'FastAF publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account API, AI API, Amazon API, and 24 more. Tagged areas include Web Scraping, SERP, Developer Tools, and AI Integration.
 
 
   The FastAF catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FastAF''s developer surface includes authentication, signup flow, documentation, API reference, pricing, engineering blog, and 20 more developer resources.'
+  FastAF''s developer surface includes authentication, signup flow, documentation, API reference, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Fastaf Plans Pricing
+- name: FastAF Plans Pricing
   plan_count: 6
   slug: fastaf-plans-pricing
 random_paper: 5
@@ -379,23 +417,40 @@ rules:
   slug: fastaf-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.2
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 23.2
-    discoverability: 66.7
+    contract_quality: 74.2
+    developer_ergonomics: 32.7
+    discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 49.2
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,21 +466,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/fastaf/fastaf-2026-11-03T131852.png
 security:
 - kind: authentication
-  name: Fastaf Authentication
+  name: FastAF Authentication
   slug: fastaf-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fastaf Domain Security
+  name: FastAF Domain Security
   slug: fastaf-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

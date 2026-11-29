@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Spod Agentic Access
+  name: SPOD Agentic Access
   operation_count: 23
   slug: spod-agentic-access
   summary_line: 23 operations · 12 acting
@@ -172,7 +176,7 @@ description: SPOD (Spreadshirt Print-On-Demand), now branded Spreadconnect, is t
 finops:
 - has_sources: true
   method: generated
-  name: Spod Finops
+  name: SPOD Finops
   primary_unit: ''
   service_category: Print on Demand and Fulfillment
   slug: spod-finops
@@ -183,7 +187,7 @@ modified: '2026-07-11'
 name: SPOD
 nav: Providers
 network: true
-overview: 'SPOD publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Common API, Orders API, and 4 more. Tagged areas include Print on Demand, Dropshipping, Fulfillment, E-Commerce, and Merchandise.
+overview: 'SPOD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Articles API, Common API, Orders API, and 4 more. Tagged areas include Print on Demand, Dropshipping, Fulfillment, E-Commerce, and Merchandise.
 
 
   The SPOD catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -191,13 +195,13 @@ overview: 'SPOD publishes 7 API contracts indexed on the [APIs.io](https://apis.
 
   SPOD''s developer surface includes authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Spod Plans Pricing
+- name: SPOD Plans Pricing
   plan_count: 1
   slug: spod-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Spod Rate Limits
+  name: SPOD Rate Limits
   slug: spod-rate-limits
 rules:
 - authorship: generated
@@ -214,7 +218,24 @@ rules:
   slug: spod-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.93
   coverage:
     artifact_dirs: 16
     catalog_earned: 45.5
@@ -224,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 50.9
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 29.0
+    operational_transparency: 19.0
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -244,8 +265,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -253,15 +274,15 @@ score:
 screenshot: https://apis.io/screenshots/spod/spod-2026-09-02T160535.png
 security:
 - kind: authentication
-  name: Spod Authentication
+  name: SPOD Authentication
   slug: spod-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spod Domain Security
+  name: SPOD Domain Security
   slug: spod-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Spod Vulnerability Disclosure
+  name: SPOD Vulnerability Disclosure
   slug: spod-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: spod

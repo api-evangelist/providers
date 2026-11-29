@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wunderground Agentic Access
+  name: Weather Underground Agentic Access
   operation_count: 8
   slug: wunderground-agentic-access
   summary_line: 8 operations
@@ -55,21 +59,53 @@ apis:
   baseurl_source: declared
   description: Weather forecasts based on PWS location
   name: Weather Underground Forecast API
+  phrasing_intents:
+  - id: get5DayForecast
+    intent: Get a 5-day daily forecast
+    question: What will the weather be like over the next five days at a location?
+  phrasing_ops: 1
   slug: wunderground-forecast-api
 - baseURL: https://api.weather.com
   baseurl_source: declared
   description: Historical PWS observations and daily summaries
   name: Weather Underground Historical API
+  phrasing_intents:
+  - id: getHourlyObservations7Day
+    intent: Get hourly observations for a PWS over 7 days
+    question: How do I pull hourly weather readings from my personal weather station for the last week?
+  - id: getDailySummary7Day
+    intent: Get daily summaries for a PWS over 7 days
+    question: What were the daily high, low and average readings for my PWS last week?
+  - id: getHistoryAllForDate
+    intent: Get all raw observations for one PWS date
+    question: How do I see every raw reading my personal weather station sent for one day?
+  - id: getHistoryDaily
+    intent: Get daily summaries for a PWS date range
+    question: How do I get daily summary records for a PWS over a date range?
+  phrasing_ops: 4
   slug: wunderground-historical-api
 - baseURL: https://api.weather.com
   baseurl_source: declared
   description: PWS station location lookup
   name: Weather Underground Location API
+  phrasing_intents:
+  - id: getNearbyPWSLocations
+    intent: Find nearby personal weather stations
+    question: Which active personal weather stations are nearest to my location?
+  phrasing_ops: 1
   slug: wunderground-location-api
 - baseURL: https://api.weather.com
   baseurl_source: declared
   description: Current and real-time PWS observations
   name: Weather Underground Observations API
+  phrasing_intents:
+  - id: getCurrentObservations
+    intent: Get current conditions for a PWS station
+    question: What is the current temperature and wind at my weather station?
+  - id: getAllObservations1Day
+    intent: List all observations for a PWS station today
+    question: Can I see every rapid-fire reading my weather station took today?
+  phrasing_ops: 2
   slug: wunderground-observations-api
 artifact_total: 21
 collections:
@@ -86,6 +122,11 @@ collections:
   name: Weather Underground PWS Forecast Observations API
   slug: open-wunderground-observations-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wunderground/capabilities/wunderground-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wunderground-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/wunderground/agentic-access/wunderground-agentic-access.yml
   title: ''
@@ -168,7 +209,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Wunderground Finops
+  name: Weather Underground Finops
   primary_unit: ''
   service_category: ''
   slug: wunderground-finops
@@ -188,21 +229,21 @@ modified: '2026-06-13'
 name: Weather Underground
 nav: Providers
 network: true
-overview: 'Weather Underground publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Forecast API, Historical API, Location API, and 1 more. Tagged areas include Weather, Personal Weather Stations, Hyperlocal, Observations, and Forecast.
+overview: 'Weather Underground publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Forecast API, Historical API, Location API, and 1 more. Tagged areas include Weather, Personal Weather Stations, Hyperlocal, Observations, and Forecast.
 
 
   The Weather Underground catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Weather Underground''s developer surface includes authentication, documentation, engineering blog, pricing, and 11 more developer resources.'
+  Weather Underground''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Wunderground Plans Pricing
+- name: Weather Underground Plans Pricing
   plan_count: 1
   slug: wunderground-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Wunderground Rate Limits
+  name: Weather Underground Rate Limits
   slug: wunderground-rate-limits
 rules:
 - authorship: generated
@@ -218,9 +259,20 @@ rules:
   slug: wunderground-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 35.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.74
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -228,13 +280,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 55.0
+    contract_quality: 62.3
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 35.3
+    operational_transparency: 38.1
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -248,8 +300,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,15 +310,15 @@ score:
 screenshot: https://apis.io/screenshots/wunderground/wunderground-2026-06-20T201644.png
 security:
 - kind: authentication
-  name: Wunderground Authentication
+  name: Weather Underground Authentication
   slug: wunderground-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Wunderground Domain Security
+  name: Weather Underground Domain Security
   slug: wunderground-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Wunderground Vulnerability Disclosure
+  name: Weather Underground Vulnerability Disclosure
   slug: wunderground-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: wunderground

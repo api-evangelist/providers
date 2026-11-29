@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.3
-  scored_at: '2026-11-06'
+  score: 57.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -54,8 +58,8 @@ apis:
   description: The Account Settings API from Yext — 10 operation(s) for account settings.
   name: Yext Account Settings API
   slug: yext-account-settings-api
-- baseURL: https://api.yextapis.com/v2
-  baseurl_source: declared
+- baseURL: https://cdn.yextapis.com/v2
+  baseurl_source: contract
   description: The Accounts API from Yext — 8 operation(s) for accounts.
   name: Yext Accounts API
   slug: yext-accounts-api
@@ -84,8 +88,8 @@ apis:
   description: The Connectors API from Yext — 5 operation(s) for connectors.
   name: Yext Connectors API
   slug: yext-connectors-api
-- baseURL: https://api.yextapis.com/v2
-  baseurl_source: declared
+- baseURL: https://cdn.yextapis.com/v2
+  baseurl_source: contract
   description: The Content API API from Yext — 2 operation(s) for content api.
   name: Yext Content API
   slug: yext-content-api-api
@@ -114,13 +118,13 @@ apis:
   description: The Listings API from Yext — 26 operation(s) for listings.
   name: Yext Listings API
   slug: yext-listings-api
-- baseURL: https://api.yextapis.com/v2
-  baseurl_source: declared
+- baseURL: https://lists.yext-pub.com
+  baseurl_source: contract
   description: The Lists API from Yext — 1 operation(s) for lists.
   name: Yext Lists API
   slug: yext-lists-api
-- baseURL: https://api.yextapis.com/v2
-  baseurl_source: declared
+- baseURL: https://cdn.yextapis.com/v2
+  baseurl_source: contract
   description: The Live API API from Yext — 21 operation(s) for live api.
   name: Yext Live API
   slug: yext-live-api-api
@@ -134,8 +138,8 @@ apis:
   description: The Optimization Tasks API from Yext — 2 operation(s) for optimization tasks.
   name: Yext Optimization Tasks API
   slug: yext-optimization-tasks-api
-- baseURL: https://api.yextapis.com/v2
-  baseurl_source: declared
+- baseURL: https://pixel.yext-pub.com
+  baseurl_source: contract
   description: The Plpixel API from Yext — 1 operation(s) for plpixel.
   name: Yext Plpixel API
   slug: yext-plpixel-api
@@ -357,7 +361,7 @@ modified: '2026-09-16'
 name: Yext
 nav: Providers
 network: true
-overview: 'Yext publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Settings API, Accounts API, Administrative API, and 19 more. Tagged areas include Digital Presence, Business Listings, Location Data, Reviews, and AI Search.
+overview: 'Yext publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account Settings API, Accounts API, Administrative API, and 19 more. Tagged areas include Digital Presence, Business Listings, Location Data, Reviews, and AI Search.
 
 
   The Yext catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -368,7 +372,7 @@ plans:
 - name: Yext Plans Pricing
   plan_count: 5
   slug: yext-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Yext Rate Limits
@@ -387,9 +391,26 @@ rules:
   slug: yext-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 32.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.22
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 59.3
     catalog_earned_first_party: 0.0
     catalog_gap: 55.8
@@ -397,13 +418,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 51.8
+    contract_quality: 56.6
     developer_ergonomics: 23.8
-    discoverability: 73.3
-    operational_transparency: 26.3
-  previous_composite: 36.9
+    discoverability: 80.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     contracts:
@@ -417,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

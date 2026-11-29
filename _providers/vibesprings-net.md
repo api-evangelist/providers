@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
-  name: Vibesprings Net Agentic Access
+  name: vibesprings-net Agentic Access
   operation_count: 52
   slug: vibesprings-net-agentic-access
   summary_line: 52 operations · 8 acting · 1 human-in-the-loop
@@ -230,7 +234,7 @@ apis:
   description: The Workflow API from vibesprings-net — 3 operation(s) for workflow.
   name: vibesprings-net Workflow API
   slug: vibesprings-net-workflow-api
-artifact_total: 51
+artifact_total: 52
 common:
 - group: agent
   href: https://artifacts.apis.io/vibesprings-net/agentic-access/vibesprings-net-agentic-access.yml
@@ -331,10 +335,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vibesprings.net/privacy
+- group: commercial
+  href: https://artifacts.apis.io/vibesprings-net/terms/vibesprings-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vibesprings-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vibesprings-net/privacy/vibesprings-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vibesprings-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vibesprings-net/eligibility/vibesprings-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vibesprings-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vibesprings-net/ai-preferences/vibesprings-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vibesprings-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vibesprings-net/data-license/vibesprings-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vibesprings-net-data-license.yml
 created: '2026-10-31'
 description: Vibe Springs provides a World Data API for AI agents, offering pay-per-query services across weather forecasting, air quality, earthquake data, marine conditions, flood risk, solar information, currency exchange, public holidays, cryptocurrency prices, PDF generation, image conversion, CSV processing, and custom agentic workflows. All endpoints are x402-native, payable in USDC on the Base blockchain, with no accounts, API keys, or subscriptions required.
 image: https://vibesprings.net/icon.svg?icon.2eek90bfv1uft.svg
 json_schemas:
+- name: CsvResult
+  property_count: 3
+  slug: vibesprings-net-csv-result
 - name: DefiYieldsResponse
   property_count: 5
   slug: vibesprings-net-defi-yields-response
@@ -367,21 +399,21 @@ modified: '2026-10-31'
 name: vibesprings-net
 nav: Providers
 network: true
-overview: 'vibesprings-net publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Risk API, Agent API, Air Quality API, and 33 more. Tagged areas include Company, Artificial Intelligence, Data API, Micropayments, and Weather.
+overview: 'vibesprings-net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Address Risk API, Agent API, Air Quality API, and 33 more. Tagged areas include Company, Artificial Intelligence, Data API, Micropayments, and Weather.
 
 
   The vibesprings-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  vibesprings-net''s developer surface includes authentication, API reference, getting-started guide, and 18 more developer resources.'
+  vibesprings-net''s developer surface includes authentication, API reference, getting-started guide, and 23 more developer resources.'
 plans:
-- name: Vibesprings Net Plans Pricing
+- name: vibesprings-net Plans Pricing
   plan_count: 0
   slug: vibesprings-net-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Vibesprings Net Rate Limits
+  name: vibesprings-net Rate Limits
   slug: vibesprings-net-rate-limits
 rules:
 - authorship: generated
@@ -398,23 +430,46 @@ rules:
   slug: vibesprings-net-rules
 score:
   band: thin
-  composite: 32.3
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.84
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 62.8
+    artifact_dirs: 28
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 23.2
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 37.9
+    contract_quality: 61.9
+    developer_ergonomics: 26.8
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -430,21 +485,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Vibesprings Net Authentication
+  name: vibesprings-net Authentication
   slug: vibesprings-net-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Vibesprings Net Domain Security
+  name: vibesprings-net Domain Security
   slug: vibesprings-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

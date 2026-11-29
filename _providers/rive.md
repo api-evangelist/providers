@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -116,6 +120,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/rive-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/rive/terms/rive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rive/privacy/rive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rive/eligibility/rive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rive/ai-preferences/rive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rive/data-license/rive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rive-data-license.yml
 created: '2026-07-17'
 description: Rive is an interactive design and animation platform and real-time graphics engine that lets designers, animators, and developers create, animate, and code interactive experiences in one place and ship them across every platform. Built around a State Machine design system and a GPU-accelerated vector renderer that draws at up to 120fps, Rive exports a single lightweight .riv file that is driven at runtime by open-source (MIT) native runtimes for Web, React, React Native, Flutter, iOS, Android, macOS, Unity, Unreal, and C++. Rive powers interactive UI, animation, and product experiences at companies including Spotify, Duolingo, Disney, and Google, reaching over 2 billion users. Rather than a hosted REST API, Rive's developer surface is its family of first-party runtime SDKs plus data binding, Luau scripting, and a CDN for share and embed hosting.
 image: https://github.com/rive-app.png
@@ -127,13 +156,24 @@ network: true
 overview: 'Rive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Graphics, Animation, Design, and Interactive.
 
 
-  Rive''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 11 more developer resources.'
-random_paper: 6
+  Rive''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 16 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 22.5
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 24.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.63
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,21 +181,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 22.5
+    operational_transparency: 4.8
+  previous_composite: 23.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Office of Fair Housing and Equal Opportunity (FHEO) administers and enforces federal laws that prohibit discrimination in housing based on race, color, national origin, religion, sex, familial sta
@@ -183,12 +187,17 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fair-housing-and-equal-opportunity-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fair-housing-and-equal-opportunity/privacy/fair-housing-and-equal-opportunity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fair-housing-and-equal-opportunity-privacy-policy.yml
 created: '2024-12-03'
 description: The mission of the Office of Fair Housing and Equal Opportunity (FHEO) is to eliminate housing discrimination, promote economic opportunity, and achieve diverse, inclusive communities by leading the nation in the enforcement, administration, development, and public understanding of federal fair housing policies and laws. FHEO administers the Fair Housing Assistance Program (FHAP) and the Fair Housing Initiatives Program (FHIP), enforces Title VIII of the Civil Rights Act, and owns the Affirmatively Furthering Fair Housing (AFFH) rule and its Data and Mapping Tool. FHEO does not run a developer portal of its own; its program data is published as anonymously callable ArcGIS REST feature services inside HUD's ArcGIS Online organization and through the HUD Open Data site, and its AFFH-T map and report services run on HUD's eGIS ArcGIS Server.
 finops:
 - has_sources: false
   method: generated
-  name: Fair Housing And Equal Opportunity Finops
+  name: Fair Housing and Equal Opportunity Finops
   primary_unit: request
   service_category: API
   slug: fair-housing-and-equal-opportunity-finops
@@ -202,21 +211,32 @@ network: true
 overview: 'Fair Housing and Equal Opportunity is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AFFH, ArcGIS, Equal Opportunity, Fair Housing, and Federal Government.
 
 
-  Fair Housing and Equal Opportunity''s developer surface includes documentation, support, engineering blog, authentication, and 24 more developer resources.'
+  Fair Housing and Equal Opportunity''s developer surface includes documentation, support, engineering blog, authentication, and 25 more developer resources.'
 plans:
-- name: Fair Housing And Equal Opportunity Plans Pricing
+- name: Fair Housing and Equal Opportunity Plans Pricing
   plan_count: 0
   slug: fair-housing-and-equal-opportunity-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Fair Housing And Equal Opportunity Rate Limits
+  name: Fair Housing and Equal Opportunity Rate Limits
   slug: fair-housing-and-equal-opportunity-rate-limits
 score:
   band: emerging
-  composite: 20.7
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    base: 19.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.26
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -224,18 +244,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 69.6
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.7
+  previous_composite: 21.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -245,8 +265,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -255,15 +275,15 @@ score:
 screenshot: https://apis.io/screenshots/fair-housing-and-equal-opportunity/fair-housing-and-equal-opportunity-2026-06-20T181015.png
 security:
 - kind: authentication
-  name: Fair Housing And Equal Opportunity Authentication
+  name: Fair Housing and Equal Opportunity Authentication
   slug: fair-housing-and-equal-opportunity-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fair Housing And Equal Opportunity Domain Security
+  name: Fair Housing and Equal Opportunity Domain Security
   slug: fair-housing-and-equal-opportunity-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Fair Housing And Equal Opportunity Vulnerability Disclosure
+  name: Fair Housing and Equal Opportunity Vulnerability Disclosure
   slug: fair-housing-and-equal-opportunity-vulnerability-disclosure
   summary_line: no policy recorded
 slug: fair-housing-and-equal-opportunity

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.zorustech.com/terms-of-service/
+- group: commercial
+  href: https://artifacts.apis.io/zorus/terms/zorus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zorus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zorus/privacy/zorus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zorus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zorus/eligibility/zorus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zorus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zorus/ai-preferences/zorus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zorus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zorus/data-license/zorus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zorus-data-license.yml
 created: '2026-07-17'
 description: Zorus is a cybersecurity company that provides DNS web protection and filtering built for managed service providers (MSPs), managed security service providers (MSSPs), and IT teams. Its Archon agent delivers DNS filtering without requiring per-router DNS changes, layered with CyberSight behavioral user analytics, geo-IP and network filtering, zero-trust device isolation, and SaaS inventory and usage visibility. Zorus is delivered as a multi-tenant SaaS platform administered through a partner portal (portal.zorustech.com), positioned as an alternative to Cisco Umbrella, WebRoot DNS, and WebTitan. Zorus does not currently publish a public developer API, OpenAPI specification, SDKs, or developer documentation; its API surface (api.zorustech.com) sits behind the authenticated product portal. This profile captures the company's public web properties and probed security posture.
 image: https://www.zorustech.com/wp-content/uploads/2024/03/zoom-bg.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Zorus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, DNS Filtering, Web Protection, and MSP.
 
 
-  Zorus'' developer surface includes developer portal, engineering blog, support, and 5 more developer resources.'
-random_paper: 3
+  Zorus'' developer surface includes developer portal, engineering blog, support, and 10 more developer resources.'
+random_paper: 7
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 14.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.04
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 15.5
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.5
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

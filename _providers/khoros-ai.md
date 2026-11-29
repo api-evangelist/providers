@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 121
 apis:
 - description: The Lithium/Khoros Community platform API. Version 2 is driven by LiQL (Lithium Query Language), a SQL-like query language over community objects such as messages, users, boards and categories; the le
@@ -145,6 +149,7 @@ apis:
   slug: khoros-ai-authors-api
 - baseURL: https://community.khoros.com/api/2.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The Broadcast API from Khoros — 3 operation(s) for broadcast.
   name: Khoros Broadcast API
   phrasing_intents:
@@ -996,6 +1001,7 @@ apis:
   slug: khoros-ai-tokens-api
 - baseURL: https://community.khoros.com/api/2.0
   baseurl_source: declared
+  conformant_ops: 1
   description: The Trigger API from Khoros — 1 operation(s) for trigger.
   name: Khoros Trigger API
   phrasing_intents:
@@ -1026,6 +1032,7 @@ apis:
   slug: khoros-ai-uuid-api
 - baseURL: https://community.khoros.com/api/2.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The Business Hours API from Khoros — 1 operation(s) for business hours.
   name: Khoros Business Hours API
   phrasing_intents:
@@ -1592,13 +1599,38 @@ common:
   title: ''
   type: AgentSkill
   url: skills/lithium-process-a-gdpr-request.md
+- group: commercial
+  href: https://artifacts.apis.io/khoros-ai/terms/khoros-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/khoros-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/khoros-ai/privacy/khoros-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/khoros-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/khoros-ai/eligibility/khoros-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/khoros-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/khoros-ai/ai-preferences/khoros-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/khoros-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/khoros-ai/data-license/khoros-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/khoros-ai-data-license.yml
 created: '2026-07-17'
 description: 'Khoros is the enterprise online-community and social-customer-engagement platform formed when Lithium Technologies merged with Spredfast in 2018; the combined company rebranded as Khoros in 2019 and is today operated by IgniteTech. This record was listed as Lithium until 2026-09-24, and it also carries the Spredfast product line (Khoros Marketing). The Lithium name is still load-bearing in the live platform: the Khoros Care APIs are served from *.response.lithium.com and api.app.lithium.com, the Community plugin SDK and CLI ship on npm as lithium-sdk (the `li` command), and the public GitHub organization is still github.com/lithiumtech. The platform exposes four public developer surfaces documented at developer.khoros.com — Khoros Care (agent, author, conversation, bot, work-queue, analytics and GDPR APIs on the Lithium hosts), Khoros Marketing (the Spredfast-lineage Conversations, CRM, Stream, label-set and notification APIs on api.spredfast.com), Khoros Flow (the flow.ai
   bot and messaging REST API), and Khoros Community (the LiQL-powered Community v2 API plus the legacy v1 REST API), with the newer Aurora community platform adding a GraphQL API behind a login.'
 finops:
 - has_sources: true
   method: derived
-  name: Khoros Ai Finops
+  name: Khoros Finops
   primary_unit: ''
   service_category: ''
   slug: khoros-ai-finops
@@ -1609,18 +1641,18 @@ modified: '2026-09-16'
 name: Khoros
 nav: Providers
 network: true
-overview: 'Khoros publishes 73 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Set API, Active API, Admin API, and 70 more. Tagged areas include Lithium, Company, MarTech, Community, and Social Media.
+overview: 'Khoros publishes 121 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Account Set API, Active API, Admin API, and 70 more. Tagged areas include Lithium, Company, MarTech, Community, and Social Media.
 
 
   The Khoros catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Khoros'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 44 more developer resources.'
+  Khoros'' developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 49 more developer resources.'
 plans:
 - name: Lithium Plans Pricing
   plan_count: 0
   slug: lithium-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 3
   name: Lithium Rate Limits
@@ -1645,23 +1677,40 @@ scopes:
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 67.9
+  composite: 67.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.08
+      facet: regulatory
+      mean: 17.9
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.82
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 60.3
+    contract_quality: 60.4
     developer_ergonomics: 54.2
     discoverability: 89.3
-    operational_transparency: 84.2
-  previous_composite: 72.0
+    operational_transparency: 78.6
+  previous_composite: 67.8
   provenance:
     conformance: first-party
     contracts:
@@ -1677,8 +1726,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

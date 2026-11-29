@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HTTP API and flow-execution surface for DigitalGenius AI agents, including generic DG API calls, flow execution, JSON handling, and the hosted MCP server. Region-scoped EU/US hosts, HTTP Basic (encode
@@ -152,6 +156,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/digitalgenius-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/digitalgenius/terms/digitalgenius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digitalgenius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digitalgenius/privacy/digitalgenius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digitalgenius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digitalgenius/compliance/digitalgenius-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/digitalgenius-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/digitalgenius/eligibility/digitalgenius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digitalgenius-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/digitalgenius/ai-preferences/digitalgenius-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/digitalgenius-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/digitalgenius/data-license/digitalgenius-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digitalgenius-data-license.yml
 created: '2026-07-17'
 description: DigitalGenius is an AI agent platform purpose-built for ecommerce and retail customer service. It automates pre- and post-purchase support, fully resolving customer issues such as order tracking, returns and exchanges, subscription management, and warranty claims by orchestrating "flows" that deeply integrate with a brand's existing systems (helpdesks like Zendesk, Freshchat, Freshdesk, Kustomer, Gorgias and Salesforce Service Cloud, plus dozens of carriers, WMS/OMS and logistics providers). Developers connect via a documented HTTP API, an embeddable Genius Chat headless SDK (web, iOS, Android, Expo), and an official hosted Model Context Protocol (MCP) server, with region-scoped EU and US hosts and Auth0-backed platform authentication.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/digitalgenius.png
@@ -170,27 +204,38 @@ overview: 'DigitalGenius is listed with 1 API on the [APIs.io](https://apis.io/)
   The DigitalGenius catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  DigitalGenius'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 16 more developer resources.'
-random_paper: 17
+  DigitalGenius'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 22 more developer resources.'
+random_paper: 7
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 40.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.49
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 46.4
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 38.4
+    operational_transparency: 26.2
+  previous_composite: 40.5
   provenance:
     mcp: first-party
   regulatory:
@@ -198,9 +243,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,15 +254,15 @@ score:
 screenshot: https://apis.io/screenshots/digitalgenius/digitalgenius-2026-07-25T212022.png
 security:
 - kind: authentication
-  name: Digitalgenius Authentication
+  name: DigitalGenius Authentication
   slug: digitalgenius-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Digitalgenius Domain Security
+  name: DigitalGenius Domain Security
   slug: digitalgenius-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Digitalgenius Trust Center
+  name: DigitalGenius Trust Center
   slug: digitalgenius-trust-center
   summary_line: trust center published
 slug: digitalgenius

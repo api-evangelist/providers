@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -69,10 +73,21 @@ overview: 'Bids.com is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   Bids.com''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 14
+random_paper: 2
 score:
   band: minimal
-  composite: 5.8
+  composite: 5.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 6.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.68
   coverage:
     artifact_dirs: 4
     catalog_earned: 25.0
@@ -87,16 +102,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 44.6
-    operational_transparency: 10.5
-  previous_composite: 5.8
+    operational_transparency: 9.5
+  previous_composite: 5.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -105,11 +121,11 @@ score:
 screenshot: https://apis.io/screenshots/bids-com/bids-com-2026-10-11T102118.png
 security:
 - kind: domain-security
-  name: Bids Com Domain Security
+  name: Bids.com Domain Security
   slug: bids-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Bids Com Vulnerability Disclosure
+  name: Bids.com Vulnerability Disclosure
   slug: bids-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: bids-com

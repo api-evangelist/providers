@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Callab AI's REST API, documented at docs.callab.ai/api-reference, is organized around REST principles with predictable resource-oriented URLs, standard HTTP verbs, and standard HTTP response codes for
@@ -116,6 +120,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/callab-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/callab-ai/compliance/callab-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/callab-ai-compliance.yml
 created: '2026-07-17'
 description: Callab AI, built by Clusterlabs, is a cloud-based voice AI platform that connects directly to legacy on-premises PBX/SBC telephony (Cisco UCM, Mitel, FreeSWITCH) via SIP trunk integration, routing calls to AI voice agents with no rip-and-replace migration. The platform automates up to 70% of inbound and outbound call volume across support, sales, and scheduling, with no-code agent building, live human supervision and takeover, semantic knowledge bases, post-call transcription and sentiment analysis, CRM data extraction, and batch outbound campaigns. Callab AI exposes a REST API at docs.callab.ai for programmatic control of agents and calls. A Y Combinator Spring 2026 company founded in 2024, it serves hospitality, logistics, retail, and property management across three continents.
 image: https://framerusercontent.com/images/FI3habKVoti5uJ32Q7ktHORE8U.png
@@ -131,13 +140,24 @@ network: true
 overview: 'Callab AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Voice AI, Conversational AI, Telephony, Contact Center, and SIP.
 
 
-  Callab AI''s developer surface includes documentation, API reference, engineering blog, signup flow, support, and 12 more developer resources.'
-random_paper: 14
+  Callab AI''s developer surface includes documentation, API reference, engineering blog, signup flow, support, and 13 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 15.6
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.26
+      facet: regulatory
+      mean: 17.9
+      score: 19.6
+      weight: 0.15
+    base: 14.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.85
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -145,13 +165,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 15.6
+  previous_composite: 14.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -166,9 +186,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,7 +197,7 @@ score:
 screenshot: https://apis.io/screenshots/callab-ai/callab-ai-2026-07-25T204336.png
 security:
 - kind: domain-security
-  name: Callab Ai Domain Security
+  name: Callab AI Domain Security
   slug: callab-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: callab-ai

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WebSocket API for the Crypto.com Exchange, split into a Market Data stream (public channels for book, ticker, trade, candlestick, index, mark price, settlement, funding and open interest) and a User A
@@ -59,51 +63,285 @@ apis:
   baseurl_source: declared
   description: 'Retrieve real-time and historical snapshots of wallet balances, open positions, margin requirements, and collateral status. Use these endpoints to monitor account health, risk exposure, and available '
   name: Crypto.com Account Balance and Positions API
+  phrasing_intents:
+  - id: privateUserBalance
+    intent: Get my wallet balance
+    question: What is my current wallet balance?
+  - id: privateUserBalanceHistory
+    intent: Get my balance history
+    question: How has my wallet balance changed over time?
+  - id: privateGetAccounts
+    intent: List my accounts and sub-accounts
+    question: What accounts and sub-accounts do I have?
+  - id: privateCreateSubaccountTransfer
+    intent: Transfer between sub-accounts
+    question: Can I move funds between my sub-accounts?
+  - id: privateGetSubaccountBalances
+    intent: Get balances of all sub-accounts
+    question: What are the balances of all my sub-accounts?
+  - id: privateGetPositions
+    intent: Get my open positions
+    question: What positions do I currently hold?
+  - id: privateGetFeeCreditBalances
+    intent: Get my fee credit balance
+    question: How much fee credit do I have left?
+  phrasing_ops: 7
   slug: crypto-com-account-balance-and-positions-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: 'Advanced Order Management provides trigger orders and multi-leg execution strategies beyond basic LIMIT and MARKET orders. Use these endpoints for conditional order execution based on price triggers. '
   name: Crypto.com Advanced Order Management API
+  phrasing_intents:
+  - id: privateAdvancedCreateOrder
+    intent: Place a trigger order
+    question: How do I set a stop loss or take profit trigger order?
+  - id: privateAdvancedAmendOrder
+    intent: Amend a trigger order
+    question: Can I change the price of a trigger order after placing it?
+  - id: privateAdvancedCreateOco
+    intent: Place an OCO order
+    question: How do I place a stop loss and take profit as an OCO pair?
+  - id: privateAdvancedCancelOco
+    intent: Cancel an OCO order
+    question: How do I cancel an OCO order I placed?
+  - id: privateAdvancedCreateOto
+    intent: Place an OTO order
+    question: How do I place a limit order that triggers a stop loss when it fills?
+  - id: privateAdvancedCancelOto
+    intent: Cancel an OTO order
+    question: How do I cancel an OTO order I placed?
+  - id: privateAdvancedCreateOtoco
+    intent: Place a one-triggers-a-one-cancels-the-other order
+    question: How do I set up stop and take-profit orders that trigger when my main order fills?
+  - id: privateAdvancedCancelOtoco
+    intent: Cancel a SpotAttach or DerivAttach order
+    question: How do I cancel a SpotAttach or DerivAttach OTOCO order?
+  phrasing_ops: 16
   slug: crypto-com-advanced-order-management-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: Manages the user's wallet. Most of the endpoints are only available at master account level. Some endpoints requires Withdrawal setting to be enabled for your API Key. If you do not see the option whe
   name: Crypto.com Crypto Wallet API
+  phrasing_intents:
+  - id: privateCreateWithdrawal
+    intent: Withdraw crypto from my wallet
+    question: How do I withdraw crypto from my wallet?
+  - id: privateGetCurrencyNetworks
+    intent: List networks available for a currency
+    question: Which networks can I send a given token on?
+  - id: privateGetDepositAddress
+    intent: Get a deposit address for a currency
+    question: Where should I send crypto to deposit it?
+  - id: privateGetDepositHistory
+    intent: List my deposit history
+    question: What deposits have come into my wallet?
+  - id: privateGetWithdrawalHistory
+    intent: List my withdrawal history
+    question: What withdrawals have I made?
+  phrasing_ops: 5
   slug: crypto-com-crypto-wallet-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: Manages the user's fiat wallet. Most of the endpoints are only available at master account level. Some endpoints requires Withdrawal setting to be enabled for your API Key. If you do not see the optio
   name: Crypto.com Fiat Wallet API
+  phrasing_intents:
+  - id: privateFiatFiatAccess
+    intent: Check fiat deposit and withdrawal access
+    question: Which fiat currencies and payment networks can my user deposit or withdraw?
+  - id: privateFiatFiatDepositInfo
+    intent: Get fiat deposit bank details
+    question: What bank details do I need to deposit fiat into my account?
+  - id: privateFiatFiatDepositHistory
+    intent: List fiat deposit history
+    question: Where are my fiat deposits on Crypto.com?
+  - id: privateFiatFiatWithdrawHistory
+    intent: List fiat withdrawal history
+    question: Where did I withdraw fiat?
+  - id: privateFiatFiatCreateWithdraw
+    intent: Request a fiat withdrawal
+    question: How do I withdraw fiat to my bank?
+  - id: privateFiatFiatGetPlaidToken
+    intent: Get a Plaid link token for a bank
+    question: How do I start linking a bank account?
+  - id: privateFiatFiatTransactionQuota
+    intent: Get a payment network's transaction quota
+    question: What is the transaction quota for a payment network?
+  - id: privateFiatFiatTransactionLimit
+    intent: Get a payment network's transaction limits
+    question: What are the daily and monthly limits on a payment network?
+  phrasing_ops: 10
   slug: crypto-com-fiat-wallet-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: OTC RFQ (Request For Quote) enables takers to request block trade quotes from multiple liquidity providers, evaluate received quotes, and execute trades at the best available price. This workflow is d
   name: Crypto.com OTC RFQ for Taker API
+  phrasing_intents:
+  - id: privateOtcRequestQuote
+    intent: Request an OTC quote
+    question: How do I request a quote for an OTC trade?
+  - id: privateOtcGetOtcInstruments
+    intent: List OTC instruments
+    question: Which instruments can I request OTC quotes for?
+  - id: privateOtcGetOpenQuoteRequests
+    intent: List my open OTC quote requests
+    question: What OTC quote requests have I made that are still open?
+  - id: privateOtcGetOpenQuotes
+    intent: List my open OTC quotes
+    question: Which OTC quotes have been sent to me and are still active?
+  - id: privateOtcGetQuoteHistory
+    intent: List my OTC quote history
+    question: What OTC quotes have I received in the past?
+  - id: privateOtcGetQuoteRequestHistory
+    intent: List my closed OTC quote requests
+    question: Which OTC quote requests of mine have been completed or rejected?
+  - id: privateOtcRequestDeal
+    intent: Request an OTC deal
+    question: How do I request an OTC deal after getting a quote?
+  - id: privateOtcGetOpenDeals
+    intent: List my open OTC deals
+    question: What OTC deals have I requested that are still open?
+  phrasing_ops: 11
   slug: crypto-com-otc-rfq-for-taker-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Reference and market data endpoints provide public, unauthenticated access to instrument metadata, real-time market data, and historical pricing information. These endpoints form the foundation for pr
   name: Crypto.com Reference and Market Data API
+  phrasing_intents:
+  - id: publicGetRiskParameters
+    intent: Get Smart Cross margin risk parameters
+    question: What risk parameters does Smart Cross margin use?
+  - id: publicGetInstruments
+    intent: List supported instruments
+    question: Which instruments can I trade on Crypto.com?
+  - id: publicGetBook
+    intent: Get the order book for an instrument
+    question: What are the best bid and ask prices for an instrument?
+  - id: publicGetCandlestick
+    intent: Get candlestick history for an instrument
+    question: What were the hourly candlesticks for BTCUSD-PERP last week?
+  - id: publicGetTrades
+    intent: Get recent public trades for an instrument
+    question: What trades have happened on an instrument recently?
+  - id: publicGetTickers
+    intent: Get ticker prices for instruments
+    question: What is the current best bid and ask for BTCUSD-PERP?
+  - id: publicGetValuations
+    intent: Get valuation data for an instrument
+    question: What is the mark price of a contract?
+  - id: publicGetExpiredSettlementPrice
+    intent: Get settlement prices of expired contracts
+    question: What were the settlement prices of expired futures contracts?
+  phrasing_ops: 9
   slug: crypto-com-reference-and-market-data-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: 'Stake crypto assets on-chain to earn rewards directly from the Exchange. Staking locks your tokens for a period, during which you earn periodic rewards. Liquid staking tokens (e.g., CDCETH) allow you '
   name: Crypto.com Staking API
+  phrasing_intents:
+  - id: publicStakingGetConversionRate
+    intent: Get the staked-to-liquid token conversion rate
+    question: How many liquid staking tokens do I get for each staked token?
+  - id: privateStakingStake
+    intent: Stake tokens on the exchange
+    question: How do I stake tokens on the Crypto.com Exchange?
+  - id: privateStakingUnstake
+    intent: Unlock staked tokens
+    question: How do I unlock staked tokens?
+  - id: privateStakingGetStakingPosition
+    intent: Get my total staking position
+    question: How much of each token do I have staked?
+  - id: privateStakingGetStakingInstruments
+    intent: List staking instruments
+    question: Which tokens can I stake on the exchange?
+  - id: privateStakingGetOpenStake
+    intent: List pending stake and unstake requests
+    question: Are there any stake or unstake requests still pending?
+  - id: privateStakingGetStakeHistory
+    intent: Get my stake and unstake request history
+    question: What stake and unstake requests have I made?
+  - id: privateStakingGetRewardHistory
+    intent: Get my staking reward history
+    question: How much staking reward have I earned?
+  phrasing_ops: 11
   slug: crypto-com-staking-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: Private trading endpoints manage order placement and lifecycle. All order operations (create, amend, cancel) are asynchronous — the REST response confirms the request was received, but order lifecycle
   name: Crypto.com Trading API
+  phrasing_intents:
+  - id: privateCreateOrder
+    intent: Place a buy or sell order
+    question: How do I place a market or limit order on Crypto.com?
+  - id: privateAmendOrder
+    intent: Amend an existing order
+    question: Can I change an order I already placed?
+  - id: privateCancelOrder
+    intent: Cancel an order
+    question: How do I cancel a single order I placed?
+  - id: privateCancelAllOrders
+    intent: Cancel all orders for an instrument
+    question: Can I cancel every order I have open for one instrument at once?
+  - id: privateClosePosition
+    intent: Close a position
+    question: How do I close an open position on an instrument?
+  - id: privateGetOpenOrders
+    intent: List my open orders
+    question: Which of my orders are still open?
+  - id: privateGetOrderDetail
+    intent: Get an order's detail
+    question: What is the status of one specific order?
+  - id: privateCreateOrderList
+    intent: Place a list of orders
+    question: Can I submit several orders in one request?
+  phrasing_ops: 19
   slug: crypto-com-trading-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: 'Manage automated trading bots including DCA (Dollar-Cost Averaging), TWAP (Time-Weighted Average Price), GRID, and Funding Arbitrage strategies. ## Bot Types | Type | Description | |------|-----------'
   name: Crypto.com Trading Bot API
+  phrasing_intents:
+  - id: privateBotCreateTradingBot
+    intent: Create a trading bot
+    question: How do I set up a DCA bot to buy crypto at regular intervals?
+  - id: privateBotUpdateTradingBot
+    intent: Update a trading bot's settings
+    question: Can I change the settings of a bot that is already running?
+  - id: privateBotTerminateTradingBot
+    intent: Terminate a trading bot
+    question: How do I stop a trading bot and cancel its open orders?
+  - id: privateBotPauseTradingBot
+    intent: Pause a trading bot
+    question: Can I pause a running bot without terminating it?
+  - id: privateBotResumeTradingBot
+    intent: Resume a paused trading bot
+    question: How do I restart a bot I paused?
+  - id: privateBotGetTradingBots
+    intent: List my trading bots
+    question: Which trading bots do I have set up?
+  - id: privateBotGetTradingBotExecutions
+    intent: Get a bot's order history
+    question: What orders has a specific bot placed?
+  phrasing_ops: 7
   slug: crypto-com-trading-bot-api-api
 - baseURL: https://api.crypto.com/exchange/v1
   baseurl_source: declared
   description: History will be stored for recent 6 months record only. For records over 6 months, please contact our support team.
   name: Crypto.com Transaction History API
+  phrasing_intents:
+  - id: privateGetOrderDetail
+    intent: Get a single order's details
+    question: How do I look up one order by its ID?
+  - id: privateGetOrderHistory
+    intent: Get the order history for an instrument
+    question: What has been the history of all orders placed on an instrument?
+  - id: privateGetTrades
+    intent: Get executed trades for an instrument
+    question: Which trades have actually executed on an instrument?
+  - id: privateGetTransactions
+    intent: Get recent account transactions
+    question: What recent transactions have happened on my account?
+  phrasing_ops: 4
   slug: crypto-com-transaction-history-api
 artifact_total: 27
 asyncapis:
@@ -115,6 +353,11 @@ collections:
   name: Crypto.com Exchange API v1
   slug: open-crypto-com-exchange
 common:
+- group: other
+  href: https://artifacts.apis.io/crypto-com/capabilities/crypto-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/crypto-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/crypto-com/security/crypto-com-trust-center.yml
   title: ''
@@ -316,12 +559,27 @@ common:
   title: ''
   type: Overlay
   url: overlays/crypto-com-exchange-overlay.yaml
+- group: operate
+  href: https://artifacts.apis.io/crypto-com/deprecation/crypto-com-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/crypto-com-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crypto-com/compliance/crypto-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/crypto-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/crypto-com/eligibility/crypto-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crypto-com-eligibility.yml
 created: '2026-08-11'
 description: 'Crypto.com is a cryptocurrency exchange, brokerage and payments company serving retail and institutional customers across spot, margin and derivatives trading, staking, custody, card and payment acceptance, and on-chain development on the Cronos EVM and Cronos zkEVM networks. Its public developer surface spans four programmable products: the Crypto.com Exchange API v1 (REST, WebSocket and FIX 4.4) for market data, order entry, advanced OCO/OTO/OTOCO orders, trading bots, portfolio, wallet and staking operations; the Crypto.com Pay API for merchant payment acceptance, refunds, subscriptions and invoicing with webhooks and idempotent refunds; the Crypto.com Developer Platform API for Cronos tokens, contracts, transactions, blocks, wallets, CronosID and DeFi; and an agent layer consisting of a published MCP server, an agent-first Rust CLI, and provider-authored Agent Skills for trading through the Crypto.com App and Exchange.'
 finops:
 - has_sources: true
   method: derived
-  name: Crypto Com Finops
+  name: Crypto.com Finops
   primary_unit: ''
   service_category: ''
   slug: crypto-com-finops
@@ -336,21 +594,21 @@ modified: '2026-09-16'
 name: Crypto.com
 nav: Providers
 network: true
-overview: 'Crypto.com publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Balance and Positions API, Advanced Order Management API, Crypto Wallet API, and 11 more. Tagged areas include Cryptocurrency, Cryptocurrency Exchange, Trading, Derivatives, and Market Data.
+overview: 'Crypto.com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account Balance and Positions API, Advanced Order Management API, Crypto Wallet API, and 11 more. Tagged areas include Cryptocurrency, Cryptocurrency Exchange, Trading, Derivatives, and Market Data.
 
 
   The Crypto.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Crypto.com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Crypto.com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
-- name: Crypto Com Plans Pricing
+- name: Crypto.com Plans Pricing
   plan_count: 0
   slug: crypto-com-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 11
-  name: Crypto Com Rate Limits
+  name: Crypto.com Rate Limits
   slug: crypto-com-rate-limits
 rules:
 - authorship: generated
@@ -366,10 +624,27 @@ rules:
     warn: 6
   slug: crypto-com-rules
 score:
-  band: exemplar
-  composite: 67.2
+  band: strong
+  composite: 66.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.74
+      facet: regulatory
+      mean: 20.6
+      score: 38.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.95
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
@@ -377,18 +652,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 55.3
     contract_governance: 31.8
     contract_quality: 55.2
     developer_ergonomics: 85.7
     discoverability: 63.3
-    operational_transparency: 92.1
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - singapore
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.2
+  previous_composite: 66.0
   provenance:
     conformance: first-party
     contracts:
@@ -404,8 +679,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 38.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -413,19 +688,19 @@ score:
 screenshot: https://apis.io/screenshots/crypto-com/crypto-com-2026-08-17T080411.png
 security:
 - kind: authentication
-  name: Crypto Com Authentication
+  name: Crypto.com Authentication
   slug: crypto-com-authentication
   summary_line: apiKey/http/custom-hmac · 6 schemes
 - kind: domain-security
-  name: Crypto Com Domain Security
+  name: Crypto.com Domain Security
   slug: crypto-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Crypto Com Vulnerability Disclosure
+  name: Crypto.com Vulnerability Disclosure
   slug: crypto-com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Crypto Com Trust Center
+  name: Crypto.com Trust Center
   slug: crypto-com-trust-center
   summary_line: ISO 27001, PCI DSS
 skill_count: 2

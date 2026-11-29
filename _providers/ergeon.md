@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ergeon-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ergeon/terms/ergeon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ergeon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ergeon/privacy/ergeon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ergeon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ergeon/eligibility/ergeon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ergeon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ergeon/ai-preferences/ergeon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ergeon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ergeon/data-license/ergeon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ergeon-data-license.yml
 created: '2026-07-17'
 description: Ergeon is a nationwide outdoor residential construction company that installs fencing (wood, vinyl, metal, and chain-link), artificial grass, wooden decks, and concrete driveways, patios, and walkways. It pairs a distributed workforce with technology — live video estimates, a 3D fence-quoting calculator at fencequoting.com, satellite site-plan tooling, and a customer portal — to deliver fast, accurate quotes plus managed installation with permit handling, financing (Wisetack), and workmanship warranties. Ergeon runs internal software and vendor integrations (Stripe, Twilio, Talkdesk, AWS, Lob) but does not publish a public developer API; this profile captures its public web, status, and open-source surface for the API Evangelist network.
 image: https://www.ergeon.com/favicon.svg
@@ -96,13 +125,24 @@ network: true
 overview: 'Ergeon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction Technology, Home Improvement, Fencing, and Home Services.
 
 
-  Ergeon''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  Ergeon''s developer surface includes engineering blog, support, and 14 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 12.9
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.84
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,21 +150,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 12.9
+    operational_transparency: 16.7
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

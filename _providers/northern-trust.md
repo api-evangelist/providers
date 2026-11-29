@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: The Custody API in the Northern Trust API Store gives institutional clients programmatic access to global custody data — holdings, positions, safekept assets, settlements, and account-level custody in
@@ -152,6 +156,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/northern-trust-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/northern-trust/terms/northern-trust-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/northern-trust-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/northern-trust/eligibility/northern-trust-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/northern-trust-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/northern-trust/data-license/northern-trust-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/northern-trust-data-license.yml
 created: '2026-03-21'
 description: 'Northern Trust is a Fortune 500 global financial services firm providing asset servicing, asset management, wealth management, and banking to corporations, institutions, family offices, and individuals worldwide. Its first-party developer program, the Northern Trust API Store at developer.ntrs.com, exposes asset-servicing capabilities as REST APIs across custody, fund accounting, transfer agency, middle office, data management, and risk and performance, plus an event-notification service. The catalog is a partner/registration surface: browsing product domains is public, but API reference specifications (downloadable as spec.json) and live access sit behind Okta-based OIDC login. Northern Trust does not publish a public consumer open-banking API; retail account connectivity is reached indirectly through data aggregators.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/northern-trust.png
@@ -166,7 +185,7 @@ overview: 'Northern Trust is listed with 7 APIs on the [APIs.io](https://apis.io
   The Northern Trust catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Northern Trust''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, authentication, and 13 more developer resources.'
+  Northern Trust''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, authentication, and 16 more developer resources.'
 press:
 - date: ''
   title: 'Stewardship in Focus: Artificial Intelligence'
@@ -183,17 +202,28 @@ press:
 - date: ''
   title: Uncovering Alpha In The Networked Economy
   url: https://www.northerntrust.com/content/dam/northerntrust/pws/nt/documents/asset-management/uncovering-alpha-in-the-networked-economy.pdf
-random_paper: 15
+random_paper: 21
 scopes:
 - name: Northern Trust Scopes
   scope_count: 10
   slug: northern-trust-scopes
   summary_line: 10 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 20.4
+      score: 26.8
+      weight: 0.15
+    base: 25.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.62
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -201,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 13.1
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -214,7 +244,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.4
+  previous_composite: 26.6
   provenance:
     conformance: first-party
   regulatory:
@@ -222,9 +252,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 31.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

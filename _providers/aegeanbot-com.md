@@ -19,31 +19,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 304
-  human_in_the_loop: 9
-  name: Aegeanbot Com Agentic Access
-  operation_count: 518
+- acting_count: 297
+  human_in_the_loop: 8
+  name: AegeanBot Agentic Access
+  operation_count: 512
   slug: aegeanbot-com-agentic-access
-  summary_line: 518 operations · 304 acting · 9 human-in-the-loop
+  summary_line: 512 operations · 297 acting · 8 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://app.aegeanbot.com
@@ -571,7 +575,7 @@ apis:
   description: The Whitelabel PMS API from AegeanBot — 1 operation(s) for whitelabel pms.
   name: AegeanBot Whitelabel PMS API
   slug: aegeanbot-com-whitelabel-pms-api
-artifact_total: 121
+artifact_total: 130
 common:
 - group: agent
   href: https://artifacts.apis.io/aegeanbot-com/agentic-access/aegeanbot-com-agentic-access.yml
@@ -639,10 +643,34 @@ common:
   title: ''
   type: Website
   url: https://aegeanbot.com/
+- group: commercial
+  href: https://artifacts.apis.io/aegeanbot-com/terms/aegeanbot-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aegeanbot-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aegeanbot-com/privacy/aegeanbot-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aegeanbot-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aegeanbot-com/eligibility/aegeanbot-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aegeanbot-com-eligibility.yml
 created: '2026-10-31'
 description: AegeanBot is an AI‑powered concierge platform for booking Greek holiday rentals, villas and apartments. It aggregates verified homes across Greece, lets travelers describe their trip in natural language, and provides live availability and direct pricing without guest booking fees. Hosts can list properties and manage bookings via a property‑management system integrated with major channels. The service also arranges transfers, tours, chefs and other travel services through vetted local partners.
 image: https://aegeanbot.com/assets/hero-sunset.webp
 json_schemas:
+- name: AirbnbImportIn
+  property_count: 1
+  slug: aegeanbot-com-airbnb-import-in
+- name: Body_inbox_attachment_upload_inbox__thread_id__attachments_post
+  property_count: 1
+  slug: aegeanbot-com-body-inbox-attachment-upload-inbox-thread-id-attachments-post
+- name: Body_upload_photo_api_upload_photo_post
+  property_count: 1
+  slug: aegeanbot-com-body-upload-photo-api-upload-photo-post
 - name: BookingIn
   property_count: 8
   slug: aegeanbot-com-booking-in
@@ -652,9 +680,18 @@ json_schemas:
 - name: CalendarIn
   property_count: 7
   slug: aegeanbot-com-calendar-in
+- name: ChannelManagerConnectIn
+  property_count: 4
+  slug: aegeanbot-com-channel-manager-connect-in
+- name: ChannelManagerMapIn
+  property_count: 1
+  slug: aegeanbot-com-channel-manager-map-in
 - name: ChannelUrlsIn
   property_count: 2
   slug: aegeanbot-com-channel-urls-in
+- name: ClearSessionIn
+  property_count: 2
+  slug: aegeanbot-com-clear-session-in
 - name: ConciergeSupplierIn
   property_count: 11
   slug: aegeanbot-com-concierge-supplier-in
@@ -667,6 +704,9 @@ json_schemas:
 - name: PmsConnectIn
   property_count: 3
   slug: aegeanbot-com-pms-connect-in
+- name: PriceLabsConnectIn
+  property_count: 1
+  slug: aegeanbot-com-price-labs-connect-in
 - name: PricingIn
   property_count: 3
   slug: aegeanbot-com-pricing-in
@@ -676,9 +716,15 @@ json_schemas:
 - name: PublicBookingIn
   property_count: 7
   slug: aegeanbot-com-public-booking-in
+- name: RatePlanIn
+  property_count: 3
+  slug: aegeanbot-com-rate-plan-in
 - name: SetLanguageIn
   property_count: 3
   slug: aegeanbot-com-set-language-in
+- name: UpsellsIn
+  property_count: 1
+  slug: aegeanbot-com-upsells-in
 jsonld:
 - class_count: 37
   name: Aegeanbot Com Context
@@ -689,14 +735,14 @@ modified: '2026-10-31'
 name: AegeanBot
 nav: Providers
 network: true
-overview: 'AegeanBot publishes 105 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aade API, Admin API, Aegean Bot API, and 102 more. Tagged areas include Company, Travel, Vacation Rentals, AI Concierge, and Greece.
+overview: 'AegeanBot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 105 APIs, including Aade API, Admin API, Aegean Bot API, and 102 more. Tagged areas include Company, Travel, Vacation Rentals, AI Concierge, and Greece.
 
 
   The AegeanBot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AegeanBot''s developer surface includes documentation and 13 more developer resources.'
-random_paper: 2
+  AegeanBot''s developer surface includes documentation and 16 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -711,22 +757,39 @@ rules:
     warn: 1
   slug: aegeanbot-com-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 51.7
-    developer_ergonomics: 4.8
-    discoverability: 66.1
+    contract_quality: 53.7
+    developer_ergonomics: 9.5
+    discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -736,7 +799,13 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 28.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -751,17 +820,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Aegeanbot Com Domain Security
+  name: AegeanBot Domain Security
   slug: aegeanbot-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aegeanbot-com

@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 215
-  human_in_the_loop: 14
-  name: Mtn Group Agentic Access
+- acting_count: 213
+  human_in_the_loop: 2
+  name: MTN Group Agentic Access
   operation_count: 418
   slug: mtn-group-agentic-access
-  summary_line: 418 operations · 215 acting · 14 human-in-the-loop
+  summary_line: 418 operations · 213 acting · 2 human-in-the-loop
 api_count: 111
 apis:
 - description: Enable remote collection of bills, fees or taxes from consumer and business MoMo wallets. Operations include RequestToPay, invoices, pre-approvals, delivery notification, account balance and account h
@@ -61,68 +65,68 @@ apis:
 - description: Provision sandbox API users and API keys for the MTN MoMo Open API test environment, the self-serve step that lets a developer obtain credentials before calling Collection, Disbursements or Remittance
   name: MTN MoMo Sandbox User Provisioning API
   slug: momo-sandbox-user-provisioning
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: Accessible to Client APP (3PP) - ApiKeyAuth, to subscribe (MO/MT), unsubscribe and push/send message.
   name: MTN Group Accessible to 3PP API
   slug: mtn-group-accessible-to-3pp-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: Used by USSDGW - using ApiKeyAuth, to send MO generated messages to 3PP through MADAPI.
   name: MTN Group Accessible to USSD Gateway API
   slug: mtn-group-accessible-to-ussd-gateway-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: contract
   description: The Activation API from MTN Group — 1 operation(s) for activation.
   name: MTN Group Activation API
   slug: mtn-group-activation-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://coe.api.mtn.com/customerManagement/v1
+  baseurl_source: contract
   description: The Add User API from MTN Group — 1 operation(s) for add user.
   name: MTN Group Add User API
   slug: mtn-group-add-user-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://coe.api.mtn.com/customerManagement/v1
+  baseurl_source: contract
   description: The Admin Suspend API from MTN Group — 1 operation(s) for admin suspend.
   name: MTN Group Admin Suspend API
   slug: mtn-group-admin-suspend-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com
+  baseurl_source: contract
   description: The Adverts API from MTN Group — 3 operation(s) for adverts.
   name: MTN Group Adverts API
   slug: mtn-group-adverts-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/merchant
+  baseurl_source: contract
   description: The Advice Reconcile API from MTN Group — 1 operation(s) for advice reconcile.
   name: MTN Group Advice Reconcile API
   slug: mtn-group-advice-reconcile-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/agents
+  baseurl_source: contract
   description: The agents API from MTN Group — 4 operation(s) for agents.
   name: MTN Group Agents API
   slug: mtn-group-agents-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/customerBillManagement/v4
+  baseurl_source: contract
   description: The appliedCustomerBillingRate API from MTN Group — 2 operation(s) for appliedcustomerbillingrate.
   name: MTN Group Applied Customer Billing Rate API
   slug: mtn-group-appliedcustomerbillingrate-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/bss-oauth
+  baseurl_source: contract
   description: The auth API from MTN Group — 1 operation(s) for auth.
   name: MTN Group Auth API
   slug: mtn-group-auth-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/tmf-api/prepaybalancemanagement/v1
+  baseurl_source: contract
   description: The Balance Buckets Methods API from MTN Group — 1 operation(s) for balance buckets methods.
   name: MTN Group Balance Buckets Methods API
   slug: mtn-group-balance-buckets-methods-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Balance Management API from MTN Group — 1 operation(s) for balance management.
   name: MTN Group Balance Management API
   slug: mtn-group-balance-management-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/tmf-api/prepaybalancemanagement/v1
+  baseurl_source: contract
   description: The BalanceTransfer API from MTN Group — 1 operation(s) for balancetransfer.
   name: MTN Group Balance Transfer API
   slug: mtn-group-balancetransfer-api
@@ -131,38 +135,38 @@ apis:
   description: The banktech API from MTN Group — 1 operation(s) for banktech.
   name: MTN Group Banktech API
   slug: mtn-group-banktech-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Callback API from MTN Group — 2 operation(s) for callback.
   name: MTN Group Callback API
   slug: mtn-group-callback-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com
+  baseurl_source: contract
   description: The Callmeback API from MTN Group — 1 operation(s) for callmeback.
   name: MTN Group Callmeback API
   slug: mtn-group-callmeback-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/v2
+  baseurl_source: contract
   description: The callmeback with geographicLocation API from MTN Group — 1 operation(s) for callmeback with geographiclocation.
   name: MTN Group callmeback with geographicLocation API
   slug: mtn-group-callmeback-with-geographiclocation-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Cancel Customer PreApproval API from MTN Group — 1 operation(s) for cancel customer preapproval.
   name: MTN Group Cancel Customer PreApproval API
   slug: mtn-group-cancel-customer-preapproval-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The capabilityCheck API from MTN Group — 1 operation(s) for capabilitycheck.
   name: MTN Group Capability Check API
   slug: mtn-group-capabilitycheck-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/tmf-api/productcatalog/v1
+  baseurl_source: contract
   description: The catalog API from MTN Group — 2 operation(s) for catalog.
   name: MTN Group Catalog API
   slug: mtn-group-catalog-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/tmf-api/productcatalog/v1
+  baseurl_source: contract
   description: The category API from MTN Group — 1 operation(s) for category.
   name: MTN Group Category API
   slug: mtn-group-category-api
@@ -171,408 +175,408 @@ apis:
   description: Channel VAS Controller
   name: MTN Group Channel Vas Controller API
   slug: mtn-group-channel-vas-controller-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/messages
+  baseurl_source: contract
   description: The Communication API from MTN Group — 4 operation(s) for communication.
   name: MTN Group Communication API
   slug: mtn-group-communication-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The communicationMessage API from MTN Group — 4 operation(s) for communicationmessage.
   name: MTN Group Communication Message API
   slug: mtn-group-communicationmessage-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Consent API from MTN Group — 2 operation(s) for consent.
   name: MTN Group Consent API
   slug: mtn-group-consent-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: Consent Validation Implementation to confirm user consent
   name: MTN Group Consent Validation API
   slug: mtn-group-consent-validation-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Content Push API from MTN Group — 2 operation(s) for content push.
   name: MTN Group Content Push API
   slug: mtn-group-content-push-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://coe.api.mtn.com/customerManagement/v1
+  baseurl_source: contract
   description: The Create Customer API from MTN Group — 1 operation(s) for create customer.
   name: MTN Group Create Customer API
   slug: mtn-group-create-customer-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Create Customer PreApproval API from MTN Group — 1 operation(s) for create customer preapproval.
   name: MTN Group Create Customer PreApproval API
   slug: mtn-group-create-customer-preapproval-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/survey
+  baseurl_source: contract
   description: The Customer API from MTN Group — 10 operation(s) for customer.
   name: MTN Group Customer API
   slug: mtn-group-customer-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://coe.api.mtn.com/customerManagement/v1
+  baseurl_source: contract
   description: The Customer Attribute API from MTN Group — 1 operation(s) for customer attribute.
   name: MTN Group Customer Attribute API
   slug: mtn-group-customer-attribute-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v2
+  baseurl_source: contract
   description: The Customer Characteristics API from MTN Group — 1 operation(s) for customer characteristics.
   name: MTN Group Customer Characteristics API
   slug: mtn-group-customer-characteristics-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/kycVerification
+  baseurl_source: contract
   description: The Customer KYC API from MTN Group — 7 operation(s) for customer kyc.
   name: MTN Group Customer KYC API
   slug: mtn-group-customer-kyc-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/mobile
+  baseurl_source: contract
   description: The Customer Mobile Carrier Data API from MTN Group — 2 operation(s) for customer mobile carrier data.
   name: MTN Group Customer Mobile Carrier Data API
   slug: mtn-group-customer-mobile-carrier-data-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/customerPromotion/v1
+  baseurl_source: contract
   description: The Customer Promotion API from MTN Group — 3 operation(s) for customer promotion.
   name: MTN Group Customer Promotion API
   slug: mtn-group-customer-promotion-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/customerBillManagement/v4
+  baseurl_source: contract
   description: The customerBillOnDemand API from MTN Group — 2 operation(s) for customerbillondemand.
   name: MTN Group Customer Bill On Demand API
   slug: mtn-group-customerbillondemand-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v2
+  baseurl_source: contract
   description: The Customers API from MTN Group — 21 operation(s) for customers.
   name: MTN Group Customers API
   slug: mtn-group-customers-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The CustomerTransferService API from MTN Group — 3 operation(s) for customertransferservice.
   name: MTN Group Customer Transfer Service API
   slug: mtn-group-customertransferservice-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: contract
   description: The Deactivation API from MTN Group — 1 operation(s) for deactivation.
   name: MTN Group Deactivation API
   slug: mtn-group-deactivation-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: contract
   description: The Debit API from MTN Group — 1 operation(s) for debit.
   name: MTN Group Debit API
   slug: mtn-group-debit-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Device Information API from MTN Group — 1 operation(s) for device information.
   name: MTN Group Device Information API
   slug: mtn-group-device-information-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/devices
+  baseurl_source: contract
   description: The Device Swap API API from MTN Group — 2 operation(s) for device swap api.
   name: MTN Group Device Swap API
   slug: mtn-group-device-swap-api-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://mtn.com/tmf-api/document/v4
+  baseurl_source: contract
   description: The document API from MTN Group — 2 operation(s) for document.
   name: MTN Group Document API
   slug: mtn-group-document-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/v1
+  baseurl_source: contract
   description: The Employee Leaves API from MTN Group — 1 operation(s) for employee leaves.
   name: MTN Group Employee Leaves API
   slug: mtn-group-employee-leaves-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/event/v4
+  baseurl_source: contract
   description: The event API from MTN Group — 2 operation(s) for event.
   name: MTN Group Event API
   slug: mtn-group-event-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/v1
+  baseurl_source: contract
   description: The events subscription API from MTN Group — 2 operation(s) for events subscription.
   name: MTN Group events subscription API
   slug: mtn-group-events-subscription-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/eec
+  baseurl_source: contract
   description: The GENEYSIS-EEC-TOKENS API from MTN Group — 1 operation(s) for geneysis-eec-tokens.
   name: MTN Group GENEYSIS EEC TOKENS API
   slug: mtn-group-geneysis-eec-tokens-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/oauth
+  baseurl_source: contract
   description: The Get access token API from MTN Group — 1 operation(s) for get access token.
   name: MTN Group Get access token API
   slug: mtn-group-get-access-token-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/event/v4
+  baseurl_source: contract
   description: The hub API from MTN Group — 2 operation(s) for hub.
   name: MTN Group Hub API
   slug: mtn-group-hub-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com
+  baseurl_source: contract
   description: The Incident ticket API from MTN Group — 1 operation(s) for incident ticket.
   name: MTN Group Incident ticket API
   slug: mtn-group-incident-ticket-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/party/v1
+  baseurl_source: contract
   description: The individual API from MTN Group — 2 operation(s) for individual.
   name: MTN Group Individual API
   slug: mtn-group-individual-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Kyc API from MTN Group — 2 operation(s) for kyc.
   name: MTN Group Kyc API
   slug: mtn-group-kyc-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com
+  baseurl_source: contract
   description: The license-aggregator-controller API from MTN Group — 2 operation(s) for license-aggregator-controller.
   name: MTN Group License Aggregator Controller API
   slug: mtn-group-license-aggregator-controller-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customerManagement
+  baseurl_source: contract
   description: The Link Accounts API from MTN Group — 1 operation(s) for link accounts.
   name: MTN Group Link Accounts API
   slug: mtn-group-link-accounts-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/tmf-api/loyaltyManagement/v1
+  baseurl_source: contract
   description: The Loyalty Balance API from MTN Group — 1 operation(s) for loyalty balance.
   name: MTN Group Loyalty Balance API
   slug: mtn-group-loyalty-balance-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/tmf-api/loyaltyManagement/v1
+  baseurl_source: contract
   description: The Loyalty Burn API from MTN Group — 1 operation(s) for loyalty burn.
   name: MTN Group Loyalty Burn API
   slug: mtn-group-loyalty-burn-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/tmf-api/loyaltyManagement/v1
+  baseurl_source: contract
   description: The Loyalty Member API from MTN Group — 2 operation(s) for loyalty member.
   name: MTN Group Loyalty Member API
   slug: mtn-group-loyalty-member-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/v1/loyaltyManagement
+  baseurl_source: contract
   description: The Loyalty Program Product API from MTN Group — 2 operation(s) for loyalty program product.
   name: MTN Group Loyalty Program Product API
   slug: mtn-group-loyalty-program-product-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v2
+  baseurl_source: contract
   description: The Member Summary API from MTN Group — 1 operation(s) for member summary.
   name: MTN Group Member Summary API
   slug: mtn-group-member-summary-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customerManagement
+  baseurl_source: contract
   description: The MoMo API from MTN Group — 1 operation(s) for momo.
   name: MTN Group Mo Mo API
   slug: mtn-group-momo-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/v1
+  baseurl_source: contract
   description: The monitor API from MTN Group — 2 operation(s) for monitor.
   name: MTN Group Monitor API
   slug: mtn-group-monitor-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com
+  baseurl_source: contract
   description: The netflix-integration-controller API from MTN Group — 4 operation(s) for netflix-integration-controller.
   name: MTN Group Netflix Integration Controller API
   slug: mtn-group-netflix-integration-controller-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/v1
+  baseurl_source: contract
   description: The notification listeners (client side) API from MTN Group — 15 operation(s) for notification listeners (client side).
   name: MTN Group notification listeners (client side) API
   slug: mtn-group-notification-listeners-client-side-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: Send Notifications
   name: MTN Group Notifications API
   slug: mtn-group-notifications-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The NumberRecycleService API from MTN Group — 1 operation(s) for numberrecycleservice.
   name: MTN Group Number Recycle Service API
   slug: mtn-group-numberrecycleservice-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/party/v1
+  baseurl_source: contract
   description: The organization API from MTN Group — 2 operation(s) for organization.
   name: MTN Group Organization API
   slug: mtn-group-organization-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/digitalIdentityManagement/v4
+  baseurl_source: contract
   description: The Organizations API from MTN Group — 3 operation(s) for organizations.
   name: MTN Group Organizations API
   slug: mtn-group-organizations-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The OTP API from MTN Group — 2 operation(s) for otp.
   name: MTN Group OTP API
   slug: mtn-group-otp-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/digitalPartners/v1
+  baseurl_source: contract
   description: The partners API from MTN Group — 2 operation(s) for partners.
   name: MTN Group Partners API
   slug: mtn-group-partners-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The partyAccount API from MTN Group — 1 operation(s) for partyaccount.
   name: MTN Group Party Account API
   slug: mtn-group-partyaccount-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/partyInteraction/v1
+  baseurl_source: contract
   description: The partyInteraction API from MTN Group — 1 operation(s) for partyinteraction.
   name: MTN Group Party Interaction API
   slug: mtn-group-partyinteraction-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/v1/riskManagement
+  baseurl_source: contract
   description: The partyRoleRiskAssessment API from MTN Group — 8 operation(s) for partyroleriskassessment.
   name: MTN Group Party Role Risk Assessment API
   slug: mtn-group-partyroleriskassessment-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Payment API from MTN Group — 13 operation(s) for payment.
   name: MTN Group Payment API
   slug: mtn-group-payment-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The payment methods API from MTN Group — 2 operation(s) for payment methods.
   name: MTN Group payment methods API
   slug: mtn-group-payment-methods-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/customerPinManagement/v2
+  baseurl_source: contract
   description: The PIN API from MTN Group — 2 operation(s) for pin.
   name: MTN Group PIN API
   slug: mtn-group-pin-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/insurance
+  baseurl_source: contract
   description: The Policy API from MTN Group — 1 operation(s) for policy.
   name: MTN Group Policy API
   slug: mtn-group-policy-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v2
+  baseurl_source: contract
   description: The Premiums API from MTN Group — 1 operation(s) for premiums.
   name: MTN Group Premiums API
   slug: mtn-group-premiums-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Process Operations API from MTN Group — 6 operation(s) for process operations.
   name: MTN Group Process Operations API
   slug: mtn-group-process-operations-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/productInventory/v4
+  baseurl_source: contract
   description: The product API from MTN Group — 2 operation(s) for product.
   name: MTN Group Product API
   slug: mtn-group-product-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Productivity Report API from MTN Group — 1 operation(s) for productivity report.
   name: MTN Group Productivity Report API
   slug: mtn-group-productivity-report-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/g2m
+  baseurl_source: contract
   description: The productOffering API from MTN Group — 1 operation(s) for productoffering.
   name: MTN Group Product Offering API
   slug: mtn-group-productoffering-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/tmf-api/productordering/v1
+  baseurl_source: contract
   description: The productOrder API from MTN Group — 2 operation(s) for productorder.
   name: MTN Group Product Order API
   slug: mtn-group-productorder-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v3
+  baseurl_source: contract
   description: The products API from MTN Group — 13 operation(s) for products.
   name: MTN Group Products API
   slug: mtn-group-products-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/datashare
+  baseurl_source: contract
   description: The Provider API from MTN Group — 3 operation(s) for provider.
   name: MTN Group Provider API
   slug: mtn-group-provider-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/merchant
+  baseurl_source: contract
   description: The Purchase API from MTN Group — 1 operation(s) for purchase.
   name: MTN Group Purchase API
   slug: mtn-group-purchase-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Query By Data API from MTN Group — 1 operation(s) for query by data.
   name: MTN Group Query By Data API
   slug: mtn-group-query-by-data-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Query By Transaction ID API from MTN Group — 1 operation(s) for query by transaction id.
   name: MTN Group Query By Transaction ID API
   slug: mtn-group-query-by-transaction-id-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Query logback by targetURL and country code API from MTN Group — 1 operation(s) for query logback by targeturl and country code.
   name: MTN Group Query logback by targetURL and country code API
   slug: mtn-group-query-logback-by-targeturl-and-country-code-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/insurance
+  baseurl_source: contract
   description: The Quotation API from MTN Group — 1 operation(s) for quotation.
   name: MTN Group Quotation API
   slug: mtn-group-quotation-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v2
+  baseurl_source: contract
   description: The Receiving SMS API from MTN Group — 1 operation(s) for receiving sms.
   name: MTN Group Receiving SMS API
   slug: mtn-group-receiving-sms-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Reference Data Operations API from MTN Group — 3 operation(s) for reference data operations.
   name: MTN Group Reference Data Operations API
   slug: mtn-group-reference-data-operations-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: contract
   description: The Refund API from MTN Group — 1 operation(s) for refund.
   name: MTN Group Refund API
   slug: mtn-group-refund-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: contract
   description: The Registration API from MTN Group — 7 operation(s) for registration.
   name: MTN Group Registration API
   slug: mtn-group-registration-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Reporting API from MTN Group — 1 operation(s) for reporting.
   name: MTN Group Reporting API
   slug: mtn-group-reporting-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/resourceInventoryManagement/v4
+  baseurl_source: contract
   description: The resource API from MTN Group — 2 operation(s) for resource.
   name: MTN Group Resource API
   slug: mtn-group-resource-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The ResourceFunction API from MTN Group — 1 operation(s) for resourcefunction.
   name: MTN Group Resource Function API
   slug: mtn-group-resourcefunction-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/tmf-api/resourceOrderingManagement/v4
+  baseurl_source: contract
   description: The resourceOrder API from MTN Group — 2 operation(s) for resourceorder.
   name: MTN Group Resource Order API
   slug: mtn-group-resourceorder-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/sales/v1
+  baseurl_source: contract
   description: The salesLead API from MTN Group — 1 operation(s) for saleslead.
   name: MTN Group Sales Lead API
   slug: mtn-group-saleslead-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v2
+  baseurl_source: contract
   description: The Sending SMS API from MTN Group — 4 operation(s) for sending sms.
   name: MTN Group Sending SMS API
   slug: mtn-group-sending-sms-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com
+  baseurl_source: contract
   description: The service-activation-controller API from MTN Group — 1 operation(s) for service-activation-controller.
   name: MTN Group Service Activation Controller API
   slug: mtn-group-service-activation-controller-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: http://api.mtn.com/v1
+  baseurl_source: contract
   description: The service API from MTN Group — 2 operation(s) for service.
   name: MTN Group Service API
   slug: mtn-group-service-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The siebel API from MTN Group — 3 operation(s) for siebel.
   name: MTN Group Siebel API
   slug: mtn-group-siebel-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/simVerification
+  baseurl_source: contract
   description: The Sim Activation API from MTN Group — 2 operation(s) for sim activation.
   name: MTN Group Sim Activation API
   slug: mtn-group-sim-activation-api
@@ -581,28 +585,28 @@ apis:
   description: The SIM & MSISDN Availability APIs API from MTN Group — 3 operation(s) for sim & msisdn availability apis.
   name: MTN Group SIM & MSISDN Availability APIs API
   slug: mtn-group-sim-msisdn-availability-apis-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/simVerification
+  baseurl_source: contract
   description: The Sim Recycle API from MTN Group — 1 operation(s) for sim recycle.
   name: MTN Group Sim Recycle API
   slug: mtn-group-sim-recycle-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/mobile/phoneNumbers
+  baseurl_source: contract
   description: The SIM Swap API API from MTN Group — 1 operation(s) for sim swap api.
   name: MTN Group SIM Swap API
   slug: mtn-group-sim-swap-api-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/simVerification
+  baseurl_source: contract
   description: The Sim Swap API from MTN Group — 2 operation(s) for sim swap.
   name: MTN Group Sim Swap API
   slug: mtn-group-sim-swap-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The SimManagementService API from MTN Group — 11 operation(s) for simmanagementservice.
   name: MTN Group Sim Management Service API
   slug: mtn-group-simmanagementservice-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The status API from MTN Group — 3 operation(s) for status.
   name: MTN Group Status API
   slug: mtn-group-status-api
@@ -611,53 +615,53 @@ apis:
   description: The Submit Withdrawal Request API from MTN Group — 1 operation(s) for submit withdrawal request.
   name: MTN Group Submit Withdrawal Request API
   slug: mtn-group-submit-withdrawal-request-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/subscriberdetails
+  baseurl_source: contract
   description: Subscriber Attributes Controller
   name: MTN Group Subscriber Attributes Controller API
   slug: mtn-group-subscriber-attributes-controller-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/customermanagement
+  baseurl_source: contract
   description: The Subscriber Type API from MTN Group — 1 operation(s) for subscriber type.
   name: MTN Group Subscriber Type API
   slug: mtn-group-subscriber-type-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The subscriberinfo API from MTN Group — 2 operation(s) for subscriberinfo.
   name: MTN Group Subscriberinfo API
   slug: mtn-group-subscriberinfo-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v3/sms
+  baseurl_source: contract
   description: The Subscribing for Mobile Originating and Delivery Receipts API from MTN Group — 2 operation(s) for subscribing for mobile originating and delivery receipts.
   name: MTN Group Subscribing for Mobile Originating and Delivery Receipts API
   slug: mtn-group-subscribing-for-mobile-originating-and-delivery-receipts-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Taxation API from MTN Group — 1 operation(s) for taxation.
   name: MTN Group Taxation API
   slug: mtn-group-taxation-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The TMF632 Party Management API from MTN Group — 5 operation(s) for tmf632 party management.
   name: MTN Group TMF632 Party Management API
   slug: mtn-group-tmf632-party-management-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The TMF676 Payment Management Aggregator API from MTN Group — 2 operation(s) for tmf676 payment management aggregator.
   name: MTN Group TMF676 Payment Management Aggregator API
   slug: mtn-group-tmf676-payment-management-aggregator-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The TMF908 IoT Device Management API from MTN Group — 3 operation(s) for tmf908 iot device management.
   name: MTN Group TMF908 IoT Device Management API
   slug: mtn-group-tmf908-iot-device-management-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/event/v4
+  baseurl_source: contract
   description: The topic API from MTN Group — 2 operation(s) for topic.
   name: MTN Group Topic API
   slug: mtn-group-topic-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com
+  baseurl_source: contract
   description: The Track ticket API from MTN Group — 2 operation(s) for track ticket.
   name: MTN Group Track ticket API
   slug: mtn-group-track-ticket-api
@@ -666,63 +670,63 @@ apis:
   description: The trouble-ticket-aggregator-controller API from MTN Group — 5 operation(s) for trouble-ticket-aggregator-controller.
   name: MTN Group Trouble Ticket Aggregator Controller API
   slug: mtn-group-trouble-ticket-aggregator-controller-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/v1
+  baseurl_source: contract
   description: The Unified Balance Enquiry API from MTN Group — 1 operation(s) for unified balance enquiry.
   name: MTN Group Unified Balance Enquiry API
   slug: mtn-group-unified-balance-enquiry-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/customer
+  baseurl_source: contract
   description: The urlCreate API from MTN Group — 1 operation(s) for urlcreate.
   name: MTN Group URL Create API
   slug: mtn-group-urlcreate-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/merchant
+  baseurl_source: contract
   description: The Usage Limit Adjust API from MTN Group — 1 operation(s) for usage limit adjust.
   name: MTN Group Usage Limit Adjust API
   slug: mtn-group-usage-limit-adjust-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/usageConsumption/v1
+  baseurl_source: contract
   description: The usageConsumptionReport API from MTN Group — 2 operation(s) for usageconsumptionreport.
   name: MTN Group Usage Consumption Report API
   slug: mtn-group-usageconsumptionreport-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The UsageManagement API from MTN Group — 12 operation(s) for usagemanagement.
   name: MTN Group Usage Management API
   slug: mtn-group-usagemanagement-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The UsageManagementsSSd API from MTN Group — 3 operation(s) for usagemanagementsssd.
   name: MTN Group Usage Managements S Sd API
   slug: mtn-group-usagemanagementsssd-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://serverRoot/tmf-api/digitalIdentityManagement/v4
+  baseurl_source: contract
   description: The Users API from MTN Group — 3 operation(s) for users.
   name: MTN Group Users API
   slug: mtn-group-users-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Validate an Individual's Account Status API from MTN Group — 1 operation(s) for validate an individual's account status.
   name: MTN Group Validate an Individual's Account Status API
   slug: mtn-group-validate-an-individual-s-account-status-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1/merchant
+  baseurl_source: contract
   description: The Validate Customer API from MTN Group — 1 operation(s) for validate customer.
   name: MTN Group Validate Customer API
   slug: mtn-group-validate-customer-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Validate using QnA API from MTN Group — 2 operation(s) for validate using qna.
   name: MTN Group Validate using QnA API
   slug: mtn-group-validate-using-qna-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://za.api.mtn.com/VasServices
+  baseurl_source: contract
   description: The VAS Services API from MTN Group — 5 operation(s) for vas services.
   name: MTN Group VAS Services API
   slug: mtn-group-vas-services-api
-- baseURL: https://api.mtn.com/accountDecisioning/v1
-  baseurl_source: declared
+- baseURL: https://api.mtn.com/v1
+  baseurl_source: contract
   description: The Verify a Partner's FInancial Resources API from MTN Group — 1 operation(s) for verify a partner's financial resources.
   name: MTN Group Verify a Partner's FInancial Resources API
   slug: mtn-group-verify-a-partner-s-financial-resources-api
@@ -1906,6 +1910,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/mtn-group-manage-subscriptions.md
+- group: commercial
+  href: https://artifacts.apis.io/mtn-group/terms/mtn-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mtn-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mtn-group/privacy/mtn-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mtn-group-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/mtn-group/deprecation/mtn-group-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/mtn-group-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mtn-group/eligibility/mtn-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mtn-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mtn-group/ai-preferences/mtn-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mtn-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mtn-group/data-license/mtn-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mtn-group-data-license.yml
 created: '2026-07-25'
 description: 'MTN Group is Africa''s largest mobile network operator, headquartered in Johannesburg, South Africa, serving roughly 290 million subscribers across around 16 markets in Africa. Beyond mobile voice, data and enterprise connectivity it runs MoMo, one of the continent''s largest mobile-money platforms. Unusually for a carrier, MTN publishes a genuinely open developer surface: the MTN Developer Platform (MADAPI) at developers.mtn.com lists 221 API products across 15 African markets and lets anyone download the OpenAPI/Swagger definition for a product without an account, and momodeveloper.mtn.com is a self-serve Azure API Management portal with a sandbox for the MoMo Collection, Disbursements and Remittance APIs. Its catalogue is heavily TM Forum Open API shaped (TMF620, TMF621, TMF622, TMF629, TMF632, TMF633, TMF635, TMF637, TMF639, TMF652, TMF654, TMF658, TMF666, TMF667, TMF676, TMF677, TMF678, TMF681, TMF683, TMF685, TMF688, TMF720). MTN South Africa is a GSMA Open Gateway participant
   — it announced Number Verification and SIM Swap with Cell C and Telkom in February 2024 — but nothing in its published catalogue is CAMARA-shaped: its SIM Swap and Device Swap APIs are MTN-proprietary designs secured with OAuth2 client-credentials rather than the CAMARA OIDC/CIBA profile, and no CAMARA API is callable from either portal. MTN is not an Aduna shareholder. Sandbox access is self-serve; production access is vetted and commercially negotiated.'
@@ -1915,13 +1949,13 @@ modified: '2026-10-06'
 name: MTN Group
 nav: Providers
 network: true
-overview: 'MTN Group publishes 145 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessible to 3PP API, Accessible to USSD Gateway API, Activation API, and 142 more. Tagged areas include Telecommunications, South Africa, Africa, Mobile Network Operator, and Network APIs.
+overview: 'MTN Group publishes 111 API contracts, indexed on the [APIs.io](https://apis.io/) network as 145 APIs, including Accessible to 3PP API, Accessible to USSD Gateway API, Activation API, and 142 more. Tagged areas include Telecommunications, South Africa, Africa, Mobile Network Operator, and Network APIs.
 
 
   The MTN Group catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MTN Group''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, FAQ, support, and 161 more developer resources.'
+  MTN Group''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, FAQ, support, and 167 more developer resources.'
 random_paper: 1
 rules:
 - authorship: generated
@@ -1937,15 +1971,32 @@ rules:
     warn: 24
   slug: mtn-group-rules
 scopes:
-- name: Mtn Group Scopes
+- name: MTN Group Scopes
   scope_count: 2
   slug: mtn-group-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: developing
-  composite: 53.8
+  band: strong
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 50.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.73
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -1953,12 +2004,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 54.0
+    contract_quality: 55.4
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1966,7 +2017,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 53.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1982,9 +2039,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1992,11 +2049,11 @@ score:
 screenshot: https://apis.io/screenshots/mtn-group/mtn-group-2026-08-07T184423.png
 security:
 - kind: authentication
-  name: Mtn Group Authentication
+  name: MTN Group Authentication
   slug: mtn-group-authentication
   summary_line: apiKey/http/oauth2 · 7 schemes
 - kind: domain-security
-  name: Mtn Group Domain Security
+  name: MTN Group Domain Security
   slug: mtn-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

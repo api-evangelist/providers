@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: derived
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,19 +42,26 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.mailkite.dev
   baseurl_source: declared
+  conformant_ops: 3
   description: 'mailkite-dev API as documented publicly: 38 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: mailkite-dev API
   slug: mailkite-dev-api
-artifact_total: 14
+artifact_total: 15
 common:
+- group: agent
+  href: https://artifacts.apis.io/mailkite-dev/mcp/mailkite-dev-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/mailkite-dev-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/mailkite-dev/plans/mailkite-dev-plans-pricing.yml
   title: ''
@@ -211,6 +221,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mailkite.dev/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/mailkite-dev/terms/mailkite-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailkite-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailkite-dev/privacy/mailkite-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailkite-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailkite-dev/compliance/mailkite-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mailkite-dev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mailkite-dev/eligibility/mailkite-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailkite-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailkite-dev/ai-preferences/mailkite-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailkite-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailkite-dev/data-license/mailkite-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailkite-dev-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found.
@@ -221,6 +261,14 @@ coverage:
   state: unreadable
 created: '2026-10-29'
 description: MailKite provides an email API platform for developers and teams, offering shared inboxes, agent inboxes, and deliverability tools. It supports integration with various frameworks and languages, includes a self‑hosted open‑source mail server, and offers pricing plans for startups to enterprises. The service emphasizes easy setup, robust deliverability, and a playground for testing email flows.
+finops:
+- has_sources: true
+  method: derived
+  name: mailkite-dev Finops
+  primary_unit: seat
+  service_category: ''
+  slug: mailkite-dev-finops
+  template: false
 image: https://mailkite.dev/og-default.png
 json_schemas:
 - name: GetApiAppPasswordsResponse
@@ -257,12 +305,12 @@ overview: 'mailkite-dev is listed with 1 API on the [APIs.io](https://apis.io/) 
   The mailkite-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mailkite-dev''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, engineering blog, and 28 more developer resources.'
+  mailkite-dev''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, engineering blog, and 35 more developer resources.'
 plans:
-- name: Mailkite Dev Plans Pricing
+- name: mailkite-dev Plans Pricing
   plan_count: 4
   slug: mailkite-dev-plans-pricing
-random_paper: 12
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -277,30 +325,41 @@ rules:
     warn: 2
   slug: mailkite-dev-rules
 score:
-  band: developing
-  composite: 48.2
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 54.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.69
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 34
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.2
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 28.4
-    developer_ergonomics: 42.9
-    discoverability: 64.3
-    operational_transparency: 27.6
+    contract_quality: 26.5
+    developer_ergonomics: 66.7
+    discoverability: 76.7
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.4
+  previous_composite: 56.4
   provenance:
     conformance: derived
     contracts:
@@ -308,37 +367,38 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 66.7
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/mailkite-dev/mailkite-dev-2026-11-03T135248.png
 security:
 - kind: authentication
-  name: Mailkite Dev Authentication
+  name: mailkite-dev Authentication
   slug: mailkite-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mailkite Dev Domain Security
+  name: mailkite-dev Domain Security
   slug: mailkite-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Mailkite Dev Vulnerability Disclosure
+  name: mailkite-dev Vulnerability Disclosure
   slug: mailkite-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mailkite Dev Trust Center
+  name: mailkite-dev Trust Center
   slug: mailkite-dev-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
+  summary_line: SOC 2, PCI DSS, GDPR
 slug: mailkite-dev
 tags:
 - Company

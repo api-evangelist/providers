@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cardinalops-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/cardinalops/privacy/cardinalops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardinalops-privacy-policy.yml
 created: '2026-07-17'
 description: CardinalOps is a cybersecurity company delivering agentic detection engineering for security operations centers (SOCs). Its Threat Coverage Optimization Platform continuously assesses detection posture across SIEM and EDR tools (Splunk, Microsoft Sentinel, CrowdStrike, SentinelOne, Cortex, Elastic and others), maps existing detections to the MITRE ATT&CK framework, surfaces coverage gaps, and automatically remediates broken or noisy rules. The Agentic Fleet and Cardinal AI use large language models to extract atomic TTPs from threat intelligence and generate new, validated detection rules. CardinalOps is backed by Battery Ventures and serves enterprise SOC teams. It publishes no public developer API; this profile captures the company's public developer-adjacent, security, and compliance surface.
 image: https://cardinalops.com/wp-content/uploads/2025/03/Website-Thumbnail-Default-Image@2x.jpg
@@ -93,13 +102,24 @@ network: true
 overview: 'CardinalOps is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Security Operations, Detection Engineering, and SIEM.
 
 
-  CardinalOps'' developer surface includes engineering blog, pricing, support, signup flow, and 6 more developer resources.'
-random_paper: 16
+  CardinalOps'' developer surface includes engineering blog, pricing, support, signup flow, and 7 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 20.2
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 17.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.16
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,13 +127,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 20.2
+  previous_composite: 18.2
   provenance:
     conformance: first-party
   regulatory:
@@ -125,9 +145,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -136,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/cardinalops/cardinalops-2026-07-25T204509.png
 security:
 - kind: domain-security
-  name: Cardinalops Domain Security
+  name: CardinalOps Domain Security
   slug: cardinalops-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cardinalops

@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
-  human_in_the_loop: 6
-  name: Gtm Agentic Access
+  human_in_the_loop: 0
+  name: ZoomInfo Agentic Access
   operation_count: 120
   slug: gtm-agentic-access
-  summary_line: 120 operations · 63 acting · 6 human-in-the-loop
+  summary_line: 120 operations · 63 acting
 api_count: 8
 apis:
 - baseURL: https://api.gtm.ai/agent
@@ -93,7 +97,7 @@ apis:
   description: Vertical Datasets API V1
   name: Vertical Datasets API
   slug: vertical-datasets-api
-artifact_total: 69
+artifact_total: 70
 common:
 - group: other
   href: https://artifacts.apis.io/gtm/capabilities/gtm-capability-edges.yml
@@ -235,6 +239,14 @@ common:
   url: https://gtm.ai/releases
 created: '2026-10-20'
 description: ZoomInfo provides a comprehensive suite of B2B data APIs that deliver company, contact, and intent information to power sales, marketing, and recruiting workflows. The platform aggregates millions of firmographic and technographic records, enabling users to enrich CRM data, build lead lists, and automate outreach. With robust search, enrichment, and intent signals, ZoomInfo helps businesses accelerate revenue generation and improve data quality across the customer lifecycle.
+finops:
+- has_sources: true
+  method: derived
+  name: ZoomInfo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: gtm-finops
+  template: true
 image: https://gtm.ai/opengraph-image
 json_schemas:
 - name: AccountSummaryQuestionRequest
@@ -403,13 +415,13 @@ overview: 'ZoomInfo publishes 8 API contracts indexed on the [APIs.io](https://a
 
   ZoomInfo''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, pricing, sandbox, and 22 more developer resources.'
 plans:
-- name: Gtm Plans Pricing
+- name: ZoomInfo Plans Pricing
   plan_count: 1
   slug: gtm-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 9
-  name: Gtm Rate Limits
+  name: ZoomInfo Rate Limits
   slug: gtm-rate-limits
 rules:
 - authorship: generated
@@ -425,29 +437,46 @@ rules:
     warn: 1
   slug: gtm-rules
 scopes:
-- name: Gtm Scopes
+- name: ZoomInfo Scopes
   scope_count: 28
   slug: gtm-scopes
   summary_line: 28 scopes · authorizationCode
 score:
-  band: developing
-  composite: 50.3
+  band: strong
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 52.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.86
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 72.1
-    developer_ergonomics: 38.7
-    discoverability: 71.7
-    operational_transparency: 39.5
-  previous_composite: 54.5
+    contract_quality: 78.5
+    developer_ergonomics: 56.5
+    discoverability: 81.7
+    operational_transparency: 42.9
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -463,9 +492,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -473,11 +502,11 @@ score:
 screenshot: https://apis.io/screenshots/gtm/gtm-2026-11-03T133125.png
 security:
 - kind: authentication
-  name: Gtm Authentication
+  name: ZoomInfo Authentication
   slug: gtm-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Gtm Domain Security
+  name: ZoomInfo Domain Security
   slug: gtm-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

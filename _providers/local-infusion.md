@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Local Infusion website at mylocalinfusion.com: the route index of the site''s content management system, catalogued as one site surface rather than as sep'
@@ -182,6 +186,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/local-infusion-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/local-infusion/privacy/local-infusion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/local-infusion-privacy-policy.yml
 created: '2026-08-25'
 description: 'Local Infusion is a tech-enabled outpatient infusion-therapy provider operating ambulatory infusion centers across thirteen US states — Connecticut, Florida, Maine, Maryland, Massachusetts, New Hampshire, New Jersey, New York, North Carolina, Ohio, South Carolina, Texas and Virginia — where patients with autoimmune, neurological, gastrointestinal and other chronic conditions receive specialty biologic infusions in private suites, supported by a dedicated Infusion Guide who handles referrals, prior authorization, benefits investigation and financial assistance. It sells care, not software: there is no developer programme, no product API, no SDK and no published pricing for any machine surface. It is catalogued here because its corporate WordPress site serves a live, self-describing REST API of 282 routes — including a publicly readable `location` custom post type carrying the company''s 75-center directory — because the same install fronts two Model Context Protocol servers
   guarded by an OAuth 2.1 authorization server the host advertises through RFC 8414 and RFC 9728 metadata, and because the site carries an unusually deliberate agent-discovery layer: llms.txt, llms-full.txt, and .well-known ai-manifest, brand-facts and llm-sitemap documents, with a robots.txt that explicitly allows GPTBot, ClaudeBot, PerplexityBot and Google-Extended.'
@@ -201,12 +210,12 @@ overview: 'Local Infusion is listed with 2 APIs on the [APIs.io](https://apis.io
   The Local Infusion catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Local Infusion''s developer surface includes authentication, engineering blog, FAQ, and 25 more developer resources.'
+  Local Infusion''s developer surface includes authentication, engineering blog, FAQ, and 26 more developer resources.'
 plans:
 - name: Local Infusion Plans Pricing
   plan_count: 0
   slug: local-infusion-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Local Infusion Rate Limits
@@ -231,23 +240,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 12.1
+      score: 35.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.73
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 17.0
-    developer_ergonomics: 20.8
-    discoverability: 67.5
+    contract_quality: 20.7
+    developer_ergonomics: 25.6
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 24.0
+  previous_composite: 24.7
   provenance:
     conformance: derived
     contracts:
@@ -262,9 +288,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 40.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

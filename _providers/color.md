@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.color.com/api/v1/external
@@ -224,6 +228,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/color/terms/color-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/color-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/color/privacy/color-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/color-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/color/eligibility/color-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/color-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/color/ai-preferences/color-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/color-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/color/data-license/color-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/color-data-license.yml
 created: '2026-07-17'
 description: Color Health is an oncologist-led virtual cancer care company that provides screening, early detection, diagnosis, treatment guidance, and survivorship support to employers, health plans, unions, consultants, and public-sector organizations. Originally founded as a genomics testing company (Color Genomics), Color now operates a virtual clinical platform combining at-home testing kits, preventive health programs, and AI-assisted cancer care. For integration partners Color publishes an External API V1 at api.color.com/api/v1/external — 13 operations across eligibility entries, population reporting (participants, samples, results, self-reported results) and a lab/LIMS sample lifecycle — documented at docs.color.com/reference, alongside SAML-based SSO and SFTP/PGP file transfer for eligibility, claims, and member-event data.
 finops:
@@ -240,18 +269,18 @@ modified: '2026-08-15'
 name: Color
 nav: Providers
 network: true
-overview: 'Color publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Eligibility API, Populations API, and Samples API. Tagged areas include Company, Health, Healthcare, Genomics, and Oncology.
+overview: 'Color publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Eligibility API, Populations API, and Samples API. Tagged areas include Company, Health, Healthcare, Genomics, and Oncology.
 
 
   The Color catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Color''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, signup flow, support, and 29 more developer resources.'
+  Color''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, signup flow, support, and 34 more developer resources.'
 plans:
 - name: Color Plans Pricing
   plan_count: 0
   slug: color-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Color Rate Limits
@@ -270,24 +299,41 @@ rules:
     warn: 1
   slug: color-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.5
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 48.9
+    contract_quality: 53.3
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 50.7
+    operational_transparency: 28.6
+  previous_composite: 55.5
   provenance:
     conformance: first-party
     contracts:
@@ -309,8 +355,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Outbound webhook that Ko-fi HTTP POSTs to a URL you configure whenever a payment happens on your Ko-fi page. The single POST body is form-encoded with a "data" field containing a JSON payload; a "type
@@ -90,7 +94,7 @@ description: 'Ko-fi is a creator monetization platform where fans support creato
 finops:
 - has_sources: true
   method: generated
-  name: Ko Fi Finops
+  name: Ko-fi Finops
   primary_unit: ''
   service_category: Creator Monetization and Payments
   slug: ko-fi-finops
@@ -109,13 +113,13 @@ overview: 'Ko-fi is listed with 1 API on the [APIs.io](https://apis.io/) network
 
   Ko-fi''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Ko Fi Plans Pricing
+- name: Ko-fi Plans Pricing
   plan_count: 2
   slug: ko-fi-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Ko Fi Rate Limits
+  name: Ko-fi Rate Limits
   slug: ko-fi-rate-limits
 rules:
 - authorship: generated
@@ -132,7 +136,18 @@ rules:
   slug: ko-fi-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 20.7
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 22.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.59
   coverage:
     artifact_dirs: 10
     catalog_earned: 39.8
@@ -142,21 +157,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 11.4
     contract_quality: 40.6
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 20.7
+    operational_transparency: 4.8
+  previous_composite: 19.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,7 +181,7 @@ score:
 screenshot: https://apis.io/screenshots/ko-fi/ko-fi-2026-07-25T224019.png
 security:
 - kind: domain-security
-  name: Ko Fi Domain Security
+  name: Ko-fi Domain Security
   slug: ko-fi-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: ko-fi

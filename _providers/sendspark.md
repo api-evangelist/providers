@@ -22,26 +22,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-11-06'
+  score: 62.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -271,6 +275,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/sendspark-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendspark/terms/sendspark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendspark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendspark/privacy/sendspark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sendspark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sendspark/compliance/sendspark-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sendspark-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sendspark/eligibility/sendspark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendspark-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sendspark/ai-preferences/sendspark-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sendspark-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendspark/data-license/sendspark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendspark-data-license.yml
 created: '2026-07-17'
 description: Sendspark is a video messaging and AI-personalized video platform for sales and marketing teams. Users record a single video and use AI voice cloning, lip sync, merge tags, and dynamic thumbnails to personalize it to each prospect at scale, delivered through custom landing pages with embedded booking calendars and call-to-action buttons. Sendspark ships a Chrome extension and desktop recorder, 60+ CRM/email/automation integrations (HubSpot, Salesforce, Salesloft, Clay, Zapier, Make), a public REST API for Dynamic Video campaigns, prospects, DVM bundles, and outbound webhooks, and a hosted read-only MCP server for AI assistants. It was surfaced as a portfolio company of 500 Global.
 finops:
@@ -291,13 +325,13 @@ modified: '2026-10-06'
 name: Sendspark
 nav: Providers
 network: true
-overview: 'Sendspark publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including DVM Bundles API, Dynamics Campaign API, Webhook API, and 1 more. Tagged areas include Company, Video, Sales, Marketing, and Personalization.
+overview: 'Sendspark publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including DVM Bundles API, Dynamics Campaign API, Webhook API, and 1 more. Tagged areas include Company, Video, Sales, Marketing, and Personalization.
 
 
   The Sendspark catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sendspark''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
+  Sendspark''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 38 more developer resources.'
 plans:
 - name: Sendspark Plans Pricing
   plan_count: 6
@@ -305,7 +339,7 @@ plans:
 - name: Sendspark Price Estimates
   plan_count: 0
   slug: sendspark-price-estimates
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 6
   name: Sendspark Rate Limits
@@ -330,23 +364,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode/refreshToken
 score:
   band: strong
-  composite: 64.6
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.34
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 58.6
+    contract_quality: 60.9
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 63.3
+    operational_transparency: 47.6
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,9 +413,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 19.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Relativityone Agentic Access
+  name: RelativityOne Agentic Access
   operation_count: 13
   slug: relativityone-agentic-access
   summary_line: 13 operations · 9 acting
@@ -206,19 +210,24 @@ common:
   title: ''
   type: Blog
   url: https://feeds.feedburner.com/relativity/blog
+- group: other
+  href: https://artifacts.apis.io/relativityone/compliance/relativityone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/relativityone-compliance.yml
 created: '2025-03-01'
 description: RelativityOne is a cloud-based eDiscovery and legal technology platform that provides comprehensive REST APIs for legal hold management, document processing, search and analytics, workspace management, identity and access control, and billing insights. The platform integrates with Microsoft 365 and Google Workspace for data preservation and legal hold workflows.
 examples:
 - key_count: 4
-  name: Relativityone Add Custodian Example
+  name: RelativityOne Add Custodian Example
   slug: relativityone-add-custodian-example
 - key_count: 4
-  name: Relativityone Create Legal Hold Project Example
+  name: RelativityOne Create Legal Hold Project Example
   slug: relativityone-create-legal-hold-project-example
 finops:
 - has_sources: true
   method: generated
-  name: Relativityone Finops
+  name: RelativityOne Finops
   primary_unit: ''
   service_category: eDiscovery
   slug: relativityone-finops
@@ -280,10 +289,10 @@ json_schemas:
   property_count: 2
   slug: relativityone-updatetaskrequest
 json_structures:
-- name: Relativityone Legal Hold Structure
+- name: RelativityOne Legal Hold Structure
   property_count: 0
   slug: relativityone-legal-hold-structure
-- name: Relativityone Structure
+- name: RelativityOne Structure
   property_count: 0
   slug: relativityone-structure
 jsonld:
@@ -296,21 +305,21 @@ modified: '2026-05-19'
 name: RelativityOne
 nav: Providers
 network: true
-overview: 'RelativityOne publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Communications API, Custodians API, Entities API, and 8 more. Tagged areas include eDiscovery, Legal, Legal Hold, Document Management, and Compliance.
+overview: 'RelativityOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Communications API, Custodians API, Entities API, and 8 more. Tagged areas include eDiscovery, Legal, Legal Hold, Document Management, and Compliance.
 
 
   The RelativityOne catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  RelativityOne''s developer surface includes authentication, documentation, API reference, changelog, engineering blog, and 15 more developer resources.'
+  RelativityOne''s developer surface includes authentication, documentation, API reference, changelog, engineering blog, and 16 more developer resources.'
 plans:
-- name: Relativityone Plans Pricing
+- name: RelativityOne Plans Pricing
   plan_count: 1
   slug: relativityone-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Relativityone Rate Limits
+  name: RelativityOne Rate Limits
   slug: relativityone-rate-limits
 rules:
 - authorship: generated
@@ -337,10 +346,27 @@ rules:
     warn: 5
   slug: relativityone-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -348,13 +374,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 58.2
+    contract_quality: 65.4
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 38.9
+    operational_transparency: 33.3
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -368,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -377,19 +403,19 @@ score:
 screenshot: https://apis.io/screenshots/relativityone/relativityone-2026-06-20T192820.png
 security:
 - kind: authentication
-  name: Relativityone Authentication
+  name: RelativityOne Authentication
   slug: relativityone-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Relativityone Domain Security
+  name: RelativityOne Domain Security
   slug: relativityone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Relativityone Vulnerability Disclosure
+  name: RelativityOne Vulnerability Disclosure
   slug: relativityone-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Relativityone Trust Center
+  name: RelativityOne Trust Center
   slug: relativityone-trust-center
   summary_line: FedRAMP, GDPR
 slug: relativityone

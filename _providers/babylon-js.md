@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 18
 apis:
 - description: The core Babylon.js engine and scene graph. Provides the Engine and Scene abstractions, cameras, lights, meshes, materials, textures, animation, post-processing, particle systems, physics integration,
@@ -272,6 +276,16 @@ common:
   title: ''
   type: Documentation
   url: https://doc.babylonjs.com/features/featuresDeepDive/webXR
+- group: commercial
+  href: https://artifacts.apis.io/babylon-js/terms/babylon-js-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/babylon-js-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/babylon-js/data-license/babylon-js-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/babylon-js-data-license.yml
 created: '2026-05-25'
 description: Babylon.js is an Apache-2.0 licensed, TypeScript-first open-source 3D engine and rendering framework sponsored by Microsoft and developed in the public BabylonJS GitHub organization. It targets WebGL, WebGPU, and WebXR in the browser, and DirectX, Metal, Vulkan, OpenGL, and OpenGL ES natively through Babylon Native — including a Babylon React Native binding for mobile. The framework ships as a family of scoped npm packages (`@babylonjs/core`, `gui`, `loaders`, `materials`, `inspector`, `serializers`, `post-processes`, `procedural-textures`, `node-editor`) plus a rich tooling surface — the Playground IDE, Sandbox asset viewer, Inspector, Spector.js, the Node Material / Geometry / Particle / Render-Graph editors, a community Editor, the Babylon Toolkit (Unity / Unreal exporters), and DCC exporters for 3ds Max, Maya, and Blender — all backed by the public Snippet API at `snippet.babylonjs.com` that powers shareable Playground and node-editor assets.
 features:
@@ -306,13 +320,24 @@ network: true
 overview: 'Babylon.js is listed with 18 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include 3D, Game Engine, Rendering, WebGL, and WebGPU.
 
 
-  Babylon.js'' developer surface includes developer portal, documentation, getting-started guide, changelog, release notes, engineering blog, YouTube channel, and 37 more developer resources.'
-random_paper: 1
+  Babylon.js'' developer surface includes developer portal, documentation, getting-started guide, changelog, release notes, engineering blog, YouTube channel, and 39 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 15.2
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 18.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.6
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -320,21 +345,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 15.2
+    discoverability: 69.6
+    operational_transparency: 4.8
+  previous_composite: 16.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -343,7 +369,7 @@ score:
 screenshot: https://apis.io/screenshots/babylon-js/babylon-js-2026-06-20T172915.png
 security:
 - kind: domain-security
-  name: Babylon Js Domain Security
+  name: Babylon.js Domain Security
   slug: babylon-js-domain-security
   summary_line: TLSv1.3
 slug: babylon-js

@@ -1,0 +1,179 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 6.2
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/premrest-com-au/llms/premrest-com-au-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/premrest-com-au-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/premrest-com-au/mcp/premrest-com-au-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/premrest-com-au-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/premrest-com-au/well-known/premrest-com-au-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/premrest-com-au-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/premrest-com-au/hosts/premrest-com-au-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/premrest-com-au-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/premrest-com-au/vendors/premrest-com-au-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/premrest-com-au-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://premrest.com.au/terms-of-service
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://premrest.com.au/guides/best-flooring-for-aged-care
+- group: auth
+  href: https://artifacts.apis.io/premrest-com-au/security/premrest-com-au-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/premrest-com-au-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://premrest.com.au/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://premrest.com.au/privacy-policy
+coverage:
+  checked: '2026-11-21'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found despite public documentation.
+  evidence:
+  - status: 404
+    url: https://premrest.com.au/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: Premrest provides commercial floor care services across Australia, including slip testing, flooring installation, cleaning, and flood restoration. They serve facilities of all sizes, offering wet pendulum slip testing to AS 4663 standards, specialist cleaning for carpet, hard floors, stone and timber, and 24/7 water extraction and structural drying for flood damage. Their nationwide presence supports national portfolios in Brisbane, Sydney and Melbourne, ensuring safe and well‑maintained commercial spaces.
+image: https://premrest.com.au/og-image.jpg
+layout: provider
+mcp_servers:
+- description: Remote MCP server at premrest.com.au.
+  name: Premrest MCP Server
+  slug: premrest-com-au-mcp-yml
+modified: '2026-11-21'
+name: Premrest
+nav: Providers
+network: true
+overview: 'Premrest is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Flooring, Commercial Services, Slip Testing, Flood Restoration, and Australia.
+
+
+  Premrest''s developer surface includes documentation and 9 more developer resources.'
+random_paper: 23
+score:
+  band: minimal
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.04
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 58.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Premrest Domain Security
+  slug: premrest-com-au-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: premrest-com-au
+tags:
+- Flooring
+- Commercial Services
+- Slip Testing
+- Flood Restoration
+- Australia
+website: https://premrest.com.au/
+---

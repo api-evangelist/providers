@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Bigdata Agentic Access
+  name: RavenPack Agentic Access
   operation_count: 31
   slug: bigdata-agentic-access
   summary_line: 31 operations · 6 acting
@@ -87,7 +91,7 @@ apis:
   description: Private company data including profile, headquarters, funding totals and valuation
   name: RavenPack Private Markets API
   slug: bigdata-private-markets-api
-artifact_total: 23
+artifact_total: 52
 common:
 - group: auth
   href: https://artifacts.apis.io/bigdata/well-known/bigdata-status-security.txt
@@ -232,10 +236,70 @@ common:
   title: ''
   type: Blog
   url: https://bigdata.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/bigdata/terms/bigdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bigdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bigdata/privacy/bigdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bigdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bigdata/eligibility/bigdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bigdata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bigdata/ai-preferences/bigdata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bigdata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bigdata/data-license/bigdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bigdata-data-license.yml
 created: '2026-10-19'
 description: RavenPack provides AI-driven analytics and data solutions for finance, delivering real-time insights, sentiment analysis, and predictive modeling to help firms make data‑driven decisions across markets, risk, and strategy. The platform aggregates news, social media, and alternative data, transforming it into structured, searchable signals for investors, traders, and analysts.
+finops:
+- has_sources: true
+  method: derived
+  name: RavenPack Finops
+  primary_unit: ''
+  service_category: ''
+  slug: bigdata-finops
+  template: true
 image: https://framerusercontent.com/images/VrOQfwdVdsAIUHQ1aYd2eKd1ICM.webp
 json_schemas:
+- name: AftermarketResponse
+  property_count: 5
+  slug: bigdata-aftermarket-response
+- name: AnalystRatingsResponse
+  property_count: 5
+  slug: bigdata-analyst-ratings-response
+- name: BondByIsinQuery
+  property_count: 1
+  slug: bigdata-bond-by-isin-query
+- name: BondByIsinResponse
+  property_count: 5
+  slug: bigdata-bond-by-isin-response
+- name: BondsByIssuerQuery
+  property_count: 3
+  slug: bigdata-bonds-by-issuer-query
+- name: BondsByIssuerResponse
+  property_count: 6
+  slug: bigdata-bonds-by-issuer-response
+- name: CompanyRatiosTTMResponse
+  property_count: 5
+  slug: bigdata-company-ratios-ttmresponse
+- name: DailyPricesResponse
+  property_count: 5
+  slug: bigdata-daily-prices-response
+- name: DividendsResponse
+  property_count: 5
+  slug: bigdata-dividends-response
 - name: EconomicCalendarQuery
   property_count: 5
   slug: bigdata-economic-calendar-query
@@ -248,12 +312,69 @@ json_schemas:
 - name: EventsCalendarResponse
   property_count: 7
   slug: bigdata-events-calendar-response
+- name: IntradayPricesQuery
+  property_count: 3
+  slug: bigdata-intraday-prices-query
+- name: IntradayPricesResponse
+  property_count: 5
+  slug: bigdata-intraday-prices-response
+- name: KeyMetricsTTMResponse
+  property_count: 5
+  slug: bigdata-key-metrics-ttmresponse
+- name: LatestSurpriseQuery
+  property_count: 1
+  slug: bigdata-latest-surprise-query
+- name: LatestSurpriseResponse
+  property_count: 5
+  slug: bigdata-latest-surprise-response
+- name: PublicAnalystEstimatesQuery
+  property_count: 3
+  slug: bigdata-public-analyst-estimates-query
+- name: PublicAnalystEstimatesResponse
+  property_count: 5
+  slug: bigdata-public-analyst-estimates-response
+- name: PublicCashFlowResponse
+  property_count: 5
+  slug: bigdata-public-cash-flow-response
 - name: PublicCompanyProfileResponse
   property_count: 4
   slug: bigdata-public-company-profile-response
+- name: PublicCompanyRevenueGeographicResponse
+  property_count: 5
+  slug: bigdata-public-company-revenue-geographic-response
+- name: PublicCompanyRevenueProductResponse
+  property_count: 5
+  slug: bigdata-public-company-revenue-product-response
+- name: PublicFundingRoundsQuery
+  property_count: 3
+  slug: bigdata-public-funding-rounds-query
+- name: PublicFundingRoundsResponse
+  property_count: 6
+  slug: bigdata-public-funding-rounds-response
 - name: PublicGetHoldingsOverviewResponse
   property_count: 5
   slug: bigdata-public-get-holdings-overview-response
+- name: PublicIncomeStatementResponse
+  property_count: 5
+  slug: bigdata-public-income-statement-response
+- name: PublicPeopleQuery
+  property_count: 3
+  slug: bigdata-public-people-query
+- name: PublicPeopleResponse
+  property_count: 6
+  slug: bigdata-public-people-response
+- name: PublicPrivateCompanyOverviewQuery
+  property_count: 1
+  slug: bigdata-public-private-company-overview-query
+- name: PublicPrivateCompanyOverviewResponse
+  property_count: 5
+  slug: bigdata-public-private-company-overview-response
+- name: PublicTargetPriceResponse
+  property_count: 5
+  slug: bigdata-public-target-price-response
+- name: TimeSeriesSentimentResponse
+  property_count: 5
+  slug: bigdata-time-series-sentiment-response
 jsonld:
 - class_count: 120
   name: Bigdata Context
@@ -264,21 +385,21 @@ modified: '2026-10-19'
 name: RavenPack
 nav: Providers
 network: true
-overview: 'RavenPack publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyst Estimates API, Company & Events API, Financials & Ratios API, and 4 more. Tagged areas include Company, Finance, Artificial Intelligence, Data Analytics, and Market Insights.
+overview: 'RavenPack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analyst Estimates API, Company & Events API, Financials & Ratios API, and 4 more. Tagged areas include Company, Finance, Artificial Intelligence, Data Analytics, and Market Insights.
 
 
   The RavenPack catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RavenPack''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 24 more developer resources.'
+  RavenPack''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 29 more developer resources.'
 plans:
-- name: Bigdata Plans Pricing
+- name: RavenPack Plans Pricing
   plan_count: 2
   slug: bigdata-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Bigdata Rate Limits
+  name: RavenPack Rate Limits
   slug: bigdata-rate-limits
 rules:
 - authorship: generated
@@ -294,24 +415,41 @@ rules:
     warn: 7
   slug: bigdata-rules
 score:
-  band: developing
-  composite: 48.5
+  band: strong
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 39
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 62.8
-    developer_ergonomics: 33.9
-    discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 55.7
+    contract_quality: 72.2
+    developer_ergonomics: 54.2
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -327,21 +465,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bigdata/bigdata-2026-11-03T121713.png
 security:
 - kind: authentication
-  name: Bigdata Authentication
+  name: RavenPack Authentication
   slug: bigdata-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bigdata Domain Security
+  name: RavenPack Domain Security
   slug: bigdata-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

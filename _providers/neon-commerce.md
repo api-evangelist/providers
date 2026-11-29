@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
@@ -98,8 +102,9 @@ apis:
   description: The Reports API from Neon Commerce — 1 operation(s) for reports.
   name: Neon Commerce Reports API
   slug: neon-commerce-reports-api
-- baseURL: https://api.neonpay.com
-  baseurl_source: declared
+- baseURL: https://status-api.neonpay.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Status API from Neon Commerce — 1 operation(s) for status.
   name: Neon Commerce Status API
   slug: neon-commerce-status-api
@@ -320,6 +325,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/neon-commerce/privacy/neon-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neon-commerce-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/neon-commerce/terms/neon-commerce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neon-commerce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neon-commerce/eligibility/neon-commerce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neon-commerce-eligibility.yml
 created: '2026-07-17'
 description: Neon Commerce (Neon) is the direct-to-consumer commerce and payments platform for mobile and PC game developers, backed by a16z Games, Thrive Capital, Griffin Gaming Partners and Ribbit Capital. Neon lets studios launch a branded web storefront (Neon Shop), embed or host checkout (Neon Checkout), and accept global payments across 50+ markets and 30+ payment methods as merchant of record — shifting revenue away from app-store fees to owned direct-to-consumer channels. The Neon API (base https://api.neonpay.com) exposes storefront/offer/item management, checkout and subscription creation, purchase and refund lookups, payouts, reports, player authentication, brand/inventory image assets, and a full webhook/callback event surface, with sandbox and production environments scoped by API key.
 image: https://www.neonpay.com/api/media/file/meta-image-1200x630.jpg
@@ -332,14 +352,14 @@ modified: '2026-07-20'
 name: Neon Commerce
 nav: Providers
 network: true
-overview: 'Neon Commerce publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assets API, Auth API, and 10 more. Tagged areas include Commerce, Payments, Gaming, Checkout, and Storefront.
+overview: 'Neon Commerce publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Assets API, Auth API, and 10 more. Tagged areas include Commerce, Payments, Gaming, Checkout, and Storefront.
 
 
   The Neon Commerce catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Neon Commerce''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
-random_paper: 0
+  Neon Commerce''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -355,23 +375,46 @@ rules:
   slug: neon-commerce-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 56.2
+    contract_quality: 59.0
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 51.6
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,9 +430,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

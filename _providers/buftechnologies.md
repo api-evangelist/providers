@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Buf provides a Schema Registry API and Connect RPC services, but no public OpenAPI spec is available.
@@ -158,6 +162,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://buf.build/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/buftechnologies/terms/buftechnologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buftechnologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buftechnologies/privacy/buftechnologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buftechnologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buftechnologies/eligibility/buftechnologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buftechnologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buftechnologies/ai-preferences/buftechnologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buftechnologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buftechnologies/data-license/buftechnologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buftechnologies-data-license.yml
 coverage:
   checked: '2026-10-06'
   detail: Documentation at https://buf.build/docs provides guides but no public OpenAPI or other machine‑readable contract is available.
@@ -197,12 +226,12 @@ overview: 'Buftechnologies is listed with 3 APIs on the [APIs.io](https://apis.i
   The Buftechnologies catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Buftechnologies'' developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 16 more developer resources.'
+  Buftechnologies'' developer surface includes CLI, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
 plans:
 - name: Buftechnologies Plans Pricing
   plan_count: 4
   slug: buftechnologies-plans-pricing
-random_paper: 17
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -217,24 +246,41 @@ rules:
     warn: 1
   slug: buftechnologies-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.63
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 61.2
     catalog_earned_first_party: 12.0
     catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 77.7
     contract_governance: 22.0
-    contract_quality: 17.8
-    developer_ergonomics: 34.5
+    contract_quality: 20.9
+    developer_ergonomics: 42.9
     discoverability: 53.6
-    operational_transparency: 10.5
-  previous_composite: 41.3
+    operational_transparency: 19.0
+  previous_composite: 39.6
   provenance:
     conformance: derived
     contracts:
@@ -248,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

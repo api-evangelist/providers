@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 49
+- acting_count: 58
   human_in_the_loop: 3
   name: Blng Agentic Access
-  operation_count: 88
+  operation_count: 101
   slug: blng-agentic-access
-  summary_line: 88 operations · 49 acting · 3 human-in-the-loop
+  summary_line: 101 operations · 58 acting · 3 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://users.blng.ai
@@ -273,6 +277,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/blng/terms/blng-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blng-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blng/privacy/blng-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blng-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blng/compliance/blng-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blng-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/blng/eligibility/blng-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blng-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blng/ai-preferences/blng-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blng-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blng/data-license/blng-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blng-data-license.yml
 created: '2026-07-17'
 description: BLNG is an AI-driven creative suite for the jewelry industry, giving jewelers, designers, brands, and retailers tools to explore, refine, and present designs fast and without compromise. Its Design product turns sketches, doodles, photos, illustrations, or text prompts into photorealistic renderings on web and iOS; Studio transforms CAD models into market-ready marketing photos and videos at scale; and Retail enables live, made-to-order design in-store. BLNG is a Speedinvest portfolio company. BLNG publishes no developer program, but the web application is backed by three first-party REST APIs whose OpenAPI definitions are served publicly and unauthenticated behind Swagger UI on its own hosts — a Journey API for design journeys, prompts, image assets and 3D model generation, a User API for users, workspaces, invitations, organizations and subscriptions, and a Billing API for Stripe-backed products, checkout and subscription webhooks. All three authenticate with AWS Cognito bearer
   tokens issued at auth.app.blng.ai.
@@ -290,13 +324,13 @@ modified: '2026-08-13'
 name: Blng
 nav: Providers
 network: true
-overview: 'Blng publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including User API, Billing API, Chat Prompts API, and 13 more. Tagged areas include Company, Jewelry, Generative AI, Design, and Creative Tools.
+overview: 'Blng publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including User API, Billing API, Chat Prompts API, and 13 more. Tagged areas include Company, Jewelry, Generative AI, Design, and Creative Tools.
 
 
   The Blng catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Blng''s developer surface includes documentation, getting-started guide, pricing, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
+  Blng''s developer surface includes documentation, getting-started guide, pricing, engineering blog, support, signup flow, authentication, and 30 more developer resources.'
 plans:
 - name: Blng Plans Pricing
   plan_count: 5
@@ -304,7 +338,7 @@ plans:
 - name: Blng Price Estimates
   plan_count: 0
   slug: blng-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Blng Rate Limits
@@ -328,24 +362,41 @@ scopes:
   slug: blng-scopes
   summary_line: 4 scopes · implicit
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.78
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 61.5
     catalog_earned_first_party: 12.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 51.5
+    contract_quality: 51.6
     developer_ergonomics: 49.4
     discoverability: 71.4
-    operational_transparency: 23.7
-  previous_composite: 53.7
+    operational_transparency: 28.6
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +412,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

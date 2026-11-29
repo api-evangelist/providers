@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Server-to-server JSON API (the Secure Trading Payment Platform / STPP) for card processing and management on the TRU Connect gateway. Supports request types including AUTH, ACCOUNTCHECK, REFUND, SUBSC
@@ -183,6 +187,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/trust-payments-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/trust-payments/terms/trust-payments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trust-payments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trust-payments/privacy/trust-payments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trust-payments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trust-payments/compliance/trust-payments-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trust-payments-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/trust-payments/eligibility/trust-payments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trust-payments-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trust-payments/ai-preferences/trust-payments-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trust-payments-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trust-payments/data-license/trust-payments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trust-payments-data-license.yml
 created: '2026-07-24'
 description: Trust Payments is a London-headquartered payment gateway and processor (formerly Secure Trading / SecureTrading) operating across the United Kingdom, Europe, and the United States. It offers online, in-store point-of-sale, unattended, and mobile card acceptance, acquiring, alternative and local payment methods, tokenisation, recurring billing, payouts, and 3-D Secure authentication through its TRU Connect gateway. The developer surface centres on the Secure Trading Payment Platform (STPP) - a server-to-server JSON Webservices API for processing (AUTH, ACCOUNTCHECK, REFUND, SUBSCRIPTION, TRANSACTIONUPDATE, and TRANSACTIONQUERY), a JWT-authenticated client-side JavaScript Library for PCI-reduced hosted card fields, and mobile SDKs, all documented as reference articles in the Trust Payments help centre with Python, PHP, ReactJS, and Swift libraries published under the SecureTrading GitHub organisation. Trust Payments does not publish a downloadable OpenAPI/Swagger definition; production
   Webservices access requires PCI certification, account approval, and credential (key) exchange, so the surface is documentation-and-SDK driven rather than open self-serve.
@@ -206,17 +240,28 @@ overview: 'Trust Payments is listed with 2 APIs on the [APIs.io](https://apis.io
   The Trust Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Trust Payments'' developer surface includes documentation, API reference, pricing, engineering blog, getting-started guide, support, authentication, and 22 more developer resources.'
+  Trust Payments'' developer surface includes documentation, API reference, pricing, engineering blog, getting-started guide, support, authentication, and 28 more developer resources.'
 plans:
 - name: Trust Payments Plans Pricing
   plan_count: 0
   slug: trust-payments-plans-pricing
-random_paper: 16
+random_paper: 22
 score:
   band: developing
-  composite: 49.1
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 49.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -224,12 +269,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -238,7 +283,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 49.1
+  previous_composite: 51.4
   provenance:
     conformance: first-party
   regulatory:
@@ -250,9 +295,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

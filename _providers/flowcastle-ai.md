@@ -1,0 +1,269 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 26.9
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: API for FlowCastle visual Telegram bot builder
+  name: FlowCastle API
+  slug: flowcastle-api
+- baseURL: https://my.flowcastle.ai
+  baseurl_source: declared
+  description: 'FlowCastle API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-11-08); not the provider''s own document.'
+  name: FlowCastle API
+  slug: flowcastle-ai-api
+artifact_total: 7
+common:
+- group: commercial
+  href: https://artifacts.apis.io/flowcastle-ai/plans/flowcastle-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/flowcastle-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/flowcastle-ai/rules/flowcastle-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/flowcastle-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/flowcastle-ai/json-ld/flowcastle-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/flowcastle-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/flowcastle-ai/vocabulary/flowcastle-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/flowcastle-ai-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/flowcastle-ai/data-model/flowcastle-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/flowcastle-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/flowcastle-ai/conformance/flowcastle-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/flowcastle-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/flowcastle-ai/llms/flowcastle-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/flowcastle-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/flowcastle-ai/well-known/flowcastle-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/flowcastle-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/flowcastle-ai/hosts/flowcastle-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/flowcastle-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/flowcastle-ai/packages/flowcastle-ai-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/flowcastle-ai-packages.yml
+- group: build
+  href: https://artifacts.apis.io/flowcastle-ai/packages/flowcastle-ai-packages.yml
+  title: ''
+  type: Packages
+  url: packages/flowcastle-ai-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/flowcastle-ai/security/flowcastle-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/flowcastle-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://flowcastle.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://flowcastle.ai/docs
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://flowcastle.ai/roadmap
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://flowcastle.ai/pricing
+- group: operate
+  title: ''
+  type: HelpCenter
+  url: https://flowcastle.ai/help
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://flowcastle.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://flowcastle.ai/terms
+- group: company
+  title: ''
+  type: Blog
+  url: https://flowcastle.ai/blog
+coverage:
+  checked: '2026-11-08'
+  detail: Documentation is public but no OpenAPI, AsyncAPI, GraphQL schema or other machine‑readable contract could be retrieved.
+  evidence:
+  - status: 200
+    url: https://flowcastle.ai/docs
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-08'
+description: FlowCastle provides a visual builder for Telegram bots, enabling businesses to create AI‑powered bots with payments, CRM integration, and live chat. Users can launch a bot in minutes, customize flows, and scale with analytics. The platform offers free plans, detailed documentation, pricing tiers, and a roadmap for future features.
+image: https://flowcastle.ai/og-image.png
+json_schemas:
+- name: GetApiSdkV1ManifestResponse
+  property_count: 7
+  slug: flowcastle-ai-get-api-sdk-v1-manifest-response
+jsonld:
+- class_count: 1
+  name: Flowcastle Ai Context
+  property_count: 7
+  slug: flowcastle-ai-context
+layout: provider
+modified: '2026-11-08'
+name: FlowCastle
+nav: Providers
+network: true
+overview: 'FlowCastle is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Bot Builder, Telegram, No-Code, and Artificial Intelligence.
+
+
+  The FlowCastle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  FlowCastle''s developer surface includes documentation, pricing, engineering blog, and 17 more developer resources.'
+plans:
+- name: FlowCastle Plans Pricing
+  plan_count: 5
+  slug: flowcastle-ai-plans-pricing
+random_paper: 23
+rules:
+- authorship: generated
+  effective_rule_count: 73
+  extends:
+  - spectral:oas
+  name: FlowCastle API Rules
+  rule_count: 32
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 1
+    warn: 1
+  slug: flowcastle-ai-rules
+score:
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 29.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.98
+  coverage:
+    artifact_dirs: 19
+    catalog_earned: 60.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 54.9
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 19.9
+    developer_ergonomics: 23.8
+    discoverability: 64.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.0
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: FlowCastle Domain Security
+  slug: flowcastle-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: flowcastle-ai
+tags:
+- Company
+- Bot Builder
+- Telegram
+- No-Code
+- Artificial Intelligence
+website: https://flowcastle.ai/
+---

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -187,6 +191,26 @@ common:
   title: ''
   type: Website
   url: https://www.prubsn.com.my/
+- group: commercial
+  href: https://artifacts.apis.io/prudential-plc/terms/prudential-plc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prudential-plc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prudential-plc/privacy/prudential-plc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prudential-plc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prudential-plc/eligibility/prudential-plc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prudential-plc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/prudential-plc/data-license/prudential-plc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prudential-plc-data-license.yml
 created: '2026-07-25'
 description: 'Prudential plc is a life and health insurance and asset management group incorporated in England and Wales and listed on the London, Hong Kong, Singapore and New York exchanges, with its principal operating office in Hong Kong and roots in London going back to 1848. Its home market for this profile is the United Kingdom, but its book is almost entirely Asian and African: life protection, health and medical, savings and retirement, takaful, pensions and Hong Kong Mandatory Provident Funds, plus asset management under the Eastspring brand, across Hong Kong, Singapore, Malaysia, Indonesia, the Philippines, Thailand, Vietnam, Taiwan, India, mainland China, Cambodia, Laos, Myanmar and a dozen African markets including Kenya, Uganda, Ghana, Nigeria and Zambia. It is no longer a UK retail insurer at all - the UK and Europe business was demerged as M&G plc in 2019 and the US business as Jackson Financial in 2021 - so the familiar UK "Pru" brands at pru.co.uk belong to M&G, not to this
   company. Its API posture is that there is no public API posture. Prudential plc publishes no developer portal, no API reference, no downloadable OpenAPI or Swagger document and no partner integration surface of any kind: developer, developers, docs, api, apis, partners, portal and sandbox subdomains of prudentialplc.com all fail to resolve, and /developers, /api, /developer, /partners and /integrations on the corporate site all return HTTP 404. The group''s stated technology strategy is inward-facing - AI, automation, cloud and a global AI Lab running over a hundred internal use cases - and its distribution is built on tied agency forces and exclusive bancassurance partnerships with banks such as Standard Chartered, CIMB, MSB, SeABank, Bank Syariah Indonesia and UOB, which are commercial and contractual relationships rather than published API programmes. The Pulse by Prudential health and wealth app onboards health-tech and wealth-tech partners (Babylon, Tictrac, Halodoc, Smarter Health,
@@ -201,13 +225,24 @@ network: true
 overview: 'Prudential is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Life Insurance, Health Insurance, and Carrier.
 
 
-  Prudential''s developer surface includes engineering blog and 32 more developer resources.'
-random_paper: 4
+  Prudential''s developer surface includes engineering blog and 36 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 13.7
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    base: 14.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.92
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -215,12 +250,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -237,7 +272,7 @@ score:
     - greater-china
     - southeast-asia
     - united-kingdom-ireland
-  previous_composite: 13.7
+  previous_composite: 14.9
   provenance:
     conformance: first-party
   regulatory:
@@ -245,9 +280,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,7 +291,7 @@ score:
 screenshot: https://apis.io/screenshots/prudential-plc/prudential-plc-2026-09-02T152254.png
 security:
 - kind: domain-security
-  name: Prudential Plc Domain Security
+  name: Prudential Domain Security
   slug: prudential-plc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: prudential-plc
@@ -280,6 +315,6 @@ tags:
 - Philippines
 - Eastspring
 - Responsible AI
-- Llms.txt
+- llms.txt
 website: https://www.prudentialplc.com/en/
 ---

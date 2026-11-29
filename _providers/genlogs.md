@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 15
   human_in_the_loop: 0
-  name: Genlogs Agentic Access
+  name: GenLogs Agentic Access
   operation_count: 28
   slug: genlogs-agentic-access
-  summary_line: 28 operations · 16 acting
+  summary_line: 28 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://api.genlogs.io
@@ -226,6 +230,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/genlogs/privacy/genlogs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/genlogs-privacy-policy.yml
 created: '2026-07-17'
 description: 'GenLogs is a truck intelligence platform that provides ground-truth data on every motor carrier in America from a nationwide network of proprietary roadside sensors, satellites, and millions of data sources - 4.2 billion commercial-vehicle images with 16 million added daily, covering 97% of active motor carriers. The GenLogs API (https://api.genlogs.io) turns that sensor network into freight intelligence: source and score carriers by lane, verify a carrier was recently sighted along an origin/destination, pull carrier and FMCSA profiles, run carrier-vetting rules, discover shippers by lane and shipper facilities with GeoJSON network maps, manage onboarded-carrier contacts, track mismatch observations, and receive HMAC-SHA512-signed alert webhooks. It serves brokers and shippers, insurance underwriting and claims, law enforcement asset recovery, and carriers. Auth uses an x-api-key plus a short-lived Access-Token, with named per-endpoint permissions.'
 image: https://static1.squarespace.com/static/6389ebe42811fa07a7c17692/t/67362a2579a24b6b8c42992c/1731602981116/GenLogs+logo+black.png?format=1500w
@@ -238,14 +247,14 @@ modified: '2026-07-19'
 name: GenLogs
 nav: Providers
 network: true
-overview: 'GenLogs publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Auth API, Carrier API, and 7 more. Tagged areas include Company, Logistics, Freight, Trucking, and Supply Chain.
+overview: 'GenLogs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Alerts API, Auth API, Carrier API, and 7 more. Tagged areas include Company, Logistics, Freight, Trucking, and Supply Chain.
 
 
   The GenLogs catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  GenLogs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 7
+  GenLogs'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 15 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -261,23 +270,40 @@ rules:
   slug: genlogs-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 16.6
+      score: 13.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.5
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 46.9
     catalog_earned_first_party: 0.0
     catalog_gap: 68.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 71.3
+    contract_quality: 73.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 44.1
+    operational_transparency: 26.2
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,9 +319,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -303,11 +329,11 @@ score:
 screenshot: https://apis.io/screenshots/genlogs/genlogs-2026-07-25T215622.png
 security:
 - kind: authentication
-  name: Genlogs Authentication
+  name: GenLogs Authentication
   slug: genlogs-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Genlogs Domain Security
+  name: GenLogs Domain Security
   slug: genlogs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

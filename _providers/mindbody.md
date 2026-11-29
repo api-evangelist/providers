@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 3
@@ -73,8 +77,8 @@ apis:
   description: Enrollment operations.
   name: Mindbody Enrollment API
   slug: mindbody-enrollment-api
-- baseURL: https://api.mindbodyonline.com
-  baseurl_source: declared
+- baseURL: https://push-api.mindbodyonline.com
+  baseurl_source: contract
   description: Metrics operations.
   name: Mindbody Metrics API
   slug: mindbody-metrics-api
@@ -103,8 +107,8 @@ apis:
   description: Staff operations.
   name: Mindbody Staff API
   slug: mindbody-staff-api
-- baseURL: https://api.mindbodyonline.com
-  baseurl_source: declared
+- baseURL: https://push-api.mindbodyonline.com
+  baseurl_source: contract
   description: Subscriptions operations.
   name: Mindbody Subscriptions API
   slug: mindbody-subscriptions-api
@@ -3537,7 +3541,7 @@ modified: '2026-10-06'
 name: Mindbody
 nav: Providers
 network: true
-overview: 'Mindbody publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointment API, Class API, Client API, and 10 more. Tagged areas include Fitness, Wellness, Beauty, Scheduling, and Booking.
+overview: 'Mindbody publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Appointment API, Class API, Client API, and 10 more. Tagged areas include Fitness, Wellness, Beauty, Scheduling, and Booking.
 
 
   The Mindbody catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -3551,7 +3555,7 @@ plans:
 - name: Mindbody Price Estimates
   plan_count: 0
   slug: mindbody-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Mindbody Rate Limits
@@ -3587,9 +3591,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 62.4
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.04
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
@@ -3597,18 +3618,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 27.3
-    contract_quality: 64.5
+    contract_quality: 70.2
     developer_ergonomics: 75.0
     discoverability: 66.1
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     contracts:
@@ -3621,9 +3648,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

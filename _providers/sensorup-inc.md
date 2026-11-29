@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SensorUp provides GraphQL and MCP APIs for emissions management, asset tracking, and industrial IoT data integration.
@@ -124,6 +128,31 @@ common:
   title: ''
   type: Website
   url: http://www.sensorup.com
+- group: commercial
+  href: https://artifacts.apis.io/sensorup-inc/terms/sensorup-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sensorup-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sensorup-inc/privacy/sensorup-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sensorup-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sensorup-inc/compliance/sensorup-inc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sensorup-inc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sensorup-inc/eligibility/sensorup-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sensorup-inc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sensorup-inc/data-license/sensorup-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sensorup-inc-data-license.yml
 coverage:
   checked: '2026-10-23'
   detail: GraphQL API requires POST introspection which is blocked by provider documentation.
@@ -143,42 +172,54 @@ network: true
 overview: 'SensorUp Inc. is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IoT, Industrial, Data Platform, and Manufacturing.
 
 
-  SensorUp Inc.''s developer surface includes authentication, changelog, engineering blog, getting-started guide, documentation, and 13 more developer resources.'
+  SensorUp Inc.''s developer surface includes authentication, changelog, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
 random_paper: 6
 score:
-  band: emerging
-  composite: 19.1
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 28.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.96
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
+    developer_ergonomics: 45.2
     discoverability: 64.3
-    operational_transparency: 15.8
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.3
+  previous_composite: 30.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -186,15 +227,15 @@ score:
 screenshot: https://apis.io/screenshots/sensorup-inc/sensorup-inc-2026-11-03T143034.png
 security:
 - kind: authentication
-  name: Sensorup Inc Authentication
+  name: SensorUp Inc. Authentication
   slug: sensorup-inc-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Sensorup Inc Domain Security
+  name: SensorUp Inc. Domain Security
   slug: sensorup-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Sensorup Inc Trust Center
+  name: SensorUp Inc. Trust Center
   slug: sensorup-inc-trust-center
   summary_line: SOC 2, ISO 27001
 slug: sensorup-inc

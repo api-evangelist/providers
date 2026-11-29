@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: RESTful create, list, get, update, and delete access to Fluxx model records such as GrantRequest, Organization, and RequestTransaction under /api/rest/v2/{model}. Supports column selection (cols), rec
@@ -92,6 +96,11 @@ common:
   title: ''
   type: Documentation
   url: https://www.fluxx.io/resource-center
+- group: other
+  href: https://artifacts.apis.io/fluxx-grants/compliance/fluxx-grants-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fluxx-grants-compliance.yml
 created: '2026-07-05'
 description: Fluxx is a cloud grants management platform for foundations, government agencies, corporations, and nonprofits, covering the full grant lifecycle from funding announcement through pre-award applications, post-award payments, and measurement and evaluation. Fluxx Grantmaker includes a RESTful API (REST API v2) available to customers for building custom integrations with financial, CRM, and business-intelligence systems. The API is exposed per-client on each customer's own Fluxx instance under https://{client}.fluxx.io/api/rest/v2, is authenticated with OAuth 2.0 credentials created in that instance, and is driven by a dynamic, instance-specific data model whose reference documentation is generated at /api/rest/v2/doc for each deployment. Because the surface is per-instance and gated behind an authenticated customer deployment, the endpoints below are honestly modeled from Fluxx's documented REST v2 conventions rather than pulled from a single public reference.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fluxx-grants.png
@@ -103,13 +112,24 @@ network: true
 overview: 'Fluxx is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Grants Management, Grantmaking, Non-Profit, Philanthropy, and Foundations.
 
 
-  Fluxx''s developer surface includes engineering blog, documentation, and 7 more developer resources.'
+  Fluxx''s developer surface includes engineering blog, documentation, and 8 more developer resources.'
 random_paper: 19
 score:
   band: emerging
-  composite: 13.1
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 13.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.74
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -117,21 +137,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 13.1
+    operational_transparency: 14.3
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -140,15 +161,15 @@ score:
 screenshot: https://apis.io/screenshots/fluxx-grants/fluxx-grants-2026-07-25T214848.png
 security:
 - kind: domain-security
-  name: Fluxx Grants Domain Security
+  name: Fluxx Domain Security
   slug: fluxx-grants-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fluxx Grants Vulnerability Disclosure
+  name: Fluxx Vulnerability Disclosure
   slug: fluxx-grants-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Fluxx Grants Trust Center
+  name: Fluxx Trust Center
   slug: fluxx-grants-trust-center
   summary_line: SOC 2, ISO 27001
 slug: fluxx-grants

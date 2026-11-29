@@ -1,0 +1,184 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/policypal-link/plans/policypal-link-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/policypal-link-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/policypal-link/llms/policypal-link-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/policypal-link-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/policypal-link/mcp/policypal-link-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/policypal-link-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/policypal-link/hosts/policypal-link-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/policypal-link-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/policypal-link/vendors/policypal-link-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/policypal-link-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/policypal-link/security/policypal-link-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/policypal-link-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://policypal.link/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policypal.link/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://policypal.link/terms
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://policypal.link/pricing
+coverage:
+  checked: '2026-11-21'
+  detail: Provider documentation is public HTML but no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://policypal.link/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: Policy Pal is a browser‑based tool that helps users understand privacy policies and terms of service. It scans public policy pages, highlights key clauses, and presents a concise verdict with supporting evidence. The service offers a free monthly analysis, premium monitoring, and a Chrome extension, aiming to make legal language more transparent for everyday internet users.
+image: https://policypal.link/banner.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at api.policypal.link.
+  name: Policy Pal MCP Server
+  slug: policypal-link-mcp-yml
+modified: '2026-11-21'
+name: Policy Pal
+nav: Providers
+network: true
+overview: 'Policy Pal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Privacy, Legal Tech, Browser Extension, Software-as-a-Service, and Policy Analysis.
+
+
+  Policy Pal''s developer surface includes pricing and 9 more developer resources.'
+plans:
+- name: Policy Pal Plans Pricing
+  plan_count: 4
+  slug: policypal-link-plans-pricing
+random_paper: 18
+score:
+  band: emerging
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.96
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 58.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Policy Pal Domain Security
+  slug: policypal-link-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: policypal-link
+tags:
+- Privacy
+- Legal Tech
+- Browser Extension
+- Software-as-a-Service
+- Policy Analysis
+website: https://policypal.link/
+---

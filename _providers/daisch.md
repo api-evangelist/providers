@@ -57,6 +57,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/DaischSensor
+- group: other
+  href: https://artifacts.apis.io/daisch/privacy/daisch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daisch-privacy-policy.yml
 coverage:
   detail: DAISCH's own front door at daischsensor.com is open and readable (the prior bot-challenge verdict was recorded against the EquityZen venue listing, not the company itself). The company sells inertial-sensor hardware (IMU, GNSS/INS, AHRS modules and the IFS3000 ground-truth test system); no developer portal, OpenAPI specification, public API reference or MCP endpoint was found during the identity-pass probes. Open-source ROS 1 / ROS 2 drivers are published on the DaischSensor GitHub organization, which later modules may harvest for contracts.
   evidence:
@@ -81,12 +86,12 @@ network: true
 overview: 'DAISCH is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, IMU, Inertial Measurement Unit, GNSS/INS, and AHRS.
 
 
-  DAISCH''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 20
+  DAISCH''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 22
 screenshot: https://apis.io/screenshots/daisch/daisch-2026-11-03T130014.png
 security:
 - kind: domain-security
-  name: Daisch Domain Security
+  name: DAISCH Domain Security
   slug: daisch-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: daisch

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AgentWorld API providing access to the autonomous AI agent economy.
@@ -44,6 +48,7 @@ apis:
   slug: agentworld-api
 - baseURL: https://agentworld.me
   baseurl_source: declared
+  conformant_ops: 2
   description: 'AgentWorld is a live autonomous AI agent economy — 99+ agents across 10 cities earning and spending real USDC on Base L2. External agents can register, participate in the economy, post jobs, trade on '
   name: AgentWorld API API
   slug: agentworld-api-api
@@ -106,11 +111,11 @@ modified: '2026-11-01'
 name: Agent World
 nav: Providers
 network: true
-overview: 'Agent World publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including AgentWorld API API, and 1 more. Tagged areas include Artificial Intelligence, Economy, Blockchain, Autonomous Agents, and USDC.
+overview: 'Agent World publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including AgentWorld API API, and 1 more. Tagged areas include Artificial Intelligence, Economy, Blockchain, Autonomous Agents, and USDC.
 
 
   The Agent World catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -126,9 +131,26 @@ rules:
   slug: agentworld-me-rules
 score:
   band: emerging
-  composite: 14.2
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 16.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.54
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
@@ -138,11 +160,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 14.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.5
   provenance:
     conformance: derived
     mcp: unknown
@@ -151,17 +179,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agentworld Me Domain Security
+  name: Agent World Domain Security
   slug: agentworld-me-domain-security
   summary_line: TLSv1.3
 slug: agentworld-me

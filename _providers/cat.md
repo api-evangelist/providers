@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cat Agentic Access
+  name: CAT Agentic Access
   operation_count: 6
   slug: cat-agentic-access
   summary_line: 6 operations
@@ -69,6 +73,11 @@ collections:
   name: CAT Caterpillar Telematics API
   slug: open-cat
 common:
+- group: other
+  href: https://artifacts.apis.io/cat/capabilities/cat-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cat-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/cat/plans/cat-plans-pricing.yml
   title: ''
@@ -146,6 +155,31 @@ common:
   title: ''
   type: Careers
   url: https://www.caterpillar.com/en/careers.html
+- group: commercial
+  href: https://artifacts.apis.io/cat/terms/cat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cat/privacy/cat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cat/eligibility/cat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cat/ai-preferences/cat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cat/data-license/cat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cat-data-license.yml
 created: '2025-01-07'
 description: 'CAT is the brand name and ticker symbol for Caterpillar Inc. (NYSE: CAT), the world''s leading manufacturer of construction and mining equipment, off-highway diesel and natural gas engines, industrial gas turbines, and diesel-electric locomotives. Cat Digital publishes a public API catalog at digital.cat.com that exposes fleet, asset, telematics, and fuel data APIs built on the Cat Connect and VisionLink platforms.'
 features:
@@ -164,7 +198,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Cat Finops
+  name: CAT Finops
   primary_unit: request
   service_category: API
   slug: cat-finops
@@ -175,21 +209,21 @@ modified: '2026-09-16'
 name: CAT
 nav: Providers
 network: true
-overview: 'CAT publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Caterpillar Telematics API and Equipment API. Tagged areas include Construction, Engines, Equipment, Heavy Equipment, and Locomotives.
+overview: 'CAT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Caterpillar Telematics API and Equipment API. Tagged areas include Construction, Engines, Equipment, Heavy Equipment, and Locomotives.
 
 
   The CAT catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CAT''s developer surface includes developer portal, FAQ, product news, changelog, and 14 more developer resources.'
+  CAT''s developer surface includes developer portal, FAQ, product news, changelog, and 20 more developer resources.'
 plans:
-- name: Cat Plans Pricing
+- name: CAT Plans Pricing
   plan_count: 3
   slug: cat-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Cat Rate Limits
+  name: CAT Rate Limits
   slug: cat-rate-limits
 rules:
 - authorship: generated
@@ -206,9 +240,20 @@ rules:
   slug: cat-rules
 score:
   band: thin
-  composite: 33.1
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 35.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.79
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -216,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 48.0
     developer_ergonomics: 19.0
-    discoverability: 58.0
-    operational_transparency: 23.7
-  previous_composite: 33.1
+    discoverability: 58.9
+    operational_transparency: 21.4
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,7 +291,7 @@ score:
 screenshot: https://apis.io/screenshots/cat/cat-2026-06-20T174039.png
 security:
 - kind: domain-security
-  name: Cat Domain Security
+  name: CAT Domain Security
   slug: cat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cat

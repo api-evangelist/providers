@@ -24,47 +24,72 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ipify Agentic Access
+  name: ipify Agentic Access
   operation_count: 5
   slug: ipify-agentic-access
   summary_line: 5 operations
 api_count: 3
 apis:
-- baseURL: https://api.ipify.org
-  baseurl_source: declared
+- baseURL: https://geo.ipify.org/api/v2
+  baseurl_source: contract
   description: Account balance and credit utilities.
   name: ipify Account API
+  phrasing_intents:
+  - id: getAccountBalance
+    intent: Check my geolocation credit balance
+    question: How many geolocation credits are left on my API key?
+  phrasing_ops: 1
   slug: ipify-account-api
-- baseURL: https://api.ipify.org
-  baseurl_source: declared
+- baseURL: https://geo.ipify.org/api/v2
+  baseurl_source: contract
   description: Resolve an IP, domain, or email to a country, region, city, and ISP.
   name: ipify Geolocation API
+  phrasing_intents:
+  - id: getCountryLocation
+    intent: Look up an IP's country and ISP
+    question: Which country is a given IP address located in?
+  - id: getCountryCityLocation
+    intent: Look up an IP's city and ISP
+    question: What city and timezone is an IP address in?
+  - id: getCountryCityVpnLocation
+    intent: Look up an IP's city, ISP and VPN block
+    question: Is a given IP address a VPN or proxy?
+  phrasing_ops: 3
   slug: ipify-geolocation-api
 - baseURL: https://api.ipify.org
   baseurl_source: declared
   description: Operations that return the caller's public IP address.
   name: ipify IP Address API
+  phrasing_intents:
+  - id: getPublicIp
+    intent: Get my public IP address
+    question: What public IPv4 address is my request coming from?
+  phrasing_ops: 1
   slug: ipify-ip-address-api
 artifact_total: 44
 collections:
@@ -81,6 +106,11 @@ collections:
   name: ipify Public IP Address API
   slug: open-ipify-ip-api
 common:
+- group: other
+  href: https://artifacts.apis.io/ipify/capabilities/ipify-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ipify-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -184,7 +214,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Ipify Finops
+  name: ipify Finops
   primary_unit: ''
   service_category: IP Intelligence + Geolocation
   slug: ipify-finops
@@ -233,15 +263,15 @@ overview: 'ipify is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The ipify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ipify''s developer surface includes authentication and 15 more developer resources.'
+  ipify''s developer surface includes authentication and 16 more developer resources.'
 plans:
-- name: Ipify Plans Pricing
+- name: ipify Plans Pricing
   plan_count: 6
   slug: ipify-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 4
-  name: Ipify Rate Limits
+  name: ipify Rate Limits
   slug: ipify-rate-limits
 rules:
 - authorship: generated
@@ -268,23 +298,40 @@ rules:
   slug: ipify-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 30.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.44
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 75.0
+    artifact_dirs: 19
+    catalog_earned: 71.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 40.0
+    catalog_gap: 43.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 30.0
+    contract_quality: 32.0
     developer_ergonomics: 35.7
-    discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 31.4
+    discoverability: 71.4
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -297,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -308,11 +355,11 @@ score:
 screenshot: https://apis.io/screenshots/ipify/ipify-2026-06-20T183551.png
 security:
 - kind: authentication
-  name: Ipify Authentication
+  name: ipify Authentication
   slug: ipify-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ipify Domain Security
+  name: ipify Domain Security
   slug: ipify-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ipify

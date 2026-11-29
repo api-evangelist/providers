@@ -15,6 +15,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 2
-  name: Caliuapp Com Agentic Access
+  name: Caliu Agentic Access
   operation_count: 47
   slug: caliuapp-com-agentic-access
   summary_line: 47 operations · 29 acting · 2 human-in-the-loop
@@ -198,15 +203,25 @@ common:
   title: ''
   type: Documentation
   url: https://caliuapp.com/docs
-- group: docs
-  href: https://artifacts.apis.io/caliuapp-com/openapi/caliuapp-com-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/caliuapp-com-openapi.json
 - group: start
   title: ''
   type: GettingStarted
   url: https://caliuapp.com/docs#getting-started
+- group: commercial
+  href: https://artifacts.apis.io/caliuapp-com/terms/caliuapp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caliuapp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caliuapp-com/privacy/caliuapp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caliuapp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caliuapp-com/eligibility/caliuapp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caliuapp-com-eligibility.yml
 created: '2026-11-03'
 description: Caliu is a local‑first Markdown notes app for Mac, iPhone, iPad, Android and the web. It works offline with no account needed, keeping data private by design. Users can organize notes with hashtags, sync across devices, and access a full REST API for integration. The service emphasizes privacy, local storage first, and optional cloud sync, catering to individuals and teams seeking secure, flexible note‑taking.
 image: https://caliuapp.com/opengraph-image
@@ -239,14 +254,14 @@ modified: '2026-11-03'
 name: Caliu
 nav: Providers
 network: true
-overview: 'Caliu publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Attachments API, Auth API, and 6 more. Tagged areas include Note Taking, Privacy, Local-First, Markdown, and Cross-Platform.
+overview: 'Caliu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Keys API, Attachments API, Auth API, and 6 more. Tagged areas include Note Taking, Privacy, Local-First, Markdown, and Cross-Platform.
 
 
   The Caliu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Caliu''s developer surface includes support, changelog, authentication, documentation, getting-started guide, and 19 more developer resources.'
-random_paper: 11
+  Caliu''s developer surface includes support, changelog, authentication, documentation, getting-started guide, and 21 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -261,22 +276,47 @@ rules:
     warn: 6
   slug: caliuapp-com-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.32
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 62.8
+    artifact_dirs: 23
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 64.2
-    developer_ergonomics: 25.0
-    discoverability: 67.0
-    operational_transparency: 18.4
+    contract_quality: 73.9
+    developer_ergonomics: 38.1
+    discoverability: 67.9
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,20 +331,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Caliuapp Com Authentication
+  name: Caliu Authentication
   slug: caliuapp-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Caliuapp Com Domain Security
+  name: Caliu Domain Security
   slug: caliuapp-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: caliuapp-com

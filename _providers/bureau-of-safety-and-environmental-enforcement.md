@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The BSEE Well API provides multiregional offshore well information retrieval across Alaska, Atlantic, Gulf of America, and Pacific regions. Query by API well number, company name, well status, field n
@@ -172,6 +176,16 @@ common:
   title: ''
   type: Login
   url: https://timsweb.bsee.gov/
+- group: commercial
+  href: https://artifacts.apis.io/bureau-of-safety-and-environmental-enforcement/terms/bureau-of-safety-and-environmental-enforcement-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bureau-of-safety-and-environmental-enforcement-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bureau-of-safety-and-environmental-enforcement/data-license/bureau-of-safety-and-environmental-enforcement-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bureau-of-safety-and-environmental-enforcement-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: BSEE's offshore data is fully public and free, but it is only reachable through ASP.NET online-query forms and zipped delimited-ASCII downloads on www.data.bsee.gov — no OpenAPI, GraphQL, AsyncAPI, WSDL or MCP contract exists on any bsee.gov host, and the host answers HTTP 200 with a "Data Center 404 Error" HTML shell for every path that does not exist, so even path discovery returns false positives.
@@ -193,7 +207,7 @@ description: The Bureau of Safety and Environmental Enforcement (BSEE) is the U.
 finops:
 - has_sources: false
   method: generated
-  name: Bureau Of Safety And Environmental Enforcement Finops
+  name: Bureau of Safety and Environmental Enforcement Finops
   primary_unit: request
   service_category: API
   slug: bureau-of-safety-and-environmental-enforcement-finops
@@ -207,21 +221,32 @@ network: true
 overview: 'Bureau of Safety and Environmental Enforcement is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Enforcement, Environment, Federal Government, Safety, and Offshore.
 
 
-  Bureau of Safety and Environmental Enforcement''s developer surface includes developer portal, engineering blog, documentation, getting-started guide, support, pricing, and 20 more developer resources.'
+  Bureau of Safety and Environmental Enforcement''s developer surface includes developer portal, engineering blog, documentation, getting-started guide, support, pricing, and 22 more developer resources.'
 plans:
-- name: Bureau Of Safety And Environmental Enforcement Plans Pricing
+- name: Bureau of Safety and Environmental Enforcement Plans Pricing
   plan_count: 0
   slug: bureau-of-safety-and-environmental-enforcement-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Bureau Of Safety And Environmental Enforcement Rate Limits
+  name: Bureau of Safety and Environmental Enforcement Rate Limits
   slug: bureau-of-safety-and-environmental-enforcement-rate-limits
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    base: 24.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.38
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -229,18 +254,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 78.6
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.4
+  previous_composite: 26.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -250,8 +275,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -260,11 +285,11 @@ score:
 screenshot: https://apis.io/screenshots/bureau-of-safety-and-environmental-enforcement/bureau-of-safety-and-environmental-enforcement-2026-06-20T173818.png
 security:
 - kind: domain-security
-  name: Bureau Of Safety And Environmental Enforcement Domain Security
+  name: Bureau of Safety and Environmental Enforcement Domain Security
   slug: bureau-of-safety-and-environmental-enforcement-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bureau Of Safety And Environmental Enforcement Vulnerability Disclosure
+  name: Bureau of Safety and Environmental Enforcement Vulnerability Disclosure
   slug: bureau-of-safety-and-environmental-enforcement-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bureau-of-safety-and-environmental-enforcement

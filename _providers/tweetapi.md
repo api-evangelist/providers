@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for public Twitter/X data with X-API-Key auth, JSON responses, and 76 documented endpoints across users, tweets, posting, interactions, lists, profiles, communities, Spaces, search, auth, X C
@@ -205,6 +209,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/tweetapi-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/tweetapi/terms/tweetapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tweetapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tweetapi/privacy/tweetapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tweetapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tweetapi/eligibility/tweetapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tweetapi-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -217,7 +236,7 @@ description: Independent third-party REST API for public Twitter/X data, built f
 finops:
 - has_sources: true
   method: derived
-  name: Tweetapi Finops
+  name: TweetAPI Finops
   primary_unit: ''
   service_category: ''
   slug: tweetapi-finops
@@ -235,29 +254,40 @@ network: true
 overview: 'TweetAPI is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Twitter, X, Social Media, Social Data, and Search.
 
 
-  TweetAPI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
+  TweetAPI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Tweetapi Plans Pricing
+- name: TweetAPI Plans Pricing
   plan_count: 4
   slug: tweetapi-plans-pricing
-- name: Tweetapi Price Estimates
+- name: TweetAPI Price Estimates
   plan_count: 0
   slug: tweetapi-price-estimates
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Tweetapi Rate Limits
+  name: TweetAPI Rate Limits
   slug: tweetapi-rate-limits
 scopes:
-- name: Tweetapi Scopes
+- name: TweetAPI Scopes
   scope_count: 2
   slug: tweetapi-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.9
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 45.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -265,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 50.9
+    operational_transparency: 57.1
+  previous_composite: 49.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -282,8 +312,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -292,15 +322,15 @@ score:
 screenshot: https://apis.io/screenshots/tweetapi/tweetapi-2026-08-17T082504.png
 security:
 - kind: authentication
-  name: Tweetapi Authentication
+  name: TweetAPI Authentication
   slug: tweetapi-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Tweetapi Domain Security
+  name: TweetAPI Domain Security
   slug: tweetapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tweetapi Vulnerability Disclosure
+  name: TweetAPI Vulnerability Disclosure
   slug: tweetapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -319,7 +349,7 @@ tags:
 - Developer Tools
 - MCP
 - Agent-Native
-- Llms.txt
+- llms.txt
 - REST API
 website: https://tweetapi.com/
 ---

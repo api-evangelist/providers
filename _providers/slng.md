@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 1
-  name: Slng Agentic Access
+  name: SLNG Agentic Access
   operation_count: 43
   slug: slng-agentic-access
   summary_line: 43 operations · 31 acting · 1 human-in-the-loop
@@ -54,13 +58,13 @@ apis:
   description: Inspect the authenticated account and organization.
   name: SLNG Account API
   slug: slng-account-api
-- baseURL: https://api.slng.ai
-  baseurl_source: declared
+- baseURL: https://api.agents.slng.ai
+  baseurl_source: contract
   description: Voice agent CRUD.
   name: SLNG Agents API
   slug: slng-agents-api
-- baseURL: https://api.slng.ai
-  baseurl_source: declared
+- baseURL: https://api.agents.slng.ai
+  baseurl_source: contract
   description: Call dispatch and status.
   name: SLNG Calls API
   slug: slng-calls-api
@@ -109,13 +113,13 @@ apis:
   description: Rime Coda TTS for Bahasa Indonesian.
   name: SLNG Rime Coda API
   slug: slng-rime-coda-api
-- baseURL: https://api.slng.ai
-  baseurl_source: declared
+- baseURL: https://api.agents.slng.ai
+  baseurl_source: contract
   description: Web (non-telephony) sessions.
   name: SLNG Sessions API
   slug: slng-sessions-api
-- baseURL: https://api.slng.ai
-  baseurl_source: declared
+- baseURL: https://api.batch.slng.ai
+  baseurl_source: contract
   description: Create and manage asynchronous transcription jobs.
   name: SLNG Speechmatics API
   slug: slng-speechmatics-api
@@ -398,12 +402,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/slng-batch-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/slng/terms/slng-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/slng-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/slng/privacy/slng-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/slng-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/slng/compliance/slng-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/slng-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/slng/eligibility/slng-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/slng-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/slng/data-license/slng-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/slng-data-license.yml
 created: '2026-07-17'
 description: SLNG is a compliance-first speech AI gateway that gives developers a single, unified API for speech-to-text, text-to-speech, and LLM-driven voice agents across 30+ models from providers like Deepgram, Rime, Cartesia, ElevenLabs, and OpenAI Whisper. The platform acts as an execution layer between an orchestrator and the models, routing each request to in-region compute across 60+ regions and 11 sovereign hubs for low latency and local data residency (GDPR), with ISO 27001 certification and HIPAA compliance. Every model is reachable over HTTP or streaming WebSocket, with bring-your-own-key billing, batch transcription, pronunciation dictionaries, and per-minute pricing. Founded in Barcelona in 2025 and backed by a pre-seed round led by Earlybird.
 finops:
 - has_sources: true
   method: derived
-  name: Slng Finops
+  name: SLNG Finops
   primary_unit: agent minute
   service_category: ''
   slug: slng-finops
@@ -414,21 +443,21 @@ modified: '2026-07-21'
 name: SLNG
 nav: Providers
 network: true
-overview: 'SLNG publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, Calls API, and 12 more. Tagged areas include Company, Speech, Voice, Speech-to-Text, and Text-to-Speech.
+overview: 'SLNG publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Agents API, Calls API, and 12 more. Tagged areas include Company, Speech, Voice, Speech-to-Text, and Text-to-Speech.
 
 
   The SLNG catalog on APIs.io includes 3 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  SLNG''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 30 more developer resources.'
+  SLNG''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, support, and 35 more developer resources.'
 plans:
-- name: Slng Plans Pricing
+- name: SLNG Plans Pricing
   plan_count: 9
   slug: slng-plans-pricing
-- name: Slng Price Estimates
+- name: SLNG Price Estimates
   plan_count: 0
   slug: slng-price-estimates
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -444,23 +473,46 @@ rules:
   slug: slng-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.71
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 92.6
     contract_governance: 18.2
-    contract_quality: 61.5
+    contract_quality: 62.0
     developer_ergonomics: 81.5
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 62.1
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,9 +534,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -492,15 +544,15 @@ score:
 screenshot: https://apis.io/screenshots/slng/slng-2026-08-17T081926.png
 security:
 - kind: authentication
-  name: Slng Authentication
+  name: SLNG Authentication
   slug: slng-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Slng Domain Security
+  name: SLNG Domain Security
   slug: slng-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Slng Trust Center
+  name: SLNG Trust Center
   slug: slng-trust-center
   summary_line: ISO 27001, HIPAA, GDPR
 skill_count: 4

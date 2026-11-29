@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -132,6 +136,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/namogoo-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/namogoo/terms/namogoo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/namogoo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/namogoo/eligibility/namogoo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/namogoo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/namogoo/ai-preferences/namogoo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/namogoo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/namogoo/data-license/namogoo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/namogoo-data-license.yml
 coverage:
   checked: '2026-08-04'
   detail: Namogoo ships actively maintained first-party mobile SDKs (Maven Central ai.wandz.android:core-wandz 1.0.49, CocoaPods NamogooIBPSDK, SPM WandzSDK), but the only reference for them is a 3.7 MB PDF committed to a GitHub repository — there is no web API reference, no OpenAPI on any resolvable Namogoo or Wandz host, and namogoo.com now 301s through wandz.ai to AB Tasty AdaptiveCX after the November 2025 acquisition.
@@ -157,13 +181,24 @@ network: true
 overview: 'Namogoo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Personalization, and Customer Experience.
 
 
-  Namogoo''s developer surface includes support, authentication, and 18 more developer resources.'
-random_paper: 8
+  Namogoo''s developer surface includes support, authentication, and 22 more developer resources.'
+random_paper: 24
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 24.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.59
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -171,12 +206,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -185,7 +220,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 25.9
+  previous_composite: 27.6
   provenance:
     conformance: first-party
   regulatory:
@@ -200,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

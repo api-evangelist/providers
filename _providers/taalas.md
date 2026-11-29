@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -194,6 +198,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/taalas-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/taalas/terms/taalas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taalas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taalas/privacy/taalas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taalas-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taalas/eligibility/taalas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taalas-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/taalas/ai-preferences/taalas-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/taalas-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/taalas/data-license/taalas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taalas-data-license.yml
 created: '2026-08-02'
 description: 'Taalas is a Toronto-based semiconductor company building "Hardcore Models" — AI models etched directly into custom silicon rather than executed as software on general-purpose GPUs, under the tagline "The Model is The Computer." Its first product, the HC1 technology demonstrator, hard-wires Meta''s Llama 3.1 8B into an 815mm2 / 53-billion-transistor die on TSMC''s 6nm process and is publicly demonstrated through the ChatJimmy chatbot. Taalas exposes that silicon to developers through a hosted inference REST API at api.taalas.com, which publishes two OpenAPI 3.1.0 contracts: a root API with health, model-info and a Taalas-native /generate operation, and an OpenAI-compatible /v1 surface with /v1/completions and /v1/chat/completions. Access is by bearer API key issued through an application form; applications are currently closed due to demand.'
 image: https://taalas.com/h-content/uploads/2024/01/cropped-favicon-192x192.png
@@ -202,13 +231,13 @@ modified: '2026-08-02'
 name: Taalas
 nav: Providers
 network: true
-overview: 'Taalas publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Models API, Monitoring API, and 1 more. Tagged areas include Company, Artificial Intelligence, Inference, Semiconductors, and AI Accelerators.
+overview: 'Taalas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Models API, Monitoring API, and 1 more. Tagged areas include Company, Artificial Intelligence, Inference, Semiconductors, and AI Accelerators.
 
 
   The Taalas catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Taalas'' developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 20 more developer resources.'
+  Taalas'' developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 25 more developer resources.'
 random_paper: 6
 rules:
 - authorship: generated
@@ -225,22 +254,39 @@ rules:
   slug: taalas-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.72
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 43.0
+    contract_quality: 48.9
     developer_ergonomics: 31.5
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +294,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.1
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

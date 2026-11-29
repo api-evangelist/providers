@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,30 +22,42 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.usehatchapp.com
   baseurl_source: declared
   description: The contacts API from Hatch — 1 operation(s) for contacts.
   name: Hatch Contacts API
+  phrasing_intents:
+  - id: HatchWeb.V1.Integrations.ContactController.upsert(2)
+    intent: Upsert a contact by phone or email (legacy)
+    question: Is there an older upsert endpoint that uses phone number as the conflict key?
+  - id: HatchWeb.V1.Integrations.ContactController.upsert
+    intent: Upsert a contact by phone or email
+    question: How do I create a contact or update it if the phone number already exists?
+  phrasing_ops: 2
   slug: hatch-contacts-api
 artifact_total: 10
 asyncapis:
@@ -189,6 +201,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hatch-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hatch/terms/hatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hatch/privacy/hatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hatch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hatch/eligibility/hatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hatch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hatch/ai-preferences/hatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hatch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hatch/data-license/hatch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hatch-data-license.yml
 created: '2026-07-17'
 description: Hatch is an AI-powered customer communication platform for service businesses, unifying voice, SMS, and email into a single system with custom AI agents (AI CSRs) that text and call leads and customers to qualify them, book appointments, and drive bottom-line growth without adding headcount. Products include Voice AI, Messaging AI, Journey Builder for multi-channel campaigns, a Knowledge Engine, and a Command Center for performance tracking. For developers, Hatch exposes a public REST API (bearer-token auth) whose primary operation upserts contacts into campaigns, a Bulk Export API for BI/analytics, and an outbound webhook surface (11 event types, EdDSA-signed) for pushing events to downstream systems and Zapier. Backed by Bessemer Venture Partners and True Ventures. Added to the API Evangelist network and enriched from the provider's own public developer surface.
 finops:
@@ -211,12 +248,12 @@ overview: 'Hatch publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Hatch catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hatch''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Hatch''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Hatch Plans Pricing
   plan_count: 3
   slug: hatch-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Hatch Rate Limits
@@ -236,9 +273,26 @@ rules:
   slug: hatch-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 54.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -246,13 +300,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 55.2
+    contract_quality: 57.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 59.0
+    operational_transparency: 45.2
+  previous_composite: 59.5
   provenance:
     conformance: derived
     contracts:
@@ -267,9 +321,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

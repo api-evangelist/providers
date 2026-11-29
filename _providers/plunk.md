@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -39,21 +42,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 19
   human_in_the_loop: 0
   name: Plunk Agentic Access
-  operation_count: 14
+  operation_count: 25
   slug: plunk-agentic-access
-  summary_line: 14 operations · 11 acting
+  summary_line: 25 operations · 19 acting
 api_count: 2
 apis:
-- baseURL: https://api.useplunk.com/v1
-  baseurl_source: declared
+- baseURL: https://next-api.useplunk.com
+  baseurl_source: contract
   description: Create and send marketing campaigns.
   name: Plunk Campaigns API
   phrasing_intents:
@@ -77,8 +81,8 @@ apis:
     question: Can I do a test send of a campaign before sending it for real?
   phrasing_ops: 6
   slug: plunk-campaigns-api
-- baseURL: https://api.useplunk.com/v1
-  baseurl_source: declared
+- baseURL: https://next-api.useplunk.com
+  baseurl_source: contract
   description: Manage contacts and their subscription state.
   name: Plunk Contacts API
   phrasing_intents:
@@ -128,8 +132,8 @@ apis:
     question: How do I send a one-off transactional email with Plunk?
   phrasing_ops: 1
   slug: plunk-transactional-api
-- baseURL: https://api.useplunk.com/v1
-  baseurl_source: declared
+- baseURL: https://next-api.useplunk.com
+  baseurl_source: contract
   description: Public API endpoints for sending emails and tracking events
   name: Plunk Public API
   phrasing_intents:
@@ -144,8 +148,8 @@ apis:
     question: Can I check whether an email address is valid before I add it?
   phrasing_ops: 3
   slug: plunk-public-api-api
-- baseURL: https://api.useplunk.com/v1
-  baseurl_source: declared
+- baseURL: https://next-api.useplunk.com
+  baseurl_source: contract
   description: Audience segmentation
   name: Plunk Segments API
   phrasing_intents:
@@ -157,8 +161,8 @@ apis:
     question: How do I create a segment that updates automatically as contact data changes?
   phrasing_ops: 2
   slug: plunk-segments-api
-- baseURL: https://api.useplunk.com/v1
-  baseurl_source: declared
+- baseURL: https://next-api.useplunk.com
+  baseurl_source: contract
   description: Email template management
   name: Plunk Templates API
   phrasing_intents:
@@ -360,6 +364,26 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/useplunk/plunk
+- group: commercial
+  href: https://artifacts.apis.io/plunk/terms/plunk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plunk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plunk/privacy/plunk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plunk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plunk/eligibility/plunk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plunk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/plunk/data-license/plunk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/plunk-data-license.yml
 created: '2026-06-20'
 description: Plunk is an open-source (AGPL-3.0) email platform for developers that unifies transactional email, marketing campaigns, contact segmentation and event-driven workflow automation behind a single REST API. It publishes its own OpenAPI 3.1.0 at docs.useplunk.com/openapi.json, declaring next-api.useplunk.com as the production base URL, and authenticates with a two-class Bearer API key where the prefix decides capability — sk_ for every endpoint and pk_ for the client-safe /v1/track tracking call. The API supports Idempotency-Key on both public write endpoints, cursor pagination, a structured error envelope carrying machine codes plus remediation hints, and a documented webhook event catalogue delivered as workflow steps. Every documentation page is also served as Markdown. The entire stack self-hosts with Docker Compose for full data ownership and no per-email costs.
 finops:
@@ -376,13 +400,13 @@ modified: '2026-08-13'
 name: Plunk
 nav: Providers
 network: true
-overview: 'Plunk publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Contacts API, Events API, and 4 more. Tagged areas include Email, Transactional Email, Marketing, Automation, and Open Source.
+overview: 'Plunk publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Campaigns API, Contacts API, Events API, and 4 more. Tagged areas include Email, Transactional Email, Marketing, Automation, and Open Source.
 
 
   The Plunk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Plunk''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
+  Plunk''s developer surface includes authentication, documentation, changelog, API reference, getting-started guide, support, pricing, and 34 more developer resources.'
 plans:
 - name: Plunk Plans Pricing
   plan_count: 3
@@ -390,7 +414,7 @@ plans:
 - name: Plunk Price Estimates
   plan_count: 0
   slug: plunk-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Plunk Rate Limits
@@ -410,23 +434,46 @@ rules:
   slug: plunk-rules
 score:
   band: exemplar
-  composite: 77.5
+  composite: 75.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 67.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.15
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 66.8
+    contract_quality: 67.4
     developer_ergonomics: 64.9
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 76.8
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 75.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -446,9 +493,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

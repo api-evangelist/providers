@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 120
+- acting_count: 126
   human_in_the_loop: 6
-  name: Licensy Ai Agentic Access
-  operation_count: 225
+  name: licensy-ai Agentic Access
+  operation_count: 238
   slug: licensy-ai-agentic-access
-  summary_line: 225 operations · 120 acting · 6 human-in-the-loop
+  summary_line: 238 operations · 126 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - description: Licensy MCP — Physician & PA licensing data for AI clients.
@@ -210,8 +214,13 @@ apis:
   description: The tracking API from licensy-ai — 1 operation(s) for tracking.
   name: licensy-ai Tracking API
   slug: licensy-ai-tracking-api
-artifact_total: 39
+artifact_total: 40
 common:
+- group: other
+  href: https://artifacts.apis.io/licensy-ai/capabilities/licensy-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/licensy-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/licensy-ai/agentic-access/licensy-ai-agentic-access.yml
   title: ''
@@ -352,6 +361,14 @@ coverage:
   state: unreadable
 created: '2026-10-30'
 description: Licensy AI provides nationwide physician and physician assistant licensing data, standardized from official public sources and delivered through API, MCP, and enterprise integrations, enabling healthcare software to verify provider credentials, monitor networks, and support AI-driven workflows across all 50 states and DC.
+finops:
+- has_sources: true
+  method: derived
+  name: licensy-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: licensy-ai-finops
+  template: true
 image: https://www.licensy.ai/logo.png
 jsonld:
 - class_count: 120
@@ -363,18 +380,18 @@ modified: '2026-10-30'
 name: licensy-ai
 nav: Providers
 network: true
-overview: 'licensy-ai publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin License Submissions API, Admin Npi API, and 29 more. Tagged areas include Company, Healthcare, Licensing, Data, and Artificial Intelligence.
+overview: 'licensy-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Admin API, Admin License Submissions API, Admin Npi API, and 29 more. Tagged areas include Company, Healthcare, Licensing, Data, and Artificial Intelligence.
 
 
   The licensy-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  licensy-ai''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  licensy-ai''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
-- name: Licensy Ai Plans Pricing
+- name: licensy-ai Plans Pricing
   plan_count: 5
   slug: licensy-ai-plans-pricing
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -389,24 +406,47 @@ rules:
     warn: 3
   slug: licensy-ai-rules
 score:
-  band: developing
-  composite: 44.8
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 12.1
+      score: 14.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 54.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.75
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 50.1
-    developer_ergonomics: 47.0
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 55.6
+    contract_quality: 57.0
+    developer_ergonomics: 73.2
+    discoverability: 73.2
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -422,22 +462,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/licensy-ai/licensy-ai-2026-11-03T134848.png
 security:
 - kind: authentication
-  name: Licensy Ai Authentication
+  name: licensy-ai Authentication
   slug: licensy-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Licensy Ai Domain Security
+  name: licensy-ai Domain Security
   slug: licensy-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

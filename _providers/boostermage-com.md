@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public REST API for MTG sealed product pricing data across UK retailers.
@@ -44,6 +48,7 @@ apis:
   slug: boostermage-api
 - baseURL: https://api.boostermage.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public REST API for MTG sealed product pricing data across UK retailers. Free and read-only. Listing links always point to Boostermage product pages; retailer and affiliate destination URLs are not ex
   name: Boostermage API API
   slug: boostermage-api-api
@@ -96,6 +101,11 @@ common:
   title: ''
   type: Privacy
   url: https://boostermage.com/privacy/
+- group: other
+  href: https://artifacts.apis.io/boostermage-com/privacy/boostermage-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boostermage-com-privacy-policy.yml
 created: '2026-11-02'
 description: 'Boostermage provides an independent price comparison service for Magic: The Gathering sealed products across UK retailers. It tracks booster boxes, packs, bundles, decks and other sealed releases, offering market information and price alerts. The site is not affiliated with Wizards of the Coast and aims to help collectors find the best deals.'
 layout: provider
@@ -103,14 +113,14 @@ modified: '2026-11-02'
 name: Boostermage
 nav: Providers
 network: true
-overview: 'Boostermage publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Company, Price Comparison, Magic The Gathering, UK Retail, and Collectibles.
+overview: 'Boostermage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Company, Price Comparison, Magic The Gathering, UK Retail, and Collectibles.
 
 
   The Boostermage catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Boostermage''s developer surface includes privacy policy and 9 more developer resources.'
-random_paper: 4
+  Boostermage''s developer surface includes privacy policy and 10 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -126,21 +136,34 @@ rules:
   slug: boostermage-com-rules
 score:
   band: emerging
-  composite: 20.9
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 22.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.78
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 33.1
+    contract_quality: 38.0
     developer_ergonomics: 6.4
-    discoverability: 62.5
+    discoverability: 73.2
     operational_transparency: 0.0
+  previous_composite: 22.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -150,16 +173,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Boostermage Com Domain Security
+  name: Boostermage Domain Security
   slug: boostermage-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

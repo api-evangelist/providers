@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 2
-  name: Boldsign Agentic Access
+  name: BoldSign Agentic Access
   operation_count: 85
   slug: boldsign-agentic-access
   summary_line: 85 operations · 59 acting · 2 human-in-the-loop
@@ -212,21 +216,21 @@ created: 2026-06-12
 description: BoldSign is an e-signature platform built by Syncfusion that provides a REST API for sending documents for electronic signature, managing reusable templates, tracking envelope status, and embedding signing and requesting workflows directly into third-party applications. The API supports both API key and OAuth 2.0 authentication and outputs JSON responses across US, EU, CA, and AU regional endpoints. BoldSign offers official SDKs for .NET, Python, Java, Node.js, and PHP, along with a free sandbox environment, a Postman collection, and an interactive API Explorer. The platform is SOC 2 Type II, HIPAA, GDPR, and eIDAS compliant, and supports webhooks for real-time event notifications.
 examples:
 - key_count: 4
-  name: Boldsign Create Embedded Request Url Example
+  name: BoldSign Create Embedded Request Url Example
   slug: boldsign-create-embedded-request-url-example
 - key_count: 4
-  name: Boldsign Create Template Example
+  name: BoldSign Create Template Example
   slug: boldsign-create-template-example
 - key_count: 4
-  name: Boldsign Get Document Properties Example
+  name: BoldSign Get Document Properties Example
   slug: boldsign-get-document-properties-example
 - key_count: 4
-  name: Boldsign Send Document Example
+  name: BoldSign Send Document Example
   slug: boldsign-send-document-example
 finops:
 - has_sources: false
   method: generated
-  name: Boldsign Finops
+  name: BoldSign Finops
   primary_unit: ''
   service_category: ''
   slug: boldsign-finops
@@ -246,11 +250,11 @@ mcp_servers:
 - description: Remote MCP server at mcp.boldsign.com over HTTP.
   name: BoldSign MCP Server
   slug: boldsign
-modified: 2026-06-12
+modified: '2026-06-12'
 name: BoldSign
 nav: Providers
 network: true
-overview: 'BoldSign publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Branding API, Contacts API, Custom Field API, and 8 more. Tagged areas include E-Signature, Document Management, Embedded Signing, Webhook, and Templates.
+overview: 'BoldSign publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Branding API, Contacts API, Custom Field API, and 8 more. Tagged areas include E-Signature, Document Management, Embedded Signing, Webhook, and Templates.
 
 
   The BoldSign catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -258,13 +262,13 @@ overview: 'BoldSign publishes 11 API contracts indexed on the [APIs.io](https://
 
   BoldSign''s developer surface includes authentication, documentation, engineering blog, pricing, sandbox, and 10 more developer resources.'
 plans:
-- name: Boldsign Plans Pricing
+- name: BoldSign Plans Pricing
   plan_count: 6
   slug: boldsign-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Boldsign Rate Limits
+  name: BoldSign Rate Limits
   slug: boldsign-rate-limits
 rules:
 - authorship: generated
@@ -279,24 +283,41 @@ rules:
     warn: 4
   slug: boldsign-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.26
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 66.2
     catalog_earned_first_party: 0.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 67.4
+    contract_quality: 73.4
     developer_ergonomics: 26.2
-    discoverability: 68.3
-    operational_transparency: 23.7
-  previous_composite: 36.7
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -310,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -320,11 +341,11 @@ score:
 screenshot: https://apis.io/screenshots/boldsign/boldsign-2026-06-20T173555.png
 security:
 - kind: authentication
-  name: Boldsign Authentication
+  name: BoldSign Authentication
   slug: boldsign-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Boldsign Domain Security
+  name: BoldSign Domain Security
   slug: boldsign-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: boldsign

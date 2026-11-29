@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JobTread API is based on the Pave query language, a GraphQL‑like language for querying exactly what you need.
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Blog
   url: https://www.jobtread.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/jobtread/terms/jobtread-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jobtread-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jobtread/privacy/jobtread-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jobtread-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jobtread/eligibility/jobtread-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jobtread-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jobtread/ai-preferences/jobtread-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jobtread-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jobtread/data-license/jobtread-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jobtread-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation is rendered but provides no machine‑readable OpenAPI, GraphQL SDL, AsyncAPI, gRPC, or WSDL specifications.
@@ -135,38 +164,49 @@ network: true
 overview: 'JobTread is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Construction, Estimating, Project Management, Software-as-a-Service, and Finance.
 
 
-  JobTread''s developer surface includes signup flow, documentation, pricing, support, engineering blog, and 11 more developer resources.'
-random_paper: 3
+  JobTread''s developer surface includes signup flow, documentation, pricing, support, engineering blog, and 16 more developer resources.'
+random_paper: 11
 scopes:
-- name: Jobtread Scopes
+- name: JobTread Scopes
   scope_count: 0
   slug: jobtread-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 16.5
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 23.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 75.0
-    operational_transparency: 2.6
+    developer_ergonomics: 26.2
+    discoverability: 76.8
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.7
+  previous_composite: 25.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -175,10 +215,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -186,11 +226,11 @@ score:
 screenshot: https://apis.io/screenshots/jobtread/jobtread-2026-11-03T134214.png
 security:
 - kind: authentication
-  name: Jobtread Authentication
+  name: JobTread Authentication
   slug: jobtread-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Jobtread Domain Security
+  name: JobTread Domain Security
   slug: jobtread-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: jobtread

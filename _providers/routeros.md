@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Routeros Agentic Access
+  name: RouterOS Agentic Access
   operation_count: 35
   slug: routeros-agentic-access
   summary_line: 35 operations · 15 acting
@@ -220,18 +224,18 @@ created: '2024-11-07'
 description: RouterOS is MikroTik's powerful network operating system designed for managing routers, switches, access points, and other network devices. It provides a comprehensive REST API (v7.1+) and a TCP-based binary API for programmatic management of IP addresses, interfaces, firewall rules, routing, VPN configurations, DHCP, DNS, and system resources. RouterOS powers MikroTik hardware and can also be deployed as a virtual machine (CHR).
 examples:
 - key_count: 4
-  name: Routeros Get System Resource Example
+  name: RouterOS Get System Resource Example
   slug: routeros-get-system-resource-example
 - key_count: 4
-  name: Routeros List Firewall Filters Example
+  name: RouterOS List Firewall Filters Example
   slug: routeros-list-firewall-filters-example
 - key_count: 4
-  name: Routeros List Ip Addresses Example
+  name: RouterOS List Ip Addresses Example
   slug: routeros-list-ip-addresses-example
 finops:
 - has_sources: false
   method: generated
-  name: Routeros Finops
+  name: RouterOS Finops
   primary_unit: request
   service_category: API
   slug: routeros-finops
@@ -248,7 +252,7 @@ json_schemas:
   property_count: 7
   slug: routeros-ip-address
 json_structures:
-- name: Routeros Ip Address Structure
+- name: RouterOS Ip Address Structure
   property_count: 0
   slug: routeros-ip-address-structure
 jsonld:
@@ -261,7 +265,7 @@ modified: '2026-10-06'
 name: RouterOS
 nav: Providers
 network: true
-overview: 'RouterOS publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bridge API, DHCP API, DNS API, and 8 more. Tagged areas include Networking, Router, Network Management, Firewall, and MikroTik.
+overview: 'RouterOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Bridge API, DHCP API, DNS API, and 8 more. Tagged areas include Networking, Router, Network Management, Firewall, and Mikro Tik.
 
 
   The RouterOS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -269,13 +273,13 @@ overview: 'RouterOS publishes 11 API contracts indexed on the [APIs.io](https://
 
   RouterOS''s developer surface includes engineering blog, authentication, documentation, and 14 more developer resources.'
 plans:
-- name: Routeros Plans Pricing
+- name: RouterOS Plans Pricing
   plan_count: 3
   slug: routeros-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Routeros Rate Limits
+  name: RouterOS Rate Limits
   slug: routeros-rate-limits
 rules:
 - authorship: generated
@@ -303,7 +307,24 @@ rules:
   slug: routeros-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.4
   coverage:
     artifact_dirs: 21
     catalog_earned: 69.0
@@ -313,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 61.2
+    contract_quality: 69.3
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 36.0
+    operational_transparency: 21.4
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     contracts:
@@ -333,8 +354,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -342,15 +363,15 @@ score:
 screenshot: https://apis.io/screenshots/routeros/routeros-2026-06-20T193227.png
 security:
 - kind: authentication
-  name: Routeros Authentication
+  name: RouterOS Authentication
   slug: routeros-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Routeros Domain Security
+  name: RouterOS Domain Security
   slug: routeros-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Routeros Vulnerability Disclosure
+  name: RouterOS Vulnerability Disclosure
   slug: routeros-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: routeros
@@ -359,6 +380,6 @@ tags:
 - Router
 - Network Management
 - Firewall
-- MikroTik
+- Mikro Tik
 website: https://mikrotik.com
 ---

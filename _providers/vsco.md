@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://workspace.vsco.co/api/v2
@@ -421,6 +425,31 @@ common:
   title: ''
   type: DataModel
   url: data-model/vsco-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/vsco/terms/vsco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vsco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vsco/privacy/vsco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vsco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vsco/eligibility/vsco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vsco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vsco/ai-preferences/vsco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vsco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vsco/data-license/vsco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vsco-data-license.yml
 created: '2026-07-17'
 description: VSCO is a photography company whose mobile apps and community give photographers editing tools, presets, and a place to share their work. Its business product, VSCO Workspace (the former Tave studio-management platform), ships a public REST API — the VSCO Workspace API v2 — that exposes a studio's contacts, jobs, orders, quotes, payments, events, galleries, files, and REST Hook webhook subscriptions behind API-key authentication, with a published OpenAPI 3.0 definition and Redoc reference.
 image: https://avatars.githubusercontent.com/vsco
@@ -429,14 +458,14 @@ modified: '2026-07-21'
 name: VSCO
 nav: Providers
 network: true
-overview: 'VSCO publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brands API, Contacts API, Custom Fields API, and 31 more. Tagged areas include Company, Consumer, Photography, Photo Editing, and Creative Community.
+overview: 'VSCO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Brands API, Contacts API, Custom Fields API, and 31 more. Tagged areas include Company, Consumer, Photography, Photo Editing, and Creative Community.
 
 
   The VSCO catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VSCO''s developer surface includes documentation, getting-started guide, support, authentication, and 18 more developer resources.'
-random_paper: 11
+  VSCO''s developer surface includes documentation, getting-started guide, support, authentication, and 23 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -452,23 +481,40 @@ rules:
   slug: vsco-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.28
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 64.4
+    contract_quality: 67.1
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 42.0
+    operational_transparency: 26.2
+  previous_composite: 45.3
   provenance:
     conformance: derived
     contracts:
@@ -483,9 +529,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -493,11 +539,11 @@ score:
 screenshot: https://apis.io/screenshots/vsco/vsco-2026-09-02T170317.png
 security:
 - kind: authentication
-  name: Vsco Authentication
+  name: VSCO Authentication
   slug: vsco-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Vsco Domain Security
+  name: VSCO Domain Security
   slug: vsco-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

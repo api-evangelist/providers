@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -108,6 +112,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/future-perfect-healthcare-llms.txt
+- group: other
+  href: https://artifacts.apis.io/future-perfect-healthcare/privacy/future-perfect-healthcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/future-perfect-healthcare-privacy-policy.yml
 coverage:
   checked: '2026-09-02'
   detail: 'Future Perfect''s own G-Cloud 14 PANACEA entry answers "API: Yes", "API documentation: Yes" and "API documentation formats: Open API (also known as Swagger)", but that OpenAPI is supplied only to contracted customers — the company runs no developer portal at all, and every discovery path on its Joomla marketing site (/openapi.json, /swagger.json, /api-docs, /docs, /developers, /llms.txt and all seven /.well-known/ paths) returns the same 404 error page, with no api./docs./developer. subdomain resolving in DNS.'
@@ -133,29 +142,40 @@ network: true
 overview: 'Future Perfect (Healthcare) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and openEHR.
 
 
-  Future Perfect (Healthcare)''s developer surface includes pricing, engineering blog, authentication, and 11 more developer resources.'
+  Future Perfect (Healthcare)''s developer surface includes pricing, engineering blog, authentication, and 12 more developer resources.'
 plans:
-- name: Future Perfect Healthcare Plans Pricing
+- name: Future Perfect (Healthcare) Plans Pricing
   plan_count: 3
   slug: future-perfect-healthcare-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Future Perfect Healthcare Rate Limits
+  name: Future Perfect (Healthcare) Rate Limits
   slug: future-perfect-healthcare-rate-limits
 score:
   band: emerging
-  composite: 22.7
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 12.1
+      score: 14.7
+      weight: 0.15
+    base: 21.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -169,7 +189,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.7
+  previous_composite: 21.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -178,9 +198,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,11 +209,11 @@ score:
 screenshot: https://apis.io/screenshots/future-perfect-healthcare/future-perfect-healthcare-2026-10-11T104735.png
 security:
 - kind: authentication
-  name: Future Perfect Healthcare Authentication
+  name: Future Perfect (Healthcare) Authentication
   slug: future-perfect-healthcare-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Future Perfect Healthcare Domain Security
+  name: Future Perfect (Healthcare) Domain Security
   slug: future-perfect-healthcare-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: future-perfect-healthcare

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
-  human_in_the_loop: 0
-  name: Cortex Idp Agentic Access
-  operation_count: 47
+- acting_count: 315
+  human_in_the_loop: 2
+  name: Cortex Agentic Access
+  operation_count: 569
   slug: cortex-idp-agentic-access
-  summary_line: 47 operations · 25 acting
+  summary_line: 569 operations · 315 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.getcortexapp.com/api/v1
@@ -609,7 +613,7 @@ description: Cortex (cortex.io) is an internal developer portal (IDP) and softwa
 finops:
 - has_sources: true
   method: generated
-  name: Cortex Idp Finops
+  name: Cortex Finops
   primary_unit: ''
   service_category: Developer Tools and Platform Engineering
   slug: cortex-idp-finops
@@ -624,7 +628,7 @@ modified: '2026-10-06'
 name: Cortex
 nav: Providers
 network: true
-overview: 'Cortex publishes 97 API contracts indexed on the [APIs.io](https://apis.io/) network, including Custom Data API, Deploys API, Initiatives API, and 94 more. Tagged areas include Software Catalog, Internal Developer Portal, Service Catalog, Developer Experience, and Scorecards.
+overview: 'Cortex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Custom Data API, Deploys API, Initiatives API, and 94 more. Tagged areas include Software Catalog, Internal Developer Portal, Service Catalog, Developer Experience, and Scorecards.
 
 
   The Cortex catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -632,13 +636,13 @@ overview: 'Cortex publishes 97 API contracts indexed on the [APIs.io](https://ap
 
   Cortex''s developer surface includes engineering blog, authentication, documentation, pricing, and 7 more developer resources.'
 plans:
-- name: Cortex Idp Plans Pricing
+- name: Cortex Plans Pricing
   plan_count: 3
   slug: cortex-idp-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Cortex Idp Rate Limits
+  name: Cortex Rate Limits
   slug: cortex-idp-rate-limits
 rules:
 - authorship: generated
@@ -655,7 +659,24 @@ rules:
   slug: cortex-idp-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 33.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.58
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -663,15 +684,15 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 54.4
+    contract_quality: 59.4
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 32.9
+    operational_transparency: 4.8
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -686,8 +707,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -695,7 +716,7 @@ score:
 screenshot: https://apis.io/screenshots/cortex-idp/cortex-idp-2026-07-25T210650.png
 security:
 - kind: authentication
-  name: Cortex Idp Authentication
+  name: Cortex Authentication
   slug: cortex-idp-authentication
   summary_line: http · 1 scheme
 slug: cortex-idp

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -121,6 +125,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/niteshift-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/niteshift/terms/niteshift-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/niteshift-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/niteshift/privacy/niteshift-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/niteshift-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/niteshift/eligibility/niteshift-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/niteshift-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/niteshift/ai-preferences/niteshift-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/niteshift-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/niteshift/data-license/niteshift-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/niteshift-data-license.yml
 created: '2026-07-17'
 description: Niteshift is the full-stack cloud for coding agents. Engineering teams define their dev environment, tools, and policies once, then run frontier or open-source coding agents (Claude Code, Codex, Cursor, OpenCode, Pi) inside fully configured, isolated cloud environments that provision databases, auth, workers, and seeded data, then verify changes with tests, browser checks, and CI before opening a PR. Tasks are triggered and observed from GitHub, Linear, and Slack, extended via the Model Context Protocol, and billed as usage-based active agent time. Founded 2026 by Datadog veterans Sajid Mehmood and Conor Branagan; seed-funded by Greylock.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/niteshift.png
@@ -136,8 +165,8 @@ network: true
 overview: 'Niteshift is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Coding Agents, AI Agents, and Developer Tools.
 
 
-  Niteshift''s developer surface includes documentation, quickstart, pricing, engineering blog, support, changelog, authentication, and 11 more developer resources.'
-random_paper: 14
+  Niteshift''s developer surface includes documentation, quickstart, pricing, engineering blog, support, changelog, authentication, and 16 more developer resources.'
+random_paper: 12
 scopes:
 - name: Niteshift Scopes
   scope_count: 4
@@ -145,23 +174,34 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: thin
-  composite: 26.9
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 27.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.36
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 55.0
-    operational_transparency: 15.8
-  previous_composite: 25.9
+    operational_transparency: 14.3
+  previous_composite: 28.4
   provenance:
     mcp: first-party
   regulatory:
@@ -169,9 +209,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

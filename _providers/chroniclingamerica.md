@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Chroniclingamerica Agentic Access
+  name: Chronicling America Agentic Access
   operation_count: 11
   slug: chroniclingamerica-agentic-access
   summary_line: 11 operations
@@ -77,6 +81,7 @@ apis:
   slug: chroniclingamerica-search-api
 - baseURL: https://chroniclingamerica.loc.gov
   baseurl_source: spec
+  conformant_ops: 1
   description: Endpoints for retrieving newspaper title bibliographic metadata.
   name: Chronicling America Titles API
   slug: chroniclingamerica-titles-api
@@ -167,12 +172,32 @@ common:
   title: ''
   type: JSONLD
   url: https://raw.githubusercontent.com/api-evangelist/chroniclingamerica/refs/heads/main/json-ld/chroniclingamerica.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/chroniclingamerica/terms/chroniclingamerica-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chroniclingamerica-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chroniclingamerica/privacy/chroniclingamerica-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chroniclingamerica-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/chroniclingamerica/ai-preferences/chroniclingamerica-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chroniclingamerica-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chroniclingamerica/data-license/chroniclingamerica-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chroniclingamerica-data-license.yml
 created: '2026-06-13'
 description: Chronicling America is a Library of Congress initiative providing free public access to a searchable database of historic American newspaper pages from 1770 to 1963. The platform hosts over 20 million digitized newspaper pages from hundreds of US newspapers contributed by institutions in the National Digital Newspaper Program (NDNP). The API exposes search, title, issue, batch, and OCR text endpoints with no authentication required, returning responses in JSON and Atom feed formats.
 finops:
 - has_sources: false
   method: generated
-  name: Chroniclingamerica Finops
+  name: Chronicling America Finops
   primary_unit: ''
   service_category: API
   slug: chroniclingamerica-finops
@@ -188,21 +213,21 @@ modified: '2026-06-13'
 name: Chronicling America
 nav: Providers
 network: true
-overview: 'Chronicling America publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Issues API, OCR API, and 3 more. Tagged areas include Newspapers, Historical, Archives, Library of Congress, and Government.
+overview: 'Chronicling America publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Batches API, Issues API, OCR API, and 3 more. Tagged areas include Newspapers, Historical, Archives, Library of Congress, and Government.
 
 
   The Chronicling America catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chronicling America''s developer surface includes documentation and 14 more developer resources.'
+  Chronicling America''s developer surface includes documentation and 18 more developer resources.'
 plans:
-- name: Chroniclingamerica Plans Pricing
+- name: Chronicling America Plans Pricing
   plan_count: 1
   slug: chroniclingamerica-plans-pricing
 random_paper: 18
 rate_limits:
 - limit_count: 3
-  name: Chroniclingamerica Rate Limits
+  name: Chronicling America Rate Limits
   slug: chroniclingamerica-rate-limits
 rules:
 - authorship: generated
@@ -219,9 +244,20 @@ rules:
   slug: chroniclingamerica-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    base: 32.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.43
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -229,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 51.2
+    contract_quality: 55.7
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 32.1
+    operational_transparency: 21.4
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     contracts:
@@ -249,8 +285,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,11 +295,11 @@ score:
 screenshot: https://apis.io/screenshots/chroniclingamerica/chroniclingamerica-2026-07-25T205316.png
 security:
 - kind: domain-security
-  name: Chroniclingamerica Domain Security
+  name: Chronicling America Domain Security
   slug: chroniclingamerica-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Chroniclingamerica Vulnerability Disclosure
+  name: Chronicling America Vulnerability Disclosure
   slug: chroniclingamerica-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: chroniclingamerica

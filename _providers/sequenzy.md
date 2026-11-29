@@ -17,31 +17,42 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 71.0
-  scored_at: '2026-11-06'
+  score: 68.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 290
+  human_in_the_loop: 6
+  name: Sequenzy Agentic Access
+  operation_count: 451
+  slug: sequenzy-agentic-access
+  summary_line: 451 operations · 290 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.sequenzy.com/api/v1
@@ -314,7 +325,11 @@ apis:
   description: Embeddable widgets for your website
   name: Sequenzy Widgets API
   slug: sequenzy-widgets-api
-artifact_total: 60
+artifact_total: 180
+asyncapis:
+- description: ''
+  name: Sequenzy Webhooks
+  slug: sequenzy-webhooks
 common:
 - group: commercial
   href: https://artifacts.apis.io/sequenzy/plans/sequenzy-plans-pricing.yml
@@ -475,46 +490,456 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.sequenzy.com
+- group: commercial
+  href: https://artifacts.apis.io/sequenzy/terms/sequenzy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sequenzy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sequenzy/privacy/sequenzy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sequenzy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sequenzy/eligibility/sequenzy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sequenzy-eligibility.yml
 created: '2026-11-02'
 description: Sequenzy provides an AI‑native email marketing platform for SaaS companies, enabling automated onboarding sequences, trial emails, and transactional messages triggered by events such as Stripe payments. The service offers a REST API, CLI, and AI agent integration, allowing developers to create, manage, and send targeted email campaigns without per‑contact pricing. Features include event‑driven automation, revenue attribution, and a dashboard for monitoring email performance.
+finops:
+- has_sources: true
+  method: derived
+  name: Sequenzy Finops
+  primary_unit: ''
+  service_category: ''
+  slug: sequenzy-finops
+  template: true
 image: https://www.sequenzy.com/opengraph-image-12gd74?bc04c85698bbe9cc
+json_schemas:
+- name: ABTest
+  property_count: 25
+  slug: sequenzy-abtest
+- name: ABTestSignificance
+  property_count: 8
+  slug: sequenzy-abtest-significance
+- name: ABTestVariant
+  property_count: 15
+  slug: sequenzy-abtest-variant
+- name: AccountHealthFixResult
+  property_count: 4
+  slug: sequenzy-account-health-fix-result
+- name: AccountHealthInsightFeedback
+  property_count: 3
+  slug: sequenzy-account-health-insight-feedback
+- name: AccountHealthInsight
+  property_count: 18
+  slug: sequenzy-account-health-insight
+- name: AccountHealthOverview
+  property_count: 6
+  slug: sequenzy-account-health-overview
+- name: AccountHealthRun
+  property_count: 15
+  slug: sequenzy-account-health-run
+- name: AccountHealthSettings
+  property_count: 2
+  slug: sequenzy-account-health-settings
+- name: AccountOrganizationIdCandidate
+  property_count: 6
+  slug: sequenzy-account-organization-id-candidate
+- name: AccountOrganizationIdJob
+  property_count: 5
+  slug: sequenzy-account-organization-id-job
+- name: AccountOrganizationIdPreview
+  property_count: 5
+  slug: sequenzy-account-organization-id-preview
+- name: Account
+  property_count: 9
+  slug: sequenzy-account
+- name: AccountSuggestionsAcceptResponse
+  property_count: 4
+  slug: sequenzy-account-suggestions-accept-response
+- name: AccountUpsertInput
+  property_count: 6
+  slug: sequenzy-account-upsert-input
+- name: AdAccount
+  property_count: 2
+  slug: sequenzy-ad-account
+- name: ApiKeyMetadata
+  property_count: 11
+  slug: sequenzy-api-key-metadata
+- name: Attachment
+  property_count: 5
+  slug: sequenzy-attachment
+- name: AudienceSync
+  property_count: 12
+  slug: sequenzy-audience-sync
+- name: BlockFieldWarnings
+  property_count: 0
+  slug: sequenzy-block-field-warnings
+- name: BulkSubscriberTagResponse
+  property_count: 11
+  slug: sequenzy-bulk-subscriber-tag-response
+- name: CampaignSummary
+  property_count: 20
+  slug: sequenzy-campaign-summary
+- name: CheckEmailRequest
+  property_count: 7
+  slug: sequenzy-check-email-request
+- name: CheckEmailResponse
+  property_count: 15
+  slug: sequenzy-check-email-response
+- name: CommerceCustomer
+  property_count: 5
+  slug: sequenzy-commerce-customer
+- name: CommerceOrderItem
+  property_count: 7
+  slug: sequenzy-commerce-order-item
+- name: CommerceProduct
+  property_count: 19
+  slug: sequenzy-commerce-product
+- name: Company
+  property_count: 45
+  slug: sequenzy-company
+- name: ConversationMessage
+  property_count: 13
+  slug: sequenzy-conversation-message
+- name: ConversationSummary
+  property_count: 15
+  slug: sequenzy-conversation-summary
+- name: DataExportRun
+  property_count: 11
+  slug: sequenzy-data-export-run
+- name: DataExport
+  property_count: 23
+  slug: sequenzy-data-export
+- name: DesignMdIssue
+  property_count: 2
+  slug: sequenzy-design-md-issue
+- name: EmailAiStyleCanvas
+  property_count: 4
+  slug: sequenzy-email-ai-style-canvas
+- name: EmailAiStyleState
+  property_count: 4
+  slug: sequenzy-email-ai-style-state
+- name: EmailBlockConditionFieldReference
+  property_count: 7
+  slug: sequenzy-email-block-condition-field-reference
+- name: EmailBlock
+  property_count: 15
+  slug: sequenzy-email-block
+- name: EmailBlockTypeReference
+  property_count: 7
+  slug: sequenzy-email-block-type-reference
+- name: EmailBodyInput
+  property_count: 2
+  slug: sequenzy-email-body-input
+- name: EmailClientBreakdown
+  property_count: 4
+  slug: sequenzy-email-client-breakdown
+- name: EmailComponent
+  property_count: 10
+  slug: sequenzy-email-component
+- name: EmailDesignSystem
+  property_count: 4
+  slug: sequenzy-email-design-system
+- name: EmailEvent
+  property_count: 23
+  slug: sequenzy-email-event
+- name: Email
+  property_count: 8
+  slug: sequenzy-email
+- name: EmailSendEvent
+  property_count: 22
+  slug: sequenzy-email-send-event
+- name: EmailSend
+  property_count: 47
+  slug: sequenzy-email-send
+- name: EmailVariation
+  property_count: 20
+  slug: sequenzy-email-variation
+- name: EngagementStats
+  property_count: 17
+  slug: sequenzy-engagement-stats
+- name: EventSchema
+  property_count: 10
+  slug: sequenzy-event-schema
+- name: FilterGroup
+  property_count: 4
+  slug: sequenzy-filter-group
+- name: FilterLeaf
+  property_count: 5
+  slug: sequenzy-filter-leaf
+- name: FooterApplicationOptions
+  property_count: 2
+  slug: sequenzy-footer-application-options
+- name: FooterApplicationPreview
+  property_count: 4
+  slug: sequenzy-footer-application-preview
+- name: FooterRenderedPreview
+  property_count: 3
+  slug: sequenzy-footer-rendered-preview
+- name: FrequencyCap
+  property_count: 2
+  slug: sequenzy-frequency-cap
+- name: GalleryBrandRequestResult
+  property_count: 4
+  slug: sequenzy-gallery-brand-request-result
+- name: GalleryBrandRequest
+  property_count: 7
+  slug: sequenzy-gallery-brand-request
+- name: GalleryEmailAnalysis
+  property_count: 17
+  slug: sequenzy-gallery-email-analysis
+- name: GalleryWatchResult
+  property_count: 4
+  slug: sequenzy-gallery-watch-result
+- name: GalleryWatchedBrandEmail
+  property_count: 10
+  slug: sequenzy-gallery-watched-brand-email
+- name: GalleryWatchedBrand
+  property_count: 9
+  slug: sequenzy-gallery-watched-brand
+- name: InAppMessage
+  property_count: 22
+  slug: sequenzy-in-app-message
+- name: InboxCustomAddress
+  property_count: 4
+  slug: sequenzy-inbox-custom-address
+- name: IntegrationAttioMapping
+  property_count: 18
+  slug: sequenzy-integration-attio-mapping
+- name: IntegrationDetail
+  property_count: 11
+  slug: sequenzy-integration-detail
+- name: IntegrationPixelState
+  property_count: 7
+  slug: sequenzy-integration-pixel-state
+- name: IntegrationProviderCapability
+  property_count: 12
+  slug: sequenzy-integration-provider-capability
+- name: IntegrationSummary
+  property_count: 16
+  slug: sequenzy-integration-summary
+- name: LandingPageContent
+  property_count: 6
+  slug: sequenzy-landing-page-content
+- name: LandingPageDomain
+  property_count: 16
+  slug: sequenzy-landing-page-domain
+- name: LandingPageSummary
+  property_count: 17
+  slug: sequenzy-landing-page-summary
+- name: LiveActivityDispatch
+  property_count: 6
+  slug: sequenzy-live-activity-dispatch
+- name: LiveActivityToken
+  property_count: 15
+  slug: sequenzy-live-activity-token
+- name: NotificationPreference
+  property_count: 2
+  slug: sequenzy-notification-preference
+- name: NotificationPreferences
+  property_count: 4
+  slug: sequenzy-notification-preferences
+- name: Pagination
+  property_count: 4
+  slug: sequenzy-pagination
+- name: PollResultsSummary
+  property_count: 8
+  slug: sequenzy-poll-results-summary
+- name: Product
+  property_count: 13
+  slug: sequenzy-product
+- name: PushCampaign
+  property_count: 12
+  slug: sequenzy-push-campaign
+- name: PushCampaignStats
+  property_count: 11
+  slug: sequenzy-push-campaign-stats
+- name: PushDevice
+  property_count: 15
+  slug: sequenzy-push-device
+- name: PushSettings
+  property_count: 4
+  slug: sequenzy-push-settings
+- name: ReceivingDomainCreateResponse
+  property_count: 3
+  slug: sequenzy-receiving-domain-create-response
+- name: ReceivingDomainResponse
+  property_count: 2
+  slug: sequenzy-receiving-domain-response
+- name: ReceivingDomain
+  property_count: 9
+  slug: sequenzy-receiving-domain
+- name: RecommendationMetrics
+  property_count: 8
+  slug: sequenzy-recommendation-metrics
+- name: RenderEmailRequest
+  property_count: 7
+  slug: sequenzy-render-email-request
+- name: RenderEmailResponse
+  property_count: 10
+  slug: sequenzy-render-email-response
+- name: ReplyProfileSummary
+  property_count: 5
+  slug: sequenzy-reply-profile-summary
+- name: Segment
+  property_count: 8
+  slug: sequenzy-segment
+- name: SenderProfileSummary
+  property_count: 9
+  slug: sequenzy-sender-profile-summary
+- name: SendingStatus
+  property_count: 9
+  slug: sequenzy-sending-status
+- name: SequenceCreateRequest
+  property_count: 40
+  slug: sequenzy-sequence-create-request
+- name: SequenceCreateResponse
+  property_count: 7
+  slug: sequenzy-sequence-create-response
+- name: SequenceEnrollmentListResponse
+  property_count: 8
+  slug: sequenzy-sequence-enrollment-list-response
+- name: SequenceStopCondition
+  property_count: 3
+  slug: sequenzy-sequence-stop-condition
+- name: SequenceUpdateRequest
+  property_count: 47
+  slug: sequenzy-sequence-update-request
+- name: ShopifyBrowseAbandonmentSettings
+  property_count: 3
+  slug: sequenzy-shopify-browse-abandonment-settings
+- name: ShopifyCartAbandonmentSettings
+  property_count: 4
+  slug: sequenzy-shopify-cart-abandonment-settings
+- name: ShopifyPriceDropSettings
+  property_count: 4
+  slug: sequenzy-shopify-price-drop-settings
+- name: SubscriberImportRecord
+  property_count: 10
+  slug: sequenzy-subscriber-import-record
+- name: SubscriberImport
+  property_count: 22
+  slug: sequenzy-subscriber-import
+- name: SubscriberList
+  property_count: 8
+  slug: sequenzy-subscriber-list
+- name: SubscriberOperation
+  property_count: 13
+  slug: sequenzy-subscriber-operation
+- name: SubscriberOperationStart
+  property_count: 5
+  slug: sequenzy-subscriber-operation-start
+- name: Subscriber
+  property_count: 16
+  slug: sequenzy-subscriber
+- name: SyncRule
+  property_count: 3
+  slug: sequenzy-sync-rule
+- name: TagDefinition
+  property_count: 4
+  slug: sequenzy-tag-definition
+- name: TeamMember
+  property_count: 11
+  slug: sequenzy-team-member
+- name: TemplateSummary
+  property_count: 10
+  slug: sequenzy-template-summary
+- name: TrackingDomain
+  property_count: 9
+  slug: sequenzy-tracking-domain
+- name: TrackingSettings
+  property_count: 6
+  slug: sequenzy-tracking-settings
+- name: TransactionalMetricsResponse
+  property_count: 10
+  slug: sequenzy-transactional-metrics-response
+- name: TransactionalSendDiagnostics
+  property_count: 4
+  slug: sequenzy-transactional-send-diagnostics
+- name: TransactionalSendIgnoredHeaders
+  property_count: 0
+  slug: sequenzy-transactional-send-ignored-headers
+jsonld:
+- class_count: 120
+  name: Sequenzy Context
+  property_count: 627
+  slug: sequenzy-context
 layout: provider
 modified: '2026-11-02'
 name: Sequenzy
 nav: Providers
 network: true
-overview: 'Sequenzy publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including A/B Tests API, Account API, Account Health API, and 51 more. Tagged areas include Email Marketing, Artificial Intelligence, Software-as-a-Service, Automation, and Developer Tools.
+overview: 'Sequenzy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including A/B Tests API, Account API, Account Health API, and 51 more. Tagged areas include Email Marketing, Artificial Intelligence, Software-as-a-Service, Automation, and Developer Tools.
 
 
-  Sequenzy''s developer surface includes changelog, authentication, sandbox, engineering blog, documentation, API reference, getting-started guide, and 28 more developer resources.'
+  The Sequenzy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  Sequenzy''s developer surface includes changelog, authentication, sandbox, engineering blog, documentation, API reference, getting-started guide, and 31 more developer resources.'
 plans:
 - name: Sequenzy Plans Pricing
   plan_count: 1
   slug: sequenzy-plans-pricing
-random_paper: 12
+random_paper: 16
+rules:
+- authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Sequenzy API Rules
+  rule_count: 61
+  severity_counts:
+    error: 44
+    hint: 0
+    info: 2
+    warn: 15
+  slug: sequenzy-rules
 scopes:
 - name: Sequenzy Scopes
   scope_count: 0
   slug: sequenzy-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 48.0
+  band: exemplar
+  composite: 77.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 64.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.6
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 45.0
+    artifact_dirs: 41
+    catalog_earned: 60.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 70.0
+    catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 55.3
-    contract_governance: 18.2
-    contract_quality: 50.9
-    developer_ergonomics: 45.2
-    discoverability: 66.1
-    operational_transparency: 25.0
+    access_clarity: 76.6
+    contract_governance: 31.8
+    contract_quality: 71.4
+    developer_ergonomics: 71.4
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 77.6
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -527,13 +952,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 100.0
 security:
 - kind: authentication
   name: Sequenzy Authentication

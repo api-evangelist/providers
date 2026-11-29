@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
-  human_in_the_loop: 12
+  human_in_the_loop: 0
   name: Orderful Agentic Access
   operation_count: 21
   slug: orderful-agentic-access
-  summary_line: 21 operations · 12 acting · 12 human-in-the-loop
+  summary_line: 21 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.orderful.com
@@ -304,6 +308,36 @@ common:
   title: ''
   type: Website
   url: https://www.orderful.com/
+- group: commercial
+  href: https://artifacts.apis.io/orderful/terms/orderful-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orderful-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orderful/privacy/orderful-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orderful-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orderful/compliance/orderful-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/orderful-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/orderful/eligibility/orderful-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orderful-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/orderful/ai-preferences/orderful-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/orderful-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/orderful/data-license/orderful-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orderful-data-license.yml
 created: '2026-07-17'
 description: Orderful is a modern B2B trading and EDI platform that lets companies connect once to transact with any partner in their supply chain without building custom integrations. Its Mosaic API turns X12 and EDIFACT electronic data interchange into simple JSON, handling mapping, validation, testing, and compliance so suppliers, retailers, 3PLs, and carriers can exchange purchase orders (850), acknowledgments (855), ship notices (856), invoices (810), inventory advices (846), warehouse (940-series) and other transaction sets over a REST API, HTTP webhooks, AS2, SFTP, and VAN. The platform advertises 10,000+ trading partners, 50M+ transactions, and 99.99% network uptime, with US and EU regional data residency, Web EDI (Pixel), and GS1 UCC-128 shipping labels.
 finops:
@@ -320,13 +354,13 @@ modified: '2026-07-20'
 name: Orderful
 nav: Providers
 network: true
-overview: 'Orderful publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion API, Delivery API, Inbox API, and 6 more. Tagged areas include Company, EDI, Electronic Data Interchange, Supply Chain, and B2B.
+overview: 'Orderful publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Conversion API, Delivery API, Inbox API, and 6 more. Tagged areas include Company, EDI, Electronic Data Interchange, Supply Chain, and B2B.
 
 
   The Orderful catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Orderful''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Orderful''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Orderful Plans Pricing
   plan_count: 4
@@ -334,7 +368,7 @@ plans:
 - name: Orderful Price Estimates
   plan_count: 0
   slug: orderful-price-estimates
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -351,22 +385,39 @@ rules:
 score:
   band: strong
   composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.62
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 53.2
+    contract_quality: 53.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 60.8
+    operational_transparency: 57.1
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,8 +434,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

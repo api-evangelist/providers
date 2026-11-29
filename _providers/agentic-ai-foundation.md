@@ -22,33 +22,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 18
   human_in_the_loop: 0
-  name: Agentic Ai Foundation Agentic Access
+  name: Agentic AI Foundation Agentic Access
   operation_count: 32
   slug: agentic-ai-foundation-agentic-access
-  summary_line: 32 operations · 20 acting
+  summary_line: 32 operations · 18 acting
 api_count: 1
 apis:
 - description: The Model Context Protocol (MCP) is an open JSON-RPC 2.0 standard for connecting AI applications to external systems — tools, resources and reusable prompt templates. Originally developed by Anthropic
@@ -367,10 +371,10 @@ created: '2026-03-16'
 description: 'The Agentic AI Foundation (AAIF) is a Linux Foundation project, announced 9 December 2025, that gives the core open standards and projects of the AI agent ecosystem a neutral home. It hosts five projects: Anthropic''s Model Context Protocol (MCP), Block''s goose agent, OpenAI''s AGENTS.md, the Agent2Agent (A2A) protocol, and agentgateway. Platinum members include Amazon Web Services, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft and OpenAI. AAIF publishes no commercial API of its own; the callable surface in this profile belongs to its hosted projects — the Official MCP Registry REST API, a live anonymous MCP server on the MCP documentation host, and an A2A agent card served from the same host. Eight working groups cover reliability, agentic commerce, governance and regulatory alignment, identity and trust, observability, security and privacy, workflow integration, and taxonomy.'
 examples:
 - key_count: 5
-  name: Agentic Ai Foundation Mcp Resource Example
+  name: Agentic AI Foundation Mcp Resource Example
   slug: agentic-ai-foundation-mcp-resource-example
 - key_count: 4
-  name: Agentic Ai Foundation Mcp Tool Example
+  name: Agentic AI Foundation Mcp Tool Example
   slug: agentic-ai-foundation-mcp-tool-example
 features:
 - description: All AAIF projects operate under Linux Foundation neutral governance, ensuring no single vendor controls the direction of AI agent standards.
@@ -388,7 +392,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Agentic Ai Foundation Finops
+  name: Agentic AI Foundation Finops
   primary_unit: ''
   service_category: ''
   slug: agentic-ai-foundation-finops
@@ -458,10 +462,10 @@ json_schemas:
   property_count: 3
   slug: agentic-ai-foundation-version-body
 json_structures:
-- name: Agentic Ai Foundation Mcp Resource Structure
+- name: Agentic AI Foundation Mcp Resource Structure
   property_count: 5
   slug: agentic-ai-foundation-mcp-resource-structure
-- name: Agentic Ai Foundation Mcp Tool Structure
+- name: Agentic AI Foundation Mcp Tool Structure
   property_count: 4
   slug: agentic-ai-foundation-mcp-tool-structure
 jsonld:
@@ -478,7 +482,7 @@ modified: '2026-08-30'
 name: Agentic AI Foundation
 nav: Providers
 network: true
-overview: 'Agentic AI Foundation publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Health API, Ping API, and 9 more. Tagged areas include AI Agents, Linux Foundation, Open Source, Standards, and MCP.
+overview: 'Agentic AI Foundation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Auth API, Health API, Ping API, and 9 more. Tagged areas include AI Agents, Linux Foundation, Open Source, Standards, and MCP.
 
 
   The Agentic AI Foundation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -486,13 +490,13 @@ overview: 'Agentic AI Foundation publishes 12 API contracts indexed on the [APIs
 
   Agentic AI Foundation''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, product news, support, and 49 more developer resources.'
 plans:
-- name: Agentic Ai Foundation Plans Pricing
+- name: Agentic AI Foundation Plans Pricing
   plan_count: 0
   slug: agentic-ai-foundation-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Agentic Ai Foundation Rate Limits
+  name: Agentic AI Foundation Rate Limits
   slug: agentic-ai-foundation-rate-limits
 rules:
 - authorship: generated
@@ -519,24 +523,41 @@ rules:
     warn: 1
   slug: agentic-ai-foundation-rules
 score:
-  band: developing
-  composite: 52.1
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.5
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 42
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 58.2
+    contract_quality: 71.5
     developer_ergonomics: 78.6
-    discoverability: 67.5
-    operational_transparency: 42.1
-  previous_composite: 48.9
+    discoverability: 68.3
+    operational_transparency: 40.5
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -553,8 +574,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -562,15 +583,15 @@ score:
 screenshot: https://apis.io/screenshots/agentic-ai-foundation/agentic-ai-foundation-2026-06-20T170026.png
 security:
 - kind: authentication
-  name: Agentic Ai Foundation Authentication
+  name: Agentic AI Foundation Authentication
   slug: agentic-ai-foundation-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentic Ai Foundation Domain Security
+  name: Agentic AI Foundation Domain Security
   slug: agentic-ai-foundation-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Agentic Ai Foundation Vulnerability Disclosure
+  name: Agentic AI Foundation Vulnerability Disclosure
   slug: agentic-ai-foundation-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 2

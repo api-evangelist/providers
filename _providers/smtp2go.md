@@ -18,7 +18,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -27,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
-  name: Smtp2Go Agentic Access
+  name: SMTP2GO Agentic Access
   operation_count: 73
   slug: smtp2go-agentic-access
   summary_line: 73 operations · 68 acting
@@ -621,6 +624,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.smtp2go.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/smtp2go/terms/smtp2go-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smtp2go-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smtp2go/privacy/smtp2go-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smtp2go-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smtp2go/compliance/smtp2go-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smtp2go-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/smtp2go/eligibility/smtp2go-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smtp2go-eligibility.yml
 created: '2026-06-13'
 description: SMTP2GO is a New Zealand-founded email and SMS delivery platform, running since 2006, that sends and tracks transactional and marketing messages over SMTP relay or a JSON REST API from data centres in the United States, the European Union and Australia. The v3 API covers sending standard, MIME, batch and scheduled email, sending and receiving SMS, verifying sender domains and single sender addresses, managing SMTP users, API keys, IP allow lists and IP authentication, templates, webhooks, suppressions, subaccounts, dedicated IPs and the email archive, plus activity search and delivery statistics. It also ships a remote MCP server and a published Agent Skill for AI agents.
 examples:
@@ -636,7 +659,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Smtp2Go Finops
+  name: SMTP2GO Finops
   primary_unit: emails/mo
   service_category: ''
   slug: smtp2go-finops
@@ -663,24 +686,24 @@ modified: '2026-08-13'
 name: SMTP2GO
 nav: Providers
 network: true
-overview: 'SMTP2GO publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, API Keys API, SMS API, and 15 more. Tagged areas include Email, Email Delivery, Transactional Email, SMTP, and SMS.
+overview: 'SMTP2GO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Activity API, API Keys API, SMS API, and 15 more. Tagged areas include Email, Email Delivery, Transactional Email, SMTP, and SMS.
 
 
   The SMTP2GO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SMTP2GO''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 33 more developer resources.'
+  SMTP2GO''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 37 more developer resources.'
 plans:
-- name: Smtp2Go Plans Pricing
+- name: SMTP2GO Plans Pricing
   plan_count: 4
   slug: smtp2go-plans-pricing
-- name: Smtp2Go Price Estimates
+- name: SMTP2GO Price Estimates
   plan_count: 0
   slug: smtp2go-price-estimates
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 9
-  name: Smtp2Go Rate Limits
+  name: SMTP2GO Rate Limits
   slug: smtp2go-rate-limits
 rules:
 - authorship: generated
@@ -696,30 +719,47 @@ rules:
   slug: smtp2go-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.26
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 78.3
     catalog_earned_first_party: 24.0
     catalog_gap: 36.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 28.0
-    contract_quality: 73.7
+    contract_quality: 70.4
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 76.3
-  previous_composite: 69.0
+    operational_transparency: 69.0
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 85.7
+      marker_coverage: 0.0
       total: 21
     mcp: first-party
     skills: first-party
@@ -728,9 +768,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -738,11 +778,11 @@ score:
 screenshot: https://apis.io/screenshots/smtp2go/smtp2go-2026-06-20T194102.png
 security:
 - kind: authentication
-  name: Smtp2Go Authentication
+  name: SMTP2GO Authentication
   slug: smtp2go-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Smtp2Go Domain Security
+  name: SMTP2GO Domain Security
   slug: smtp2go-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

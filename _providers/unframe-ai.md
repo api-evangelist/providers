@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -106,6 +110,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/unframe-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/unframe-ai/compliance/unframe-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unframe-ai-compliance.yml
 created: '2026-07-17'
 description: Unframe AI is an enterprise AI platform (Unframe AI OS) that assembles production-ready AI solutions from modular building blocks — an Agent Orchestrator, Knowledge Fabric, AI-native Data Store, and Voice Agents — so companies can deploy agentic AI across unstructured data, cross-system workflows, and legacy systems without rebuilding core software. Deployments run in cloud, private VPC, or fully on-premises, are model-agnostic, and are governed with RBAC, SSO, lineage tracking, and audit logs. Founded by Shay Levi, Larissa Schneider, and Adi Azarya, with offices in Cupertino, Tel Aviv, and Berlin; backed by Bessemer Venture Partners and others; acquired Swish AI. Sales-led platform with no public developer API surface today.
 image: https://cdn.prod.website-files.com/66b34f2ad59081546d14c723/66bbcee5004380f883afccbe_favicon%20larger%20source%20file.png
@@ -117,13 +126,24 @@ network: true
 overview: 'Unframe AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Enterprise AI, AI Agents, and Workflow Automation.
 
 
-  Unframe AI''s developer surface includes engineering blog, support, and 13 more developer resources.'
-random_paper: 13
+  Unframe AI''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 17.9
+      score: 34.5
+      weight: 0.15
+    base: 17.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.29
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,13 +151,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 20.7
+    operational_transparency: 14.3
+  previous_composite: 20.3
   provenance:
     conformance: first-party
   regulatory:
@@ -150,8 +170,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 34.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,15 +180,15 @@ score:
 screenshot: https://apis.io/screenshots/unframe-ai/unframe-ai-2026-09-02T164850.png
 security:
 - kind: domain-security
-  name: Unframe Ai Domain Security
+  name: Unframe AI Domain Security
   slug: unframe-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Unframe Ai Vulnerability Disclosure
+  name: Unframe AI Vulnerability Disclosure
   slug: unframe-ai-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Unframe Ai Trust Center
+  name: Unframe AI Trust Center
   slug: unframe-ai-trust-center
   summary_line: SOC 2 Type II, ISO 27001, ISO 42001, HIPAA
 slug: unframe-ai

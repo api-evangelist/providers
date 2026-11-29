@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://openapi.thordata.com/api/locations
@@ -52,18 +56,18 @@ apis:
   description: Pull a batch of proxy endpoints as host:port pairs for the residential or unlimited product, filtered by country, state, city, protocol and session time, returned as plain text or JSON. Used to hand a
   name: Thordata Proxy IP Extract API
   slug: thordata-proxy-ip-extract-api
-- baseURL: https://scraperapi.thordata.com
-  baseurl_source: declared
+- baseURL: https://openapi.thordata.com/api
+  baseurl_source: contract
   description: Balances and usage statistics
   name: Thordata Account API
   slug: thordata-account-api
-- baseURL: https://scraperapi.thordata.com
-  baseurl_source: declared
+- baseURL: https://openapi.thordata.com/api
+  baseurl_source: contract
   description: Purchased proxy inventory
   name: Thordata Proxy API
   slug: thordata-proxy-api
-- baseURL: https://scraperapi.thordata.com
-  baseurl_source: declared
+- baseURL: https://openapi.thordata.com/api
+  baseurl_source: contract
   description: Proxy sub-user lifecycle and per-user usage
   name: Thordata Proxy Users API
   slug: thordata-proxy-users-api
@@ -72,8 +76,8 @@ apis:
   description: Real-time search engine results
   name: Thordata SERP API
   slug: thordata-serp-api-api
-- baseURL: https://scraperapi.thordata.com
-  baseurl_source: declared
+- baseURL: https://openapi.thordata.com/api/web-scraper-api
+  baseurl_source: contract
   description: Task lifecycle for the Web Scraper API
   name: Thordata Tasks API
   slug: thordata-tasks-api
@@ -82,22 +86,22 @@ apis:
   description: Pre-built site scrapers launched as asynchronous tasks
   name: Thordata Web Scraper API
   slug: thordata-web-scraper-api-api
-- baseURL: https://scraperapi.thordata.com
-  baseurl_source: declared
+- baseURL: https://openapi.thordata.com/api
+  baseurl_source: contract
   description: IP whitelisting for password-free proxy authentication
   name: Thordata Whitelist API
   slug: thordata-whitelist-api
-- baseURL: https://openapi.thordata.com/api/locations
-  baseurl_source: declared
+- baseURL: https://scraperapi.thordata.com
+  baseurl_source: contract
   description: The Public API API from Thordata — 1 operation(s) for public api.
   name: Thordata Public API
   slug: thordata-public-api-api
-- baseURL: https://openapi.thordata.com/api/locations
-  baseurl_source: declared
+- baseURL: https://scraperapi.thordata.com
+  baseurl_source: contract
   description: The Universal API API from Thordata — 1 operation(s) for universal api.
   name: Thordata Universal API
   slug: thordata-universal-api-api
-artifact_total: 28
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Thordata Web Scraper Webhooks
@@ -312,27 +316,60 @@ common:
   title: ''
   type: LLMSTxt
   url: https://doc.thordata.com/doc/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/thordata/terms/thordata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thordata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thordata/privacy/thordata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thordata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thordata/eligibility/thordata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thordata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thordata/ai-preferences/thordata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thordata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thordata/data-license/thordata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thordata-data-license.yml
 created: '2026-07-23'
 description: 'Web data collection infrastructure combining a global proxy network with four HTTP collection APIs. The proxy side spans residential, ISP, datacenter, mobile and high-bandwidth pools reached through a gateway with per-product ports, geo-targeting encoded in the username, and either Basic auth or IP whitelisting. The API side is a SERP API across Google, Bing, Yandex and DuckDuckGo; a Universal Scraping API and Web Unlocker for JavaScript-rendered and blocked pages; a Web Scraper API of pre-built extractors for Amazon, LinkedIn, TikTok, Zillow, Crunchbase and sixteen more sites, run as asynchronous tasks with cron scheduling and webhook callbacks; and a remote Scraping Browser driven over the Chrome DevTools Protocol from Puppeteer, Playwright or Selenium. A public management API covers account balances, proxy inventory, proxy sub-user provisioning with traffic caps, IP whitelisting and geo-targeting reference data. Thordata maintains a canonical cross-language SDK specification
   on GitHub that drives official Python, JavaScript, Go and Java clients, publishes an OpenAPI generated from it, ships an official LangChain tool pack and a Firecrawl-compatible layer, and serves a full markdown documentation index at llms.txt. Billing is prepaid and unusual in one respect that matters to automated consumers: only a 200 response is charged, so failed and empty collections cost nothing.'
+finops:
+- has_sources: true
+  method: derived
+  name: Thordata Finops
+  primary_unit: ''
+  service_category: ''
+  slug: thordata-finops
+  template: true
 image: https://www.thordata.com/logo.png
 layout: provider
 modified: '2026-08-11'
 name: Thordata
 nav: Providers
 network: true
-overview: 'Thordata publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Proxy IP Extract API, Account API, and 8 more. Tagged areas include Proxy Network, Web Scraping, Data Extraction, SERP, and Search data.
+overview: 'Thordata publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Locations API, Proxy IP Extract API, Account API, and 8 more. Tagged areas include Proxy Network, Web Scraping, Data Extraction, SERP, and Search data.
 
 
   The Thordata catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Thordata''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Thordata''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Thordata Plans Pricing
   plan_count: 0
   slug: thordata-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Thordata Rate Limits
@@ -352,9 +389,26 @@ rules:
   slug: thordata-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.19
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -362,13 +416,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 20.3
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 39.9
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.2
   provenance:
     conformance: derived
     contracts:
@@ -384,8 +444,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

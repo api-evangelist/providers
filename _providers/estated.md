@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -148,6 +152,11 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/estated
+- group: other
+  href: https://artifacts.apis.io/estated/privacy/estated-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/estated-privacy-policy.yml
 created: '2026-05-25'
 description: Estated is a property-data company that operates a JSON REST API returning detailed U.S. residential and commercial property records — assessor data, parcel geometry, structure characteristics, taxes, assessments, market assessments, valuation (AVM), owner of record, deeds, and parcel boundaries. Lookups can be performed by split address, parsed address components, a single combined address string, or by FIPS county code + assessor parcel number (APN). The current public surface is the Property Data API v4 at `https://apis.estated.com/v4/property`, authenticated with a `token` query parameter. Estated was acquired by ATTOM Data in 2020 and its infrastructure is being migrated to ATTOM; the Estated developer documentation is scheduled to be deprecated during 2026, after which property data access will be served through ATTOM's documentation and endpoints. Existing Estated tokens continue to work through the transition and no integration changes are required during the migration
   window.
@@ -184,12 +193,12 @@ overview: 'Estated publishes 1 API contract indexed on the [APIs.io](https://api
   The Estated catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Estated''s developer surface includes authentication, documentation, signup flow, GitHub presence, and 15 more developer resources.'
+  Estated''s developer surface includes authentication, documentation, signup flow, GitHub presence, and 16 more developer resources.'
 plans:
 - name: Estated Plans Pricing
   plan_count: 3
   slug: estated-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Estated Rate Limits
@@ -220,9 +229,20 @@ rules:
   slug: estated-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 40.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 62.4
     catalog_earned_first_party: 0.0
     catalog_gap: 52.6
@@ -230,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 62.7
+    contract_quality: 68.2
     developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 40.4
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     contracts:
@@ -249,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

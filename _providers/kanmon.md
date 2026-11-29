@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -294,6 +298,26 @@ common:
   title: ''
   type: Website
   url: https://www.kanmon.com
+- group: commercial
+  href: https://artifacts.apis.io/kanmon/terms/kanmon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kanmon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kanmon/privacy/kanmon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kanmon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kanmon/eligibility/kanmon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kanmon-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kanmon/data-license/kanmon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kanmon-data-license.yml
 created: '2026-07-17'
 description: Kanmon is an embedded-lending platform that lets vertical SaaS and business-management software offer working capital to their customers without becoming a lender themselves. Through the Kanmon Public V2 REST API and the embeddable Kanmon Connect UI, platforms can originate term loans, lines of credit, invoice financing, Accounts Payable financing, and integrated merchant cash advances. Kanmon is the licensed lender and owns underwriting, compliance, and credit risk, while partners integrate financing directly into their existing product with API keys, official SDKs, prebuilt borrower UI components, and outbound webhooks.
 image: https://files.readme.io/c09d869-small-kanmon_logoicon_bw_black.png
@@ -302,13 +326,13 @@ modified: '2026-07-19'
 name: Kanmon
 nav: Providers
 network: true
-overview: 'Kanmon publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, Businesses API, Connect Tokens API, and 11 more. Tagged areas include Company, Fintech, Embedded Finance, Embedded Lending, and Lending.
+overview: 'Kanmon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Bank Accounts API, Businesses API, Connect Tokens API, and 11 more. Tagged areas include Company, Fintech, Embedded Finance, Embedded Lending, and Lending.
 
 
   The Kanmon catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kanmon''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, support, and 21 more developer resources.'
+  Kanmon''s developer surface includes authentication, sandbox, documentation, API reference, engineering blog, support, and 25 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -325,23 +349,40 @@ rules:
   slug: kanmon-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 42.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.55
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 54.7
     developer_ergonomics: 61.3
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 41.0
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

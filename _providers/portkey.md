@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 122
   human_in_the_loop: 1
@@ -613,6 +618,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/portkey-ai
+- group: other
+  href: https://artifacts.apis.io/portkey/compliance/portkey-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/portkey-compliance.yml
 created: '2025-08-19'
 description: Portkey equips AI teams with everything they need to go to production - Gateway, Observability, Guardrails, Governance, and Prompt Management, all in one platform.
 finops:
@@ -629,13 +639,13 @@ modified: '2026-05-19'
 name: Portkey
 nav: Providers
 network: true
-overview: 'Portkey publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics > Graphs API, Analytics > Groups API, Analytics > Summary API, and 48 more. Tagged areas include AI Gateway, Gateways, Governance, Guardrails, and Observability.
+overview: 'Portkey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Analytics > Graphs API, Analytics > Groups API, Analytics > Summary API, and 48 more. Tagged areas include AI Gateway, Gateways, Governance, Guardrails, and Observability.
 
 
   The Portkey catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Portkey''s developer surface includes pricing, authentication, documentation, changelog, engineering blog, getting-started guide, API reference, and 28 more developer resources.'
+  Portkey''s developer surface includes pricing, authentication, documentation, changelog, engineering blog, getting-started guide, API reference, and 29 more developer resources.'
 plans:
 - name: Portkey Plans Pricing
   plan_count: 4
@@ -643,7 +653,7 @@ plans:
 - name: Portkey Price Estimates
   plan_count: 0
   slug: portkey-price-estimates
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 11
   name: Portkey Rate Limits
@@ -663,23 +673,40 @@ rules:
   slug: portkey-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.59
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 63.5
     catalog_earned_first_party: 24.0
     catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 13.6
-    contract_quality: 50.5
+    contract_quality: 55.8
     developer_ergonomics: 61.2
-    discoverability: 57.1
-    operational_transparency: 78.9
-  previous_composite: 59.3
+    discoverability: 64.3
+    operational_transparency: 76.2
+  previous_composite: 58.6
   provenance:
     agentic_access: derived
     contracts:
@@ -693,8 +720,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

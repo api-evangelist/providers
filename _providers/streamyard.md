@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Streamyard Agentic Access
+  name: StreamYard Agentic Access
   operation_count: 14
   slug: streamyard-agentic-access
   summary_line: 14 operations · 7 acting
@@ -90,6 +94,11 @@ collections:
   name: StreamYard API
   slug: open-streamyard
 common:
+- group: other
+  href: https://artifacts.apis.io/streamyard/capabilities/streamyard-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/streamyard-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/streamyard/plans/streamyard-plans-pricing.yml
   title: ''
@@ -201,15 +210,15 @@ created: '2024-01-01'
 description: StreamYard is a professional live streaming and recording studio in the browser. Stream directly to multiple platforms simultaneously including YouTube, Facebook, LinkedIn, Twitch, and Twitter/X. Interview remote guests, share screens, display overlays, and manage brand assets. The StreamYard API enables programmatic management of broadcasts, destinations, and recordings.
 examples:
 - key_count: 2
-  name: Streamyard Create Broadcast Example
+  name: StreamYard Create Broadcast Example
   slug: streamyard-create-broadcast-example
 - key_count: 2
-  name: Streamyard List Broadcasts Example
+  name: StreamYard List Broadcasts Example
   slug: streamyard-list-broadcasts-example
 finops:
 - has_sources: false
   method: generated
-  name: Streamyard Finops
+  name: StreamYard Finops
   primary_unit: request
   service_category: API
   slug: streamyard-finops
@@ -220,7 +229,7 @@ json_schemas:
   property_count: 12
   slug: streamyard-broadcast
 json_structures:
-- name: Streamyard Broadcast Structure
+- name: StreamYard Broadcast Structure
   property_count: 0
   slug: streamyard-broadcast-structure
 jsonld:
@@ -233,21 +242,21 @@ modified: '2026-05-19'
 name: StreamYard
 nav: Providers
 network: true
-overview: 'StreamYard publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Broadcasts API, Destinations API, and Recordings API. Tagged areas include Broadcasting, Live Streaming, Multistreaming, Recording, and Video.
+overview: 'StreamYard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Broadcasts API, Destinations API, and Recordings API. Tagged areas include Broadcasting, Live Streaming, Multistreaming, Recording, and Video.
 
 
   The StreamYard catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  StreamYard''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 19 more developer resources.'
+  StreamYard''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 20 more developer resources.'
 plans:
-- name: Streamyard Plans Pricing
+- name: StreamYard Plans Pricing
   plan_count: 3
   slug: streamyard-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Streamyard Rate Limits
+  name: StreamYard Rate Limits
   slug: streamyard-rate-limits
 rules:
 - authorship: generated
@@ -274,15 +283,32 @@ rules:
     warn: 6
   slug: streamyard-rules
 scopes:
-- name: Streamyard Scopes
+- name: StreamYard Scopes
   scope_count: 3
   slug: streamyard-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.5
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.93
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -290,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 58.8
+    contract_quality: 66.1
     developer_ergonomics: 1.2
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 30.5
+    operational_transparency: 26.2
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     contracts:
@@ -309,9 +335,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/streamyard/streamyard-2026-06-20T194622.png
 security:
 - kind: authentication
-  name: Streamyard Authentication
+  name: StreamYard Authentication
   slug: streamyard-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Streamyard Domain Security
+  name: StreamYard Domain Security
   slug: streamyard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: streamyard

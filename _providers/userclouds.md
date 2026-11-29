@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
-  name: Userclouds Agentic Access
+  name: UserClouds Agentic Access
   operation_count: 65
   slug: userclouds-agentic-access
   summary_line: 65 operations · 40 acting
@@ -86,7 +90,7 @@ apis:
   description: The Users API from UserClouds — 2 operation(s) for users.
   name: UserClouds Users API
   slug: userclouds-users-api
-artifact_total: 18
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/userclouds/agentic-access/userclouds-agentic-access.yml
@@ -160,9 +164,33 @@ created: '2026-10-29'
 description: UserClouds is a SaaS company that offers a developer‑focused identity and access management platform. It provides APIs for authentication, authorization, user provisioning, and policy enforcement, enabling applications to integrate secure login, single sign‑on, and fine‑grained permissions. The service includes SDKs, documentation, and a developer portal to help teams build and manage user identities across web, mobile, and enterprise environments. Founded with backing from decibel, UserClouds aims to simplify security for modern applications.
 image: https://docs.userclouds.com/logo.png
 json_schemas:
+- name: IdpColumnRetentionDurationResponse
+  property_count: 2
+  slug: userclouds-idp-column-retention-duration-response
+- name: IdpColumnRetentionDurationsResponse
+  property_count: 2
+  slug: userclouds-idp-column-retention-durations-response
+- name: IdpCreatePurposeRequest
+  property_count: 1
+  slug: userclouds-idp-create-purpose-request
+- name: IdpCreateUserWithMutatorRequest
+  property_count: 6
+  slug: userclouds-idp-create-user-with-mutator-request
 - name: IdpExecuteAccessorResponse
   property_count: 7
   slug: userclouds-idp-execute-accessor-response
+- name: IdpGetConsentedPurposesForUserRequest
+  property_count: 2
+  slug: userclouds-idp-get-consented-purposes-for-user-request
+- name: IdpGetConsentedPurposesForUserResponse
+  property_count: 1
+  slug: userclouds-idp-get-consented-purposes-for-user-response
+- name: IdpListPurposesResponse
+  property_count: 5
+  slug: userclouds-idp-list-purposes-response
+- name: IdpUpdateColumnRetentionDurationRequest
+  property_count: 1
+  slug: userclouds-idp-update-column-retention-duration-request
 - name: SearchUserSearchIndex
   property_count: 13
   slug: userclouds-search-user-search-index
@@ -178,6 +206,24 @@ json_schemas:
 - name: UserstoreMutator
   property_count: 8
   slug: userclouds-userstore-mutator
+- name: UserstorePurpose
+  property_count: 4
+  slug: userclouds-userstore-purpose
+- name: UserstoreUpdateColumnRetentionDurationRequest
+  property_count: 1
+  slug: userclouds-userstore-update-column-retention-duration-request
+- name: UserstoreUpdateColumnRetentionDurationsRequest
+  property_count: 1
+  slug: userclouds-userstore-update-column-retention-durations-request
+- name: UserstoreUpdateColumnRetentionDurationsRequestType2
+  property_count: 1
+  slug: userclouds-userstore-update-column-retention-durations-request-type2
+- name: UserstoreUpdatePurposeRequest
+  property_count: 1
+  slug: userclouds-userstore-update-purpose-request
+- name: UuidUUID
+  property_count: 0
+  slug: userclouds-uuid-uuid
 jsonld:
 - class_count: 64
   name: Userclouds Context
@@ -188,14 +234,14 @@ modified: '2026-10-29'
 name: UserClouds
 nav: Providers
 network: true
-overview: 'UserClouds publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessors API, Column Retention Durations API, Columns API, and 5 more. Tagged areas include Company.
+overview: 'UserClouds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accessors API, Column Retention Durations API, Columns API, and 5 more. Tagged areas include Company.
 
 
   The UserClouds catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   UserClouds'' developer surface includes documentation and 13 more developer resources.'
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -210,21 +256,38 @@ rules:
     warn: 1
   slug: userclouds-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.15
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 11.9
+    contract_quality: 66.8
+    developer_ergonomics: 16.7
     discoverability: 57.1
     operational_transparency: 0.0
   needs_work:
@@ -233,7 +296,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.2
+  previous_composite: 26.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -248,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -258,7 +321,7 @@ score:
 screenshot: https://apis.io/screenshots/userclouds/userclouds-2026-11-03T145534.png
 security:
 - kind: domain-security
-  name: Userclouds Domain Security
+  name: UserClouds Domain Security
   slug: userclouds-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: userclouds

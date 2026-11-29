@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -80,6 +84,7 @@ apis:
   slug: inscribe-open-banking-api
 - baseURL: https://api.inscribe.ai/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Reachability Check API from Inscribe — 1 operation(s) for reachability check.
   name: Inscribe Reachability Check API
   slug: inscribe-reachability-check-api
@@ -88,7 +93,7 @@ apis:
   description: Transaction objects are created to store transaction data. These objects describe characteristics of transactions, such as the date, amount, description, and category. You can list all of your transac
   name: Inscribe Transactions API
   slug: inscribe-transactions-api
-artifact_total: 23
+artifact_total: 30
 common:
 - group: agent
   href: https://artifacts.apis.io/inscribe/agentic-access/inscribe-agentic-access.yml
@@ -257,6 +262,31 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/inscribe-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/inscribe/terms/inscribe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inscribe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inscribe/compliance/inscribe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inscribe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/inscribe/eligibility/inscribe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inscribe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inscribe/ai-preferences/inscribe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inscribe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inscribe/data-license/inscribe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inscribe-data-license.yml
 created: '2026-06-12'
 description: Inscribe is an AI-powered document fraud detection platform founded in 2017, serving banks, credit unions, fintechs, and lending institutions. The platform uses agentic AI trained by fraud experts to detect forged, manipulated, and AI-generated documents including bank statements, pay stubs, tax forms, invoices, and identity documents. Inscribe's REST API provides programmatic access to fraud detection, document verification, credit insights, and transaction enrichment workflows at scale. Financial institutions integrate the API to automate underwriting, onboarding, KYC/KYB, and bank account verification decisions, with results delivered via webhook or polling. The platform processes millions of applications annually and serves notable customers including Bluevine, Ramp, Plaid, and BHG Financial.
 finops:
@@ -269,6 +299,9 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/inscribe.png
 json_schemas:
+- name: BankAccount
+  property_count: 2
+  slug: inscribe-bank-account
 - name: CreditAnalysisExpenditureInsights
   property_count: 6
   slug: inscribe-credit-analysis-expenditure-insights
@@ -281,12 +314,30 @@ json_schemas:
 - name: CustomerCreditAnalysisCashflowInsights
   property_count: 20
   slug: inscribe-customer-credit-analysis-cashflow-insights
+- name: Customer
+  property_count: 18
+  slug: inscribe-customer
+- name: Customers
+  property_count: 2
+  slug: inscribe-customers
 - name: Document
   property_count: 25
   slug: inscribe-document
+- name: Health
+  property_count: 2
+  slug: inscribe-health
+- name: ListBankAccounts
+  property_count: 3
+  slug: inscribe-list-bank-accounts
+- name: ListTransactions
+  property_count: 3
+  slug: inscribe-list-transactions
 - name: MXAggregatedDataUploadRequest
   property_count: 2
   slug: inscribe-mxaggregated-data-upload-request
+- name: TransactionCategories
+  property_count: 1
+  slug: inscribe-transaction-categories
 jsonld:
 - class_count: 9
   name: Inscribe Context
@@ -297,18 +348,18 @@ modified: '2026-06-12'
 name: Inscribe
 nav: Providers
 network: true
-overview: 'Inscribe publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, Collect Sessions API, Credit Insights API, and 5 more. Tagged areas include Fraud Prevention, Document Verification, Financial Services, KYC, and KYB.
+overview: 'Inscribe publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bank Accounts API, Collect Sessions API, Credit Insights API, and 5 more. Tagged areas include Fraud Prevention, Document Verification, Financial Services, KYC, and KYB.
 
 
   The Inscribe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Inscribe''s developer surface includes support, pricing, authentication, documentation, engineering blog, and 31 more developer resources.'
+  Inscribe''s developer surface includes support, pricing, authentication, documentation, engineering blog, and 36 more developer resources.'
 plans:
 - name: Inscribe Plans Pricing
   plan_count: 2
   slug: inscribe-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Inscribe Rate Limits
@@ -328,23 +379,40 @@ rules:
   slug: inscribe-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 20.4
+      score: 26.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.1
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 72.8
     catalog_earned_first_party: 8.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 73.7
-    developer_ergonomics: 33.3
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 50.0
+    contract_quality: 81.2
+    developer_ergonomics: 35.7
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -359,9 +427,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

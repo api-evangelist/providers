@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for sending and receiving Bitcoin/Lightning payments. Manage wallets, create send/receive payments (BOLT11, on-chain, BIP21), lock BTC/USD exchange rates with quotes, view lines of credit, an
@@ -229,6 +233,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/voltage/terms/voltage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voltage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voltage/privacy/voltage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voltage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voltage/eligibility/voltage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voltage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/voltage/ai-preferences/voltage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/voltage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/voltage/data-license/voltage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voltage-data-license.yml
 created: '2026-07-17'
 description: Voltage is Bitcoin and Lightning Network money infrastructure that lets financial platforms send and receive instant, permissionless payments at scale. Its Payments API (voltageapi.com/v1) exposes wallets, payments, quotes, and lines of credit for BTC and USD settlement, backed either by a Voltage-managed line of credit or your own Lightning node. Voltage also runs managed Lightning node infrastructure (LND, Core Lightning, BTCPay Server) with macaroon-based access, webhooks for real-time payment events, a Mutinynet staging sandbox, and built-in OFAC/compliance risk screening via Amboss Reflex. The platform is SOC 2 Type II and NMLS compliant.
 finops:
@@ -251,17 +280,28 @@ overview: 'Voltage is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Voltage catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Voltage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Voltage''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Voltage Plans Pricing
   plan_count: 0
   slug: voltage-plans-pricing
-random_paper: 10
+random_paper: 0
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    base: 53.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.89
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -269,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 53.6
+    operational_transparency: 47.6
+  previous_composite: 54.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -286,8 +326,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

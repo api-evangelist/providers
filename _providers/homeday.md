@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/homeday-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/homeday/terms/homeday-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/homeday-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/homeday/privacy/homeday-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/homeday-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/homeday/eligibility/homeday-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/homeday-eligibility.yml
 created: '2026-07-17'
 description: Homeday is a German proptech real estate brokerage founded in 2015 and headquartered in Berlin, combining a nationwide network of local partner brokers with digital tools to help owners sell, buyers purchase, and both finance residential property across Germany. Its consumer products include free online and in-person property valuation, full-service sales brokerage, buyer representation, mortgage and financing brokerage through partner banks, and the Preisatlas transparent real estate price map for Germany. Homeday is backed by 500 Global and other investors. The company runs an active engineering organization on GitHub (homeday-de) publishing internal tooling, a Vue component library, design assets, and Ruby clients for third-party real estate APIs (ImmobilienScout24, onOffice), but does not currently publish a first-party public developer API or OpenAPI specification. This profile was added to the API Evangelist network as a venture-portfolio lead and enriched with identity,
   link-property, and domain-security signals.
@@ -81,13 +100,24 @@ network: true
 overview: 'Homeday is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, Germany, and Brokerage.
 
 
-  Homeday''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 23
+  Homeday''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 15
 score:
   band: minimal
-  composite: 9.7
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 20.6
+      score: 7.4
+      weight: 0.15
+    base: 12.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.42
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,12 +125,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -109,15 +139,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 9.7
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

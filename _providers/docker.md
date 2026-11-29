@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 4
@@ -51,76 +55,346 @@ apis:
   baseurl_source: spec
   description: Configs are application configurations that can be used by services. Swarm mode must be enabled for these endpoints to work.
   name: Docker Config API
+  phrasing_intents:
+  - id: ConfigList
+    intent: List configs
+    question: Which configs are available in my swarm?
+  - id: ConfigCreate
+    intent: Create a config
+    question: How do I create a config for a service to read?
+  - id: ConfigInspect
+    intent: Inspect a config
+    question: What data does a given config contain?
+  - id: ConfigDelete
+    intent: Delete a config
+    question: How do I remove a config?
+  - id: ConfigUpdate
+    intent: Update a config
+    question: How do I change the data in an existing config?
+  phrasing_ops: 5
   slug: docker-config-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Create and manage containers.
   name: Docker Container API
+  phrasing_intents:
+  - id: ContainerList
+    intent: List containers
+    question: Which containers are running on my Docker host?
+  - id: ContainerCreate
+    intent: Create a container
+    question: How do I create a container from an image?
+  - id: ContainerInspect
+    intent: Inspect a container
+    question: What are the details of a container, like its IP and status?
+  - id: ContainerTop
+    intent: List processes in a container
+    question: Which processes are running inside a container?
+  - id: ContainerLogs
+    intent: Get a container's logs
+    question: Where can I read the output of a container?
+  - id: ContainerChanges
+    intent: See changes to a container's filesystem
+    question: What files were added, changed or deleted in a container?
+  - id: ContainerExport
+    intent: Export a container's filesystem
+    question: Can I export a container's filesystem as a tarball?
+  - id: ContainerStats
+    intent: Get a container's resource usage
+    question: How much CPU and memory is a container using?
+  phrasing_ops: 25
   slug: docker-container-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: The Distribution API from Docker — 1 operation(s) for distribution.
   name: Docker Distribution API
+  phrasing_intents:
+  - id: DistributionInspect
+    intent: Get image manifest list information from the registry
+    question: What digest and platform information does the registry have for an image?
+  phrasing_ops: 1
   slug: docker-distribution-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Run new commands inside running containers. Refer to the [command-line reference](https://docs.docker.com/engine/reference/commandline/exec/) for more information. To exec a command in a container, yo
   name: Docker Exec API
+  phrasing_intents:
+  - id: ContainerExec
+    intent: Run a command inside a container
+    question: How do I run a shell command inside a running container?
+  - id: ExecStart
+    intent: Start a command running inside a container
+    question: How do I start a command I set up inside a container?
+  - id: ExecResize
+    intent: Resize the TTY of a container command
+    question: How do I resize the terminal window of a command running in a container?
+  - id: ExecInspect
+    intent: Inspect a command running in a container
+    question: What state is a command running inside a container in?
+  phrasing_ops: 4
   slug: docker-exec-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: The Image API from Docker — 15 operation(s) for image.
   name: Docker Image API
+  phrasing_intents:
+  - id: ImageList
+    intent: List images on the Docker daemon
+    question: Which images are sitting on my Docker daemon right now?
+  - id: ImageBuild
+    intent: Build an image from a Dockerfile
+    question: How do I build an image from a Dockerfile in a tar archive?
+  - id: BuildPrune
+    intent: Delete build cache
+    question: How do I clean up the builder cache to free disk space?
+  - id: ImageCreate
+    intent: Pull or import an image
+    question: How do I pull an image from a registry?
+  - id: ImageInspect
+    intent: Inspect an image
+    question: What are the details of a specific image on the daemon?
+  - id: ImageHistory
+    intent: Show an image's layer history
+    question: Which Dockerfile instructions built up this image?
+  - id: ImagePush
+    intent: Push an image to a registry
+    question: How do I push an image to a private registry?
+  - id: ImageTag
+    intent: Tag an image
+    question: How do I retag an image with a different repository name?
+  phrasing_ops: 15
   slug: docker-image-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Networks are user-defined networks that containers can be attached to. See the [networking documentation](https://docs.docker.com/network/) for more information.
   name: Docker Network API
+  phrasing_intents:
+  - id: NetworkList
+    intent: List Docker networks
+    question: Which Docker networks exist on my host?
+  - id: NetworkInspect
+    intent: Inspect a Docker network
+    question: What are the details of a particular Docker network?
+  - id: NetworkDelete
+    intent: Remove a Docker network
+    question: How do I delete a Docker network I no longer use?
+  - id: NetworkCreate
+    intent: Create a Docker network
+    question: How do I create a new Docker network?
+  - id: NetworkConnect
+    intent: Connect a container to a network
+    question: How do I attach a container to a network?
+  - id: NetworkDisconnect
+    intent: Disconnect a container from a network
+    question: How do I detach a container from a network?
+  - id: NetworkPrune
+    intent: Delete unused networks
+    question: How do I clean up networks that are no longer used?
+  phrasing_ops: 7
   slug: docker-network-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Nodes are instances of the Engine participating in a swarm. Swarm mode must be enabled for these endpoints to work.
   name: Docker Node API
+  phrasing_intents:
+  - id: NodeList
+    intent: List nodes in the swarm
+    question: Which nodes are in my Docker Swarm cluster?
+  - id: NodeInspect
+    intent: Inspect a swarm node
+    question: What is the role and status of a specific node?
+  - id: NodeDelete
+    intent: Remove a node from the swarm
+    question: How do I remove a node from the swarm?
+  - id: NodeUpdate
+    intent: Update a swarm node
+    question: How do I change a node's role or availability?
+  phrasing_ops: 4
   slug: docker-node-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: The Plugin API from Docker — 11 operation(s) for plugin.
   name: Docker Plugin API
+  phrasing_intents:
+  - id: PluginList
+    intent: List installed plugins
+    question: Which plugins are installed on my Docker host?
+  - id: GetPluginPrivileges
+    intent: Get a plugin's privileges
+    question: What privileges does a plugin need to run?
+  - id: PluginPull
+    intent: Install a plugin
+    question: How do I install a plugin from a registry?
+  - id: PluginInspect
+    intent: Inspect a plugin
+    question: How do I see the details of an installed plugin?
+  - id: PluginDelete
+    intent: Remove a plugin
+    question: How do I uninstall a plugin?
+  - id: PluginEnable
+    intent: Enable a plugin
+    question: How do I turn on a plugin after installing it?
+  - id: PluginDisable
+    intent: Disable a plugin
+    question: How do I stop a plugin from running?
+  - id: PluginUpgrade
+    intent: Upgrade a plugin
+    question: How do I upgrade an existing plugin to a newer version?
+  phrasing_ops: 11
   slug: docker-plugin-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Secrets are sensitive data that can be used by services. Swarm mode must be enabled for these endpoints to work.
   name: Docker Secret API
+  phrasing_intents:
+  - id: SecretList
+    intent: List secrets
+    question: Which secrets are defined in my swarm?
+  - id: SecretCreate
+    intent: Create a secret
+    question: How do I store a password as a secret for my services?
+  - id: SecretInspect
+    intent: Inspect a secret
+    question: What data is stored in a particular secret?
+  - id: SecretDelete
+    intent: Delete a secret
+    question: How do I remove a secret I no longer use?
+  - id: SecretUpdate
+    intent: Update a secret
+    question: How do I rotate the data in an existing secret?
+  phrasing_ops: 5
   slug: docker-secret-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Services are the definitions of tasks to run on a swarm. Swarm mode must be enabled for these endpoints to work.
   name: Docker Service API
+  phrasing_intents:
+  - id: ServiceList
+    intent: List services
+    question: Which services are running on my swarm?
+  - id: ServiceCreate
+    intent: Create a service
+    question: How do I deploy a new service to my swarm?
+  - id: ServiceInspect
+    intent: Inspect a service
+    question: What is the current spec of a service?
+  - id: ServiceDelete
+    intent: Delete a service
+    question: How do I remove a service from my swarm?
+  - id: ServiceUpdate
+    intent: Update a service
+    question: How do I scale a service or change its update strategy?
+  - id: ServiceLogs
+    intent: Get a service's logs
+    question: How do I stream the logs of a service?
+  phrasing_ops: 6
   slug: docker-service-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: The Session API from Docker — 1 operation(s) for session.
   name: Docker Session API
+  phrasing_intents:
+  - id: Session
+    intent: Start an interactive session with the server
+    question: How do I start an interactive session with the Docker daemon?
+  phrasing_ops: 1
   slug: docker-session-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Engines can be clustered together in a swarm. Refer to the [swarm mode documentation](https://docs.docker.com/engine/swarm/) for more information.
   name: Docker Swarm API
+  phrasing_intents:
+  - id: SwarmInspect
+    intent: Inspect the swarm
+    question: Is my swarm initialized and what are its settings?
+  - id: SwarmInit
+    intent: Initialize a new swarm
+    question: How do I turn a single Docker engine into a swarm cluster?
+  - id: SwarmJoin
+    intent: Join an existing swarm
+    question: How do I add a worker node to an existing swarm?
+  - id: SwarmLeave
+    intent: Leave the swarm
+    question: How do I remove a node from a swarm?
+  - id: SwarmUpdate
+    intent: Update the swarm configuration
+    question: How do I change the swarm's orchestration or Raft settings?
+  - id: SwarmUnlockkey
+    intent: Get the swarm unlock key
+    question: What is the unlock key for a locked swarm manager?
+  - id: SwarmUnlock
+    intent: Unlock a locked swarm manager
+    question: How do I unlock a swarm manager that is locked?
+  phrasing_ops: 7
   slug: docker-swarm-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: The System API from Docker — 6 operation(s) for system.
   name: Docker System API
+  phrasing_intents:
+  - id: SystemAuth
+    intent: Check registry credentials
+    question: How do I validate my credentials against a registry before pulling images?
+  - id: SystemInfo
+    intent: Get Docker system information
+    question: What version of Docker is running and what's the system it runs on?
+  - id: SystemVersion
+    intent: Get the Docker version
+    question: Which version of Docker is installed on my host?
+  - id: SystemPing
+    intent: Ping the Docker daemon
+    question: Is the Docker daemon up and reachable?
+  - id: SystemPingHead
+    intent: Ping the Docker daemon with a HEAD request
+    question: Can I check the Docker daemon is up with a HEAD request?
+  - id: SystemEvents
+    intent: Stream Docker events
+    question: How do I stream real-time events from the Docker daemon?
+  - id: SystemDataUsage
+    intent: Get disk usage for containers, images and volumes
+    question: How much disk space are containers, images and volumes using?
+  phrasing_ops: 7
   slug: docker-system-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: A task is a container running on a swarm. It is the atomic scheduling unit of swarm. Swarm mode must be enabled for these endpoints to work.
   name: Docker Task API
+  phrasing_intents:
+  - id: TaskList
+    intent: List tasks
+    question: Which tasks are running on my swarm?
+  - id: TaskInspect
+    intent: Inspect a task
+    question: What state is a particular task in?
+  - id: TaskLogs
+    intent: Get a task's logs
+    question: How do I read the stdout and stderr of a task?
+  phrasing_ops: 3
   slug: docker-task-api
 - baseURL: /v1.54
   baseurl_source: spec
   description: Create and manage persistent storage that can be attached to containers.
   name: Docker Volume API
+  phrasing_intents:
+  - id: VolumeList
+    intent: List volumes
+    question: Which volumes exist on my Docker host?
+  - id: VolumeCreate
+    intent: Create a volume
+    question: How do I create a named volume for containers?
+  - id: VolumeInspect
+    intent: Inspect a volume
+    question: What driver and mount point does a volume use?
+  - id: VolumeUpdate
+    intent: Update a Swarm cluster volume
+    question: How do I change the spec of a Swarm cluster volume?
+  - id: VolumeDelete
+    intent: Remove a volume
+    question: How do I remove a volume that containers no longer use?
+  - id: VolumePrune
+    intent: Remove unused volumes
+    question: How do I clean up volumes that aren't used by any container?
+  phrasing_ops: 6
   slug: docker-volume-api
 arazzos:
 - description: Check registry credentials, build an image from a build context, tag it for a registry, and push it.
@@ -213,6 +487,11 @@ collections:
   name: Docker Engine API
   slug: open-docker
 common:
+- group: agent
+  href: https://artifacts.apis.io/docker/mcp/docker-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/docker-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/docker/plans/docker-plans-pricing.yml
   title: ''
@@ -434,6 +713,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/docker/docs/blob/63cc3634e3a27ecb0cfdecba216fa74bf1fdceec/hack/api-docs/validation/rules.yaml
+- group: commercial
+  href: https://artifacts.apis.io/docker/terms/docker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docker/privacy/docker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/docker/eligibility/docker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/docker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/docker/ai-preferences/docker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docker-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docker/data-license/docker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docker-data-license.yml
 created: '2025-06-05'
 description: Docker is a platform for developers and sysadmins to build, share, and run applications in containers, packaging code and dependencies together for consistent deployment across environments.
 finops:
@@ -457,13 +761,13 @@ modified: '2026-06-20'
 name: Docker
 nav: Providers
 network: true
-overview: 'Docker publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Config API, Container API, Distribution API, and 12 more. Tagged areas include Cloud, Containers, Developer Tools, DevOps, and Infrastructure.
+overview: 'Docker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Config API, Container API, Distribution API, and 12 more. Tagged areas include Cloud, Containers, Developer Tools, DevOps, and Infrastructure.
 
 
   The Docker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Docker''s developer surface includes documentation, engineering blog, pricing, signup flow, changelog, CLI, and 41 more developer resources.'
+  Docker''s developer surface includes documentation, engineering blog, pricing, signup flow, changelog, CLI, and 47 more developer resources.'
 plans:
 - name: Docker Plans Pricing
   plan_count: 9
@@ -490,23 +794,40 @@ rules:
   slug: docker-docs-spectral-rules
 score:
   band: developing
-  composite: 52.0
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 51.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.05
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 55.0
     catalog_earned_first_party: 22.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 34.8
-    contract_quality: 42.2
+    contract_quality: 47.7
     developer_ergonomics: 31.0
-    discoverability: 55.4
-    operational_transparency: 52.6
-  previous_composite: 50.9
+    discoverability: 58.3
+    operational_transparency: 50.0
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -522,8 +843,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

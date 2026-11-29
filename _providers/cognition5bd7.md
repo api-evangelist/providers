@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API reference not publicly available; site renders a JavaScript shell with no machine‑readable docs.
@@ -94,6 +98,16 @@ common:
   title: ''
   type: Website
   url: https://cognition.com
+- group: other
+  href: https://artifacts.apis.io/cognition5bd7/privacy/cognition5bd7-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognition5bd7-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cognition5bd7/compliance/cognition5bd7-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cognition5bd7-compliance.yml
 coverage:
   checked: '2026-10-09'
   detail: The Cognition website returns a JavaScript shell with no machine‑readable API documentation.
@@ -113,27 +127,38 @@ network: true
 overview: 'Cognition5bd7 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Data, Analytics, Platform, and Cognition.
 
 
-  Cognition5bd7''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 4
+  Cognition5bd7''s developer surface includes engineering blog and 12 more developer resources.'
+random_paper: 2
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 14.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.71
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
+    developer_ergonomics: 2.4
     discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 14.1
+    operational_transparency: 9.5
+  previous_composite: 14.7
   provenance:
     mcp: unknown
   regulatory:
@@ -141,9 +166,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,15 +177,15 @@ score:
 screenshot: https://apis.io/screenshots/cognition5bd7/cognition5bd7-2026-11-03T124750.png
 security:
 - kind: domain-security
-  name: Cognition5Bd7 Domain Security
+  name: Cognition5bd7 Domain Security
   slug: cognition5bd7-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cognition5Bd7 Vulnerability Disclosure
+  name: Cognition5bd7 Vulnerability Disclosure
   slug: cognition5bd7-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Cognition5Bd7 Trust Center
+  name: Cognition5bd7 Trust Center
   slug: cognition5bd7-trust-center
   summary_line: SOC 2, ISO 27001
 slug: cognition5bd7

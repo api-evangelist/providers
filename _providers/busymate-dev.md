@@ -12,33 +12,36 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Busymate provides a platform to capture, inspect, and debug HTTPS traffic across iOS, Android, browsers, and backend services. Documentation is at https://docs.busymate.dev and a quickstart guide at h
@@ -189,6 +192,31 @@ common:
   title: ''
   type: Website
   url: https://busymate.dev/
+- group: commercial
+  href: https://artifacts.apis.io/busymate-dev/terms/busymate-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/busymate-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/busymate-dev/privacy/busymate-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/busymate-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/busymate-dev/eligibility/busymate-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/busymate-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/busymate-dev/ai-preferences/busymate-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/busymate-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/busymate-dev/data-license/busymate-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/busymate-dev-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Docs are public HTML but no OpenAPI/GraphQL/AsyncAPI spec is accessible; GraphQL endpoint returns 401 unauthorized.
@@ -256,12 +284,12 @@ overview: 'Busymate DevTools is listed with 4 APIs on the [APIs.io](https://apis
   The Busymate DevTools catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Busymate DevTools'' developer surface includes CLI, changelog, support, pricing, getting-started guide, documentation, and 22 more developer resources.'
+  Busymate DevTools'' developer surface includes CLI, changelog, support, pricing, getting-started guide, documentation, and 27 more developer resources.'
 plans:
-- name: Busymate Dev Plans Pricing
+- name: Busymate DevTools Plans Pricing
   plan_count: 4
   slug: busymate-dev-plans-pricing
-random_paper: 14
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -276,22 +304,41 @@ rules:
     warn: 4
   slug: busymate-dev-rules
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 46.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.79
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 31.4
-    discoverability: 62.5
-    operational_transparency: 23.7
+    contract_quality: 28.7
+    developer_ergonomics: 49.3
+    discoverability: 80.4
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.8
   provenance:
     conformance: derived
     contracts:
@@ -306,20 +353,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Busymate Dev Domain Security
+  name: Busymate DevTools Domain Security
   slug: busymate-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Busymate Dev Vulnerability Disclosure
+  name: Busymate DevTools Vulnerability Disclosure
   slug: busymate-dev-vulnerability-disclosure
   summary_line: no policy recorded
 slug: busymate-dev

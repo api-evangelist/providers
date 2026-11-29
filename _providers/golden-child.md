@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/golden-child-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden-child/terms/golden-child-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/golden-child-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/golden-child/privacy/golden-child-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/golden-child-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/golden-child/eligibility/golden-child-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/golden-child-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/golden-child/ai-preferences/golden-child-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/golden-child-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden-child/data-license/golden-child-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/golden-child-data-license.yml
 created: '2026-07-17'
 description: Golden Child is a direct-to-consumer pet wellness brand offering fresh, human-grade, vet-formulated dog food delivered on a subscription basis. Founded in 2025 by former Hims & Hers leaders Quentin Lacornerie and Jack Abraham, the company pairs science-backed "main" meals with taste-driven "drizzle" toppers, guided by a two-minute intake quiz that builds a personalized meal plan for each dog. It operates a Shopify Hydrogen storefront at mygoldenchild.com and has raised $37M from Redpoint Ventures, Atomic, and A*. Golden Child publishes no public developer API, documentation, or SDKs; this profile tracks it as a company in the API Evangelist network, surfaced from the Redpoint Ventures portfolio.
 image: https://media.mygoldenchild.com/images/og-home.jpg
@@ -88,13 +117,24 @@ network: true
 overview: 'Golden Child is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Pets, Dog Food, Pet Nutrition, and Direct to Consumer.
 
 
-  Golden Child''s developer surface includes support and 7 more developer resources.'
-random_paper: 18
+  Golden Child''s developer surface includes support and 12 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.42
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,13 +142,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 51.7
     operational_transparency: 0.0
-  previous_composite: 10.1
+  previous_composite: 11.4
   provenance:
     mcp: first-party
   regulatory:
@@ -116,9 +156,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

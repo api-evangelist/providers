@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ford Motor Agentic Access
+  name: Ford Motor Company Agentic Access
   operation_count: 1
   slug: ford-motor-agentic-access
   summary_line: 1 operation
@@ -115,7 +119,7 @@ description: Ford Motor Company is a global automotive manufacturer that designs
 finops:
 - has_sources: true
   method: generated
-  name: Ford Motor Finops
+  name: Ford Motor Company Finops
   primary_unit: ''
   service_category: Connected Vehicle / Mobility
   slug: ford-motor-finops
@@ -134,7 +138,7 @@ overview: 'Ford Motor Company publishes 1 API contract indexed on the [APIs.io](
 
   Ford Motor Company''s developer surface includes engineering blog, authentication, and 8 more developer resources.'
 plans:
-- name: Ford Motor Plans Pricing
+- name: Ford Motor Company Plans Pricing
   plan_count: 2
   slug: ford-motor-plans-pricing
 press:
@@ -153,10 +157,10 @@ press:
 - date: ''
   title: 'Ford''s Simple Vision for Smart Tech: Make It for Everyone'
   url: https://www.fromtheroad.ford.com/us/en/articles/2026/ford-affordable-smart-vehicle-technology-strategy
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Ford Motor Rate Limits
+  name: Ford Motor Company Rate Limits
   slug: ford-motor-rate-limits
 rules:
 - authorship: generated
@@ -172,8 +176,19 @@ rules:
     warn: 1
   slug: ford-motor-rules
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 28.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.67
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.5
@@ -183,13 +198,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 48.4
+    contract_quality: 54.7
     developer_ergonomics: 23.8
-    discoverability: 51.8
-    operational_transparency: 7.9
-  previous_composite: 25.3
+    discoverability: 58.9
+    operational_transparency: 9.5
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     contracts:
@@ -202,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,11 +228,11 @@ score:
 screenshot: https://apis.io/screenshots/ford-motor/ford-motor-2026-06-20T181422.png
 security:
 - kind: authentication
-  name: Ford Motor Authentication
+  name: Ford Motor Company Authentication
   slug: ford-motor-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ford Motor Domain Security
+  name: Ford Motor Company Domain Security
   slug: ford-motor-domain-security
   summary_line: DMARC
 slug: ford-motor

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic and file-based integration surface for the Ascendant (AscendantFX) aPay cross-border payments platform, enabling straight-through processing of domestic and international payments from ER
@@ -91,6 +95,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ascendantfx-capital-llms.txt
+- group: other
+  href: https://artifacts.apis.io/ascendantfx-capital/compliance/ascendantfx-capital-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ascendantfx-capital-compliance.yml
 created: '2026-07-17'
 description: AscendantFX Capital, now operating as Ascendant, is a global cross-border payments and foreign exchange platform serving businesses and financial institutions. Its aPay platform sends domestic and international payments across global ACH, wire, and local payment rails with competitive FX rates and built-in validation, complemented by FX risk management (forward contracts and multi-currency support), Payee Intelligence bank-detail validation, and Track 360 real-time payment tracking. Ascendant supports 130+ currencies across 200+ countries and territories for 3,000+ active customers, and integrates into finance and ERP stacks (NetSuite, QuickBooks, Microsoft Dynamics) via APIs and file-upload workflows. The company is regulated as an FCA Authorized Payments Institution (UK), a FinTRAC-registered and Retail Payments Activities Act payment services provider (Canada), and under US state money-transmitter licensing, and maintains SOC 1 & SOC 2 Type II and NYCRR 500 attestations.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ascendantfx-capital.png
@@ -102,13 +111,24 @@ network: true
 overview: 'AscendantFX Capital is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Cross-Border Payments, Foreign Exchange, and International Payments.
 
 
-  AscendantFX Capital''s developer surface includes signup flow, engineering blog, support, and 8 more developer resources.'
-random_paper: 2
+  AscendantFX Capital''s developer surface includes signup flow, engineering blog, support, and 9 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 18.6
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 19.5
+      score: 12.5
+      weight: 0.15
+    base: 18.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.11
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -116,13 +136,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 18.6
+  previous_composite: 17.1
   provenance:
     conformance: first-party
   regulatory:
@@ -134,9 +154,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +165,11 @@ score:
 screenshot: https://apis.io/screenshots/ascendantfx-capital/ascendantfx-capital-2026-07-25T201411.png
 security:
 - kind: domain-security
-  name: Ascendantfx Capital Domain Security
+  name: AscendantFX Capital Domain Security
   slug: ascendantfx-capital-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ascendantfx Capital Trust Center
+  name: AscendantFX Capital Trust Center
   slug: ascendantfx-capital-trust-center
   summary_line: SOC 1 Type II, SOC 2 Type II, 23 NYCRR 500
 slug: ascendantfx-capital

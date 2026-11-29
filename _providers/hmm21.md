@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Hmm21 Agentic Access
+  name: HMM Agentic Access
   operation_count: 9
   slug: hmm21-agentic-access
   summary_line: 9 operations · 4 acting
@@ -80,6 +84,11 @@ apis:
   slug: hmm21-kr-nexawave-cms-pms-api
 artifact_total: 11
 common:
+- group: other
+  href: https://artifacts.apis.io/hmm21/capabilities/hmm21-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hmm21-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/hmm21/vocabulary/hmm21-vocabulary.yml
   title: ''
@@ -130,11 +139,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/hmm21-arrival-notice-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/hmm21/well-known/hmm21-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/hmm21-well-known.yml
 - group: other
   href: https://artifacts.apis.io/hmm21/hosts/hmm21-hosts.yml
   title: ''
@@ -226,7 +230,7 @@ overview: 'HMM publishes 6 API contracts indexed on the [APIs.io](https://apis.i
 
 
   HMM''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, signup flow, support, and 22 more developer resources.'
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -242,19 +246,36 @@ rules:
   slug: hmm21-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.78
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 19.1
     contract_governance: 22.0
-    contract_quality: 40.5
+    contract_quality: 44.1
     developer_ergonomics: 63.7
     discoverability: 73.2
     operational_transparency: 0.0
@@ -269,7 +290,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.2
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/hmm21/hmm21-2026-11-03T133425.png
 security:
 - kind: authentication
-  name: Hmm21 Authentication
+  name: HMM Authentication
   slug: hmm21-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Hmm21 Domain Security
+  name: HMM Domain Security
   slug: hmm21-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

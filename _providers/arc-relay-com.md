@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 15.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ARC-Relay API provides email forwarding, ARC sealing, SRS rewriting, and related tools.
@@ -200,6 +204,26 @@ common:
   title: ''
   type: Website
   url: https://arc-relay.com/
+- group: commercial
+  href: https://artifacts.apis.io/arc-relay-com/terms/arc-relay-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arc-relay-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arc-relay-com/privacy/arc-relay-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arc-relay-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arc-relay-com/eligibility/arc-relay-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arc-relay-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arc-relay-com/ai-preferences/arc-relay-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arc-relay-com-ai-preferences.yml
 created: '2026-11-01'
 description: ARC-Relay provides email forwarding for any address on your domain, featuring SRS-rewritten envelope senders and ARC seals that record SPF, DKIM, and DMARC verification results. The service includes DKIM signing, customizable sender rules, AI-powered auto-replies, and a REST API with MCP support. It offers free forever plans, paid tiers with higher limits, and prioritizes privacy and security.
 image: https://arc-relay.com/og-image.png
@@ -223,15 +247,15 @@ overview: 'ARC-Relay publishes 1 API contract indexed on the [APIs.io](https://a
   The ARC-Relay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ARC-Relay''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 25 more developer resources.'
+  ARC-Relay''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 29 more developer resources.'
 plans:
-- name: Arc Relay Com Plans Pricing
+- name: ARC-Relay Plans Pricing
   plan_count: 3
   slug: arc-relay-com-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 4
-  name: Arc Relay Com Rate Limits
+  name: ARC-Relay Rate Limits
   slug: arc-relay-com-rate-limits
 rules:
 - authorship: generated
@@ -247,29 +271,52 @@ rules:
     warn: 3
   slug: arc-relay-com-rules
 scopes:
-- name: Arc Relay Com Scopes
+- name: ARC-Relay Scopes
   scope_count: 0
   slug: arc-relay-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.09
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 74.8
     catalog_earned_first_party: 24.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 42.1
-  previous_composite: 46.2
+    contract_quality: 12.7
+    developer_ergonomics: 49.3
+    discoverability: 85.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -279,25 +326,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Arc Relay Com Authentication
+  name: ARC-Relay Authentication
   slug: arc-relay-com-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Arc Relay Com Domain Security
+  name: ARC-Relay Domain Security
   slug: arc-relay-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arc Relay Com Vulnerability Disclosure
+  name: ARC-Relay Vulnerability Disclosure
   slug: arc-relay-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6

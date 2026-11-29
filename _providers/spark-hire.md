@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
@@ -52,36 +56,173 @@ apis:
   baseurl_source: declared
   description: Authenticated user, plan, and company context.
   name: Spark Hire Account API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the user behind the API key
+    question: Which user does this API key belong to?
+  - id: getPlan
+    intent: Get the company plan and limits
+    question: What Spark Hire plan is my company on?
+  - id: getCompany
+    intent: Get a company's details
+    question: How do I look up a company by UUID?
+  phrasing_ops: 3
   slug: spark-hire-account-api
 - baseURL: https://api.sparkhire.com/v1.0
   baseurl_source: declared
   description: Questions within an interview and reusable question sets.
   name: Spark Hire Interview Questions API
+  phrasing_intents:
+  - id: listInterviewQuestions
+    intent: List the questions in an interview
+    question: What questions are included in a scheduled interview?
+  - id: createInterviewQuestion
+    intent: Add a question to an interview
+    question: How do I add a new question to an interview?
+  - id: getInterviewQuestion
+    intent: Get one question from an interview
+    question: What is the text and type of a specific interview question?
+  - id: updateInterviewQuestion
+    intent: Update an interview question
+    question: How do I change the wording of a question already in an interview?
+  - id: deleteInterviewQuestion
+    intent: Remove a question from an interview
+    question: How do I remove a question from an interview?
+  - id: listQuestionSets
+    intent: List interview question sets
+    question: What question sets are available for interviews?
+  - id: createQuestionSet
+    intent: Create a question set
+    question: How do I create a reusable set of interview questions?
+  - id: getQuestionSet
+    intent: Get a question set
+    question: What questions are in a particular question set?
+  phrasing_ops: 10
   slug: spark-hire-interview-questions-api
 - baseURL: https://api.sparkhire.com/v1.0
   baseurl_source: declared
   description: One-way and live video interviews.
   name: Spark Hire Interviews API
+  phrasing_intents:
+  - id: listInterviews
+    intent: List interviews
+    question: Which interviews are scheduled for a candidate?
+  - id: createInterview
+    intent: Create an interview for a candidate
+    question: How do I schedule a one-way interview for a candidate?
+  - id: getInterview
+    intent: Get an interview
+    question: What are the details of one interview?
+  - id: updateInterview
+    intent: Update an interview
+    question: Can I change the candidate on an interview?
+  - id: deleteInterview
+    intent: Delete an interview
+    question: How do I remove an interview?
+  phrasing_ops: 5
   slug: spark-hire-interviews-api
 - baseURL: https://api.sparkhire.com/v1.0
   baseurl_source: declared
   description: Jobs (requisitions) that interviews are organized under.
   name: Spark Hire Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List hiring jobs
+    question: Which jobs are open for hiring?
+  - id: createJob
+    intent: Create a hiring job
+    question: How do I add a new job to the hiring system?
+  - id: getJob
+    intent: Get a hiring job
+    question: What are the details of one job?
+  - id: updateJob
+    intent: Update a hiring job
+    question: How do I rename an existing job?
+  - id: deleteJob
+    intent: Delete a hiring job
+    question: How do I remove a job from the hiring system?
+  phrasing_ops: 5
   slug: spark-hire-jobs-api
 - baseURL: https://api.sparkhire.com/v1.0
   baseurl_source: declared
   description: Basic and advanced share links for reviewing interviews.
   name: Spark Hire Share Links API
+  phrasing_intents:
+  - id: getBasicShareLink
+    intent: Get the basic share link for an interview
+    question: How do I get the basic share link for an interview?
+  - id: createBasicShareLink
+    intent: Create a basic share link for an interview
+    question: How do I generate a basic share link for an interview?
+  - id: updateBasicShareLink
+    intent: Update a basic share link
+    question: Can I change the expiry date of a basic share link?
+  - id: listShareLinks
+    intent: List advanced share links
+    question: Which advanced share links exist for my interviews?
+  - id: createShareLink
+    intent: Create an advanced share link
+    question: How do I create an advanced share link for an interview?
+  - id: getShareLink
+    intent: Get an advanced share link
+    question: How do I retrieve an advanced share link?
+  - id: updateShareLink
+    intent: Update an advanced share link
+    question: Can I change the expiry date of an advanced share link?
+  - id: deleteShareLink
+    intent: Delete an advanced share link
+    question: How do I delete an advanced share link?
+  phrasing_ops: 8
   slug: spark-hire-share-links-api
 - baseURL: https://api.sparkhire.com/v1.0
   baseurl_source: declared
   description: Company users (evaluators) and their integration API keys.
   name: Spark Hire Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the account
+    question: Which users have access to my Spark Hire account?
+  - id: createUser
+    intent: Add a new user to the account
+    question: How do I add a new team member to Spark Hire?
+  - id: getUser
+    intent: Get a user
+    question: What role and email does a particular user have?
+  - id: updateUser
+    intent: Update a user's details
+    question: Can I change an existing user's email or permission level?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a former employee from the account?
+  - id: getIntegrationKey
+    intent: Get a user's integration API key
+    question: Where do I find the API key for a user's integrations?
+  - id: createIntegrationKey
+    intent: Create a user's integration API key
+    question: How do I generate a fresh integration API key for a user?
+  - id: updateIntegrationKey
+    intent: Rotate a user's integration API key
+    question: How do I rotate a user's integration key?
+  phrasing_ops: 9
   slug: spark-hire-users-api
 - baseURL: https://api.sparkhire.com/v1.0
   baseurl_source: declared
   description: Event subscriptions for interview and job lifecycle changes.
   name: Spark Hire Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my Spark Hire account?
+  - id: createWebhook
+    intent: Register a webhook URL for events
+    question: How do I get interview events pushed to my own endpoint?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: replayWebhook
+    intent: Redeliver a webhook event
+    question: How do I resend the latest InterviewCompleted event to my endpoint?
+  phrasing_ops: 4
   slug: spark-hire-webhooks-api
 artifact_total: 22
 collections:
@@ -177,7 +318,7 @@ modified: '2026-10-06'
 name: Spark Hire
 nav: Providers
 network: true
-overview: 'Spark Hire publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Interview Questions API, Interviews API, and 4 more. Tagged areas include Video Interviewing, Recruiting, Hiring, Human Resources, and Talent Assessment.
+overview: 'Spark Hire publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Interview Questions API, Interviews API, and 4 more. Tagged areas include Video Interviewing, Recruiting, Hiring, Human Resources, and Talent Assessment.
 
 
   The Spark Hire catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -188,7 +329,7 @@ plans:
 - name: Spark Hire Plans Pricing
   plan_count: 4
   slug: spark-hire-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Spark Hire Rate Limits
@@ -208,9 +349,26 @@ rules:
   slug: spark-hire-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.36
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -218,13 +376,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.4
+    contract_quality: 54.1
     developer_ergonomics: 13.1
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 23.7
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 24.4
   provenance:
     agentic_access: derived
     contracts:
@@ -237,9 +395,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

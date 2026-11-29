@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.9
-  scored_at: '2026-11-06'
+  score: 54.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
@@ -396,6 +400,16 @@ common:
   title: ''
   type: BlogPosts
   url: blogs/blogs.json
+- group: other
+  href: https://artifacts.apis.io/clari/privacy/clari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clari-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clari/compliance/clari-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clari-compliance.yml
 created: '2026-06-13'
 description: Clari is an enterprise revenue orchestration platform that publishes three machine surfaces. The Clari Revenue API v5 (api.clari.com/v4) is an asynchronous, job-based export and ingest surface — queue a forecast, activity or audit export, poll until the job reads DONE, then download the results — plus a partner Ingestion API for pushing third-party data into Clari accounts and opportunities. The Clari Copilot REST API (rest-api.copilot.clari.com) is a synchronous conversation-intelligence and CRM surface covering calls, transcripts, AI summaries, action items, competitor sentiment, coaching scorecards, and CRUD over accounts, contacts and deals keyed on the customer's own CRM id. Clari also runs a first-party remote MCP server at mcp.clari.com/mcp, OAuth protected via Okta and listed natively in the Claude connector directory, which exposes live Clari + Salesloft revenue context to AI agents. Both HTTP APIs authenticate with header API keys, support no idempotency keys, and
   return no rate-limit headers.
@@ -442,18 +456,18 @@ modified: '2026-09-16'
 name: Clari
 nav: Providers
 network: true
-overview: 'Clari publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Administrative API, Audit API, and 13 more. Tagged areas include Revenue Operations, Forecasting, Pipeline Management, Sales Intelligence, and Activity Intelligence.
+overview: 'Clari publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activity API, Administrative API, Audit API, and 13 more. Tagged areas include Revenue Operations, Forecasting, Pipeline Management, Sales Intelligence, and Activity Intelligence.
 
 
   The Clari catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clari''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 44 more developer resources.'
+  Clari''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 46 more developer resources.'
 plans:
 - name: Clari Plans Pricing
   plan_count: 0
   slug: clari-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Clari Rate Limits
@@ -477,23 +491,40 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 60.3
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.16
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 73.8
     catalog_earned_first_party: 12.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 28.0
-    contract_quality: 68.7
+    contract_quality: 74.5
     developer_ergonomics: 60.1
-    discoverability: 69.2
-    operational_transparency: 78.9
-  previous_composite: 59.1
+    discoverability: 70.0
+    operational_transparency: 71.4
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -510,8 +541,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

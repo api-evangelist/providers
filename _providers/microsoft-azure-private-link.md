@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -49,18 +53,8 @@ agentic_access:
   operation_count: 29
   slug: microsoft-azure-private-link-agentic-access
   summary_line: 29 operations · 13 acting
-api_count: 2
+api_count: 4
 apis:
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Operations operations
-  name: microsoft-azure-private-link Operations API
-  slug: microsoft-azure-private-link-operations-api
-- baseURL: https://management.azure.com/
-  baseurl_source: declared
-  description: Private Endpoints operations
-  name: microsoft-azure-private-link Private Endpoints API
-  slug: microsoft-azure-private-link-private-endpoints-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
   description: The PrivateDnsZoneGroups API from Microsoft Azure Private Link — 2 operation(s) for privatednszonegroups.
@@ -81,7 +75,12 @@ apis:
   description: The Subscriptions API from Microsoft Azure Private Link — 2 operation(s) for subscriptions.
   name: Microsoft Azure Private Link Subscriptions API
   slug: microsoft-azure-private-link-subscriptions-api
-artifact_total: 35
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoints API from Microsoft Azure Private Link — 3 operation(s) for private endpoints.
+  name: Microsoft Azure Private Link Private Endpoints API
+  slug: microsoft-azure-private-link-private-endpoints-api
+artifact_total: 34
 collections:
 - collection_type: open
   name: Azure Private Link REST Operations API
@@ -93,6 +92,16 @@ collections:
   name: Azure Private Link REST API
   slug: open-microsoft-azure-private-link
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-private-link/overlays/microsoft-azure-private-link-operations-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-private-link-operations-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-private-link/overlays/microsoft-azure-private-link-private-endpoints-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-private-link-private-endpoints-api-overlay.yaml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-private-link/rules/microsoft-azure-private-link-rules.yml
   title: ''
@@ -318,6 +327,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/microsoft-azure-private-link-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-private-link/terms/microsoft-azure-private-link-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-private-link-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-private-link/compliance/microsoft-azure-private-link-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-private-link-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-private-link/eligibility/microsoft-azure-private-link-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-private-link-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-private-link/ai-preferences/microsoft-azure-private-link-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-private-link-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-private-link/data-license/microsoft-azure-private-link-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-private-link-data-license.yml
 created: '2026-05-04'
 description: 'Microsoft Azure Private Link gives a virtual network a private IP address onto an Azure PaaS service, a partner service, or a service the customer publishes themselves, so traffic reaches it across the Microsoft backbone and never traverses the public internet. It has two sides. A consumer creates a private endpoint pointing at a target resource id and attaches a private DNS zone group so the service''s own hostname resolves to that private address. A producer publishes a private link service in front of a Standard Load Balancer, hands out an opaque alias, and approves or rejects the connections that arrive — including connections from other tenants. Both sides are managed through the Azure Resource Manager REST API at management.azure.com, which Microsoft publishes as Swagger 2.0 in its azure-rest-api-specs repository: 24 operations at api-version 2025-03-01, OAuth2 bearer only, with no API key and no anonymous surface.'
 finops:
@@ -379,34 +413,34 @@ modified: '2026-11-05'
 name: Microsoft Azure Private Link
 nav: Providers
 network: true
-overview: 'Microsoft Azure Private Link publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including microsoft-azure-private-link Operations API, microsoft-azure-private-link Private Endpoints API, Private Dns Zone Groups API, and 3 more. Tagged areas include Networking, Private Connectivity, Cloud Infrastructure, Virtual Networks, and DNS.
+overview: 'Microsoft Azure Private Link publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Private Dns Zone Groups API, Private Link Service API, Private Link Services API, and 2 more. Tagged areas include Networking, Private Connectivity, Cloud Infrastructure, Virtual Networks, and DNS.
 
 
   The Microsoft Azure Private Link catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Azure Private Link''s developer surface includes developer portal, documentation, API reference, getting-started guide, quickstart, engineering blog, pricing, and 42 more developer resources.'
+  Microsoft Azure Private Link''s developer surface includes developer portal, documentation, API reference, getting-started guide, quickstart, engineering blog, pricing, and 49 more developer resources.'
 plans:
 - name: Microsoft Azure Private Link Plans Pricing
   plan_count: 0
   slug: microsoft-azure-private-link-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure Private Link Rate Limits
   slug: microsoft-azure-private-link-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 93
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Microsoft Azure Private Link API Rules
-  rule_count: 52
+  rule_count: 56
   severity_counts:
-    error: 44
+    error: 50
     hint: 0
-    info: 5
-    warn: 3
+    info: 2
+    warn: 4
   slug: microsoft-azure-private-link-rules
 scopes:
 - name: Microsoft Azure Private Link Scopes
@@ -415,31 +449,48 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 68.8
+  composite: 71.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.27
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 74.8
+    artifact_dirs: 45
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 57.2
+    contract_quality: 61.1
     developer_ergonomics: 73.2
-    discoverability: 75.0
-    operational_transparency: 89.5
-  previous_composite: 64.4
+    discoverability: 91.1
+    operational_transparency: 83.3
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 28.6
-      total: 7
+      marker_coverage: 0.0
+      total: 16
     mcp: derived
     skills: derived
   regulatory:
@@ -448,8 +499,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

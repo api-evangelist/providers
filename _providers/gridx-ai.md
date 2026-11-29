@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 1
-  name: Gridx Ai Agentic Access
+  name: gridX Agentic Access
   operation_count: 157
   slug: gridx-ai-agentic-access
   summary_line: 157 operations · 78 acting · 1 human-in-the-loop
@@ -424,6 +428,21 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/grid-x/api/blob/53b0e020cbab3807cb17a77d611023900d964628/style/spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/gridx-ai/terms/gridx-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gridx-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gridx-ai/privacy/gridx-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gridx-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/gridx-ai/deprecation/gridx-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/gridx-ai-deprecation-policy.yml
 created: '2026-10-09'
 description: 'gridX (gridX GmbH, Aachen, Germany) provides XENON, a white-label connectivity and flexibility platform for distributed energy resources. It covers home energy management systems (HEMS) and EV charging infrastructure: connecting PV, batteries, heat pumps and AC/DC chargers via the gridBox gateway or cloud connectivity, controlling and optimizing energy flows with dynamic tariffs, peak shaving and dynamic load management, and aggregating asset flexibility for energy-market trading. The gridX API exposes live and historic system and asset data and webhooks, documented in its developer community.'
 image: https://cdn.prod.website-files.com/65b3e159d25a6097b6ca5812/6a350d3fca34a7520d4ed3a5_OG%20Image%20Front%20Page.png
@@ -437,21 +456,21 @@ modified: '2026-10-09'
 name: gridX
 nav: Providers
 network: true
-overview: 'gridX publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Appliance API, Asset API, and 31 more. Tagged areas include Company, Energy, Energy Management, EV Charging, and Distributed Energy Resources.
+overview: 'gridX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account API, Appliance API, Asset API, and 31 more. Tagged areas include Company, Energy, Energy Management, EV Charging, and Distributed Energy Resources.
 
 
   The gridX catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  gridX''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, and 38 more developer resources.'
+  gridX''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, and 41 more developer resources.'
 plans:
-- name: Gridx Ai Plans Pricing
+- name: gridX Plans Pricing
   plan_count: 0
   slug: gridx-ai-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Gridx Ai Rate Limits
+  name: gridX Rate Limits
   slug: gridx-ai-rate-limits
 rules:
 - authorship: provider
@@ -479,29 +498,46 @@ rules:
     warn: 12
   slug: gridx-ai-rules
 score:
-  band: developing
-  composite: 44.7
+  band: strong
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.2
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 52.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.62
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -15.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 22.0
     contract_quality: 69.8
-    developer_ergonomics: 32.7
-    discoverability: 74.1
-    operational_transparency: 35.5
+    developer_ergonomics: 51.8
+    discoverability: 85.7
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.7
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -517,25 +553,25 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/gridx-ai/gridx-ai-2026-10-11T105027.png
 security:
 - kind: authentication
-  name: Gridx Ai Authentication
+  name: gridX Authentication
   slug: gridx-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Gridx Ai Domain Security
+  name: gridX Domain Security
   slug: gridx-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gridx Ai Vulnerability Disclosure
+  name: gridX Vulnerability Disclosure
   slug: gridx-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

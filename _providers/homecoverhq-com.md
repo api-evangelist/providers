@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Homecoverhq Com Agentic Access
+  name: homecoverhq-com Agentic Access
   operation_count: 12
   slug: homecoverhq-com-agentic-access
   summary_line: 12 operations · 10 acting
@@ -59,6 +31,7 @@ apis:
   slug: homecoverhq-com-enquiry-api
 - baseURL: https://homecoverhq.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from homecoverhq-com — 1 operation(s) for mcp.
   name: homecoverhq-com MCP API
   slug: homecoverhq-com-mcp-api
@@ -187,6 +160,21 @@ common:
   title: ''
   type: Support
   url: https://homecoverhq.com/#enquire
+- group: commercial
+  href: https://artifacts.apis.io/homecoverhq-com/terms/homecoverhq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/homecoverhq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/homecoverhq-com/privacy/homecoverhq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/homecoverhq-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/homecoverhq-com/data-license/homecoverhq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/homecoverhq-com-data-license.yml
 created: '2026-10-30'
 description: HomeCover HQ provides measured US renters and homeowners insurance premium data, aggregating NAIC filings and Census records for over 44 million renter households. It offers an API (OpenAPI 3.1) exposing datasets, analytics tools, and a consumer quote service, enabling developers and agents to retrieve rates, compare datasets, and submit enquiries.
 image: https://homecoverhq.com/og.png
@@ -195,25 +183,25 @@ mcp_servers:
 - description: Remote MCP server at homecoverhq.com.
   name: homecoverhq-com MCP Server
   slug: homecoverhq-com-mcp-yml
-modified: '2026-10-30'
+modified: '2026-11-09'
 name: homecoverhq-com
 nav: Providers
 network: true
-overview: 'homecoverhq-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API, Enquiry API, and MCP API. Tagged areas include Company, Insurance, Data, and Real Estate.
+overview: 'homecoverhq-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Dataset API, Enquiry API, and MCP API. Tagged areas include Company, Insurance, Data, and Real Estate.
 
 
   The homecoverhq-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  homecoverhq-com''s developer surface includes authentication, API reference, signup flow, support, and 22 more developer resources.'
+  homecoverhq-com''s developer surface includes authentication, API reference, signup flow, support, and 25 more developer resources.'
 plans:
-- name: Homecoverhq Com Plans Pricing
+- name: homecoverhq-com Plans Pricing
   plan_count: 0
   slug: homecoverhq-com-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Homecoverhq Com Rate Limits
+  name: homecoverhq-com Rate Limits
   slug: homecoverhq-com-rate-limits
 rules:
 - authorship: generated
@@ -229,69 +217,22 @@ rules:
     warn: 1
   slug: homecoverhq-com-rules
 scopes:
-- name: Homecoverhq Com Scopes
+- name: homecoverhq-com Scopes
   scope_count: 0
   slug: homecoverhq-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
-score:
-  band: thin
-  composite: 34.5
-  coverage:
-    artifact_dirs: 28
-    catalog_earned: 37.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 77.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
-  facets:
-    access_clarity: 17.1
-    contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 31.4
-    discoverability: 66.7
-    operational_transparency: 5.3
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 41.1
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: derived
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Insurance
-    regime_id: insurance
-    score: 38.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: true
-    score: 0.0
 screenshot: https://apis.io/screenshots/homecoverhq-com/homecoverhq-com-2026-11-03T133437.png
 security:
 - kind: authentication
-  name: Homecoverhq Com Authentication
+  name: homecoverhq-com Authentication
   slug: homecoverhq-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Homecoverhq Com Domain Security
+  name: homecoverhq-com Domain Security
   slug: homecoverhq-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Homecoverhq Com Vulnerability Disclosure
+  name: homecoverhq-com Vulnerability Disclosure
   slug: homecoverhq-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

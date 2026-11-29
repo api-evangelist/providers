@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -243,6 +247,36 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/artlist-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/artlist/terms/artlist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artlist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artlist/privacy/artlist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artlist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artlist/compliance/artlist-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artlist-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/artlist/eligibility/artlist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artlist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/artlist/ai-preferences/artlist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/artlist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/artlist/data-license/artlist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artlist-data-license.yml
 created: '2026-08-02'
 description: 'Artlist is a creative-assets platform for video creators, marketers and brands, licensing royalty-free music, sound effects, stock footage, video templates, LUTs and editing plugins alongside a generative AI toolkit. The Artlist Enterprise API, published at developer.artlist.io, opens the company''s music catalog to partner platforms: a Search API for songs, artists and albums with mood/genre/instrument category filters plus BPM, duration, vocal-type and free-text facets, and a Download API that mints signed MP3/WAV asset URLs for licensed assets. Access is OAuth 2.0 client-credentials against an Amazon Cognito authorization server with credentials issued by an account manager, and the developer portal publishes OpenAPI 3.1 definitions, an llms.txt index, an RFC 9727 /.well-known/api-catalog linkset and a hosted MCP server for documentation search.'
 image: https://fdr-prod-docs-files-public.s3.us-east-1.amazonaws.com/artlist.docs.buildwithfern.com/55c8148c837879232b42a92524952487559fe4e81d1d81b61c162440bdbaf680/docs/assets/artlist-light.svg
@@ -255,14 +289,14 @@ modified: '2026-08-02'
 name: Artlist
 nav: Providers
 network: true
-overview: 'Artlist publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Album API, Artist API, Downloadable API, and 2 more. Tagged areas include Company, Music, Audio, Media, and Stock Media.
+overview: 'Artlist publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Album API, Artist API, Downloadable API, and 2 more. Tagged areas include Company, Music, Audio, Media, and Stock Media.
 
 
   The Artlist catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Artlist''s developer surface includes documentation, API reference, developer console, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
-random_paper: 3
+  Artlist''s developer surface includes documentation, API reference, developer console, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Artlist Rate Limits
@@ -282,23 +316,34 @@ rules:
   slug: artlist-rules
 score:
   band: developing
-  composite: 47.9
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    base: 50.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.84
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 43.4
+    contract_quality: 49.4
     developer_ergonomics: 63.7
-    discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 46.8
+    discoverability: 85.0
+    operational_transparency: 33.3
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,9 +363,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,21 +38,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 14
+- acting_count: 15
   human_in_the_loop: 0
   name: Workday Payroll Agentic Access
-  operation_count: 51
+  operation_count: 53
   slug: workday-payroll-agentic-access
-  summary_line: 51 operations · 14 acting
+  summary_line: 53 operations · 15 acting
 api_count: 5
 apis:
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/asor/v1
+  baseurl_source: contract
   description: To view and maintain Agent Definitions with the Agent System of Record.
   name: Workday Payroll Agent Definition API
   slug: workday-payroll-agentdefinition-api
@@ -63,13 +67,13 @@ apis:
   description: Manage earning codes and worker earnings
   name: Workday Payroll Earnings API
   slug: workday-payroll-earnings-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-input/v1
+  baseurl_source: contract
   description: Manage batch submissions of payroll input data
   name: Workday Payroll Input Batches API
   slug: workday-payroll-input-batches-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-input/v1
+  baseurl_source: contract
   description: Submit and manage one-time payment requests
   name: Workday Payroll One-Time Payments API
   slug: workday-payroll-one-time-payments-api
@@ -83,18 +87,18 @@ apis:
   description: Manage payroll processing runs and their lifecycle
   name: Workday Payroll Pay Runs API
   slug: workday-payroll-pay-runs-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-results/v1
+  baseurl_source: contract
   description: Manage worker payment election and distribution details
   name: Workday Payroll Payment Elections API
   slug: workday-payroll-payment-elections-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-results/v1
+  baseurl_source: contract
   description: Retrieve payment processing results and details
   name: Workday Payroll Payment Results API
   slug: workday-payroll-payment-results-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-input/v1
+  baseurl_source: contract
   description: Create and manage payroll adjustments and corrections
   name: Workday Payroll Adjustments API
   slug: workday-payroll-payroll-adjustments-api
@@ -103,48 +107,48 @@ apis:
   description: Trigger and monitor payroll calculation processes
   name: Workday Payroll Calculations API
   slug: workday-payroll-payroll-calculations-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-results/v1
+  baseurl_source: contract
   description: Access aggregated payroll result summaries
   name: Workday Payroll Summaries API
   slug: workday-payroll-payroll-summaries-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-results/v1
+  baseurl_source: contract
   description: Access worker payslip and pay statement data
   name: Workday Payroll Payslips API
   slug: workday-payroll-payslips-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-input/v1
+  baseurl_source: contract
   description: Submit supplemental earnings such as bonuses and commissions
   name: Workday Payroll Supplemental Earnings API
   slug: workday-payroll-supplemental-earnings-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/tax/v1
+  baseurl_source: contract
   description: View and manage tax calculation results
   name: Workday Payroll Tax Calculations API
   slug: workday-payroll-tax-calculations-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/tax/v1
+  baseurl_source: contract
   description: Access and manage worker tax elections (W-4, state forms)
   name: Workday Payroll Tax Elections API
   slug: workday-payroll-tax-elections-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/tax/v1
+  baseurl_source: contract
   description: Access tax filing data and compliance reports
   name: Workday Payroll Tax Filing API
   slug: workday-payroll-tax-filing-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/tax/v1
+  baseurl_source: contract
   description: Retrieve tax jurisdiction and authority information
   name: Workday Payroll Tax Jurisdictions API
   slug: workday-payroll-tax-jurisdictions-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/tax/v1
+  baseurl_source: contract
   description: Manage worker tax withholding configurations
   name: Workday Payroll Tax Withholdings API
   slug: workday-payroll-tax-withholdings-api
-- baseURL: https://api.workday.com/payroll/v1
-  baseurl_source: declared
+- baseURL: https://api.workday.com/payroll-input/v1
+  baseurl_source: contract
   description: Submit time off and leave inputs for payroll processing
   name: Workday Payroll Time Off Inputs API
   slug: workday-payroll-time-off-inputs-api
@@ -153,7 +157,7 @@ apis:
   description: Access worker payroll data and compensation details
   name: Workday Payroll Workers API
   slug: workday-payroll-workers-api
-artifact_total: 323
+artifact_total: 324
 collections:
 - collection_type: postman
   name: Workday Payroll Input Deductions agentDefinition API
@@ -431,6 +435,16 @@ common:
   title: Agent System of Record API
   type: Tools
   url: https://github.com/Workday/asor
+- group: other
+  href: https://artifacts.apis.io/workday-payroll/privacy/workday-payroll-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-payroll-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-payroll/compliance/workday-payroll-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-payroll-compliance.yml
 created: '2024-01-01'
 description: Workday Payroll provides comprehensive APIs for managing payroll operations, employee compensation, tax calculations, and payment processing within the Workday platform.
 examples:
@@ -905,6 +919,9 @@ json_schemas:
 - name: WorkerTaxSummary
   property_count: 11
   slug: tax-worker-tax-summary
+- name: agentCardAndTools_a5967cb3b88b10001f7a6900b0d90000
+  property_count: 18
+  slug: workday-payroll-agent-card-and-tools-a5967cb3b88b10001f7a6900b0d90000
 - name: Workday Payroll Pay Run
   property_count: 15
   slug: workday-payroll-pay-run
@@ -1151,18 +1168,18 @@ modified: '2026-09-16'
 name: Workday Payroll
 nav: Providers
 network: true
-overview: 'Workday Payroll publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Definition API, Deductions API, Earnings API, and 18 more. Tagged areas include Compensation, Enterprise, Human Resources, Payroll, and Software-as-a-Service.
+overview: 'Workday Payroll publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agent Definition API, Deductions API, Earnings API, and 18 more. Tagged areas include Compensation, Enterprise, Human Resources, Payroll, and Software-as-a-Service.
 
 
   The Workday Payroll catalog on APIs.io includes 5 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Workday Payroll''s developer surface includes authentication, engineering blog, getting-started guide, code examples, tooling, and 25 more developer resources.'
+  Workday Payroll''s developer surface includes authentication, engineering blog, getting-started guide, code examples, tooling, and 27 more developer resources.'
 plans:
 - name: Workday Payroll Plans Pricing
   plan_count: 1
   slug: workday-payroll-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Workday Payroll Rate Limits
@@ -1193,9 +1210,26 @@ rules:
   slug: workday-payroll-spectral-rules
 score:
   band: developing
-  composite: 42.1
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 18.8
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.99
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -1203,13 +1237,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 74.5
+    contract_quality: 81.1
     developer_ergonomics: 22.6
     discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 42.1
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     contracts:
@@ -1223,8 +1263,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

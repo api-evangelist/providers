@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 1
@@ -307,6 +311,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/flock-safety-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/flock-safety/terms/flock-safety-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flock-safety-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flock-safety/privacy/flock-safety-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flock-safety-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flock-safety/eligibility/flock-safety-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flock-safety-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flock-safety/ai-preferences/flock-safety-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flock-safety-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flock-safety/data-license/flock-safety-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flock-safety-data-license.yml
 created: '2026-07-17'
 description: Flock Safety is a public safety technology company whose platform connects communities, businesses, and law enforcement through crime detection, investigation, and response tools built around license plate recognition (LPR) cameras, audio detection, video, and the FlockOS situational-awareness platform. Its v3 API Platform (api.flocksafety.com) lets approved customer organizations and third-party developers build "Flock Apps" that bring data in (register hardware as devices, ingest vehicle images for detection, push CAD events, alerts, and geolocation telemetry, manage custom hotlists) and connect Flock data out (retrieve devices, look up license plate reads, and subscribe to real-time LPR hotlist alert webhooks). The APIs use OAuth 2.0 with machine-level (client_credentials) and recommended user-level (authorization_code) flows, role-based access control, audit logging, and data-stewardship requirements.
 finops:
@@ -323,18 +352,18 @@ modified: '2026-07-19'
 name: Flock Safety
 nav: Providers
 network: true
-overview: 'Flock Safety publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, CAD Events API, Custom Hotlists API, and 7 more. Tagged areas include Company, American Dynamism, Public Safety, Law Enforcement, and License Plate Recognition.
+overview: 'Flock Safety publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Alerts API, CAD Events API, Custom Hotlists API, and 7 more. Tagged areas include Company, American Dynamism, Public Safety, Law Enforcement, and License Plate Recognition.
 
 
   The Flock Safety catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Flock Safety''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 30 more developer resources.'
+  Flock Safety''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 35 more developer resources.'
 plans:
 - name: Flock Safety Plans Pricing
   plan_count: 0
   slug: flock-safety-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Flock Safety Rate Limits
@@ -360,22 +389,39 @@ scopes:
 score:
   band: strong
   composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.33
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 57.8
+    contract_quality: 57.9
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 53.1
+    operational_transparency: 47.6
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -391,9 +437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

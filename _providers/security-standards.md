@@ -4,6 +4,6 @@ layout: provider
 name: security-standards
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 25
 slug: security-standards
 ---

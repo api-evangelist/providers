@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/juxta-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/juxta/terms/juxta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/juxta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/juxta/privacy/juxta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/juxta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/juxta/eligibility/juxta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/juxta-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/juxta/data-license/juxta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/juxta-data-license.yml
 created: '2026-07-17'
 description: Juxta is a San Francisco positioning-technology company building a hardware-free Universal Positioning System (UPS) that delivers real-time indoor and outdoor tracking for people, assets, and robots with sub-meter accuracy indoors and roughly 3-meter accuracy outdoors. Rather than relying on satellites, beacons, or cameras, Juxta uses the inertial (IMU) sensors already present in mobile devices, robots, and machinery combined with machine-learning "synthetic fingerprinting" to map and track subjects in GPS-denied environments such as warehouses, hospitals, underground facilities, and battlefields. Its drag-and-drop deployment ingests a floorplan, satellite image, or CAD file and goes live in hours, priced by mapped area and assets tracked. Juxta serves defense, logistics and robotics, and healthcare, and is backed by Y Combinator and other early-stage investors. Access today is through a partner portal and booked demo; no public developer API is documented.
 image: https://www.juxta.com/favicon.png
@@ -81,13 +105,24 @@ network: true
 overview: 'Juxta is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Positioning, Location, Geospatial, and Indoor Positioning.
 
 
-  Juxta''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 4
+  Juxta''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 11.4
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.23
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.4
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

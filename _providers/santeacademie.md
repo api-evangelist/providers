@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://frontstage.santeacademie.com
@@ -235,7 +239,7 @@ modified: '2026-08-17'
 name: Santé Académie
 nav: Providers
 network: true
-overview: 'Santé Académie publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Article API, Custom Catalog API, Faq API, and 9 more. Tagged areas include Company, EdTech, Healthcare Training, Continuing Education, and DPC.
+overview: 'Santé Académie publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Article API, Custom Catalog API, Faq API, and 9 more. Tagged areas include Company, EdTech, Healthcare Training, Continuing Education, and DPC.
 
 
   The Santé Académie catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -243,13 +247,13 @@ overview: 'Santé Académie publishes 12 API contracts indexed on the [APIs.io](
 
   Santé Académie''s developer surface includes support, engineering blog, authentication, and 23 more developer resources.'
 plans:
-- name: Santeacademie Plans Pricing
+- name: Santé Académie Plans Pricing
   plan_count: 0
   slug: santeacademie-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Santeacademie Rate Limits
+  name: Santé Académie Rate Limits
   slug: santeacademie-rate-limits
 rules:
 - authorship: generated
@@ -266,9 +270,20 @@ rules:
   slug: santeacademie-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    base: 35.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -276,12 +291,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 40.9
+    contract_quality: 44.7
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -290,7 +305,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 35.4
+  previous_composite: 36.0
   provenance:
     conformance: derived
     contracts:
@@ -305,9 +320,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -316,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/santeacademie/santeacademie-2026-09-02T154403.png
 security:
 - kind: authentication
-  name: Santeacademie Authentication
+  name: Santé Académie Authentication
   slug: santeacademie-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Santeacademie Domain Security
+  name: Santé Académie Domain Security
   slug: santeacademie-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

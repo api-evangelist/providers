@@ -1,5 +1,25 @@
 [
   {
+    "slug": "agent-skills-design-guide",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/agent-skills-design-guide/",
+    "title": "Agent Skills Design",
+    "tagline": "Naming, describing, budgeting and packaging the skills that teach an agent your API.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/agent-skills-design-guide.png"
+  },
+  {
+    "slug": "api-design-guide",
+    "kind": "paper",
+    "url": "https://papers.apievangelist.com/papers/api-design-guide/",
+    "title": "The API Design Guide",
+    "tagline": "The design rules that hold up across 2,049 provider-published OpenAPI documents, and the anti-patterns that keep coming back.",
+    "area": "Fundamentals",
+    "price": "",
+    "cover": "https://papers.apievangelist.com/assets/covers/api-design-guide.png"
+  },
+  {
     "slug": "arazzo-api-integration-page",
     "kind": "paper",
     "url": "https://papers.apievangelist.com/papers/arazzo-api-integration-page/",

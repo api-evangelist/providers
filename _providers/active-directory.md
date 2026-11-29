@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Active Directory Agentic Access
+  name: Microsoft Active Directory Agentic Access
   operation_count: 25
   slug: active-directory-agentic-access
   summary_line: 25 operations · 11 acting
@@ -77,36 +81,106 @@ apis:
   baseurl_source: declared
   description: The App Role Assignments API from Microsoft Active Directory — 1 operation(s) for app role assignments.
   name: Microsoft Active Directory App Role Assignments API
+  phrasing_intents:
+  - id: list-service-principal-app-role-assignments
+    intent: List app role assignments on a service principal
+    question: Which app roles have been assigned to a service principal?
+  phrasing_ops: 1
   slug: active-directory-app-role-assignments-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Applications API from Microsoft Active Directory — 2 operation(s) for applications.
   name: Microsoft Active Directory Applications API
+  phrasing_intents:
+  - id: list-applications
+    intent: List registered applications
+    question: Which applications are registered in my Entra tenant?
+  - id: create-application
+    intent: Register a new application
+    question: How do I register a new app in Entra ID?
+  - id: get-application
+    intent: Get an application registration
+    question: What are the properties of a registered application?
+  - id: update-application
+    intent: Update an application registration
+    question: Can I change the sign-in audience of an existing application?
+  - id: delete-application
+    intent: Delete an application registration
+    question: What happens to an app registration I delete?
+  phrasing_ops: 5
   slug: active-directory-applications-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Groups API from Microsoft Active Directory — 6 operation(s) for groups.
-  name: Microsoft Active Directory Groups API
-  slug: active-directory-groups-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Members API from Microsoft Active Directory — 2 operation(s) for members.
   name: Microsoft Active Directory Members API
+  phrasing_intents:
+  - id: list-group-members
+    intent: List the members of a group
+    question: Who are the direct members of a security group?
+  - id: add-group-member
+    intent: Add a member to a group
+    question: How do I add a user to a security group?
+  - id: remove-group-member
+    intent: Remove a member from a group
+    question: How do I take a user out of a group?
+  phrasing_ops: 3
   slug: active-directory-members-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Owners API from Microsoft Active Directory — 1 operation(s) for owners.
   name: Microsoft Active Directory Owners API
+  phrasing_intents:
+  - id: list-group-owners
+    intent: List the owners of a group
+    question: Who are the owners of a Microsoft 365 group?
+  phrasing_ops: 1
   slug: active-directory-owners-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Service Principals API from Microsoft Active Directory — 3 operation(s) for service principals.
   name: Microsoft Active Directory Service Principals API
+  phrasing_intents:
+  - id: list-service-principals
+    intent: List service principals in the tenant
+    question: Which applications have service principals in my Entra tenant?
+  - id: get-service-principal
+    intent: Get a service principal
+    question: What are the properties of one service principal?
+  - id: list-service-principal-app-role-assignments
+    intent: List app role assignments on a service principal
+    question: Which app roles are assigned to a given service principal?
+  phrasing_ops: 3
   slug: active-directory-service-principals-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The Users API from Microsoft Active Directory — 5 operation(s) for users.
   name: Microsoft Active Directory Users API
+  phrasing_intents:
+  - id: list-users
+    intent: List users in Entra ID
+    question: How do I find all the users in my Entra ID tenant?
+  - id: create-user
+    intent: Create a user in Entra ID
+    question: How do I add a new user to Entra ID with a password?
+  - id: get-user
+    intent: Get a user's profile
+    question: How do I look up a user's profile by object ID?
+  - id: update-user
+    intent: Update a user's profile
+    question: How do I change a user's job title or department?
+  - id: delete-user
+    intent: Delete a user from Entra ID
+    question: How do I remove a user from Entra ID?
+  - id: list-user-member-of
+    intent: List a user's group memberships
+    question: Which groups is a given user a member of?
+  - id: get-user-manager
+    intent: Get a user's manager
+    question: Who is a user's manager in the organization?
+  - id: get-me
+    intent: Get the signed-in user's profile
+    question: How do I read the profile of the user I'm signed in as?
+  phrasing_ops: 8
   slug: active-directory-users-api
 - description: Lightweight Directory Access Protocol interface for querying and modifying Active Directory.
   name: LDAP Protocol Interface
@@ -121,6 +195,14 @@ apis:
   baseurl_source: declared
   description: The Directory Roles API from Microsoft Active Directory — 2 operation(s) for directory roles.
   name: Microsoft Active Directory Roles API
+  phrasing_intents:
+  - id: getDirectoryRoles
+    intent: List activated directory roles
+    question: Which administrator roles are activated in my tenant?
+  - id: getDirectoryRolesByIdMembers
+    intent: List members of a directory role
+    question: Who are the members of a specific admin role?
+  phrasing_ops: 2
   slug: microsoft-active-directory-directory-roles-api
 - description: Authentication library for Azure AD (being replaced by MSAL).
   name: Azure AD Authentication Library (ADAL)
@@ -143,6 +225,37 @@ apis:
 - description: The Microsoft Entra PowerShell module provides cmdlets for managing Microsoft Entra resources programmatically, built on the Microsoft Graph PowerShell SDK.
   name: Microsoft Entra PowerShell
   slug: microsoft-entra-powershell
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The Groups API from Microsoft Active Directory — 6 operation(s) for groups.
+  name: Microsoft Active Directory Groups API
+  phrasing_intents:
+  - id: list-groups
+    intent: List groups in Entra ID
+    question: Which security groups, Microsoft 365 groups and distribution lists exist in my Entra ID tenant?
+  - id: create-group
+    intent: Create a group
+    question: How do I create a new security group for a team?
+  - id: get-group
+    intent: Get a group's properties
+    question: What are the display name and mail nickname of a specific group?
+  - id: update-group
+    intent: Update a group's properties
+    question: How do I change a group's display name or description?
+  - id: delete-group
+    intent: Delete a group
+    question: How do I permanently remove a security group from Entra ID?
+  - id: list-group-members
+    intent: List a group's direct members
+    question: Who are the direct members of a group?
+  - id: add-group-member
+    intent: Add a member to a group
+    question: How do I add a user to a security group?
+  - id: remove-group-member
+    intent: Remove a member from a group
+    question: How do I take a user out of a group?
+  phrasing_ops: 10
+  slug: active-directory-groups-api
 arazzos:
 - description: Resolve a user by UPN, read their full profile, then list their group memberships and manager.
   name: Active Directory Audit User Group Memberships
@@ -183,7 +296,7 @@ arazzos:
 - description: Resolve an application by name, read it, then patch its web redirect URIs and description.
   name: Active Directory Update Application Redirect URIs
   slug: active-directory-update-application-redirect-uris-workflow
-artifact_total: 100
+artifact_total: 101
 collections:
 - collection_type: postman
   name: Microsoft Graph Applications and Service Principals API
@@ -546,6 +659,36 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/active-directory-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/active-directory/terms/active-directory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/active-directory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/active-directory/privacy/active-directory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/active-directory-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/active-directory/deprecation/active-directory-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/active-directory-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/active-directory/eligibility/active-directory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/active-directory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/active-directory/ai-preferences/active-directory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/active-directory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/active-directory/data-license/active-directory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/active-directory-data-license.yml
 created: '2024-01-01'
 description: Microsoft Active Directory and Microsoft Entra ID provide identity and access management for organizations of all sizes. Microsoft Graph API is the unified REST API gateway for accessing and managing Microsoft Entra ID (formerly Azure Active Directory), including users, groups, applications, devices, conditional access policies, identity governance, and directory administration. Legacy on-premises Active Directory is managed through LDAP, Kerberos, and PowerShell protocols; cloud identity is managed through Microsoft Graph.
 examples:
@@ -582,7 +725,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Active Directory Finops
+  name: Microsoft Active Directory Finops
   primary_unit: user
   service_category: ''
   slug: active-directory-finops
@@ -604,6 +747,9 @@ integrations:
 - description: Register and manage federated applications using SAML 2.0 and OpenID Connect via Microsoft Graph.
   name: SAML and OIDC Applications
 json_schemas:
+- name: AppRoleAssignment
+  property_count: 8
+  slug: active-directory-app-role-assignment
 - name: Application
   property_count: 12
   slug: applications-application
@@ -643,24 +789,24 @@ modified: '2026-09-16'
 name: Microsoft Active Directory
 nav: Providers
 network: true
-overview: 'Microsoft Active Directory publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Role Assignments API, Applications API, Groups API, and 22 more. Tagged areas include Active Directory, Authentication, Authorization, Directory Services, and Identity and Access Management.
+overview: 'Microsoft Active Directory publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including App Role Assignments API, Applications API, Members API, and 22 more. Tagged areas include Active Directory, Authentication, Authorization, Directory Services, and Identity and Access Management.
 
 
   The Microsoft Active Directory catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Microsoft Active Directory''s developer surface includes changelog, authentication, developer portal, getting-started guide, documentation, API reference, CLI, and 64 more developer resources.'
+  Microsoft Active Directory''s developer surface includes changelog, authentication, developer portal, getting-started guide, documentation, API reference, CLI, and 70 more developer resources.'
 plans:
-- name: Active Directory Plans Pricing
+- name: Microsoft Active Directory Plans Pricing
   plan_count: 11
   slug: active-directory-plans-pricing
-- name: Active Directory Price Estimates
+- name: Microsoft Active Directory Price Estimates
   plan_count: 0
   slug: active-directory-price-estimates
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Active Directory Rate Limits
+  name: Microsoft Active Directory Rate Limits
   slug: active-directory-rate-limits
 rules:
 - authorship: generated
@@ -699,29 +845,46 @@ rules:
     warn: 20
   slug: active-directory-spectral-rules
 scopes:
-- name: Active Directory Scopes
+- name: Microsoft Active Directory Scopes
   scope_count: 11
   slug: active-directory-scopes
   summary_line: 11 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 68.2
+  composite: 73.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.25
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 70.5
+    contract_quality: 76.9
     developer_ergonomics: 74.4
-    discoverability: 70.0
-    operational_transparency: 28.9
-  previous_composite: 63.4
+    discoverability: 83.3
+    operational_transparency: 47.6
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -738,8 +901,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -747,19 +910,19 @@ score:
 screenshot: https://apis.io/screenshots/active-directory/active-directory-2026-07-25T181526.png
 security:
 - kind: authentication
-  name: Active Directory Authentication
+  name: Microsoft Active Directory Authentication
   slug: active-directory-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Active Directory Domain Security
+  name: Microsoft Active Directory Domain Security
   slug: active-directory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Active Directory Vulnerability Disclosure
+  name: Microsoft Active Directory Vulnerability Disclosure
   slug: active-directory-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Active Directory Trust Center
+  name: Microsoft Active Directory Trust Center
   slug: active-directory-trust-center
   summary_line: GDPR
 skill_count: 2

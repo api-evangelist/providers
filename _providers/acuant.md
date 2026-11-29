@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
   name: Acuant Agentic Access
-  operation_count: 17
+  operation_count: 21
   slug: acuant-agentic-access
-  summary_line: 17 operations · 8 acting
+  summary_line: 21 operations · 8 acting
 api_count: 4
 apis:
 - description: REST API for document identity verification. Supports creating document transactions, uploading multi-spectral images, extracting data fields, and retrieving authentication results for over 3,400 glob
@@ -64,8 +68,8 @@ apis:
 - description: Digital identity trust API derived from Acuant's acquisition of Ozone from Mount Airy Group. Provides additional identity intelligence and trust scoring layered on top of document and biometric verifi
   name: Acuant Ozone API
   slug: ozone
-- baseURL: https://services.assureid.net
-  baseurl_source: declared
+- baseURL: https://us.acas.acuant.net
+  baseurl_source: contract
   description: Token issuance and validation
   name: Acuant Authentication API
   slug: acuant-authentication-api
@@ -89,8 +93,8 @@ apis:
   description: Submit and retrieve document images
   name: Acuant Images API
   slug: acuant-images-api
-- baseURL: https://services.assureid.net
-  baseurl_source: declared
+- baseURL: https://us.passlive.acuant.net
+  baseurl_source: contract
   description: Passive liveness detection operations
   name: Acuant Liveness API
   slug: acuant-liveness-api
@@ -248,7 +252,7 @@ modified: '2026-06-13'
 name: Acuant
 nav: Providers
 network: true
-overview: 'Acuant publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Chip Data API, Document Data API, and 12 more. Tagged areas include Identity Verification, Document Authentication, Biometrics, Face Matching, and Liveness Detection.
+overview: 'Acuant publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Authentication API, Chip Data API, Document Data API, and 12 more. Tagged areas include Identity Verification, Document Authentication, Biometrics, Face Matching, and Liveness Detection.
 
 
   The Acuant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -278,7 +282,24 @@ rules:
   slug: acuant-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.3
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.12
+      facet: regulatory
+      mean: 17.9
+      score: 10.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.75
   coverage:
     artifact_dirs: 19
     catalog_earned: 57.3
@@ -286,15 +307,21 @@ score:
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 56.8
+    contract_quality: 61.9
     developer_ergonomics: 16.7
     discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 31.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     contracts:
@@ -307,9 +334,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

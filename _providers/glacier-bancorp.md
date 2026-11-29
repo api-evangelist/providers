@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OpenID Connect issuer Glacier Bank serves at connect.glacierbank.com for its Jack Henry Banno Digital Toolkit tenant. Issuer https://connect.glacierbank.com/a/consumer/api/v0/oidc; the base URL fo
@@ -120,6 +124,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.glacierbank.com/terms-and-conditions
+- group: commercial
+  href: https://artifacts.apis.io/glacier-bancorp/terms/glacier-bancorp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glacier-bancorp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glacier-bancorp/privacy/glacier-bancorp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glacier-bancorp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glacier-bancorp/eligibility/glacier-bancorp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glacier-bancorp-eligibility.yml
 created: '2026-04-19'
 description: 'Glacier Bancorp, Inc. (NYSE: GBCI) is a Kalispell, Montana bank holding company operating Glacier Bank and its division banks across the western United States. It runs no developer program and publishes no OpenAPI: the only machine-readable API surface it serves from its own hosts is the OpenID Connect issuer for Glacier Bank''s Jack Henry Banno digital-banking tenant at connect.glacierbank.com, which advertises 116 OAuth scopes covering accounts, transfers, bill pay, ACH batches, wire transfers, positive pay and Zelle. Client credentials for that issuer are provisioned out of band, not self-service.'
 finops:
@@ -139,12 +158,12 @@ network: true
 overview: 'Glacier Bancorp is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, Digital Banking, Authentication, and Treasury Management.
 
 
-  Glacier Bancorp''s developer surface includes authentication, signup flow, support, and 13 more developer resources.'
+  Glacier Bancorp''s developer surface includes authentication, signup flow, support, and 16 more developer resources.'
 plans:
 - name: Glacier Bancorp Plans Pricing
   plan_count: 1
   slug: glacier-bancorp-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Glacier Bancorp Rate Limits
@@ -156,9 +175,20 @@ scopes:
   summary_line: 116 scopes
 score:
   band: emerging
-  composite: 23.3
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 20.4
+      score: 33.1
+      weight: 0.15
+    base: 21.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.18
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -166,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 23.3
+    operational_transparency: 4.8
+  previous_composite: 23.2
   provenance:
     conformance: first-party
   regulatory:
@@ -180,9 +210,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

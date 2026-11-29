@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Consume a deployed Lua agent directly over HTTP — single-shot generation or real-time SSE streaming — with bearer API-key auth.
@@ -202,10 +206,21 @@ overview: 'Lua AI is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Lua AI''s developer surface includes documentation, API reference, getting-started guide, support, changelog, CLI, authentication, and 22 more developer resources.'
-random_paper: 7
+random_paper: 25
 score:
   band: thin
-  composite: 36.5
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    base: 36.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.02
   coverage:
     artifact_dirs: 22
     catalog_earned: 37.0
@@ -220,8 +235,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 70.8
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 36.5
+    operational_transparency: 38.1
+  previous_composite: 37.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -232,8 +247,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,15 +257,15 @@ score:
 screenshot: https://apis.io/screenshots/lua-global-inc/lua-global-inc-2026-07-25T225637.png
 security:
 - kind: authentication
-  name: Lua Global Inc Authentication
+  name: Lua AI Authentication
   slug: lua-global-inc-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lua Global Inc Domain Security
+  name: Lua AI Domain Security
   slug: lua-global-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Lua Global Inc Vulnerability Disclosure
+  name: Lua AI Vulnerability Disclosure
   slug: lua-global-inc-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

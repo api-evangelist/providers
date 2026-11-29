@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Alliance Data Systems Agentic Access
+  name: Alliance Data Systems (Bread Financial Holdings) Agentic Access
   operation_count: 14
   slug: alliance-data-systems-agentic-access
   summary_line: 14 operations · 8 acting
@@ -65,8 +69,8 @@ apis:
   description: Manage buyer records and look up personalized payment options.
   name: Alliance Data Systems (Bread Financial Holdings) Buyers API
   slug: alliance-data-systems-buyers-api
-- baseURL: https://api.platform.breadpayments.com/api
-  baseurl_source: declared
+- baseURL: https://api.breadpayments.com
+  baseurl_source: contract
   description: Manage Bread shopping carts that initiate the BNPL checkout flow.
   name: Alliance Data Systems (Bread Financial Holdings) Carts API
   slug: alliance-data-systems-carts-api
@@ -75,13 +79,13 @@ apis:
   description: Retrieve buyer-personalized payment option pricing and terms.
   name: Alliance Data Systems (Bread Financial Holdings) Payment Options API
   slug: alliance-data-systems-payment-options-api
-- baseURL: https://api.platform.breadpayments.com/api
-  baseurl_source: declared
+- baseURL: https://api.breadpayments.com
+  baseurl_source: contract
   description: Attach carrier and tracking-number information to a transaction.
   name: Alliance Data Systems (Bread Financial Holdings) Shipping API
   slug: alliance-data-systems-shipping-api
-- baseURL: https://api.platform.breadpayments.com/api
-  baseurl_source: declared
+- baseURL: https://api.breadpayments.com
+  baseurl_source: contract
   description: Manage completed Bread Pay transactions.
   name: Alliance Data Systems (Bread Financial Holdings) Transactions API
   slug: alliance-data-systems-transactions-api
@@ -264,7 +268,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Alliance Data Systems Finops
+  name: Alliance Data Systems (Bread Financial Holdings) Finops
   primary_unit: ''
   service_category: Financial Services
   slug: alliance-data-systems-finops
@@ -321,7 +325,7 @@ modified: '2026-05-23'
 name: Alliance Data Systems (Bread Financial Holdings)
 nav: Providers
 network: true
-overview: 'Alliance Data Systems (Bread Financial Holdings) publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyers API, Carts API, Payment Options API, and 6 more. Tagged areas include Financial Services, Fintech, Buy Now Pay Later, Bread Pay, and Private Label Credit.
+overview: 'Alliance Data Systems (Bread Financial Holdings) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Buyers API, Carts API, Payment Options API, and 6 more. Tagged areas include Financial Services, Fintech, Buy Now Pay Later, Bread Pay, and Private Label Credit.
 
 
   The Alliance Data Systems (Bread Financial Holdings) catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -329,7 +333,7 @@ overview: 'Alliance Data Systems (Bread Financial Holdings) publishes 9 API cont
 
   Alliance Data Systems (Bread Financial Holdings)''s developer surface includes authentication, engineering blog, and 27 more developer resources.'
 plans:
-- name: Alliance Data Systems Plans Pricing
+- name: Alliance Data Systems (Bread Financial Holdings) Plans Pricing
   plan_count: 3
   slug: alliance-data-systems-plans-pricing
 press:
@@ -348,10 +352,10 @@ press:
 - date: ''
   title: 'Q2: Alliance Data Systems Bets On Conversant''s Pipeline'
   url: https://www.adexchanger.com/online-advertising/q2-alliance-data-systems-bets-on-coversants-pipeline/
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Alliance Data Systems Rate Limits
+  name: Alliance Data Systems (Bread Financial Holdings) Rate Limits
   slug: alliance-data-systems-rate-limits
 rules:
 - authorship: generated
@@ -390,28 +394,45 @@ rules:
     warn: 3
   slug: bread-pay-platform-rules
 scopes:
-- name: Alliance Data Systems Scopes
+- name: Alliance Data Systems (Bread Financial Holdings) Scopes
   scope_count: 3
   slug: alliance-data-systems-scopes
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 39.5
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.4
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.43
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 56.6
+    contract_quality: 63.9
     developer_ergonomics: 52.4
-    discoverability: 67.0
-    operational_transparency: 23.7
+    discoverability: 67.9
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -419,7 +440,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -432,9 +459,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -442,11 +469,11 @@ score:
 screenshot: https://apis.io/screenshots/alliance-data-systems/alliance-data-systems-2026-07-25T195654.png
 security:
 - kind: authentication
-  name: Alliance Data Systems Authentication
+  name: Alliance Data Systems (Bread Financial Holdings) Authentication
   slug: alliance-data-systems-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Alliance Data Systems Domain Security
+  name: Alliance Data Systems (Bread Financial Holdings) Domain Security
   slug: alliance-data-systems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: alliance-data-systems

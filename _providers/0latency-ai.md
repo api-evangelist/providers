@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 2
-  name: 0Latency Ai Agentic Access
+  name: 0latency-ai Agentic Access
   operation_count: 104
   slug: 0latency-ai-agentic-access
   summary_line: 104 operations · 54 acting · 2 human-in-the-loop
@@ -132,7 +136,7 @@ apis:
   description: The Webhooks API from 0latency-ai — 2 operation(s) for webhooks.
   name: 0latency-ai Webhooks API
   slug: 0latency-ai-webhooks-api
-artifact_total: 31
+artifact_total: 45
 common:
 - group: agent
   href: https://artifacts.apis.io/0latency-ai/agentic-access/0latency-ai-agentic-access.yml
@@ -277,28 +281,95 @@ common:
   title: ''
   type: SignUp
   url: https://0latency.ai/login.html
+- group: commercial
+  href: https://artifacts.apis.io/0latency-ai/terms/0latency-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0latency-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0latency-ai/privacy/0latency-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0latency-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/0latency-ai/eligibility/0latency-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/0latency-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/0latency-ai/data-license/0latency-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/0latency-ai-data-license.yml
 created: '2026-10-30'
 description: 0Latency provides a persistent memory layer API for AI agents, enabling structured, auditable, and synthesizable memory across sessions. It offers a context layer supporting rapid recall, provenance tracking, and multi‑agent orchestration, with tiered plans from free to enterprise. Integrates with LangChain, CrewAI, AutoGen, and more via simple HTTP API and webhooks.
+finops:
+- has_sources: true
+  method: derived
+  name: 0latency-ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: 0latency-ai-finops
+  template: false
 image: https://0latency.ai/logos/0latency-icon-256.png
 json_schemas:
+- name: AsyncExtractRequest
+  property_count: 3
+  slug: 0latency-ai-async-extract-request
+- name: AuthResponse
+  property_count: 4
+  slug: 0latency-ai-auth-response
+- name: BatchDeleteRequest
+  property_count: 1
+  slug: 0latency-ai-batch-delete-request
+- name: BatchSearchRequest
+  property_count: 3
+  slug: 0latency-ai-batch-search-request
 - name: CreateTenantResponse
   property_count: 7
   slug: 0latency-ai-create-tenant-response
 - name: CriteriaRequest
   property_count: 5
   slug: 0latency-ai-criteria-request
+- name: EmailLoginRequest
+  property_count: 2
+  slug: 0latency-ai-email-login-request
+- name: EmailRegisterRequest
+  property_count: 3
+  slug: 0latency-ai-email-register-request
 - name: ExtractRequest
   property_count: 5
   slug: 0latency-ai-extract-request
 - name: HealthResponse
   property_count: 6
   slug: 0latency-ai-health-response
+- name: MemoryItem
+  property_count: 5
+  slug: 0latency-ai-memory-item
 - name: OrgMemoryRequest
   property_count: 7
   slug: 0latency-ai-org-memory-request
+- name: RecallRequest
+  property_count: 4
+  slug: 0latency-ai-recall-request
+- name: RecallResponse
+  property_count: 3
+  slug: 0latency-ai-recall-response
+- name: RotateKeyResponse
+  property_count: 3
+  slug: 0latency-ai-rotate-key-response
+- name: SchemaRequest
+  property_count: 3
+  slug: 0latency-ai-schema-request
 - name: SubscriptionResponse
   property_count: 7
   slug: 0latency-ai-subscription-response
+- name: TenantInfo
+  property_count: 6
+  slug: 0latency-ai-tenant-info
+- name: WebhookRequest
+  property_count: 3
+  slug: 0latency-ai-webhook-request
 jsonld:
 - class_count: 28
   name: 0Latency Ai Context
@@ -309,21 +380,21 @@ modified: '2026-10-30'
 name: 0latency-ai
 nav: Providers
 network: true
-overview: '0latency-ai publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Api Keys API, Auth API, and 13 more. Tagged areas include Company, Artificial Intelligence, Memory, Agents, and Platform.
+overview: '0latency-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Admin API, Api Keys API, Auth API, and 13 more. Tagged areas include Company, Artificial Intelligence, Memory, Agents, and Platform.
 
 
   The 0latency-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  0latency-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+  0latency-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
 plans:
-- name: 0Latency Ai Plans Pricing
+- name: 0latency-ai Plans Pricing
   plan_count: 4
   slug: 0latency-ai-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: 0Latency Ai Rate Limits
+  name: 0latency-ai Rate Limits
   slug: 0latency-ai-rate-limits
 rules:
 - authorship: generated
@@ -339,29 +410,52 @@ rules:
     warn: 1
   slug: 0latency-ai-rules
 scopes:
-- name: 0Latency Ai Scopes
+- name: 0latency-ai Scopes
   scope_count: 0
   slug: 0latency-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.5
+  band: strong
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 57.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.71
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 86.8
+    artifact_dirs: 42
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 54.2
-    developer_ergonomics: 45.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 58.8
+    contract_quality: 56.0
+    developer_ergonomics: 63.7
+    discoverability: 73.2
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -377,22 +471,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 screenshot: https://apis.io/screenshots/0latency-ai/0latency-ai-2026-11-03T120057.png
 security:
 - kind: authentication
-  name: 0Latency Ai Authentication
+  name: 0latency-ai Authentication
   slug: 0latency-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: 0Latency Ai Domain Security
+  name: 0latency-ai Domain Security
   slug: 0latency-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

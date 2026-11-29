@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 17
   human_in_the_loop: 0
-  name: Enrich So Agentic Access
+  name: Enrich Agentic Access
   operation_count: 64
   slug: enrich-so-agentic-access
-  summary_line: 64 operations · 21 acting
+  summary_line: 64 operations · 17 acting
 api_count: 7
 apis:
 - baseURL: https://dev.enrich.so/api/v3
@@ -76,8 +80,8 @@ apis:
   description: Find employees at a company and run cascading ICP (ideal customer profile) people searches.
   name: Enrich People Search API
   slug: enrich-so-people-search-api
-- baseURL: https://dev.enrich.so/api/v3
-  baseurl_source: declared
+- baseURL: https://api.enrich.so
+  baseurl_source: contract
   description: The Authentication API from Enrich — 1 operation(s) for authentication.
   name: Enrich Authentication API
   slug: enrich-so-authentication-api
@@ -96,8 +100,8 @@ apis:
   description: The Email Validation API from Enrich — 4 operation(s) for email validation.
   name: Enrich Email Validation API
   slug: enrich-so-email-validation-api
-- baseURL: https://dev.enrich.so/api/v3
-  baseurl_source: declared
+- baseURL: https://api.enrich.so
+  baseurl_source: contract
   description: The Enrich API from Enrich — 1 operation(s) for enrich.
   name: Enrich API
   slug: enrich-so-enrich-api
@@ -374,13 +378,28 @@ common:
   title: ''
   type: OpenCollection
   url: collections/enrich-so.opencollection.json
+- group: commercial
+  href: https://artifacts.apis.io/enrich-so/terms/enrich-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enrich-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enrich-so/privacy/enrich-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enrich-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enrich-so/eligibility/enrich-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enrich-so-eligibility.yml
 created: '2026-07-11'
 description: Enrich (enrich.so), operated by Enrich Labs, is a person and company data enrichment API for B2B go-to-market, sales, and web intelligence teams. From a single REST interface at https://dev.enrich.so/api/v3 it resolves a professional profile from an email address (reverse email lookup), finds and verifies professional email addresses, finds mobile and phone numbers, resolves a company and geolocation from an IP address, searches a lead-finder database of people and organizations, finds employees at a company, and scrapes LinkedIn company followers. Fifty-one operations across nine products, every one of them metered against a single prepaid credit balance and refunded when a lookup finds nothing. Every bulk product follows one submit/poll/results shape with reserve-and-settle billing, ten typed webhook callbacks, RFC 9457 problem details on every error, and official TypeScript and Go SDKs. Enrich also operates a first-party remote MCP server at mcp.enrich.so with OAuth 2.0 and
   dynamic client registration.
 finops:
 - has_sources: true
   method: searched
-  name: Enrich So Finops
+  name: Enrich Finops
   primary_unit: ''
   service_category: Data Enrichment and Intelligence
   slug: enrich-so-finops
@@ -395,24 +414,24 @@ modified: '2026-09-16'
 name: Enrich
 nav: Providers
 network: true
-overview: 'Enrich publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Email Finder API, Lead Finder API, Phone Finder API, and 15 more. Tagged areas include Data Enrichment, Contact Discovery, Web Intelligence, B2B Data, and Lead Enrichment.
+overview: 'Enrich publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Email Finder API, Lead Finder API, Phone Finder API, and 15 more. Tagged areas include Data Enrichment, Contact Discovery, Web Intelligence, B2B Data, and Lead Enrichment.
 
 
   The Enrich catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Enrich''s developer surface includes authentication, documentation, engineering blog, changelog, API reference, getting-started guide, pricing, and 35 more developer resources.'
+  Enrich''s developer surface includes authentication, documentation, engineering blog, changelog, API reference, getting-started guide, pricing, and 38 more developer resources.'
 plans:
-- name: Enrich So Plans Pricing
+- name: Enrich Plans Pricing
   plan_count: 3
   slug: enrich-so-plans-pricing
-- name: Enrich So Price Estimates
+- name: Enrich Price Estimates
   plan_count: 0
   slug: enrich-so-price-estimates
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 18
-  name: Enrich So Rate Limits
+  name: Enrich Rate Limits
   slug: enrich-so-rate-limits
 rules:
 - authorship: generated
@@ -428,15 +447,32 @@ rules:
     warn: 12
   slug: enrich-so-rules
 scopes:
-- name: Enrich So Scopes
+- name: Enrich Scopes
   scope_count: 1
   slug: enrich-so-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 64.1
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.48
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -444,13 +480,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 61.9
+    contract_quality: 62.9
     developer_ergonomics: 62.5
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 64.1
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -466,9 +508,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -476,11 +518,11 @@ score:
 screenshot: https://apis.io/screenshots/enrich-so/enrich-so-2026-07-25T213424.png
 security:
 - kind: authentication
-  name: Enrich So Authentication
+  name: Enrich Authentication
   slug: enrich-so-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Enrich So Domain Security
+  name: Enrich Domain Security
   slug: enrich-so-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

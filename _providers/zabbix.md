@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -55,51 +59,131 @@ apis:
   baseurl_source: declared
   description: Action configuration for alerting and automation
   name: Zabbix Actions API
+  phrasing_intents:
+  - id: action-get
+    intent: List alerting actions
+    question: Which actions control alerting or command execution?
+  - id: action-create
+    intent: Create a new action
+    question: How do I set up a new alerting action?
+  phrasing_ops: 2
   slug: zabbix-actions-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: User login and session management
   name: Zabbix Authentication API
+  phrasing_intents:
+  - id: user-login
+    intent: Log in to the Zabbix API and get a session token
+    question: How do I authenticate to the Zabbix API and get a session token?
+  - id: user-logout
+    intent: Log out and invalidate my session
+    question: How do I end my current session and revoke my token?
+  phrasing_ops: 2
   slug: zabbix-authentication-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Event retrieval and acknowledgement
   name: Zabbix Events API
+  phrasing_intents:
+  - id: event-get
+    intent: List events and triggers
+    question: Can I list trigger events that are still unresolved?
+  - id: event-acknowledge
+    intent: Acknowledge an event
+    question: How do I acknowledge an alerting event so I don't keep getting notifications?
+  phrasing_ops: 2
   slug: zabbix-events-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Historical monitoring data
   name: Zabbix History API
+  phrasing_intents:
+  - id: history-get
+    intent: Get historical monitoring data for items
+    question: How do I pull historical values for a Zabbix item over a time range?
+  phrasing_ops: 1
   slug: zabbix-history-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Host group management
   name: Zabbix Host Groups API
+  phrasing_intents:
+  - id: hostgroup-get
+    intent: List host groups
+    question: Which host groups exist in my Zabbix setup?
+  - id: hostgroup-create
+    intent: Create host groups
+    question: How do I create a new host group for my hosts?
+  phrasing_ops: 2
   slug: zabbix-host-groups-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Host configuration and management
   name: Zabbix Hosts API
+  phrasing_intents:
+  - id: host-get
+    intent: List monitored hosts
+    question: Which hosts are monitored in Zabbix?
+  - id: host-create
+    intent: Add a monitored host
+    question: How do I add a new server to be monitored?
+  - id: host-update
+    intent: Update a monitored host
+    question: How do I change an existing host's name or group?
+  - id: host-delete
+    intent: Delete a monitored host
+    question: How do I remove a host from monitoring?
+  phrasing_ops: 4
   slug: zabbix-hosts-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Monitoring item configuration
   name: Zabbix Items API
+  phrasing_intents:
+  - id: item-get
+    intent: List monitoring items
+    question: Which items are being monitored on a host?
+  - id: item-create
+    intent: Create a monitoring item
+    question: How do I add a new item to monitor on a host?
+  phrasing_ops: 2
   slug: zabbix-items-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Active problem retrieval
   name: Zabbix Problems API
+  phrasing_intents:
+  - id: problem-get
+    intent: List active problems
+    question: Which hosts are currently affected by active problems?
+  phrasing_ops: 1
   slug: zabbix-problems-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: Trigger configuration and management
   name: Zabbix Triggers API
+  phrasing_intents:
+  - id: trigger-get
+    intent: List triggers
+    question: Which triggers are firing in Zabbix right now?
+  - id: trigger-create
+    intent: Create a trigger
+    question: How do I create a new monitoring trigger?
+  phrasing_ops: 2
   slug: zabbix-triggers-api
 - baseURL: https://{host}/zabbix/api_jsonrpc.php
   baseurl_source: declared
   description: User account management
   name: Zabbix Users API
+  phrasing_intents:
+  - id: user-get
+    intent: List Zabbix users
+    question: Which users exist in my Zabbix instance?
+  - id: user-create
+    intent: Create a Zabbix user
+    question: How do I add a new user to Zabbix?
+  phrasing_ops: 2
   slug: zabbix-users-api
 artifact_total: 43
 collections:
@@ -220,6 +304,11 @@ common:
   title: ''
   type: Download
   url: https://www.zabbix.com/download
+- group: other
+  href: https://artifacts.apis.io/zabbix/privacy/zabbix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zabbix-privacy-policy.yml
 created: '2024-01-01'
 description: Zabbix is an enterprise-class open source distributed monitoring solution for networks and applications. Zabbix enables real-time monitoring of millions of metrics collected from tens of thousands of servers, virtual machines, and network devices. The Zabbix API provides JSON-RPC 2.0 access for programmatically managing host configurations, collecting monitoring data, and automating operations.
 examples:
@@ -259,13 +348,13 @@ modified: '2026-05-19'
 name: Zabbix
 nav: Providers
 network: true
-overview: 'Zabbix publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Authentication API, Events API, and 7 more. Tagged areas include Monitoring, Infrastructure, Networks, Alerting, and Open Source.
+overview: 'Zabbix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Actions API, Authentication API, Events API, and 7 more. Tagged areas include Monitoring, Infrastructure, Networks, Alerting, and Open Source.
 
 
   The Zabbix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zabbix''s developer surface includes authentication, developer portal, engineering blog, GitHub presence, and 15 more developer resources.'
+  Zabbix''s developer surface includes authentication, developer portal, engineering blog, GitHub presence, and 16 more developer resources.'
 plans:
 - name: Zabbix Plans Pricing
   plan_count: 3
@@ -289,9 +378,26 @@ rules:
   slug: zabbix-rules
 score:
   band: thin
-  composite: 35.1
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.51
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -299,13 +405,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 7.6
-    contract_quality: 46.7
+    contract_quality: 52.9
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 35.1
+    operational_transparency: 26.2
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     contracts:
@@ -318,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

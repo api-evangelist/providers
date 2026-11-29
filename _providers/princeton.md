@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://data.artmuseum.princeton.edu
-  baseurl_source: declared
+- baseURL: https://allsearch-api.princeton.edu
+  baseurl_source: contract
   description: 'Open, REST-style API providing developer access to data about the Princeton University Art Museum and its collections. Four surfaces: objects (with a label-level /tombstone sub-resource and filtering '
   name: Princeton University Art Museum API
   slug: art-museum-api
@@ -87,6 +91,7 @@ apis:
   slug: princeton-article-api
 - baseURL: https://allsearch-api.princeton.edu
   baseurl_source: declared
+  conformant_ops: 0
   description: The Banner API from Princeton University — 1 operation(s) for banner.
   name: Princeton University Banner API
   slug: princeton-banner-api
@@ -140,18 +145,20 @@ apis:
   description: The Library Website API from Princeton University — 1 operation(s) for library website.
   name: Princeton University Library Website API
   slug: princeton-library-website-api
-- baseURL: https://allsearch-api.princeton.edu
-  baseurl_source: declared
+- baseURL: https://data.artmuseum.princeton.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Artists, cultural groups and other makers.
   name: Princeton University Makers API
   slug: princeton-makers-api
-- baseURL: https://allsearch-api.princeton.edu
-  baseurl_source: declared
+- baseURL: https://data.artmuseum.princeton.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Art objects in the Museum's collection.
   name: Princeton University Objects API
   slug: princeton-objects-api
-- baseURL: https://allsearch-api.princeton.edu
-  baseurl_source: declared
+- baseURL: https://data.artmuseum.princeton.edu
+  baseurl_source: contract
   description: Curated groupings of collection material.
   name: Princeton University Packages API
   slug: princeton-packages-api
@@ -160,8 +167,9 @@ apis:
   description: The Pulmap API from Princeton University — 1 operation(s) for pulmap.
   name: Princeton University Pulmap API
   slug: princeton-pulmap-api
-- baseURL: https://allsearch-api.princeton.edu
-  baseurl_source: declared
+- baseURL: https://data.artmuseum.princeton.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Full-text search across all collection data types.
   name: Princeton University Search API
   slug: princeton-search-api
@@ -284,29 +292,34 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/princeton/privacy/princeton-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/princeton-privacy-policy.yml
 created: '2026-06-03'
 description: 'Princeton University is a private Ivy League research university in Princeton, New Jersey. Its programmable footprint is real but almost entirely the work of one unit — Princeton University Library — and it is one of the few institutions in this cohort that operates its own machine-readable contract rather than a vendor''s. The Library publishes an OpenAPI 3.1.1 document for its Allsearch API at allsearch-api.princeton.edu, serves a Swagger UI alongside it, open-sources the application behind it, and runs a family of unauthenticated Blacklight JSON endpoints across the catalog, digital collections, finding aids, maps and the Princeton Data Commons research-data portal. The Art Museum runs a separate open, no-authentication collections API documented in prose on GitHub. Princeton also operates its own Shibboleth identity provider with published SAML 2.0 metadata, an OAI-PMH 2.0 endpoint on Figgy, and DataCite DOI registration under three of its own repository clients. Everything
   outside the Library is gated: the OIT enterprise gateway at api.princeton.edu runs WSO2 API Manager behind NetID or service-account OAuth2, and the developer portal that used to front it, api-store.princeton.edu, no longer resolves at all. Course, registrar, dining and directory data exist as APIs but are not reachable by anyone without a Princeton credential, so no public course-catalog surface is claimed here. Princeton''s teaching and library-discovery layers are vendor tenancies — Canvas and Ex Libris Alma/Primo — and are recorded as relationships, not as Princeton contracts.'
 examples:
 - key_count: 5
-  name: Princeton Allsearch Banner 200
+  name: Princeton University Allsearch Banner 200
   slug: princeton-allsearch-banner-200
 - key_count: 3
-  name: Princeton Allsearch Catalog Search 200
+  name: Princeton University Allsearch Catalog Search 200
   slug: princeton-allsearch-catalog-search-200
 - key_count: 1
-  name: Princeton Allsearch Empty Query 400
+  name: Princeton University Allsearch Empty Query 400
   slug: princeton-allsearch-empty-query-400
 - key_count: 19
-  name: Princeton Art Museum Maker 200
+  name: Princeton University Art Museum Maker 200
   slug: princeton-art-museum-maker-200
 - key_count: 11
-  name: Princeton Art Museum Tombstone 200
+  name: Princeton University Art Museum Tombstone 200
   slug: princeton-art-museum-tombstone-200
 finops:
 - has_sources: true
   method: generated
-  name: Princeton Finops
+  name: Princeton University Finops
   primary_unit: ''
   service_category: Education
   slug: princeton-finops
@@ -332,21 +345,21 @@ modified: '2026-10-06'
 name: Princeton University
 nav: Providers
 network: true
-overview: 'Princeton University publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Art Museum API, Article API, Banner API, and 27 more. Tagged areas include University, Higher Education, Education, Ivy League, and United States.
+overview: 'Princeton University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Art Museum API, Article API, Banner API, and 27 more. Tagged areas include University, Higher Education, Education, Ivy League, and United States.
 
 
   The Princeton University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Princeton University''s developer surface includes engineering blog, API reference, authentication, and 23 more developer resources.'
+  Princeton University''s developer surface includes engineering blog, API reference, authentication, and 24 more developer resources.'
 plans:
-- name: Princeton Plans Pricing
+- name: Princeton University Plans Pricing
   plan_count: 2
   slug: princeton-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Princeton Rate Limits
+  name: Princeton University Rate Limits
   slug: princeton-rate-limits
 rules:
 - authorship: generated
@@ -361,28 +374,39 @@ rules:
     warn: 7
   slug: princeton-openapi-spectral-rules
 scopes:
-- name: Princeton Scopes
+- name: Princeton University Scopes
   scope_count: 0
   slug: princeton-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.9
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 34.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.09
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 29.5
-    contract_quality: 53.5
+    contract_quality: 59.9
     developer_ergonomics: 31.0
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -390,7 +414,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     contracts:
@@ -403,9 +433,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -414,11 +444,11 @@ score:
 screenshot: https://apis.io/screenshots/princeton/princeton-2026-06-20T192107.png
 security:
 - kind: authentication
-  name: Princeton Authentication
+  name: Princeton University Authentication
   slug: princeton-authentication
   summary_line: none/oauth2/saml · 4 schemes
 - kind: domain-security
-  name: Princeton Domain Security
+  name: Princeton University Domain Security
   slug: princeton-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: princeton

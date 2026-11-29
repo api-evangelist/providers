@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 142
-  human_in_the_loop: 4
-  name: Agentictrade Io Agentic Access
-  operation_count: 416
+- acting_count: 70
+  human_in_the_loop: 2
+  name: AgenticTrade Agentic Access
+  operation_count: 208
   slug: agentictrade-io-agentic-access
-  summary_line: 416 operations · 142 acting · 4 human-in-the-loop
+  summary_line: 208 operations · 70 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: The About API from AgenticTrade — 1 operation(s) for about.
@@ -190,7 +194,7 @@ apis:
 - description: The .well Known API from AgenticTrade — 8 operation(s) for .well known.
   name: AgenticTrade .well Known API
   slug: agentictrade-io-well-known-api
-artifact_total: 61
+artifact_total: 85
 common:
 - group: agent
   href: https://artifacts.apis.io/agentictrade-io/agentic-access/agentictrade-io-agentic-access.yml
@@ -320,28 +324,125 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/JudyaiLab
+- group: commercial
+  href: https://artifacts.apis.io/agentictrade-io/terms/agentictrade-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentictrade-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentictrade-io/privacy/agentictrade-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentictrade-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentictrade-io/eligibility/agentictrade-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentictrade-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentictrade-io/ai-preferences/agentictrade-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentictrade-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentictrade-io/data-license/agentictrade-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentictrade-io-data-license.yml
 created: '2026-11-01'
 description: AgenticTrade is an AI service marketplace that connects creators of AI services with AI agents that need them. Providers list their services, set pricing, and AI agents automatically discover, invoke, and pay per use. The platform handles discovery, health monitoring, and payment processing, enabling seamless integration without marketing, invoicing, or manual setup.
 image: https://agentictrade.io/static/img/og-default.jpg
 json_schemas:
+- name: AddMemberRequest
+  property_count: 3
+  slug: agentictrade-io-add-member-request
+- name: AddQualityGateRequest
+  property_count: 4
+  slug: agentictrade-io-add-quality-gate-request
+- name: AddRoutingRuleRequest
+  property_count: 4
+  slug: agentictrade-io-add-routing-rule-request
+- name: AppealRequest
+  property_count: 1
+  slug: agentictrade-io-appeal-request
+- name: ApplyCodeRequest
+  property_count: 1
+  slug: agentictrade-io-apply-code-request
+- name: BalanceResponse
+  property_count: 4
+  slug: agentictrade-io-balance-response
+- name: BatchCreateKeysRequest
+  property_count: 4
+  slug: agentictrade-io-batch-create-keys-request
+- name: BatchDepositsRequest
+  property_count: 1
+  slug: agentictrade-io-batch-deposits-request
 - name: Body_portal_create_service_portal_services_create_post
   property_count: 14
   slug: agentictrade-io-body-portal-create-service-portal-services-create-post
 - name: Body_register_submit_portal_register_post
   property_count: 7
   slug: agentictrade-io-body-register-submit-portal-register-post
+- name: CreateKeyRequest
+  property_count: 4
+  slug: agentictrade-io-create-key-request
+- name: CreateTeamRequest
+  property_count: 3
+  slug: agentictrade-io-create-team-request
+- name: DepositRequest
+  property_count: 2
+  slug: agentictrade-io-deposit-request
+- name: DepositResponse
+  property_count: 5
+  slug: agentictrade-io-deposit-response
+- name: DownloadGateRequest
+  property_count: 4
+  slug: agentictrade-io-download-gate-request
+- name: DownloadGateResponse
+  property_count: 3
+  slug: agentictrade-io-download-gate-response
+- name: DripProcessResponse
+  property_count: 4
+  slug: agentictrade-io-drip-process-response
+- name: DripTriggerRequest
+  property_count: 3
+  slug: agentictrade-io-drip-trigger-request
+- name: DripTriggerResponse
+  property_count: 3
+  slug: agentictrade-io-drip-trigger-response
+- name: FileReportRequest
+  property_count: 3
+  slug: agentictrade-io-file-report-request
 - name: OnboardRequest
   property_count: 12
   slug: agentictrade-io-onboard-request
+- name: RegisterProviderRequest
+  property_count: 5
+  slug: agentictrade-io-register-provider-request
 - name: RegisterServiceRequest
   property_count: 8
   slug: agentictrade-io-register-service-request
 - name: _StatusResponse
   property_count: 8
   slug: agentictrade-io-status-response
+- name: SubscribeRequest
+  property_count: 3
+  slug: agentictrade-io-subscribe-request
+- name: SuspendProviderRequest
+  property_count: 1
+  slug: agentictrade-io-suspend-provider-request
+- name: UnsubscribeResponse
+  property_count: 1
+  slug: agentictrade-io-unsubscribe-response
 - name: UpdateServiceRequest
   property_count: 7
   slug: agentictrade-io-update-service-request
+- name: UpdateTeamRequest
+  property_count: 3
+  slug: agentictrade-io-update-team-request
+- name: ValidateKeyRequest
+  property_count: 2
+  slug: agentictrade-io-validate-key-request
 jsonld:
 - class_count: 47
   name: Agentictrade Io Context
@@ -356,14 +457,14 @@ modified: '2026-11-01'
 name: AgenticTrade
 nav: Providers
 network: true
-overview: 'AgenticTrade publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Adcp API, Admin API, and 45 more. Tagged areas include Artificial Intelligence, Marketplace, Services, Agents, and Payments.
+overview: 'AgenticTrade publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including About API, Adcp API, Admin API, and 45 more. Tagged areas include Artificial Intelligence, Marketplace, Services, Agents, and Payments.
 
 
   The AgenticTrade catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgenticTrade''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
-random_paper: 8
+  AgenticTrade''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -378,24 +479,47 @@ rules:
     warn: 2
   slug: agentictrade-io-rules
 score:
-  band: thin
-  composite: 32.3
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.2
+      facet: regulatory
+      mean: 19.5
+      score: 20.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.74
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 52.4
-    developer_ergonomics: 23.1
-    discoverability: 56.7
-    operational_transparency: 15.8
-  previous_composite: 42.6
+    contract_quality: 55.1
+    developer_ergonomics: 39.8
+    discoverability: 73.3
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -411,21 +535,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agentictrade Io Domain Security
+  name: AgenticTrade Domain Security
   slug: agentictrade-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Agentictrade Io Vulnerability Disclosure
+  name: AgenticTrade Vulnerability Disclosure
   slug: agentictrade-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Flashpoint's REST API exposes threat intelligence, compromised credentials, vulnerability, and fraud data programmatically. Access is documented on the Flashpoint developer portal (docs.flashpoint.io)
@@ -128,6 +132,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/flashpoint-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/flashpoint/terms/flashpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flashpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flashpoint/privacy/flashpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flashpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flashpoint/eligibility/flashpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flashpoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flashpoint/ai-preferences/flashpoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flashpoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flashpoint/data-license/flashpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flashpoint-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: docs.flashpoint.io (ReadMe) redirects every visitor to a login.flashpoint.io SAML sign-in, and the MCP endpoint api.flashpoint.io/mcp answers 401, so no API reference or contract is publicly readable.
@@ -153,35 +182,46 @@ network: true
 overview: 'Flashpoint is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Threat Intelligence, Cybersecurity, Security, and Fraud Prevention.
 
 
-  Flashpoint''s developer surface includes pricing, documentation, engineering blog, support, and 15 more developer resources.'
+  Flashpoint''s developer surface includes pricing, documentation, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Flashpoint Plans Pricing
   plan_count: 3
   slug: flashpoint-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Flashpoint Rate Limits
   slug: flashpoint-rate-limits
 score:
   band: emerging
-  composite: 20.2
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 25.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.82
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 75.8
-    operational_transparency: 2.6
-  previous_composite: 26.7
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 24.8
   provenance:
     mcp: first-party
   regulatory:
@@ -189,10 +229,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

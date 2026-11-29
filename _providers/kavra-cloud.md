@@ -1,0 +1,164 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/kavra-cloud/hosts/kavra-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kavra-cloud-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/kavra-cloud/security/kavra-cloud-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kavra-cloud-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kavra.cloud/
+- group: company
+  title: ''
+  type: Blog
+  url: https://kavra.cloud/blog/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://kavra.cloud/preise/
+- group: company
+  title: ''
+  type: About
+  url: https://kavra.cloud/ueber-uns/
+coverage:
+  checked: '2026-11-13'
+  detail: The provider's website contains no API documentation or machine‑readable contracts, and no developer portal was found.
+  evidence:
+  - status: 200
+    url: https://kavra.cloud/
+  reason: not-a-software-company
+  state: none
+created: '2026-11-13'
+description: Kavra provides a compliance platform for tax offices and small to medium enterprises in the DACH region. Their modular SaaS suite includes AI Act readiness, DSGVO AVV management, whistleblower hub, NIS2 compliance, AI Guard, and HR time‑tracking. The platform is white‑label capable, hosted in Frankfurt, and offers flat‑rate pricing with no US‑stack dependencies, aiming to simplify regulatory obligations for firms without dedicated IT departments.
+image: https://kavra.cloud/og/home.png
+layout: provider
+modified: '2026-11-13'
+name: Kavra
+nav: Providers
+network: true
+overview: 'Kavra is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Compliance, Software-as-a-Service, DACH, Tax, and Small Business.
+
+
+  Kavra''s developer surface includes engineering blog, pricing, and 4 more developer resources.'
+random_paper: 21
+score:
+  band: minimal
+  composite: 4.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 7.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.74
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 48.2
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - dach
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 4.7
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Kavra Domain Security
+  slug: kavra-cloud-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: kavra-cloud
+tags:
+- Compliance
+- Software-as-a-Service
+- DACH
+- Tax
+- Small Business
+website: https://kavra.cloud/
+---

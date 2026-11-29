@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -95,6 +99,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/journey-clinical-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/journey-clinical/terms/journey-clinical-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/journey-clinical-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/journey-clinical/privacy/journey-clinical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/journey-clinical-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/journey-clinical/compliance/journey-clinical-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/journey-clinical-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/journey-clinical/eligibility/journey-clinical-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/journey-clinical-eligibility.yml
 created: '2026-07-17'
 description: Journey Clinical is a telehealth platform for ketamine-assisted psychotherapy (KAP). It pairs licensed medical prescribers who manage patient eligibility, prescribing, and clinical monitoring with a member network of independent licensed psychotherapists who deliver the preparation, dosing, and integration therapy sessions. Alongside KAP the company offers standalone medication management and Spravato (esketamine) treatment, operates across 25+ US states, and accepts major insurance plans as well as HSA/FSA payment. Journey Clinical is a HIPAA-covered telehealth provider (publishing a Notice of Privacy Practices) and, as surfaced through the API Evangelist network, does not currently publish a public developer API, OpenAPI specification, SDKs, or developer portal. This profile captures its public identity, compliance posture, and domain security as a company record.
 image: https://cdn.prod.website-files.com/659e8f3e14dbb0d3a318012a/66010f2c07fad7c7a17d5b81_fav-256.svg
@@ -106,13 +130,24 @@ network: true
 overview: 'Journey Clinical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telehealth, Mental Health, Healthcare, and Ketamine-Assisted Psychotherapy.
 
 
-  Journey Clinical''s developer surface includes pricing, signup flow, engineering blog, support, and 9 more developer resources.'
-random_paper: 0
+  Journey Clinical''s developer surface includes pricing, signup flow, engineering blog, support, and 13 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 20.7
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 20.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.92
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,13 +155,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.7
+  previous_composite: 20.9
   provenance:
     conformance: first-party
   regulatory:
@@ -138,9 +173,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

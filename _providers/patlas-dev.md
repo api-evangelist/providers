@@ -1,0 +1,165 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Patlas provides an MCP‑compatible API for patent prior‑art search.
+  name: Patlas API
+  slug: patlas-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/patlas-dev/well-known/patlas-dev-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/patlas-dev-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/patlas-dev/hosts/patlas-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/patlas-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/patlas-dev/vendors/patlas-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/patlas-dev-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://patlas.dev/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://patlas.dev/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://patlas.dev/web/login
+- group: auth
+  href: https://artifacts.apis.io/patlas-dev/security/patlas-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/patlas-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://patlas.dev/
+coverage:
+  checked: '2026-11-20'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the provider's hosts.
+  evidence:
+  - status: DNS resolution failed
+    url: https://api.patlas.dev/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-20'
+description: Patlas is an AI‑assisted patent prior‑art search service that lets users query USPUSP/EPO patent data via natural‑language prompts. It offers a web interface and MCP‑compatible API, integrates with Claude Code, Cursor and other AI agents, and provides tiered pricing including free, pay‑as‑you‑go, subscription and team plans. Patlas processes only short descriptions of ideas, never source code, and stores minimal user identifiers while handling billing via Stripe. It is a product of Yodha Systems LLC.
+layout: provider
+modified: '2026-11-20'
+name: Patlas
+nav: Providers
+network: true
+overview: Patlas is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Patents, Search, Prior Art, and Software-as-a-Service.
+random_paper: 21
+score:
+  band: minimal
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 10.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.54
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 53.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Patlas Domain Security
+  slug: patlas-dev-domain-security
+  summary_line: TLSv1.3
+slug: patlas-dev
+tags:
+- Artificial Intelligence
+- Patents
+- Search
+- Prior Art
+- Software-as-a-Service
+website: https://patlas.dev/
+---

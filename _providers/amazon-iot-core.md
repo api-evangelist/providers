@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,18 +41,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 132
+- acting_count: 160
   human_in_the_loop: 2
-  name: Amazon Iot Core Agentic Access
-  operation_count: 240
+  name: Amazon IoT Core Agentic Access
+  operation_count: 301
   slug: amazon-iot-core-agentic-access
-  summary_line: 240 operations · 132 acting · 2 human-in-the-loop
-api_count: 2
+  summary_line: 301 operations · 160 acting · 2 human-in-the-loop
+api_count: 90
 apis:
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
@@ -363,11 +367,6 @@ apis:
   slug: amazon-iot-core-violation-events-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
-  description: The V2 Logging Level API from Amazon IoT Core — 2 operation(s) for v2 logging level.
-  name: Amazon IoT Core V2 Logging Level API
-  slug: amazon-iot-core-v2-logging-level-api
-- baseURL: https://iot.amazonaws.com
-  baseurl_source: declared
   description: The Iot Core Certificate Providers API from Amazon IoT Core — 2 operation(s) for iot core certificate providers.
   name: Amazon IoT Core Iot Core Certificate Providers API
   slug: amazon-iot-core-certificate-providers-api
@@ -398,6 +397,91 @@ apis:
   slug: amazon-iot-core-versions-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
+  description: The Iot Core Data API from Amazon IoT Core — 2 operation(s) for iot core data.
+  name: Amazon IoT Core Iot Core Data API
+  slug: amazon-iot-core-data-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Device Profiles API from Amazon IoT Core — 2 operation(s) for iot core device profiles.
+  name: Amazon IoT Core Iot Core Device Profiles API
+  slug: amazon-iot-core-device-profiles-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Fuota Tasks API from Amazon IoT Core — 2 operation(s) for iot core fuota tasks.
+  name: Amazon IoT Core Iot Core Fuota Tasks API
+  slug: amazon-iot-core-fuota-tasks-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Log Levels API from Amazon IoT Core — 2 operation(s) for iot core log levels.
+  name: Amazon IoT Core Iot Core Log Levels API
+  slug: amazon-iot-core-log-levels-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Multicast Groups API from Amazon IoT Core — 4 operation(s) for iot core multicast groups.
+  name: Amazon IoT Core Iot Core Multicast Groups API
+  slug: amazon-iot-core-multicast-groups-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Network Analyzer Configurations API from Amazon IoT Core — 2 operation(s) for iot core network analyzer configurations.
+  name: Amazon IoT Core Iot Core Network Analyzer Configurations API
+  slug: amazon-iot-core-network-analyzer-configurations-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Partner Accounts API from Amazon IoT Core — 2 operation(s) for iot core partner accounts.
+  name: Amazon IoT Core Iot Core Partner Accounts API
+  slug: amazon-iot-core-partner-accounts-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Position Configurations API from Amazon IoT Core — 2 operation(s) for iot core position configurations.
+  name: Amazon IoT Core Iot Core Position Configurations API
+  slug: amazon-iot-core-position-configurations-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Service Profiles API from Amazon IoT Core — 2 operation(s) for iot core service profiles.
+  name: Amazon IoT Core Iot Core Service Profiles API
+  slug: amazon-iot-core-service-profiles-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Session API from Amazon IoT Core — 1 operation(s) for iot core session.
+  name: Amazon IoT Core Iot Core Session API
+  slug: amazon-iot-core-session-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Suitedefinitions API from Amazon IoT Core — 2 operation(s) for iot core suitedefinitions.
+  name: Amazon IoT Core Iot Core Suitedefinitions API
+  slug: amazon-iot-core-suitedefinitions-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Suiteruns API from Amazon IoT Core — 3 operation(s) for iot core suiteruns.
+  name: Amazon IoT Core Iot Core Suiteruns API
+  slug: amazon-iot-core-suiteruns-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Tasks API from Amazon IoT Core — 1 operation(s) for iot core tasks.
+  name: Amazon IoT Core Iot Core Tasks API
+  slug: amazon-iot-core-tasks-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Wireless Device Import Task API from Amazon IoT Core — 2 operation(s) for iot core wireless device import task.
+  name: Amazon IoT Core Iot Core Wireless Device Import Task API
+  slug: amazon-iot-core-wireless-device-import-task-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Wireless Devices API from Amazon IoT Core — 5 operation(s) for iot core wireless devices.
+  name: Amazon IoT Core Iot Core Wireless Devices API
+  slug: amazon-iot-core-wireless-devices-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Wireless Gateway Task Definitions API from Amazon IoT Core — 2 operation(s) for iot core wireless gateway task definitions.
+  name: Amazon IoT Core Iot Core Wireless Gateway Task Definitions API
+  slug: amazon-iot-core-wireless-gateway-task-definitions-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
+  description: The Iot Core Wireless Gateways API from Amazon IoT Core — 3 operation(s) for iot core wireless gateways.
+  name: Amazon IoT Core Iot Core Wireless Gateways API
+  slug: amazon-iot-core-wireless-gateways-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
   description: The Domain Configurations API from Amazon IoT Core — 2 operation(s) for domain configurations.
   name: Amazon IoT Core Domain Configurations API
   slug: amazon-iot-core-domain-configurations-api
@@ -413,10 +497,19 @@ apis:
   slug: amazon-iot-core-ota-updates-api
 - baseURL: https://iot.amazonaws.com
   baseurl_source: declared
+  description: The V2 Logging Level API from Amazon IoT Core — 2 operation(s) for v2 logging level.
+  name: Amazon IoT Core V2 Logging Level API
+  slug: amazon-iot-core-v2-logging-level-api
+- baseURL: https://iot.amazonaws.com
+  baseurl_source: declared
   description: The V2 Logging Options API from Amazon IoT Core — 1 operation(s) for v2 logging options.
   name: Amazon IoT Core V2 Logging Options API
   slug: amazon-iot-core-v2-logging-options-api
-artifact_total: 838
+artifact_total: 1097
+asyncapis:
+- description: ''
+  name: Amazon Iot Core Webhooks
+  slug: amazon-iot-core-webhooks
 collections:
 - collection_type: postman
   name: AWS IoT Accept Certificate Transfer API
@@ -842,6 +935,102 @@ collections:
   name: Amazon IoT Core API
   slug: open-amazon-iot-core
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/rules/amazon-iot-core-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-core-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/rules/amazon-iot-core-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-core-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/rules/amazon-iot-core-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-core-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/vocabulary/amazon-iot-core-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iot-core-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/asyncapi/amazon-iot-core-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/amazon-iot-core-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/data-model/amazon-iot-core-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iot-core-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/errors/amazon-iot-core-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-core-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/errors/amazon-iot-core-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-core-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-core/conformance/amazon-iot-core-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iot-core-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-core/llms/amazon-iot-core-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iot-core-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iot-core/well-known/amazon-iot-core-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iot-core-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-core/well-known/amazon-iot-core-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iot-core-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-core/hosts/amazon-iot-core-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iot-core-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-core/vendors/amazon-iot-core-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iot-core-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-core/packages/amazon-iot-core-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iot-core-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-core/packages/amazon-iot-core-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iot-core-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-iot-core/rate-limits/amazon-iot-core-rate-limits.yml
   title: ''
@@ -962,11 +1151,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-core-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iot-core/terms/amazon-iot-core-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iot-core-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-core/compliance/amazon-iot-core-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-iot-core-compliance.yml
 created: '2026-03-16'
 description: AWS IoT Core is a managed cloud service that lets connected devices easily and securely interact with cloud applications and other devices. It can support billions of devices and trillions of messages, routing those messages to AWS endpoints and other devices reliably and securely.
 examples:
 - key_count: 12
-  name: Amazon Iot Core Example
+  name: Amazon IoT Core Example
   slug: amazon-iot-core-example
 - key_count: 0
   name: Iot Core Abort Criteria List Example
@@ -1573,7 +1772,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Iot Core Finops
+  name: Amazon IoT Core Finops
   primary_unit: 1,000,000 messages
   service_category: ''
   slug: amazon-iot-core-finops
@@ -1589,9 +1788,729 @@ integrations:
 - description: Write device state data to DynamoDB tables with IoT Rules.
   name: Amazon DynamoDB
 json_schemas:
+- name: AcceptCertificateTransferRequest
+  property_count: 2
+  slug: amazon-iot-core-accept-certificate-transfer-request
+- name: AddThingToBillingGroupRequest
+  property_count: 4
+  slug: amazon-iot-core-add-thing-to-billing-group-request
+- name: AddThingToThingGroupRequest
+  property_count: 5
+  slug: amazon-iot-core-add-thing-to-thing-group-request
+- name: ApiIotdeviceadvisorTagResourceRequest
+  property_count: 2
+  slug: amazon-iot-core-api-iotdeviceadvisor-tag-resource-request
+- name: ApiIotdeviceadvisorUntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-core-api-iotdeviceadvisor-untag-resource-request
+- name: ApiIotwirelessUntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-core-api-iotwireless-untag-resource-request
+- name: AttachPolicyRequest
+  property_count: 2
+  slug: amazon-iot-core-attach-policy-request
+- name: AttachPrincipalPolicyRequest
+  property_count: 2
+  slug: amazon-iot-core-attach-principal-policy-request
+- name: AttachThingPrincipalRequest
+  property_count: 3
+  slug: amazon-iot-core-attach-thing-principal-request
+- name: CancelCertificateTransferRequest
+  property_count: 1
+  slug: amazon-iot-core-cancel-certificate-transfer-request
+- name: CancelDetectMitigationActionsTaskRequest
+  property_count: 1
+  slug: amazon-iot-core-cancel-detect-mitigation-actions-task-request
+- name: CancelJobExecutionRequest
+  property_count: 5
+  slug: amazon-iot-core-cancel-job-execution-request
+- name: ClearDefaultAuthorizerRequest
+  property_count: 0
+  slug: amazon-iot-core-clear-default-authorizer-request
+- name: ClearDefaultAuthorizerResponse
+  property_count: 0
+  slug: amazon-iot-core-clear-default-authorizer-response
+- name: ConfirmTopicRuleDestinationRequest
+  property_count: 1
+  slug: amazon-iot-core-confirm-topic-rule-destination-request
+- name: ConfirmTopicRuleDestinationResponse
+  property_count: 0
+  slug: amazon-iot-core-confirm-topic-rule-destination-response
+- name: CreateAuthorizerRequest
+  property_count: 8
+  slug: amazon-iot-core-create-authorizer-request
+- name: CreateCertificateFromCsrResponse
+  property_count: 3
+  slug: amazon-iot-core-create-certificate-from-csr-response
+- name: CreateCustomMetricRequest
+  property_count: 5
+  slug: amazon-iot-core-create-custom-metric-request
+- name: CreateCustomMetricResponse
+  property_count: 2
+  slug: amazon-iot-core-create-custom-metric-response
+- name: CreateDimensionRequest
+  property_count: 5
+  slug: amazon-iot-core-create-dimension-request
+- name: CreateDynamicThingGroupRequest
+  property_count: 6
+  slug: amazon-iot-core-create-dynamic-thing-group-request
+- name: CreateDynamicThingGroupResponse
+  property_count: 6
+  slug: amazon-iot-core-create-dynamic-thing-group-response
+- name: CreateFleetMetricRequest
+  property_count: 10
+  slug: amazon-iot-core-create-fleet-metric-request
+- name: CreateJobRequest
+  property_count: 17
+  slug: amazon-iot-core-create-job-request
+- name: CreateJobTemplateRequest
+  property_count: 13
+  slug: amazon-iot-core-create-job-template-request
+- name: CreateJobTemplateResponse
+  property_count: 2
+  slug: amazon-iot-core-create-job-template-response
+- name: CreateKeysAndCertificateRequest
+  property_count: 1
+  slug: amazon-iot-core-create-keys-and-certificate-request
+- name: CreateKeysAndCertificateResponse
+  property_count: 4
+  slug: amazon-iot-core-create-keys-and-certificate-response
+- name: CreateMitigationActionRequest
+  property_count: 4
+  slug: amazon-iot-core-create-mitigation-action-request
+- name: CreateMitigationActionResponse
+  property_count: 2
+  slug: amazon-iot-core-create-mitigation-action-response
+- name: CreatePolicyRequest
+  property_count: 3
+  slug: amazon-iot-core-create-policy-request
+- name: CreatePolicyResponse
+  property_count: 4
+  slug: amazon-iot-core-create-policy-response
+- name: CreatePolicyVersionRequest
+  property_count: 3
+  slug: amazon-iot-core-create-policy-version-request
+- name: CreatePolicyVersionResponse
+  property_count: 4
+  slug: amazon-iot-core-create-policy-version-response
+- name: CreateProvisioningTemplateRequest
+  property_count: 8
+  slug: amazon-iot-core-create-provisioning-template-request
+- name: CreateProvisioningTemplateVersionRequest
+  property_count: 3
+  slug: amazon-iot-core-create-provisioning-template-version-request
+- name: CreateProvisioningTemplateVersionResponse
+  property_count: 4
+  slug: amazon-iot-core-create-provisioning-template-version-response
+- name: CreateRoleAliasRequest
+  property_count: 4
+  slug: amazon-iot-core-create-role-alias-request
+- name: CreateRoleAliasResponse
+  property_count: 2
+  slug: amazon-iot-core-create-role-alias-response
+- name: CreateScheduledAuditRequest
+  property_count: 6
+  slug: amazon-iot-core-create-scheduled-audit-request
+- name: CreateSecurityProfileRequest
+  property_count: 8
+  slug: amazon-iot-core-create-security-profile-request
+- name: CreateStreamRequest
+  property_count: 5
+  slug: amazon-iot-core-create-stream-request
+- name: CreateStreamResponse
+  property_count: 4
+  slug: amazon-iot-core-create-stream-response
+- name: CreateThingGroupRequest
+  property_count: 4
+  slug: amazon-iot-core-create-thing-group-request
+- name: CreateThingTypeRequest
+  property_count: 3
+  slug: amazon-iot-core-create-thing-type-request
+- name: CreateThingTypeResponse
+  property_count: 3
+  slug: amazon-iot-core-create-thing-type-response
+- name: CreateTopicRuleDestinationRequest
+  property_count: 1
+  slug: amazon-iot-core-create-topic-rule-destination-request
+- name: CreateTopicRuleRequest
+  property_count: 3
+  slug: amazon-iot-core-create-topic-rule-request
+- name: DeleteBillingGroupRequest
+  property_count: 2
+  slug: amazon-iot-core-delete-billing-group-request
+- name: DeleteCACertificateRequest
+  property_count: 1
+  slug: amazon-iot-core-delete-cacertificate-request
+- name: DeleteCertificateRequest
+  property_count: 2
+  slug: amazon-iot-core-delete-certificate-request
+- name: DeleteDynamicThingGroupRequest
+  property_count: 2
+  slug: amazon-iot-core-delete-dynamic-thing-group-request
+- name: DeleteDynamicThingGroupResponse
+  property_count: 0
+  slug: amazon-iot-core-delete-dynamic-thing-group-response
+- name: DeleteFleetMetricRequest
+  property_count: 2
+  slug: amazon-iot-core-delete-fleet-metric-request
+- name: DeleteJobExecutionRequest
+  property_count: 5
+  slug: amazon-iot-core-delete-job-execution-request
+- name: DeleteJobRequest
+  property_count: 3
+  slug: amazon-iot-core-delete-job-request
+- name: DeleteJobTemplateRequest
+  property_count: 1
+  slug: amazon-iot-core-delete-job-template-request
+- name: DeleteRegistrationCodeRequest
+  property_count: 0
+  slug: amazon-iot-core-delete-registration-code-request
+- name: DeleteRegistrationCodeResponse
+  property_count: 0
+  slug: amazon-iot-core-delete-registration-code-response
+- name: DeleteThingShadowRequest
+  property_count: 2
+  slug: amazon-iot-core-delete-thing-shadow-request
+- name: DeleteThingShadowResponse
+  property_count: 1
+  slug: amazon-iot-core-delete-thing-shadow-response
+- name: DeprecateThingTypeRequest
+  property_count: 2
+  slug: amazon-iot-core-deprecate-thing-type-request
+- name: DescribeAuditMitigationActionsTaskResponse
+  property_count: 7
+  slug: amazon-iot-core-describe-audit-mitigation-actions-task-response
+- name: DescribeBillingGroupResponse
+  property_count: 6
+  slug: amazon-iot-core-describe-billing-group-response
+- name: DescribeCACertificateRequest
+  property_count: 1
+  slug: amazon-iot-core-describe-cacertificate-request
+- name: DescribeCACertificateResponse
+  property_count: 2
+  slug: amazon-iot-core-describe-cacertificate-response
+- name: DescribeCustomMetricResponse
+  property_count: 6
+  slug: amazon-iot-core-describe-custom-metric-response
+- name: DescribeDefaultAuthorizerResponse
+  property_count: 1
+  slug: amazon-iot-core-describe-default-authorizer-response
+- name: DescribeDimensionResponse
+  property_count: 6
+  slug: amazon-iot-core-describe-dimension-response
+- name: DescribeEndpointRequest
+  property_count: 1
+  slug: amazon-iot-core-describe-endpoint-request
+- name: DescribeEndpointResponse
+  property_count: 1
+  slug: amazon-iot-core-describe-endpoint-response
+- name: DescribeEventConfigurationsRequest
+  property_count: 0
+  slug: amazon-iot-core-describe-event-configurations-request
+- name: DescribeEventConfigurationsResponse
+  property_count: 3
+  slug: amazon-iot-core-describe-event-configurations-response
+- name: DescribeFleetMetricResponse
+  property_count: 13
+  slug: amazon-iot-core-describe-fleet-metric-response
+- name: DescribeIndexResponse
+  property_count: 3
+  slug: amazon-iot-core-describe-index-response
+- name: DescribeJobTemplateResponse
+  property_count: 13
+  slug: amazon-iot-core-describe-job-template-response
+- name: DescribeManagedJobTemplateRequest
+  property_count: 2
+  slug: amazon-iot-core-describe-managed-job-template-request
+- name: DescribeManagedJobTemplateResponse
+  property_count: 7
+  slug: amazon-iot-core-describe-managed-job-template-response
+- name: DescribeMitigationActionResponse
+  property_count: 8
+  slug: amazon-iot-core-describe-mitigation-action-response
+- name: DescribeProvisioningTemplateResponse
+  property_count: 11
+  slug: amazon-iot-core-describe-provisioning-template-response
+- name: DescribeProvisioningTemplateVersionResponse
+  property_count: 4
+  slug: amazon-iot-core-describe-provisioning-template-version-response
+- name: DescribeScheduledAuditResponse
+  property_count: 6
+  slug: amazon-iot-core-describe-scheduled-audit-response
+- name: DescribeSecurityProfileResponse
+  property_count: 11
+  slug: amazon-iot-core-describe-security-profile-response
+- name: DescribeThingGroupResponse
+  property_count: 10
+  slug: amazon-iot-core-describe-thing-group-response
+- name: DescribeThingRegistrationTaskResponse
+  property_count: 12
+  slug: amazon-iot-core-describe-thing-registration-task-response
+- name: DescribeThingResponse
+  property_count: 8
+  slug: amazon-iot-core-describe-thing-response
+- name: DescribeThingTypeResponse
+  property_count: 5
+  slug: amazon-iot-core-describe-thing-type-response
+- name: DetachPolicyRequest
+  property_count: 2
+  slug: amazon-iot-core-detach-policy-request
+- name: DetachPrincipalPolicyRequest
+  property_count: 2
+  slug: amazon-iot-core-detach-principal-policy-request
+- name: DetachThingPrincipalRequest
+  property_count: 2
+  slug: amazon-iot-core-detach-thing-principal-request
+- name: EnableTopicRuleRequest
+  property_count: 1
+  slug: amazon-iot-core-enable-topic-rule-request
+- name: GetBehaviorModelTrainingSummariesRequest
+  property_count: 3
+  slug: amazon-iot-core-get-behavior-model-training-summaries-request
+- name: GetBehaviorModelTrainingSummariesResponse
+  property_count: 2
+  slug: amazon-iot-core-get-behavior-model-training-summaries-response
+- name: GetBucketsAggregationRequest
+  property_count: 5
+  slug: amazon-iot-core-get-buckets-aggregation-request
+- name: GetDestinationResponse
+  property_count: 6
+  slug: amazon-iot-core-get-destination-response
+- name: GetEffectivePoliciesRequest
+  property_count: 3
+  slug: amazon-iot-core-get-effective-policies-request
+- name: GetEffectivePoliciesResponse
+  property_count: 1
+  slug: amazon-iot-core-get-effective-policies-response
+- name: GetIndexingConfigurationRequest
+  property_count: 0
+  slug: amazon-iot-core-get-indexing-configuration-request
+- name: GetIndexingConfigurationResponse
+  property_count: 2
+  slug: amazon-iot-core-get-indexing-configuration-response
+- name: GetPercentilesRequest
+  property_count: 5
+  slug: amazon-iot-core-get-percentiles-request
+- name: GetPolicyResponse
+  property_count: 7
+  slug: amazon-iot-core-get-policy-response
+- name: GetPolicyVersionResponse
+  property_count: 8
+  slug: amazon-iot-core-get-policy-version-response
+- name: GetRegistrationCodeRequest
+  property_count: 0
+  slug: amazon-iot-core-get-registration-code-request
+- name: GetRegistrationCodeResponse
+  property_count: 1
+  slug: amazon-iot-core-get-registration-code-response
+- name: GetResourceEventConfigurationRequest
+  property_count: 3
+  slug: amazon-iot-core-get-resource-event-configuration-request
+- name: GetResourceEventConfigurationResponse
+  property_count: 5
+  slug: amazon-iot-core-get-resource-event-configuration-response
+- name: GetStatisticsRequest
+  property_count: 4
+  slug: amazon-iot-core-get-statistics-request
+- name: GetThingShadowRequest
+  property_count: 2
+  slug: amazon-iot-core-get-thing-shadow-request
+- name: GetThingShadowResponse
+  property_count: 1
+  slug: amazon-iot-core-get-thing-shadow-response
+- name: GetTopicRuleResponse
+  property_count: 2
+  slug: amazon-iot-core-get-topic-rule-response
+- name: ListActiveViolationsRequest
+  property_count: 7
+  slug: amazon-iot-core-list-active-violations-request
+- name: ListActiveViolationsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-active-violations-response
+- name: ListAttachedPoliciesRequest
+  property_count: 4
+  slug: amazon-iot-core-list-attached-policies-request
+- name: ListAttachedPoliciesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-attached-policies-response
+- name: ListAuditFindingsRequest
+  property_count: 8
+  slug: amazon-iot-core-list-audit-findings-request
+- name: ListAuthorizersRequest
+  property_count: 4
+  slug: amazon-iot-core-list-authorizers-request
+- name: ListAuthorizersResponse
+  property_count: 2
+  slug: amazon-iot-core-list-authorizers-response
+- name: ListBillingGroupsRequest
+  property_count: 3
+  slug: amazon-iot-core-list-billing-groups-request
+- name: ListCACertificatesRequest
+  property_count: 4
+  slug: amazon-iot-core-list-cacertificates-request
+- name: ListCACertificatesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-cacertificates-response
+- name: ListCertificatesByCARequest
+  property_count: 4
+  slug: amazon-iot-core-list-certificates-by-carequest
+- name: ListCertificatesByCAResponse
+  property_count: 2
+  slug: amazon-iot-core-list-certificates-by-caresponse
+- name: ListCertificatesRequest
+  property_count: 3
+  slug: amazon-iot-core-list-certificates-request
+- name: ListCustomMetricsRequest
+  property_count: 2
+  slug: amazon-iot-core-list-custom-metrics-request
+- name: ListCustomMetricsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-custom-metrics-response
+- name: ListDetectMitigationActionsExecutionsRequest
+  property_count: 7
+  slug: amazon-iot-core-list-detect-mitigation-actions-executions-request
+- name: ListDetectMitigationActionsExecutionsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-detect-mitigation-actions-executions-response
+- name: ListDetectMitigationActionsTasksRequest
+  property_count: 4
+  slug: amazon-iot-core-list-detect-mitigation-actions-tasks-request
+- name: ListDetectMitigationActionsTasksResponse
+  property_count: 2
+  slug: amazon-iot-core-list-detect-mitigation-actions-tasks-response
+- name: ListDimensionsRequest
+  property_count: 2
+  slug: amazon-iot-core-list-dimensions-request
+- name: ListDimensionsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-dimensions-response
+- name: ListFleetMetricsRequest
+  property_count: 2
+  slug: amazon-iot-core-list-fleet-metrics-request
+- name: ListFleetMetricsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-fleet-metrics-response
+- name: ListJobExecutionsForThingRequest
+  property_count: 6
+  slug: amazon-iot-core-list-job-executions-for-thing-request
+- name: ListJobTemplatesRequest
+  property_count: 2
+  slug: amazon-iot-core-list-job-templates-request
+- name: ListJobTemplatesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-job-templates-response
+- name: ListJobsRequest
+  property_count: 7
+  slug: amazon-iot-core-list-jobs-request
+- name: ListManagedJobTemplatesRequest
+  property_count: 3
+  slug: amazon-iot-core-list-managed-job-templates-request
+- name: ListManagedJobTemplatesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-managed-job-templates-response
+- name: ListMetricValuesRequest
+  property_count: 8
+  slug: amazon-iot-core-list-metric-values-request
+- name: ListMetricValuesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-metric-values-response
+- name: ListMitigationActionsRequest
+  property_count: 3
+  slug: amazon-iot-core-list-mitigation-actions-request
+- name: ListMitigationActionsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-mitigation-actions-response
+- name: ListOutgoingCertificatesRequest
+  property_count: 3
+  slug: amazon-iot-core-list-outgoing-certificates-request
+- name: ListOutgoingCertificatesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-outgoing-certificates-response
+- name: ListPolicyPrincipalsRequest
+  property_count: 4
+  slug: amazon-iot-core-list-policy-principals-request
+- name: ListPolicyPrincipalsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-policy-principals-response
+- name: ListPrincipalPoliciesRequest
+  property_count: 4
+  slug: amazon-iot-core-list-principal-policies-request
+- name: ListPrincipalPoliciesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-principal-policies-response
+- name: ListPrincipalThingsRequest
+  property_count: 3
+  slug: amazon-iot-core-list-principal-things-request
+- name: ListPrincipalThingsV2Request
+  property_count: 4
+  slug: amazon-iot-core-list-principal-things-v2-request
+- name: ListPrincipalThingsV2Response
+  property_count: 2
+  slug: amazon-iot-core-list-principal-things-v2-response
+- name: ListRoleAliasesRequest
+  property_count: 3
+  slug: amazon-iot-core-list-role-aliases-request
+- name: ListRoleAliasesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-role-aliases-response
+- name: ListSecurityProfilesForTargetRequest
+  property_count: 4
+  slug: amazon-iot-core-list-security-profiles-for-target-request
+- name: ListSecurityProfilesForTargetResponse
+  property_count: 2
+  slug: amazon-iot-core-list-security-profiles-for-target-response
+- name: ListSecurityProfilesRequest
+  property_count: 4
+  slug: amazon-iot-core-list-security-profiles-request
+- name: ListStreamsRequest
+  property_count: 3
+  slug: amazon-iot-core-list-streams-request
+- name: ListStreamsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-streams-response
+- name: ListTagsForResourceRequest
+  property_count: 2
+  slug: amazon-iot-core-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 2
+  slug: amazon-iot-core-list-tags-for-resource-response
+- name: ListTargetsForPolicyRequest
+  property_count: 3
+  slug: amazon-iot-core-list-targets-for-policy-request
+- name: ListTargetsForPolicyResponse
+  property_count: 2
+  slug: amazon-iot-core-list-targets-for-policy-response
+- name: ListThingGroupsRequest
+  property_count: 5
+  slug: amazon-iot-core-list-thing-groups-request
+- name: ListThingPrincipalsRequest
+  property_count: 3
+  slug: amazon-iot-core-list-thing-principals-request
+- name: ListThingRegistrationTaskReportsRequest
+  property_count: 4
+  slug: amazon-iot-core-list-thing-registration-task-reports-request
+- name: ListThingRegistrationTaskReportsResponse
+  property_count: 3
+  slug: amazon-iot-core-list-thing-registration-task-reports-response
+- name: ListThingRegistrationTasksRequest
+  property_count: 3
+  slug: amazon-iot-core-list-thing-registration-tasks-request
+- name: ListThingRegistrationTasksResponse
+  property_count: 2
+  slug: amazon-iot-core-list-thing-registration-tasks-response
+- name: ListThingTypesRequest
+  property_count: 3
+  slug: amazon-iot-core-list-thing-types-request
+- name: ListThingTypesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-thing-types-response
+- name: ListThingsInBillingGroupRequest
+  property_count: 3
+  slug: amazon-iot-core-list-things-in-billing-group-request
+- name: ListThingsInThingGroupRequest
+  property_count: 4
+  slug: amazon-iot-core-list-things-in-thing-group-request
+- name: ListThingsRequest
+  property_count: 6
+  slug: amazon-iot-core-list-things-request
+- name: ListTopicRuleDestinationsRequest
+  property_count: 2
+  slug: amazon-iot-core-list-topic-rule-destinations-request
+- name: ListTopicRuleDestinationsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-topic-rule-destinations-response
+- name: ListTopicRulesRequest
+  property_count: 4
+  slug: amazon-iot-core-list-topic-rules-request
+- name: ListTopicRulesResponse
+  property_count: 2
+  slug: amazon-iot-core-list-topic-rules-response
+- name: ListViolationEventsRequest
+  property_count: 9
+  slug: amazon-iot-core-list-violation-events-request
+- name: ListViolationEventsResponse
+  property_count: 2
+  slug: amazon-iot-core-list-violation-events-response
+- name: PutVerificationStateOnViolationRequest
+  property_count: 3
+  slug: amazon-iot-core-put-verification-state-on-violation-request
+- name: PutVerificationStateOnViolationResponse
+  property_count: 0
+  slug: amazon-iot-core-put-verification-state-on-violation-response
+- name: RegisterCACertificateRequest
+  property_count: 7
+  slug: amazon-iot-core-register-cacertificate-request
+- name: RegisterCACertificateResponse
+  property_count: 2
+  slug: amazon-iot-core-register-cacertificate-response
+- name: RegisterCertificateRequest
+  property_count: 4
+  slug: amazon-iot-core-register-certificate-request
+- name: RegisterCertificateResponse
+  property_count: 2
+  slug: amazon-iot-core-register-certificate-response
+- name: RegisterCertificateWithoutCARequest
+  property_count: 2
+  slug: amazon-iot-core-register-certificate-without-carequest
+- name: RegisterCertificateWithoutCAResponse
+  property_count: 2
+  slug: amazon-iot-core-register-certificate-without-caresponse
+- name: RejectCertificateTransferRequest
+  property_count: 2
+  slug: amazon-iot-core-reject-certificate-transfer-request
+- name: ReplaceTopicRuleRequest
+  property_count: 2
+  slug: amazon-iot-core-replace-topic-rule-request
 - name: Amazon IoT Core Thing Definition
   property_count: 12
   slug: amazon-iot-core
+- name: SearchIndexRequest
+  property_count: 5
+  slug: amazon-iot-core-search-index-request
+- name: SearchIndexResponse
+  property_count: 3
+  slug: amazon-iot-core-search-index-response
+- name: SetDefaultAuthorizerRequest
+  property_count: 1
+  slug: amazon-iot-core-set-default-authorizer-request
+- name: SetDefaultAuthorizerResponse
+  property_count: 2
+  slug: amazon-iot-core-set-default-authorizer-response
+- name: StartDetectMitigationActionsTaskRequest
+  property_count: 7
+  slug: amazon-iot-core-start-detect-mitigation-actions-task-request
+- name: StartThingRegistrationTaskRequest
+  property_count: 4
+  slug: amazon-iot-core-start-thing-registration-task-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-iot-core-tag-resource-request
+- name: TestAuthorizationRequest
+  property_count: 6
+  slug: amazon-iot-core-test-authorization-request
+- name: TestAuthorizationResponse
+  property_count: 1
+  slug: amazon-iot-core-test-authorization-response
+- name: TestInvokeAuthorizerRequest
+  property_count: 6
+  slug: amazon-iot-core-test-invoke-authorizer-request
+- name: TestInvokeAuthorizerResponse
+  property_count: 5
+  slug: amazon-iot-core-test-invoke-authorizer-response
+- name: TransferCertificateRequest
+  property_count: 3
+  slug: amazon-iot-core-transfer-certificate-request
+- name: TransferCertificateResponse
+  property_count: 1
+  slug: amazon-iot-core-transfer-certificate-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-core-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-iot-core-untag-resource-response
+- name: UpdateAccountAuditConfigurationRequest
+  property_count: 3
+  slug: amazon-iot-core-update-account-audit-configuration-request
+- name: UpdateAuthorizerRequest
+  property_count: 6
+  slug: amazon-iot-core-update-authorizer-request
+- name: UpdateBillingGroupRequest
+  property_count: 3
+  slug: amazon-iot-core-update-billing-group-request
+- name: UpdateCACertificateRequest
+  property_count: 5
+  slug: amazon-iot-core-update-cacertificate-request
+- name: UpdateCertificateRequest
+  property_count: 2
+  slug: amazon-iot-core-update-certificate-request
+- name: UpdateCustomMetricRequest
+  property_count: 2
+  slug: amazon-iot-core-update-custom-metric-request
+- name: UpdateCustomMetricResponse
+  property_count: 6
+  slug: amazon-iot-core-update-custom-metric-response
+- name: UpdateDestinationRequest
+  property_count: 5
+  slug: amazon-iot-core-update-destination-request
+- name: UpdateDimensionRequest
+  property_count: 2
+  slug: amazon-iot-core-update-dimension-request
+- name: UpdateDimensionResponse
+  property_count: 6
+  slug: amazon-iot-core-update-dimension-response
+- name: UpdateDynamicThingGroupRequest
+  property_count: 6
+  slug: amazon-iot-core-update-dynamic-thing-group-request
+- name: UpdateDynamicThingGroupResponse
+  property_count: 1
+  slug: amazon-iot-core-update-dynamic-thing-group-response
+- name: UpdateEventConfigurationsRequest
+  property_count: 1
+  slug: amazon-iot-core-update-event-configurations-request
+- name: UpdateFleetMetricRequest
+  property_count: 10
+  slug: amazon-iot-core-update-fleet-metric-request
+- name: UpdateIndexingConfigurationRequest
+  property_count: 2
+  slug: amazon-iot-core-update-indexing-configuration-request
+- name: UpdateIndexingConfigurationResponse
+  property_count: 0
+  slug: amazon-iot-core-update-indexing-configuration-response
+- name: UpdateJobExecutionRequest
+  property_count: 9
+  slug: amazon-iot-core-update-job-execution-request
+- name: UpdateMitigationActionRequest
+  property_count: 3
+  slug: amazon-iot-core-update-mitigation-action-request
+- name: UpdateProvisioningTemplateRequest
+  property_count: 7
+  slug: amazon-iot-core-update-provisioning-template-request
+- name: UpdateResourceEventConfigurationRequest
+  property_count: 8
+  slug: amazon-iot-core-update-resource-event-configuration-request
+- name: UpdateRoleAliasRequest
+  property_count: 3
+  slug: amazon-iot-core-update-role-alias-request
+- name: UpdateRoleAliasResponse
+  property_count: 2
+  slug: amazon-iot-core-update-role-alias-response
+- name: UpdateScheduledAuditRequest
+  property_count: 5
+  slug: amazon-iot-core-update-scheduled-audit-request
+- name: UpdateSecurityProfileRequest
+  property_count: 12
+  slug: amazon-iot-core-update-security-profile-request
+- name: UpdateSecurityProfileResponse
+  property_count: 11
+  slug: amazon-iot-core-update-security-profile-response
+- name: UpdateStreamRequest
+  property_count: 4
+  slug: amazon-iot-core-update-stream-request
+- name: UpdateStreamResponse
+  property_count: 4
+  slug: amazon-iot-core-update-stream-response
+- name: UpdateThingGroupsForThingRequest
+  property_count: 4
+  slug: amazon-iot-core-update-thing-groups-for-thing-request
+- name: UpdateThingRequest
+  property_count: 5
+  slug: amazon-iot-core-update-thing-request
+- name: UpdateThingShadowRequest
+  property_count: 3
+  slug: amazon-iot-core-update-thing-shadow-request
+- name: UpdateThingShadowResponse
+  property_count: 1
+  slug: amazon-iot-core-update-thing-shadow-response
+- name: UpdateTopicRuleDestinationRequest
+  property_count: 2
+  slug: amazon-iot-core-update-topic-rule-destination-request
+- name: ValidateSecurityProfileBehaviorsRequest
+  property_count: 1
+  slug: amazon-iot-core-validate-security-profile-behaviors-request
+- name: ValidateSecurityProfileBehaviorsResponse
+  property_count: 2
+  slug: amazon-iot-core-validate-security-profile-behaviors-response
 - name: AbortCriteriaList
   property_count: 0
   slug: iot-core-abort-criteria-list
@@ -2193,7 +3112,7 @@ json_schemas:
   property_count: 4
   slug: iot-core-vpc-destination-configuration
 json_structures:
-- name: Amazon Iot Core Structure
+- name: Amazon IoT Core Structure
   property_count: 12
   slug: amazon-iot-core-structure
 - name: Iot Core Abort Criteria List Structure
@@ -2806,24 +3725,24 @@ modified: '2026-05-19'
 name: Amazon IoT Core
 nav: Providers
 network: true
-overview: 'Amazon IoT Core publishes 73 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept Certificate Transfer API, Active Violations API, Attached Policies API, and 70 more. Tagged areas include Amazon Web Services, Device Management, IoT, MQTT, and Message Routing.
+overview: 'Amazon IoT Core is listed with 90 APIs on the [APIs.io](https://apis.io/) network, including Accept Certificate Transfer API, Active Violations API, Attached Policies API, and 87 more. Tagged areas include Amazon Web Services, Device Management, IoT, MQTT, and Message Routing.
 
 
-  The Amazon IoT Core catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IoT Core catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon IoT Core''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 20 more developer resources.'
+  Amazon IoT Core''s developer surface includes getting-started guide, pricing, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
 plans:
-- name: Amazon Iot Core Plans Pricing
+- name: Amazon IoT Core Plans Pricing
   plan_count: 10
   slug: amazon-iot-core-plans-pricing
-- name: Amazon Iot Core Price Estimates
+- name: Amazon IoT Core Price Estimates
   plan_count: 0
   slug: amazon-iot-core-price-estimates
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Amazon Iot Core Rate Limits
+  name: Amazon IoT Core Rate Limits
   slug: amazon-iot-core-rate-limits
 rules:
 - authorship: generated
@@ -2838,6 +3757,18 @@ rules:
     warn: 3
   slug: amazon-iot-core-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon IoT Core API Rules
+  rule_count: 63
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 5
+  slug: amazon-iot-core-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2850,44 +3781,63 @@ rules:
     warn: 10
   slug: amazon-iot-core-spectral-rules
 score:
-  band: strong
-  composite: 61.8
+  band: exemplar
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.96
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 40
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 64.1
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 84.6
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.9
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 9.6
-      total: 73
+      marker_coverage: 97.8
+      total: 92
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2895,19 +3845,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iot-core/amazon-iot-core-2026-06-20T171706.png
 security:
 - kind: authentication
-  name: Amazon Iot Core Authentication
+  name: Amazon IoT Core Authentication
   slug: amazon-iot-core-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iot Core Domain Security
+  name: Amazon IoT Core Domain Security
   slug: amazon-iot-core-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iot Core Vulnerability Disclosure
+  name: Amazon IoT Core Vulnerability Disclosure
   slug: amazon-iot-core-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iot Core Trust Center
+  name: Amazon IoT Core Trust Center
   slug: amazon-iot-core-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-iot-core

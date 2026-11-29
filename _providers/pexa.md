@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 43
+- acting_count: 42
   human_in_the_loop: 0
-  name: Pexa Agentic Access
-  operation_count: 87
+  name: PEXA Agentic Access
+  operation_count: 81
   slug: pexa-agentic-access
-  summary_line: 87 operations · 43 acting
+  summary_line: 81 operations · 42 acting
 api_count: 7
 apis:
 - baseURL: https://api.pexa.com.au
@@ -57,8 +61,8 @@ apis:
   description: The PEXA Exchange API covers key facets of PEXA Exchange e-conveyancing functionality — creating and updating workspaces, invitations, participants, land title references, documents, conversations, fi
   name: PEXA Exchange API
   slug: pexa-exchange-api
-- baseURL: https://api.pexa.com.au
-  baseurl_source: declared
+- baseURL: https://plus.pexa.com.au/api/plus/v1
+  baseurl_source: contract
   description: The Billing API from PEXA — 1 operation(s) for billing.
   name: PEXA Billing API
   slug: pexa-billing-api
@@ -117,8 +121,8 @@ apis:
   description: The Subscriber API from PEXA — 6 operation(s) for subscriber.
   name: PEXA Subscriber API
   slug: pexa-subscriber-api
-- baseURL: https://api.pexa.com.au
-  baseurl_source: declared
+- baseURL: https://plus.pexa.com.au/api/plus/v1
+  baseurl_source: contract
   description: The TitleSearch API from PEXA — 3 operation(s) for titlesearch.
   name: PEXA Title Search API
   slug: pexa-titlesearch-api
@@ -427,13 +431,33 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/PEXA-AU
+- group: commercial
+  href: https://artifacts.apis.io/pexa/terms/pexa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pexa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pexa/privacy/pexa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pexa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pexa/compliance/pexa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pexa-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pexa/eligibility/pexa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pexa-eligibility.yml
 created: '2026-07-26'
 description: 'PEXA (Property Exchange Australia) operates Australia''s dominant Electronic Lodgement Network (ELN), the digital rail on which property is settled and title dealings are lodged with the state land registries. Where the Australian real estate value chain splits into a listings duopoly (REA Group and Domain) sitting over progressively privatised state land registries, PEXA occupies the transaction layer underneath both — electronic conveyancing, settlement funds movement, digital signing and lodgement — and e-conveyancing is now effectively mandated for most dealings in most Australian jurisdictions, making PEXA the closest thing in the property sector to a required, national, machine-readable rail. Its API posture is correspondingly unusual: PEXA publishes a genuine developer portal at developer.pexa.com.au with Swagger UI reference documentation and machine-readable OpenAPI/Swagger contracts for the Exchange, Projects, Notification (webhooks), Standalone Discharge and PEXA
   Plus Marketplace APIs, and the ARNECC Model Operating Requirements oblige it to offer API access to third parties on an equivalent basis. But that surface is not self-serve: PEXA states plainly that access to the Developer Portal and to test or production credentials is contingent on having signed PEXA''s API Agreement, so a developer registers via a form, is validated and approved, signs an agreement, and is then issued OAuth 2.0 client credentials (or mutual TLS). RESO is absent — it is a North American MLS standard with no bearing on Australian e-conveyancing — so there is no RESO Web API or Data Dictionary certification here, and none should be expected. This is a well-documented, regulated, licensed-access API estate rather than an open one.'
 finops:
 - has_sources: true
   method: derived
-  name: Pexa Finops
+  name: PEXA Finops
   primary_unit: ''
   service_category: ''
   slug: pexa-finops
@@ -444,18 +468,18 @@ modified: '2026-07-26'
 name: PEXA
 nav: Providers
 network: true
-overview: 'PEXA publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exchange API, Billing API, Conversation API, and 15 more. Tagged areas include Real Estate, Australia, Conveyancing, Property Settlement, and Land Registry.
+overview: 'PEXA publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Exchange API, Billing API, Conversation API, and 15 more. Tagged areas include Real Estate, Australia, Conveyancing, Property Settlement, and Land Registry.
 
 
   The PEXA catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PEXA''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, engineering blog, and 49 more developer resources.'
+  PEXA''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, engineering blog, and 53 more developer resources.'
 plans:
-- name: Pexa Plans Pricing
+- name: PEXA Plans Pricing
   plan_count: 0
   slug: pexa-plans-pricing
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -470,15 +494,32 @@ rules:
     warn: 16
   slug: pexa-rules
 scopes:
-- name: Pexa Scopes
+- name: PEXA Scopes
   scope_count: 11
   slug: pexa-scopes
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.5
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.98
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -486,12 +527,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 56.0
+    contract_quality: 56.1
     developer_ergonomics: 53.7
     discoverability: 78.6
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -499,7 +540,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 55.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -516,8 +563,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -525,15 +572,15 @@ score:
 screenshot: https://apis.io/screenshots/pexa/pexa-2026-07-27T125357.png
 security:
 - kind: authentication
-  name: Pexa Authentication
+  name: PEXA Authentication
   slug: pexa-authentication
   summary_line: oauth2/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Pexa Domain Security
+  name: PEXA Domain Security
   slug: pexa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Pexa Vulnerability Disclosure
+  name: PEXA Vulnerability Disclosure
   slug: pexa-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 5

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -61,36 +65,80 @@ apis:
   baseurl_source: declared
   description: Employee absence, leave, and sickness registrations.
   name: Nmbrs Absences API
+  phrasing_intents:
+  - id: listAbsences
+    intent: List an employee's absences
+    question: Which sick leaves and holidays has an employee taken?
+  - id: createAbsence
+    intent: Register a leave or sickness absence
+    question: How do I record a sick leave for an employee?
+  phrasing_ops: 2
   slug: nmbrs-absences-api
 - baseURL: https://api.nmbrsapp.com
   baseurl_source: declared
   description: Company (employer) records within a Nmbrs environment.
   name: Nmbrs Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List employers accessible to my subscription
+    question: Which employers can my subscription access?
+  phrasing_ops: 1
   slug: nmbrs-companies-api
 - baseURL: https://api.nmbrsapp.com
   baseurl_source: declared
   description: Employee records and their personal / HR information.
   name: Nmbrs Employees API
+  phrasing_intents:
+  - id: listCompanyEmployees
+    intent: List a company's employees
+    question: Which employees work for a given company?
+  - id: getEmployee
+    intent: Get one employee
+    question: How do I look up a single employee by ID?
+  phrasing_ops: 2
   slug: nmbrs-employees-api
 - baseURL: https://api.nmbrsapp.com
   baseurl_source: declared
   description: Employment contracts and employment history for an employee.
   name: Nmbrs Employments API
+  phrasing_intents:
+  - id: listEmployments
+    intent: List an employee's employment contracts
+    question: What employment contracts and history does an employee have?
+  phrasing_ops: 1
   slug: nmbrs-employments-api
 - baseURL: https://api.nmbrsapp.com
   baseurl_source: declared
   description: Salary and wage information for an employee.
   name: Nmbrs Salaries API
+  phrasing_intents:
+  - id: listSalaries
+    intent: List an employee's salary records
+    question: What salary records exist for an employee?
+  phrasing_ops: 1
   slug: nmbrs-salaries-api
 - baseURL: https://api.nmbrsapp.com
   baseurl_source: declared
   description: Fixed and variable wage components used in payroll.
   name: Nmbrs Wage Components API
+  phrasing_intents:
+  - id: listWageComponents
+    intent: List an employee's wage components
+    question: What fixed and variable wage components does an employee have?
+  - id: createWageComponent
+    intent: Add a wage component to an employee
+    question: How do I add a fixed or variable pay component to an employee?
+  phrasing_ops: 2
   slug: nmbrs-wage-components-api
 - baseURL: https://api.nmbrs.nl/soap/v3
   baseurl_source: declared
   description: Payroll runs (payruns) and their results for a company.
   name: Nmbrs Pay Runs API
+  phrasing_intents:
+  - id: listPayruns
+    intent: List a company's payroll runs
+    question: Which payroll runs have been processed for my company?
+  phrasing_ops: 1
   slug: nmbrs-pay-runs-api
 artifact_total: 25
 collections:
@@ -194,7 +242,7 @@ modified: '2026-07-11'
 name: Nmbrs
 nav: Providers
 network: true
-overview: 'Nmbrs publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences API, Companies API, Employees API, and 7 more. Tagged areas include Human Resources, HRIS, Payroll, Employee Management, and Absence Management.
+overview: 'Nmbrs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Absences API, Companies API, Employees API, and 7 more. Tagged areas include Human Resources, HRIS, Payroll, Employee Management, and Absence Management.
 
 
   The Nmbrs catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -205,7 +253,7 @@ plans:
 - name: Nmbrs Plans Pricing
   plan_count: 4
   slug: nmbrs-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Nmbrs Rate Limits
@@ -225,9 +273,26 @@ rules:
   slug: nmbrs-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.08
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -235,12 +300,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 57.3
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -251,7 +316,7 @@ score:
     - benelux
     - europe
     - nordics
-  previous_composite: 30.4
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +329,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

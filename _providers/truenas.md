@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -106,6 +110,21 @@ common:
   title: ''
   type: Blog
   url: https://www.truenas.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/truenas/terms/truenas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/truenas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/truenas/privacy/truenas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/truenas-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/truenas/eligibility/truenas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/truenas-eligibility.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation hub loads content via JavaScript, preventing machine‑readable spec discovery.
@@ -125,33 +144,44 @@ network: true
 overview: 'TrueNAS is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Open Source, Enterprise, and Data Protection.
 
 
-  TrueNAS''s developer surface includes getting-started guide, documentation, support, engineering blog, and 11 more developer resources.'
-random_paper: 2
+  TrueNAS''s developer surface includes getting-started guide, documentation, support, engineering blog, and 14 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 14.1
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 20.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.12
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
+    developer_ergonomics: 38.1
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.0
+  previous_composite: 22.1
   provenance:
     mcp: unknown
   regulatory:
@@ -159,10 +189,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,11 +200,11 @@ score:
 screenshot: https://apis.io/screenshots/truenas/truenas-2026-11-03T145118.png
 security:
 - kind: domain-security
-  name: Truenas Domain Security
+  name: TrueNAS Domain Security
   slug: truenas-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Truenas Vulnerability Disclosure
+  name: TrueNAS Vulnerability Disclosure
   slug: truenas-vulnerability-disclosure
   summary_line: no policy recorded
 slug: truenas

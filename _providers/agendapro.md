@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://connect.agendapro.com
@@ -236,13 +240,28 @@ common:
   title: ''
   type: Overlay
   url: overlays/agendapro-connect-v3-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/agendapro/terms/agendapro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agendapro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agendapro/privacy/agendapro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agendapro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agendapro/eligibility/agendapro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agendapro-eligibility.yml
 created: '2026-09-12'
 description: AgendaPro is a Latin American vertical SaaS platform for appointment-based service businesses — salons, barbershops, spas, aesthetic and medical clinics, gyms, veterinarians and wellness studios — combining online booking, calendar and staff scheduling, client CRM and treatment records, point of sale, inventory, commissions, marketing campaigns and WhatsApp/SMS/email reminders, plus online payments and gift cards. Founded in Chile and operating across Chile, Mexico, Colombia, Peru, Argentina, Brazil and Spain, it serves multi-location merchants from a single account. Its public developer surface is the Connect v3 API, an OpenAPI 3.0.3-described REST gateway at connect.agendapro.com that exposes bookings, availability slots, clients, custom attributes, locations, services, categories, service providers, sales, carts and online payment requests, with Bearer API-key auth, scoped keys, per-minute and per-day rate limiting, and HMAC-signed webhooks. API access requires an active
   Pro plan.
 finops:
 - has_sources: true
   method: derived
-  name: Agendapro Finops
+  name: AgendaPro Finops
   primary_unit: 50 monthly messages
   service_category: ''
   slug: agendapro-finops
@@ -253,24 +272,24 @@ modified: '2026-09-12'
 name: AgendaPro
 nav: Providers
 network: true
-overview: 'AgendaPro publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Available Slots API, Bookings API, Carts API, and 7 more. Tagged areas include Appointment Scheduling, Booking, Salon Software, Spa and Wellness, and Point-of-Sale.
+overview: 'AgendaPro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Available Slots API, Bookings API, Carts API, and 7 more. Tagged areas include Appointment Scheduling, Booking, Salon Software, Spa and Wellness, and Point-of-Sale.
 
 
   The AgendaPro catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AgendaPro''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  AgendaPro''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Agendapro Plans Pricing
+- name: AgendaPro Plans Pricing
   plan_count: 8
   slug: agendapro-plans-pricing
-- name: Agendapro Price Estimates
+- name: AgendaPro Price Estimates
   plan_count: 0
   slug: agendapro-price-estimates
 random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Agendapro Rate Limits
+  name: AgendaPro Rate Limits
   slug: agendapro-rate-limits
 rules:
 - authorship: generated
@@ -286,15 +305,32 @@ rules:
     warn: 5
   slug: agendapro-rules
 scopes:
-- name: Agendapro Scopes
+- name: AgendaPro Scopes
   scope_count: 11
   slug: agendapro-scopes
   summary_line: 11 scopes
 score:
   band: strong
-  composite: 58.9
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.96
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -302,18 +338,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 58.2
+    contract_quality: 58.9
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 58.9
+  previous_composite: 57.0
   provenance:
     conformance: derived
     contracts:
@@ -328,9 +364,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/agendapro/agendapro-2026-10-11T093041.png
 security:
 - kind: authentication
-  name: Agendapro Authentication
+  name: AgendaPro Authentication
   slug: agendapro-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agendapro Domain Security
+  name: AgendaPro Domain Security
   slug: agendapro-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1098
   human_in_the_loop: 0
-  name: Pipeliner Agentic Access
+  name: Pipeliner CRM Agentic Access
   operation_count: 1510
   slug: pipeliner-agentic-access
   summary_line: 1510 operations · 1098 acting
@@ -303,7 +308,7 @@ apis:
   description: The Webresource API from Pipeliner CRM — 5 operation(s) for webresource.
   name: Pipeliner CRM Webresource API
   slug: pipeliner-webresource-api
-artifact_total: 73
+artifact_total: 133
 asyncapis:
 - description: ''
   name: Pipeliner Webhooks
@@ -407,11 +412,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/pipeliner-conformance.yml
-- group: auth
-  href: https://artifacts.apis.io/pipeliner/well-known/pipeliner-help-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/pipeliner-help-security.txt
 - group: agent
   href: https://artifacts.apis.io/pipeliner/well-known/pipeliner-well-known.yml
   title: ''
@@ -471,32 +471,242 @@ common:
   title: ''
   type: Login
   url: https://www.coevera.com/log-in/
+- group: commercial
+  href: https://artifacts.apis.io/pipeliner/terms/pipeliner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pipeliner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pipeliner/privacy/pipeliner-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pipeliner-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pipeliner/compliance/pipeliner-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pipeliner-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pipeliner/eligibility/pipeliner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pipeliner-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pipeliner/ai-preferences/pipeliner-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pipeliner-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pipeliner/data-license/pipeliner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pipeliner-data-license.yml
 created: '2026-09-22'
 description: Pipeliner CRM provides a visual sales pipeline and customer relationship management platform that helps businesses track leads, manage contacts, and automate sales processes. The solution offers customizable pipelines, activity tracking, reporting, and integration capabilities, enabling teams to improve productivity and close deals more efficiently. It serves a range of industries with a focus on sales automation and pipeline visibility, delivering a cloud‑based CRM experience.
 finops:
 - has_sources: true
   method: derived
-  name: Pipeliner Finops
+  name: Pipeliner CRM Finops
   primary_unit: user
   service_category: ''
   slug: pipeliner-finops
   template: false
 json_schemas:
+- name: Account
+  property_count: 61
+  slug: pipeliner-account
+- name: AccountSocialRelation
+  property_count: 32
+  slug: pipeliner-account-social-relation
 - name: Appointment
   property_count: 57
   slug: pipeliner-appointment
+- name: ApprovalApprover
+  property_count: 12
+  slug: pipeliner-approval-approver
+- name: ApprovalProcessActivityLogLine
+  property_count: 13
+  slug: pipeliner-approval-process-activity-log-line
+- name: ApprovalProcess
+  property_count: 17
+  slug: pipeliner-approval-process
+- name: Approval
+  property_count: 29
+  slug: pipeliner-approval
+- name: batchAccountInput
+  property_count: 44
+  slug: pipeliner-batch-account-input
+- name: batchApprovalInput
+  property_count: 13
+  slug: pipeliner-batch-approval-input
+- name: batchCallInput
+  property_count: 15
+  slug: pipeliner-batch-call-input
+- name: batchChatConversationInput
+  property_count: 4
+  slug: pipeliner-batch-chat-conversation-input
+- name: batchClientInput
+  property_count: 15
+  slug: pipeliner-batch-client-input
+- name: batchCloudObjectTemplateInput
+  property_count: 12
+  slug: pipeliner-batch-cloud-object-template-input
+- name: batchContactInput
+  property_count: 48
+  slug: pipeliner-batch-contact-input
+- name: batchCountryCrmInput
+  property_count: 4
+  slug: pipeliner-batch-country-crm-input
+- name: batchCustomEntityInput
+  property_count: 13
+  slug: pipeliner-batch-custom-entity-input
+- name: batchDataInput
+  property_count: 7
+  slug: pipeliner-batch-data-input
 - name: batchMasterRightInput
   property_count: 161
   slug: pipeliner-batch-master-right-input
+- name: Call
+  property_count: 29
+  slug: pipeliner-call
+- name: ChatConversation
+  property_count: 10
+  slug: pipeliner-chat-conversation
+- name: ClientFavorite
+  property_count: 30
+  slug: pipeliner-client-favorite
+- name: Client
+  property_count: 38
+  slug: pipeliner-client
+- name: ClientStoryRead
+  property_count: 16
+  slug: pipeliner-client-story-read
+- name: CloudObjectRelation
+  property_count: 53
+  slug: pipeliner-cloud-object-relation
+- name: CloudObjectTemplate
+  property_count: 22
+  slug: pipeliner-cloud-object-template
+- name: CompanyEmail
+  property_count: 15
+  slug: pipeliner-company-email
+- name: Contact
+  property_count: 60
+  slug: pipeliner-contact
+- name: ContactSocialRelation
+  property_count: 32
+  slug: pipeliner-contact-social-relation
+- name: CountryCrm
+  property_count: 8
+  slug: pipeliner-country-crm
+- name: createAccountInput
+  property_count: 44
+  slug: pipeliner-create-account-input
+- name: createAccountSocialRelationInput
+  property_count: 30
+  slug: pipeliner-create-account-social-relation-input
+- name: createApprovalInput
+  property_count: 14
+  slug: pipeliner-create-approval-input
+- name: createCallInput
+  property_count: 16
+  slug: pipeliner-create-call-input
+- name: createChatConversationInput
+  property_count: 5
+  slug: pipeliner-create-chat-conversation-input
+- name: createClientInput
+  property_count: 24
+  slug: pipeliner-create-client-input
+- name: createCloudObjectRelationInput
+  property_count: 28
+  slug: pipeliner-create-cloud-object-relation-input
+- name: createCloudObjectTemplateInput
+  property_count: 15
+  slug: pipeliner-create-cloud-object-template-input
+- name: createContactInput
+  property_count: 45
+  slug: pipeliner-create-contact-input
+- name: createCountryCrmInput
+  property_count: 5
+  slug: pipeliner-create-country-crm-input
+- name: createCurrencyExchangeRateInput
+  property_count: 6
+  slug: pipeliner-create-currency-exchange-rate-input
+- name: createCurrencyExchangeRatesListInput
+  property_count: 5
+  slug: pipeliner-create-currency-exchange-rates-list-input
+- name: createCurrencyInput
+  property_count: 6
+  slug: pipeliner-create-currency-input
+- name: createCustomEntityInput
+  property_count: 14
+  slug: pipeliner-create-custom-entity-input
+- name: createDataInput
+  property_count: 10
+  slug: pipeliner-create-data-input
 - name: createMasterRightInput
   property_count: 162
   slug: pipeliner-create-master-right-input
+- name: CurrencyExchangeRate
+  property_count: 11
+  slug: pipeliner-currency-exchange-rate
+- name: CurrencyExchangeRatesList
+  property_count: 8
+  slug: pipeliner-currency-exchange-rates-list
+- name: Currency
+  property_count: 10
+  slug: pipeliner-currency
+- name: CustomEntity
+  property_count: 23
+  slug: pipeliner-custom-entity
+- name: CustomEntityType
+  property_count: 14
+  slug: pipeliner-custom-entity-type
+- name: Data
+  property_count: 15
+  slug: pipeliner-data
+- name: Entity
+  property_count: 20
+  slug: pipeliner-entity
+- name: Error
+  property_count: 5
+  slug: pipeliner-error
+- name: GhostLeadOpptyContactRelation
+  property_count: 16
+  slug: pipeliner-ghost-lead-oppty-contact-relation
 - name: MasterRight
   property_count: 165
   slug: pipeliner-master-right
 - name: Opportunity
   property_count: 67
   slug: pipeliner-opportunity
+- name: updateAccountInput
+  property_count: 43
+  slug: pipeliner-update-account-input
+- name: updateCallInput
+  property_count: 14
+  slug: pipeliner-update-call-input
+- name: updateChatConversationInput
+  property_count: 3
+  slug: pipeliner-update-chat-conversation-input
+- name: updateClientInput
+  property_count: 14
+  slug: pipeliner-update-client-input
+- name: updateCloudObjectTemplateInput
+  property_count: 11
+  slug: pipeliner-update-cloud-object-template-input
+- name: updateContactInput
+  property_count: 47
+  slug: pipeliner-update-contact-input
+- name: updateCountryCrmInput
+  property_count: 3
+  slug: pipeliner-update-country-crm-input
+- name: updateCustomEntityInput
+  property_count: 12
+  slug: pipeliner-update-custom-entity-input
+- name: updateDataInput
+  property_count: 6
+  slug: pipeliner-update-data-input
 - name: updateMasterRightInput
   property_count: 160
   slug: pipeliner-update-master-right-input
@@ -510,21 +720,21 @@ modified: '2026-09-22'
 name: Pipeliner CRM
 nav: Providers
 network: true
-overview: 'Pipeliner CRM publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Activity API, Approval API, and 48 more. Tagged areas include CRM, Sales, Automation, Pipelines, and Cloud.
+overview: 'Pipeliner CRM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Account API, Activity API, Approval API, and 48 more. Tagged areas include CRM, Sales, Automation, Pipelines, and Cloud.
 
 
   The Pipeliner CRM catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Pipeliner CRM''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
+  Pipeliner CRM''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
 plans:
-- name: Pipeliner Plans Pricing
+- name: Pipeliner CRM Plans Pricing
   plan_count: 3
   slug: pipeliner-plans-pricing
-- name: Pipeliner Price Estimates
+- name: Pipeliner CRM Price Estimates
   plan_count: 0
   slug: pipeliner-price-estimates
-random_paper: 8
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -539,24 +749,41 @@ rules:
     warn: 1
   slug: pipeliner-rules
 score:
-  band: strong
-  composite: 56.4
+  band: exemplar
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.37
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 100.0
     contract_governance: 22.0
-    contract_quality: 75.1
-    developer_ergonomics: 36.3
+    contract_quality: 77.1
+    developer_ergonomics: 58.9
     discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 65.8
+    operational_transparency: 16.7
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -572,29 +799,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/pipeliner/pipeliner-2026-10-11T112558.png
 security:
 - kind: authentication
-  name: Pipeliner Authentication
+  name: Pipeliner CRM Authentication
   slug: pipeliner-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pipeliner Domain Security
+  name: Pipeliner CRM Domain Security
   slug: pipeliner-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pipeliner Vulnerability Disclosure
+  name: Pipeliner CRM Vulnerability Disclosure
   slug: pipeliner-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Pipeliner Trust Center
+  name: Pipeliner CRM Trust Center
   slug: pipeliner-trust-center
   summary_line: ISO 27001, HIPAA, GDPR
 skill_count: 5

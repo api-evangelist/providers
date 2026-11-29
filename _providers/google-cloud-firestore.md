@@ -15,53 +15,79 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
-  human_in_the_loop: 0
+- acting_count: 38
+  human_in_the_loop: 2
   name: Google Cloud Firestore Agentic Access
-  operation_count: 10
+  operation_count: 60
   slug: google-cloud-firestore-agentic-access
-  summary_line: 10 operations · 6 acting
+  summary_line: 60 operations · 38 acting · 2 human-in-the-loop
 api_count: 1
 apis:
-- baseURL: https://firestore.googleapis.com/v1
+- baseURL: https://firestore.googleapis.com
   baseurl_source: declared
-  description: Operations on Firestore databases
-  name: Google Cloud Firestore Databases API
-  slug: google-cloud-firestore-databases-api
-- baseURL: https://firestore.googleapis.com/v1
-  baseurl_source: declared
-  description: Operations on Firestore documents
-  name: Google Cloud Firestore Documents API
-  slug: google-cloud-firestore-documents-api
-artifact_total: 19
+  description: The Cloud Firestore Projects API from Google Cloud Firestore — 42 operation(s) for cloud firestore projects.
+  name: Google Cloud Firestore Cloud Firestore Projects API
+  phrasing_intents:
+  - id: firestore.projects.locations.list
+    intent: List Firestore locations
+    question: Which regions and locations can I create Firestore databases in?
+  - id: firestore.projects.locations.get
+    intent: Get a Firestore location
+    question: What details are available for one Firestore location?
+  - id: firestore.projects.locations.backups.list
+    intent: List backups in a location
+    question: Which backups exist for my Firestore databases in a region?
+  - id: firestore.projects.locations.backups.delete
+    intent: Delete a backup
+    question: How do I delete an old Firestore backup?
+  - id: firestore.projects.locations.backups.get
+    intent: Get a backup
+    question: What are the details of one Firestore backup?
+  - id: firestore.projects.databases.get
+    intent: Get a Firestore database
+    question: What are the details of one Firestore database?
+  - id: firestore.projects.databases.delete
+    intent: Delete a Firestore database
+    question: How do I delete a Firestore database?
+  - id: firestore.projects.databases.patch
+    intent: Update a Firestore database
+    question: How do I change the delete protection on a Firestore database?
+  phrasing_ops: 60
+  slug: google-cloud-firestore-projects-api
+artifact_total: 26
 collections:
 - collection_type: postman
   name: Google Cloud Firestore Databases API
@@ -79,6 +105,108 @@ collections:
   name: Google Cloud Firestore Databases Documents API
   slug: open-google-cloud-firestore-documents-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/rules/google-cloud-firestore-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-firestore-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/rules/google-cloud-firestore-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-firestore-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/vocabulary/google-cloud-firestore-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-firestore-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/data-model/google-cloud-firestore-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-firestore-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-firestore/changelog/google-cloud-firestore-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-firestore-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/conventions/google-cloud-firestore-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-firestore-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/errors/google-cloud-firestore-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-firestore-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/errors/google-cloud-firestore-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-firestore-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-firestore/conformance/google-cloud-firestore-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-firestore-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-firestore/llms/google-cloud-firestore-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-firestore-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-firestore/mcp/google-cloud-firestore-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-firestore-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-firestore/mcp/google-cloud-firestore-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-firestore-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-firestore/well-known/google-cloud-firestore-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-firestore-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-firestore/well-known/google-cloud-firestore-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-firestore-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-firestore/hosts/google-cloud-firestore-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-firestore-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-firestore/integrations/google-cloud-firestore-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-cloud-firestore-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-firestore/packages/google-cloud-firestore-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-firestore-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-firestore/packages/google-cloud-firestore-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-firestore-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1708942444:1794450182870556
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-firestore/plans/google-cloud-firestore-plans-pricing.yml
   title: ''
@@ -177,6 +305,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-firestore-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-firestore/terms/google-cloud-firestore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-firestore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-firestore/eligibility/google-cloud-firestore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-firestore-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-firestore/data-license/google-cloud-firestore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-firestore-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Firestore is a flexible, scalable NoSQL cloud database for mobile, web, and server development. It keeps data in sync across client apps through real-time listeners and offers offline support for mobile and web, enabling responsive apps that work regardless of network latency or internet connectivity. Firestore supports ACID transactions, automatic multi-region data replication, and strong consistency guarantees.
 finops:
@@ -192,23 +335,45 @@ json_schemas:
 - name: Google Cloud Firestore Document
   property_count: 4
   slug: document
+- name: Document
+  property_count: 4
+  slug: google-cloud-firestore-document
+- name: ExecutePipelineResponse
+  property_count: 4
+  slug: google-cloud-firestore-execute-pipeline-response
+- name: GoogleFirestoreAdminV1Database
+  property_count: 24
+  slug: google-cloud-firestore-google-firestore-admin-v1-database
+- name: GoogleFirestoreAdminV1Field
+  property_count: 3
+  slug: google-cloud-firestore-google-firestore-admin-v1-field
+- name: GoogleFirestoreAdminV1Index
+  property_count: 10
+  slug: google-cloud-firestore-google-firestore-admin-v1-index
+- name: PartitionQueryRequest
+  property_count: 6
+  slug: google-cloud-firestore-partition-query-request
 jsonld:
 - class_count: 18
   name: Google Cloud Firestore Context
   property_count: 0
   slug: google-cloud-firestore-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at firestore.googleapis.com requiring OAuth; 23 tools listed.
+  name: Google Cloud Firestore MCP server
+  slug: google-cloud-firestore-mcp-server
 modified: '2026-05-19'
 name: Google Cloud Firestore
 nav: Providers
 network: true
-overview: 'Google Cloud Firestore publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Databases API and Documents API. Tagged areas include Database, Documents, Google Cloud, NoSQL, and Real-Time.
+overview: 'Google Cloud Firestore is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Firestore Projects API. Tagged areas include Database, Documents, Google Cloud, NoSQL, and Real-Time.
 
 
-  The Google Cloud Firestore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Firestore catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Firestore''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Firestore''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 39 more developer resources.'
 plans:
 - name: Google Cloud Firestore Plans Pricing
   plan_count: 13
@@ -216,7 +381,7 @@ plans:
 - name: Google Cloud Firestore Price Estimates
   plan_count: 0
   slug: google-cloud-firestore-price-estimates
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Google Cloud Firestore Rate Limits
@@ -233,45 +398,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-firestore-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Firestore API Rules
+  rule_count: 64
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-cloud-firestore-rules
 scopes:
 - name: Google Cloud Firestore Scopes
   scope_count: 2
   slug: google-cloud-firestore-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.4
+  band: exemplar
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.54
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 71.7
+    artifact_dirs: 41
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.4
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 59.0
-    developer_ergonomics: 48.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 54.4
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 75.6
+    developer_ergonomics: 63.1
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 25.0
+      total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

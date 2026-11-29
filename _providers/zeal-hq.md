@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Zeal Hq Agentic Access
+  name: Zeal Agentic Access
   operation_count: 36
   slug: zeal-hq-agentic-access
   summary_line: 36 operations · 19 acting
@@ -193,7 +197,7 @@ description: Zeal is an embedded, payroll-as-a-service platform. Its API lets so
 finops:
 - has_sources: true
   method: generated
-  name: Zeal Hq Finops
+  name: Zeal Finops
   primary_unit: ''
   service_category: Payroll and Human Resources
   slug: zeal-hq-finops
@@ -204,7 +208,7 @@ modified: '2026-07-01'
 name: Zeal
 nav: Providers
 network: true
-overview: 'Zeal publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Contractor Payments API, Contractors API, and 7 more. Tagged areas include Payroll, Embedded Finance, Fintech, Tax Compliance, and Contractors.
+overview: 'Zeal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Companies API, Contractor Payments API, Contractors API, and 7 more. Tagged areas include Payroll, Embedded Finance, Fintech, Tax Compliance, and Contractors.
 
 
   The Zeal catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -212,13 +216,13 @@ overview: 'Zeal publishes 10 API contracts indexed on the [APIs.io](https://apis
 
   Zeal''s developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Zeal Hq Plans Pricing
+- name: Zeal Plans Pricing
   plan_count: 4
   slug: zeal-hq-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Zeal Hq Rate Limits
+  name: Zeal Rate Limits
   slug: zeal-hq-rate-limits
 rules:
 - authorship: generated
@@ -235,7 +239,24 @@ rules:
   slug: zeal-hq-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.46
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -245,13 +266,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 46.0
+    contract_quality: 50.1
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 27.0
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 27.5
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +285,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -274,11 +295,11 @@ score:
 screenshot: https://apis.io/screenshots/zeal-hq/zeal-hq-2026-09-02T171511.png
 security:
 - kind: authentication
-  name: Zeal Hq Authentication
+  name: Zeal Authentication
   slug: zeal-hq-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Zeal Hq Domain Security
+  name: Zeal Domain Security
   slug: zeal-hq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zeal-hq

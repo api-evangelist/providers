@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://demo.owncloud.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'ownCloud API as documented publicly: 108 operations. Contract generated from the documentation by API Evangelist (2026-10-27); not the provider''s own document.'
   name: ownCloud API
   slug: owncloud-api
@@ -176,6 +181,11 @@ common:
   title: ''
   type: Website
   url: https://owncloud.com/
+- group: other
+  href: https://artifacts.apis.io/owncloud/privacy/owncloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/owncloud-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: ownCloud provides documentation but no machine‑readable API specification was found.
@@ -222,12 +232,12 @@ overview: 'ownCloud is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The ownCloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ownCloud''s developer surface includes changelog, support, pricing, getting-started guide, documentation, and 23 more developer resources.'
+  ownCloud''s developer surface includes changelog, support, pricing, getting-started guide, documentation, and 24 more developer resources.'
 plans:
-- name: Owncloud Plans Pricing
+- name: ownCloud Plans Pricing
   plan_count: 3
   slug: owncloud-plans-pricing
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -242,30 +252,41 @@ rules:
     warn: 1
   slug: owncloud-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 42.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.11
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 29.3
-    developer_ergonomics: 20.2
-    discoverability: 74.1
-    operational_transparency: 15.8
+    contract_quality: 30.1
+    developer_ergonomics: 33.3
+    discoverability: 85.7
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 45.3
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     contracts:
@@ -283,25 +304,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/owncloud/owncloud-2026-11-03T140830.png
 security:
 - kind: domain-security
-  name: Owncloud Domain Security
+  name: ownCloud Domain Security
   slug: owncloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Owncloud Vulnerability Disclosure
+  name: ownCloud Vulnerability Disclosure
   slug: owncloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Owncloud Trust Center
+  name: ownCloud Trust Center
   slug: owncloud-trust-center
   summary_line: HIPAA, GDPR
 slug: owncloud

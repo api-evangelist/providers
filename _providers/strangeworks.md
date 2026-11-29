@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The GraphQL API the Strangeworks Python SDK is built on. Exposes the workspace a user's API key belongs to, the compute backends available to it, and mutations for uploading workspace files, initiatin
@@ -179,6 +183,31 @@ common:
   title: ''
   type: ContentSignal
   url: https://strangeworks.com/robots.txt
+- group: commercial
+  href: https://artifacts.apis.io/strangeworks/terms/strangeworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/strangeworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/strangeworks/privacy/strangeworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/strangeworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/strangeworks/eligibility/strangeworks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/strangeworks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/strangeworks/ai-preferences/strangeworks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/strangeworks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/strangeworks/data-license/strangeworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/strangeworks-data-license.yml
 created: '2026-08-05'
 description: Strangeworks is an Austin, Texas based optimization and quantum computing company founded in 2018 by whurley (William Hurley). It operates a "heterogeneous hybrid compute" platform that gives enterprises and governments managed access to quantum processors, quantum-inspired annealers and classical optimization solvers from a single API and Python SDK, alongside its Compute, Workflows, Decisions and HybridSolver products and an expert services practice. The platform is organized around workspaces, products, resources, jobs and backends, and is programmable through three public GraphQL endpoints (sdk, platform, products) at api.strangeworks.com plus a REST proxy that forwards calls to an activated resource. Compute partners reachable through the platform include IBM Quantum, Amazon Braket, Azure Quantum, IonQ, Rigetti, Quantinuum, QuEra, IQM, AQT, Pasqal, D-Wave, Toshiba, Hitachi, Fujitsu, NEC, Gurobi, JIJ, LightSolver and Quantagonia (acquired 2025).
 image: https://strangeworks.com/og-image.png
@@ -193,13 +222,24 @@ overview: 'Strangeworks is listed with 3 APIs on the [APIs.io](https://apis.io/)
   The Strangeworks catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Strangeworks'' developer surface includes engineering blog, documentation, getting-started guide, signup flow, support, changelog, authentication, and 20 more developer resources.'
-random_paper: 2
+  Strangeworks'' developer surface includes engineering blog, documentation, getting-started guide, signup flow, support, changelog, authentication, and 25 more developer resources.'
+random_paper: 22
 score:
   band: developing
-  composite: 43.3
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 43.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.16
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -207,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 46.9
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 26.3
-  previous_composite: 43.3
+    operational_transparency: 26.2
+  previous_composite: 44.2
   provenance:
     conformance: derived
     mcp: derived
@@ -223,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

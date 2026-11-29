@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Department Of Homeland Security Agentic Access
+  name: Department of Homeland Security Agentic Access
   operation_count: 14
   slug: department-of-homeland-security-agentic-access
   summary_line: 14 operations
@@ -64,6 +68,7 @@ apis:
   slug: dhs-open-data-catalog
 - baseURL: https://www.fema.gov/api/open
   baseurl_source: declared
+  conformant_ops: 1
   description: The DisasterDeclarationsSummaries API from Department of Homeland Security — 1 operation(s) for disasterdeclarationssummaries.
   name: Department of Homeland Security DisasterDeclarationsSummaries API
   slug: department-of-homeland-security-disasterdeclarationssummaries-api
@@ -74,6 +79,7 @@ apis:
   slug: department-of-homeland-security-emergencymanagementperformancegrants-api
 - baseURL: https://www.fema.gov/api/open
   baseurl_source: declared
+  conformant_ops: 1
   description: The FemaRegions API from Department of Homeland Security — 1 operation(s) for femaregions.
   name: Department of Homeland Security FemaRegions API
   slug: department-of-homeland-security-femaregions-api
@@ -124,6 +130,7 @@ apis:
   slug: department-of-homeland-security-missionassignments-api
 - baseURL: https://www.fema.gov/api/open
   baseurl_source: declared
+  conformant_ops: 1
   description: The PublicAssistanceApplicants API from Department of Homeland Security — 1 operation(s) for publicassistanceapplicants.
   name: Department of Homeland Security PublicAssistanceApplicants API
   slug: department-of-homeland-security-publicassistanceapplicants-api
@@ -297,7 +304,7 @@ description: The U.S. Department of Homeland Security (DHS) is a cabinet-level f
 finops:
 - has_sources: false
   method: generated
-  name: Department Of Homeland Security Finops
+  name: Department of Homeland Security Finops
   primary_unit: request
   service_category: API
   slug: department-of-homeland-security-finops
@@ -321,13 +328,13 @@ overview: 'Department of Homeland Security is listed with 19 APIs on the [APIs.i
 
   Department of Homeland Security''s developer surface includes privacy policy, engineering blog, and 24 more developer resources.'
 plans:
-- name: Department Of Homeland Security Plans Pricing
+- name: Department of Homeland Security Plans Pricing
   plan_count: 3
   slug: department-of-homeland-security-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Department Of Homeland Security Rate Limits
+  name: Department of Homeland Security Rate Limits
   slug: department-of-homeland-security-rate-limits
 rules:
 - authorship: generated
@@ -344,7 +351,18 @@ rules:
   slug: department-of-homeland-security-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 33.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.27
   coverage:
     artifact_dirs: 17
     catalog_earned: 55.0
@@ -354,18 +372,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 45.6
+    contract_quality: 55.0
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.5
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
@@ -378,9 +396,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -389,7 +407,7 @@ score:
 screenshot: https://apis.io/screenshots/department-of-homeland-security/department-of-homeland-security-2026-06-20T175917.png
 security:
 - kind: domain-security
-  name: Department Of Homeland Security Domain Security
+  name: Department of Homeland Security Domain Security
   slug: department-of-homeland-security-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: department-of-homeland-security

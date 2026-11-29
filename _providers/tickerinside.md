@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Tickerinside Agentic Access
+  name: TickerInside Agentic Access
   operation_count: 32
   slug: tickerinside-agentic-access
   summary_line: 32 operations
@@ -51,11 +55,13 @@ apis:
   slug: tickerinside-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Batch API from TickerInside — 1 operation(s) for batch.
   name: TickerInside Batch API
   slug: tickerinside-batch-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Changelog.json API from TickerInside — 1 operation(s) for changelog.json.
   name: TickerInside Changelog.json API
   slug: tickerinside-changelog-json-api
@@ -66,16 +72,19 @@ apis:
   slug: tickerinside-compare-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Corrections.json API from TickerInside — 1 operation(s) for corrections.json.
   name: TickerInside Corrections.json API
   slug: tickerinside-corrections-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Deprecations.json API from TickerInside — 1 operation(s) for deprecations.json.
   name: TickerInside Deprecations.json API
   slug: tickerinside-deprecations-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Diversify API from TickerInside — 3 operation(s) for diversify.
   name: TickerInside Diversify API
   slug: tickerinside-diversify-api
@@ -91,6 +100,7 @@ apis:
   slug: tickerinside-flows-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Flows.json API from TickerInside — 1 operation(s) for flows.json.
   name: TickerInside Flows.json API
   slug: tickerinside-flows-json-api
@@ -101,6 +111,7 @@ apis:
   slug: tickerinside-fund-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Funds.json API from TickerInside — 1 operation(s) for funds.json.
   name: TickerInside Funds.json API
   slug: tickerinside-funds-json-api
@@ -111,6 +122,7 @@ apis:
   slug: tickerinside-history-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The History.json API from TickerInside — 1 operation(s) for history.json.
   name: TickerInside History.json API
   slug: tickerinside-history-json-api
@@ -121,56 +133,67 @@ apis:
   slug: tickerinside-holders-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Holders.json API from TickerInside — 1 operation(s) for holders.json.
   name: TickerInside Holders.json API
   slug: tickerinside-holders-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Identifiers.json API from TickerInside — 1 operation(s) for identifiers.json.
   name: TickerInside Identifiers.json API
   slug: tickerinside-identifiers-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Index.json API from TickerInside — 1 operation(s) for index.json.
   name: TickerInside Index.json API
   slug: tickerinside-index-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lookthrough API from TickerInside — 1 operation(s) for lookthrough.
   name: TickerInside Lookthrough API
   slug: tickerinside-lookthrough-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Manifest.json API from TickerInside — 1 operation(s) for manifest.json.
   name: TickerInside Manifest.json API
   slug: tickerinside-manifest-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Methods.json API from TickerInside — 1 operation(s) for methods.json.
   name: TickerInside Methods.json API
   slug: tickerinside-methods-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Overlap API from TickerInside — 1 operation(s) for overlap.
   name: TickerInside Overlap API
   slug: tickerinside-overlap-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ownership Index API from TickerInside — 1 operation(s) for ownership index.
   name: TickerInside Ownership Index API
   slug: tickerinside-ownership-index-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ownership Index.json API from TickerInside — 1 operation(s) for ownership index.json.
   name: TickerInside Ownership Index.json API
   slug: tickerinside-ownership-index-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ownership.json API from TickerInside — 1 operation(s) for ownership.json.
   name: TickerInside Ownership.json API
   slug: tickerinside-ownership-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Screen API from TickerInside — 1 operation(s) for screen.
   name: TickerInside Screen API
   slug: tickerinside-screen-api
@@ -181,21 +204,25 @@ apis:
   slug: tickerinside-sec-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Securities.json API from TickerInside — 1 operation(s) for securities.json.
   name: TickerInside Securities.json API
   slug: tickerinside-securities-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status.json API from TickerInside — 1 operation(s) for status.json.
   name: TickerInside Status.json API
   slug: tickerinside-status-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Universe.json API from TickerInside — 1 operation(s) for universe.json.
   name: TickerInside Universe.json API
   slug: tickerinside-universe-json-api
 - baseURL: https://tickerinside.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Uptime.json API from TickerInside — 1 operation(s) for uptime.json.
   name: TickerInside Uptime.json API
   slug: tickerinside-uptime-json-api
@@ -338,6 +365,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tickerinside.com/api/#privacy
+- group: commercial
+  href: https://artifacts.apis.io/tickerinside/terms/tickerinside-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tickerinside-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tickerinside/privacy/tickerinside-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tickerinside-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/tickerinside/data-license/tickerinside-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tickerinside-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -363,17 +405,17 @@ modified: '2026-10-06'
 name: TickerInside
 nav: Providers
 network: true
-overview: 'TickerInside publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Changelog.json API, Compare API, and 28 more. Tagged areas include ETFs, Finance, Open Data, SEC Filings, and Holdings.
+overview: 'TickerInside publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Batch API, Changelog.json API, Compare API, and 28 more. Tagged areas include ETFs, Finance, Open Data, SEC Filings, and Holdings.
 
 
   The TickerInside catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TickerInside''s developer surface includes CLI, support, API reference, documentation, and 25 more developer resources.'
-random_paper: 6
+  TickerInside''s developer surface includes CLI, support, API reference, documentation, and 28 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Tickerinside Rate Limits
+  name: TickerInside Rate Limits
   slug: tickerinside-rate-limits
 rules:
 - authorship: generated
@@ -389,24 +431,35 @@ rules:
     warn: 1
   slug: tickerinside-rules
 score:
-  band: thin
-  composite: 33.0
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.21
+      facet: regulatory
+      mean: 20.6
+      score: 28.7
+      weight: 0.15
+    base: 43.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.76
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 55.7
-    developer_ergonomics: 25.0
-    discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 38.9
+    contract_quality: 62.7
+    developer_ergonomics: 35.7
+    discoverability: 88.3
+    operational_transparency: 28.6
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -421,10 +474,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -432,11 +485,11 @@ score:
 screenshot: https://apis.io/screenshots/tickerinside/tickerinside-2026-11-03T144722.png
 security:
 - kind: domain-security
-  name: Tickerinside Domain Security
+  name: TickerInside Domain Security
   slug: tickerinside-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Tickerinside Vulnerability Disclosure
+  name: TickerInside Vulnerability Disclosure
   slug: tickerinside-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tickerinside

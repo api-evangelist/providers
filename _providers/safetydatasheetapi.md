@@ -16,51 +16,203 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
-    idempotency: false
-    mcp_server: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: documented
+    rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 55.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Safetydatasheetapi Agentic Access
+  name: SafetyDataSheetAPI Agentic Access
   operation_count: 6
   slug: safetydatasheetapi-agentic-access
   summary_line: 6 operations · 4 acting
 api_count: 1
 apis:
-- description: REST API that extracts structured data from Safety Data Sheet PDFs, returning normalized 16-section records as JSON/XML/CSV. Includes synchronous single-document extraction, async bulk jobs with webho
-  name: SDS/MSDS Extraction REST API
-  slug: sdsmsds-extraction-rest-api
-artifact_total: 15
+- baseURL: https://safetydatasheetapi.com
+  baseurl_source: declared
+  description: Prepaid balance and usage for per-customer API keys.
+  name: SafetyDataSheetAPI Account API
+  slug: safetydatasheetapi-account-api
+- baseURL: https://safetydatasheetapi.com
+  baseurl_source: declared
+  description: Asynchronous multi-document extraction jobs with optional signed webhooks.
+  name: SafetyDataSheetAPI Bulk API
+  slug: safetydatasheetapi-bulk-api
+- baseURL: https://safetydatasheetapi.com
+  baseurl_source: declared
+  description: Synchronous single-document SDS extraction.
+  name: SafetyDataSheetAPI Extraction API
+  slug: safetydatasheetapi-extraction-api
+- baseURL: https://safetydatasheetapi.com
+  baseurl_source: declared
+  description: Public website endpoints used by the sample uploader and contact form. Not for production extraction.
+  name: SafetyDataSheetAPI Website API
+  slug: safetydatasheetapi-website-api
+artifact_total: 19
 asyncapis:
 - description: ''
   name: Safetydatasheetapi Webhooks
   slug: safetydatasheetapi-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/safetydatasheetapi/capabilities/safetydatasheetapi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/safetydatasheetapi-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/safetydatasheetapi/mcp/safetydatasheetapi-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/safetydatasheetapi-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/safetydatasheetapi/agentic-access/safetydatasheetapi-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/safetydatasheetapi-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/rules/safetydatasheetapi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/safetydatasheetapi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/json-ld/safetydatasheetapi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/safetydatasheetapi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/vocabulary/safetydatasheetapi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/safetydatasheetapi-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/safetydatasheetapi/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/asyncapi/safetydatasheetapi-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/safetydatasheetapi-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/data-model/safetydatasheetapi-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/safetydatasheetapi-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/safetydatasheetapi/changelog/safetydatasheetapi-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/safetydatasheetapi-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/conventions/safetydatasheetapi-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/safetydatasheetapi-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/safetydatasheetapi/authentication/safetydatasheetapi-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/safetydatasheetapi-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/errors/safetydatasheetapi-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/safetydatasheetapi-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/safetydatasheetapi/conformance/safetydatasheetapi-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/safetydatasheetapi-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/safetydatasheetapi/llms/safetydatasheetapi-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/safetydatasheetapi-llms.txt
+- group: other
+  href: https://artifacts.apis.io/safetydatasheetapi/hosts/safetydatasheetapi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/safetydatasheetapi-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/safetydatasheetapi/vendors/safetydatasheetapi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/safetydatasheetapi-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://safetydatasheetapi.com/terms/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.safetydatasheetapi.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://safetydatasheetapi.com/security/
+- group: build
+  title: ''
+  type: SDKs
+  url: https://safetydatasheetapi.com/sdks/
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://safetydatasheetapi.com/roadmap/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://safetydatasheetapi.com/privacy/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/safetydatasheetapi
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://api.safetydatasheetapi.com/docs
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://safetydatasheetapi.com/changelog/
+- group: auth
+  href: https://artifacts.apis.io/safetydatasheetapi/security/safetydatasheetapi-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/safetydatasheetapi-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/safetydatasheetapi/mcp/safetydatasheetapi-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/safetydatasheetapi-hosted-mcp.yml
 - group: company
   title: ''
   type: Blog
@@ -109,70 +261,87 @@ jsonld:
 layout: provider
 mcp_servers:
 - description: MCP server requiring an API key; 3 tools listed. A candidate, not confirmed as published by the provider.
-  name: Safety Data Sheet (SDS/MSDS) Extraction API MCP Server
+  name: SafetyDataSheetAPI MCP Server
   slug: safetydatasheetapi-mcp-yml
 modified: '2026-10-06'
-name: Safety Data Sheet (SDS/MSDS) Extraction API
+name: SafetyDataSheetAPI
 nav: Providers
 network: true
-overview: 'Safety Data Sheet (SDS/MSDS) Extraction API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: SDS/MSDS Extraction REST API. Tagged areas include Safety Data Sheets, msds, ghs-classification, chemical-compliance, and EHS.
+overview: 'SafetyDataSheetAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Bulk API, Extraction API, and 1 more. Tagged areas include Safety Data Sheets, msds, Ghs Classification, Chemical Compliance, and EHS.
 
 
-  The Safety Data Sheet (SDS/MSDS) Extraction API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The SafetyDataSheetAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Safety Data Sheet (SDS/MSDS) Extraction API''s developer surface includes engineering blog and 5 more developer resources.'
+  SafetyDataSheetAPI''s developer surface includes changelog, authentication, documentation, engineering blog, and 30 more developer resources.'
 plans:
-- name: Safetydatasheetapi Plans Pricing
+- name: SafetyDataSheetAPI Plans Pricing
   plan_count: 4
   slug: safetydatasheetapi-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Safetydatasheetapi Rate Limits
+  name: SafetyDataSheetAPI Rate Limits
   slug: safetydatasheetapi-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 57
+  effective_rule_count: 110
   extends:
   - spectral:oas
-  name: Safety Data Sheet (SDS/MSDS) Extraction API API Rules
-  rule_count: 16
+  name: SafetyDataSheetAPI API Rules
+  rule_count: 69
   severity_counts:
-    error: 14
+    error: 63
     hint: 0
-    info: 1
+    info: 5
     warn: 1
   slug: safetydatasheetapi-rules
 score:
-  band: thin
-  composite: 32.1
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.21
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 62.5
+    artifact_dirs: 32
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 52.5
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
-    contract_governance: 31.8
-    contract_quality: 55.8
-    developer_ergonomics: 11.9
-    discoverability: 69.6
-    operational_transparency: 0.0
-  previous_composite: 30.2
+    access_clarity: 42.6
+    contract_governance: 35.6
+    contract_quality: 76.2
+    developer_ergonomics: 37.4
+    discoverability: 71.7
+    operational_transparency: 54.8
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 80.0
+      callable: 66.7
       derived: 0
       marker_coverage: 0.0
-      total: 5
-    mcp: derived
-    skills: derived
+      total: 6
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     jurisdictions:
@@ -184,9 +353,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -194,33 +363,35 @@ score:
 screenshot: https://apis.io/screenshots/safetydatasheetapi/safetydatasheetapi-2026-10-11T125502.png
 security:
 - kind: authentication
-  name: Safetydatasheetapi Authentication
+  name: SafetyDataSheetAPI Authentication
   slug: safetydatasheetapi-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Safetydatasheetapi Domain Security
+  name: SafetyDataSheetAPI Domain Security
   slug: safetydatasheetapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Safetydatasheetapi Vulnerability Disclosure
+  name: SafetyDataSheetAPI Vulnerability Disclosure
   slug: safetydatasheetapi-vulnerability-disclosure
   summary_line: security.txt · contact published
-skill_count: 1
+skill_count: 2
 skills:
 - name: safetydatasheetapi-bulk-extraction
   slug: safetydatasheetapi-bulk-extraction
+- name: extract-sds
+  slug: safetydatasheetapi-extract_sds
 slug: safetydatasheetapi
 tags:
 - Safety Data Sheets
 - msds
-- ghs-classification
-- chemical-compliance
+- Ghs Classification
+- Chemical Compliance
 - EHS
 - Regulatory Compliance
 - Document Extraction
 - OCR
-- pdf-to-json
-- data-normalization
+- Pdf to Json
+- Data Normalization
 - ERP Integration
 - PLM
 - Supply Chain

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 5.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Pan-African government reference data for 34 countries as cited JSON, covering policy rates, VAT, wages, holidays, etc.
@@ -158,6 +162,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://afriref.dev/terms
+- group: commercial
+  href: https://artifacts.apis.io/afriref-dev/terms/afriref-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/afriref-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/afriref-dev/privacy/afriref-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/afriref-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/afriref-dev/eligibility/afriref-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/afriref-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/afriref-dev/ai-preferences/afriref-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/afriref-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/afriref-dev/data-license/afriref-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/afriref-dev-data-license.yml
 created: '2026-10-31'
 description: Pan-African government reference data — every value cited to its official source, with an effective date and a last-verified date. Central-bank policy rates, VAT, minimum wages and public holidays for 34 Pan-African countries. Part of a seven-region fleet covering 128 countries plus the EU.
 image: https://afriref.dev/og.png
@@ -181,12 +210,12 @@ overview: 'afriref publishes 1 API contract indexed on the [APIs.io](https://api
   The afriref catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  afriref''s developer surface includes documentation, pricing, and 22 more developer resources.'
+  afriref''s developer surface includes documentation, pricing, and 27 more developer resources.'
 plans:
-- name: Afriref Dev Plans Pricing
+- name: afriref Plans Pricing
   plan_count: 10
   slug: afriref-dev-plans-pricing
-random_paper: 19
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -201,29 +230,52 @@ rules:
     warn: 1
   slug: afriref-dev-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 65.8
     catalog_earned_first_party: 12.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 14.7
-    developer_ergonomics: 4.8
-    discoverability: 65.0
-    operational_transparency: 13.2
+    contract_quality: 17.5
+    developer_ergonomics: 9.5
+    discoverability: 85.0
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 32.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -232,21 +284,20 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Afriref Dev Domain Security
+  name: afriref Domain Security
   slug: afriref-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Afriref Dev Vulnerability Disclosure
+  name: afriref Vulnerability Disclosure
   slug: afriref-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: afriref-dev

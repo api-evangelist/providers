@@ -20,30 +20,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Themassprint Com Agentic Access
+  name: themassprint-com Agentic Access
   operation_count: 12
   slug: themassprint-com-agentic-access
   summary_line: 12 operations · 7 acting
@@ -51,6 +55,7 @@ api_count: 1
 apis:
 - baseURL: https://themassprint.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from themassprint-com — 1 operation(s) for catalog.
   name: themassprint-com Catalog API
   slug: themassprint-com-catalog-api
@@ -61,6 +66,7 @@ apis:
   slug: themassprint-com-enterprise-api
 - baseURL: https://themassprint.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from themassprint-com — 1 operation(s) for health.
   name: themassprint-com Health API
   slug: themassprint-com-health-api
@@ -79,7 +85,7 @@ apis:
   description: The Webhook Endpoints API from themassprint-com — 2 operation(s) for webhook endpoints.
   name: themassprint-com Webhook Endpoints API
   slug: themassprint-com-webhook-endpoints-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/themassprint-com/agentic-access/themassprint-com-agentic-access.yml
@@ -192,6 +198,14 @@ common:
   url: https://themassprint.com/order
 created: '2026-10-31'
 description: massprint provides a print‑on‑demand API that lets developers upload a PDF and receive a printed storybook delivered to a door in India. Built for AI agents, the service offers an MCP endpoint and a REST API, with optional Razorpay payment links. It supports multiple SKUs such as paperback, hardcover, stickers and greeting cards, and includes tracking, order status, and enterprise options.
+finops:
+- has_sources: true
+  method: derived
+  name: themassprint-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: themassprint-com-finops
+  template: true
 image: https://themassprint.com/favicon.svg
 json_schemas:
 - name: Address
@@ -217,7 +231,7 @@ modified: '2026-10-31'
 name: themassprint-com
 nav: Providers
 network: true
-overview: 'themassprint-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Enterprise API, Health API, and 3 more. Tagged areas include Print on Demand, AI Agents, E-Commerce, and India.
+overview: 'themassprint-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Catalog API, Enterprise API, Health API, and 3 more. Tagged areas include Print on Demand, AI Agents, E-Commerce, and India.
 
 
   The themassprint-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -225,13 +239,13 @@ overview: 'themassprint-com publishes 6 API contracts indexed on the [APIs.io](h
 
   themassprint-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, signup flow, and 17 more developer resources.'
 plans:
-- name: Themassprint Com Plans Pricing
+- name: themassprint-com Plans Pricing
   plan_count: 3
   slug: themassprint-com-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 2
-  name: Themassprint Com Rate Limits
+  name: themassprint-com Rate Limits
   slug: themassprint-com-rate-limits
 rules:
 - authorship: generated
@@ -247,28 +261,45 @@ rules:
     warn: 0
   slug: themassprint-com-rules
 scopes:
-- name: Themassprint Com Scopes
+- name: themassprint-com Scopes
   scope_count: 0
   slug: themassprint-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.3
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.23
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 77.0
     catalog_earned_first_party: 20.0
     catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 36.2
     contract_governance: 19.7
-    contract_quality: 60.7
-    developer_ergonomics: 35.0
-    discoverability: 56.7
-    operational_transparency: 21.1
+    contract_quality: 68.1
+    developer_ergonomics: 51.7
+    discoverability: 66.7
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +307,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 47.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,22 +329,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/themassprint-com/themassprint-com-2026-11-03T144622.png
 security:
 - kind: authentication
-  name: Themassprint Com Authentication
+  name: themassprint-com Authentication
   slug: themassprint-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Themassprint Com Domain Security
+  name: themassprint-com Domain Security
   slug: themassprint-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

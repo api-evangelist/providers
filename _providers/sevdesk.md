@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Sevdesk Agentic Access
+  name: sevdesk Agentic Access
   operation_count: 30
   slug: sevdesk-agentic-access
   summary_line: 30 operations · 13 acting
@@ -189,7 +193,7 @@ description: sevdesk is a German cloud accounting, invoicing, and bookkeeping pl
 finops:
 - has_sources: true
   method: generated
-  name: Sevdesk Finops
+  name: sevdesk Finops
   primary_unit: ''
   service_category: Business Software - Accounting and Invoicing
   slug: sevdesk-finops
@@ -200,7 +204,7 @@ modified: '2026-07-12'
 name: sevdesk
 nav: Providers
 network: true
-overview: 'sevdesk publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including CheckAccount API, CheckAccountTransaction API, Contact API, and 6 more. Tagged areas include Accounting, Invoicing, Bookkeeping, Finance, and Germany.
+overview: 'sevdesk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including CheckAccount API, CheckAccountTransaction API, Contact API, and 6 more. Tagged areas include Accounting, Invoicing, Bookkeeping, Finance, and Germany.
 
 
   The sevdesk catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -208,13 +212,13 @@ overview: 'sevdesk publishes 9 API contracts indexed on the [APIs.io](https://ap
 
   sevdesk''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Sevdesk Plans Pricing
+- name: sevdesk Plans Pricing
   plan_count: 5
   slug: sevdesk-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 3
-  name: Sevdesk Rate Limits
+  name: sevdesk Rate Limits
   slug: sevdesk-rate-limits
 rules:
 - authorship: generated
@@ -231,7 +235,24 @@ rules:
   slug: sevdesk-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.43
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -241,12 +262,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.5
+    contract_quality: 56.1
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -255,7 +276,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 29.3
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -268,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -278,11 +299,11 @@ score:
 screenshot: https://apis.io/screenshots/sevdesk/sevdesk-2026-09-02T155034.png
 security:
 - kind: authentication
-  name: Sevdesk Authentication
+  name: sevdesk Authentication
   slug: sevdesk-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sevdesk Domain Security
+  name: sevdesk Domain Security
   slug: sevdesk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sevdesk

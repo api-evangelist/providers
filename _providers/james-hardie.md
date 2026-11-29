@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -107,6 +111,16 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@JamesHardieBP
+- group: commercial
+  href: https://artifacts.apis.io/james-hardie/terms/james-hardie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/james-hardie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/james-hardie/privacy/james-hardie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/james-hardie-privacy-policy.yml
 created: '2026-10-21'
 description: 'James Hardie is a world-leading manufacturer of fiber cement building products, credited with pioneering modern fiber cement technology and producing the #1 brand of siding in North America (Hardie siding, trim, soffit, panels and backer board). With 5,000+ employees, 19 manufacturing facilities and 3 R&D centers across North America, Europe, Australia and New Zealand, it serves homeowners, builders, contractors, architects and dealers, the latter through its Hardie Link dealer portal. No public developer API is published on jameshardie.com.'
 image: https://images.ctfassets.net/dzi2asncd44t/1y2u4Jw8QJqQyKwubHGbDl/051c43c9543ba4d78a39ee5019cc116b/hero-video-hardie-architectural-panel-shiplap-shou-sugi-ban-summer-white.jpg
@@ -118,25 +132,36 @@ network: true
 overview: 'James Hardie is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Building Products, Fiber Cement, Siding, and Construction.
 
 
-  James Hardie''s developer surface includes engineering blog, support, FAQ, YouTube channel, and 12 more developer resources.'
-random_paper: 18
+  James Hardie''s developer surface includes engineering blog, support, FAQ, YouTube channel, and 14 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 8.3
+  band: emerging
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.57
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 49.1
+    developer_ergonomics: 7.1
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -144,7 +169,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.1
+  previous_composite: 12.6
   provenance:
     mcp: unknown
   regulatory:
@@ -152,9 +177,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

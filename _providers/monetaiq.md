@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Financial data API providing access to company financials, balance sheets, income statements, and cash flow data.
@@ -107,6 +111,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://monetaiq.com/privacy-notice-website/
+- group: commercial
+  href: https://artifacts.apis.io/monetaiq/terms/monetaiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monetaiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monetaiq/privacy/monetaiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monetaiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monetaiq/eligibility/monetaiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/monetaiq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/monetaiq/ai-preferences/monetaiq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/monetaiq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/monetaiq/data-license/monetaiq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monetaiq-data-license.yml
 created: '2026-10-18'
 description: MonetaIQ provides global financial data covering over 400 million private and public companies, offering balance sheets, income statements, cash flow, and P&L information sourced directly from official registries and stock exchanges. Their platform includes a Managed Coverage Platform (MCP), extensive data dictionaries, and API access for seamless integration into financial analysis workflows.
 layout: provider
@@ -117,40 +146,52 @@ network: true
 overview: 'MonetaIQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Data, Data Platform, and Analytics.
 
 
-  MonetaIQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 9 more developer resources.'
+  MonetaIQ''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
 plans:
-- name: Monetaiq Plans Pricing
+- name: MonetaIQ Plans Pricing
   plan_count: 4
   slug: monetaiq-plans-pricing
-random_paper: 22
+random_paper: 4
 score:
   band: emerging
-  composite: 16.4
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 23.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.71
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 35.7
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 22.6
+  previous_composite: 22.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -158,7 +199,7 @@ score:
 screenshot: https://apis.io/screenshots/monetaiq/monetaiq-2026-11-03T135829.png
 security:
 - kind: domain-security
-  name: Monetaiq Domain Security
+  name: MonetaIQ Domain Security
   slug: monetaiq-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: monetaiq

@@ -1,0 +1,222 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: All‑in‑one SEO platform API (no public machine‑readable contract found).
+  name: Miraqo API
+  slug: miraqo-api
+artifact_total: 3
+common:
+- group: auth
+  href: https://artifacts.apis.io/miraqo-io/security/miraqo-io-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/miraqo-io-vulnerability-disclosure.yml
+- group: agent
+  href: https://artifacts.apis.io/miraqo-io/llms/miraqo-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/miraqo-io-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/miraqo-io/well-known/miraqo-io-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/miraqo-io-security.txt
+- group: agent
+  href: https://artifacts.apis.io/miraqo-io/well-known/miraqo-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/miraqo-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/miraqo-io/hosts/miraqo-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/miraqo-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/miraqo-io/vendors/miraqo-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/miraqo-io-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://app.miraqo.io/register/
+- group: auth
+  href: https://artifacts.apis.io/miraqo-io/security/miraqo-io-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/miraqo-io-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/miraqo-io/security/miraqo-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/miraqo-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://miraqo.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://miraqo.io/en/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://miraqo.io/en/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://miraqo.io/en/blog/
+- group: operate
+  title: ''
+  type: HelpCenter
+  url: https://miraqo.io/en/help/
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://miraqo.io/en/faq/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://miraqo.io/en/privacy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://miraqo.io/en/terms/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.miraqo.io/
+coverage:
+  checked: '2026-11-18'
+  detail: No public OpenAPI, AsyncAPI, GraphQL, or other contract was discovered despite probing known hosts.
+  evidence:
+  - status: 404
+    url: https://miraqo.io/openapi.json
+  - status: 404
+    url: https://app.miraqo.io/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-18'
+description: Miraqo provides an all‑in‑one SEO platform tailored for freelancers, small agencies, and consultants. It combines keyword research, rank tracking, competitor analysis, backlink gap detection, local SEO, site audits, indexing monitoring, topical clustering, AI‑driven content generation, and AI visibility insights. Users can generate automated reports, integrate with Looker Studio, and customize branding on PDFs. Miraqo offers a free trial without a credit card and supports multiple languages across 91 markets.
+image: https://miraqo.io/uploads/og-default.png
+layout: provider
+modified: '2026-11-18'
+name: Miraqo
+nav: Providers
+network: true
+overview: 'Miraqo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include SEO, Marketing, Software-as-a-Service, Freelancers, and Agencies.
+
+
+  Miraqo''s developer surface includes signup flow, documentation, pricing, engineering blog, FAQ, and 13 more developer resources.'
+random_paper: 0
+score:
+  band: emerging
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 21.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.73
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 36.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.7
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.7
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Miraqo Domain Security
+  slug: miraqo-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Miraqo Vulnerability Disclosure
+  slug: miraqo-io-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: miraqo-io
+tags:
+- SEO
+- Marketing
+- Software-as-a-Service
+- Freelancers
+- Agencies
+website: https://miraqo.io/
+---

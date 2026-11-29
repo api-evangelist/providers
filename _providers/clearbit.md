@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: 'Person enrichment from an email address, plus the Combined lookup that returns the person and their company in one response. Endpoints: /v2/people/find, /v2/combined/find. Verified live 2026-08-13 (HT'
@@ -228,12 +232,42 @@ common:
   title: ''
   type: FinOps
   url: finops/clearbit-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/clearbit/terms/clearbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clearbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clearbit/privacy/clearbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clearbit-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/clearbit/deprecation/clearbit-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/clearbit-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clearbit/compliance/clearbit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clearbit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/clearbit/eligibility/clearbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clearbit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clearbit/data-license/clearbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clearbit-data-license.yml
 created: '2026-05-08'
 description: Clearbit is a B2B marketing and sales intelligence platform whose REST APIs resolve an email address to a person, a domain to a company, and an IP address to the business behind it, returning firmographic, technographic and persona data across a documented 100+ company and 60+ person attributes classified against GICS, SIC and NAICS. HubSpot acquired Clearbit in December 2023 and sells the capability as HubSpot Breeze Intelligence. The legacy Clearbit APIs (Enrichment, Streaming, Reveal, Prospector, Discovery, Risk, Name-to-Domain, Autocomplete) remain live and answer on their production hosts, but the provider is in publicly dated wind-down — new API keys have not been issued since 2023, free accounts were sunset 2025-04-30, and the free Logo API was sunset 2025-12-08 and its host no longer resolves. Only the free Autocomplete API is callable without a credential.
 finops:
 - has_sources: true
   method: derived
-  name: Clearbit Finops
+  name: Clearbit (HubSpot Breeze Intelligence) Finops
   primary_unit: ''
   service_category: ''
   slug: clearbit-finops
@@ -250,21 +284,32 @@ overview: 'Clearbit (HubSpot Breeze Intelligence) is listed with 9 APIs on the [
   The Clearbit (HubSpot Breeze Intelligence) catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Clearbit (HubSpot Breeze Intelligence)''s developer surface includes documentation, API reference, support, engineering blog, pricing, authentication, changelog, and 27 more developer resources.'
+  Clearbit (HubSpot Breeze Intelligence)''s developer surface includes documentation, API reference, support, engineering blog, pricing, authentication, changelog, and 33 more developer resources.'
 plans:
-- name: Clearbit Plans Pricing
+- name: Clearbit (HubSpot Breeze Intelligence) Plans Pricing
   plan_count: 1
   slug: clearbit-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 9
-  name: Clearbit Rate Limits
+  name: Clearbit (HubSpot Breeze Intelligence) Rate Limits
   slug: clearbit-rate-limits
 score:
   band: strong
-  composite: 57.9
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 56.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.31
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -272,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 83.0
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 71.4
-    operational_transparency: 92.1
-  previous_composite: 57.9
+    operational_transparency: 90.5
+  previous_composite: 59.3
   provenance:
     conformance: derived
     mcp: derived
@@ -288,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -298,19 +343,19 @@ score:
 screenshot: https://apis.io/screenshots/clearbit/clearbit-2026-06-20T174455.png
 security:
 - kind: authentication
-  name: Clearbit Authentication
+  name: Clearbit (HubSpot Breeze Intelligence) Authentication
   slug: clearbit-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Clearbit Domain Security
+  name: Clearbit (HubSpot Breeze Intelligence) Domain Security
   slug: clearbit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clearbit Vulnerability Disclosure
+  name: Clearbit (HubSpot Breeze Intelligence) Vulnerability Disclosure
   slug: clearbit-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Clearbit Trust Center
+  name: Clearbit (HubSpot Breeze Intelligence) Trust Center
   slug: clearbit-trust-center
   summary_line: trust center published
 slug: clearbit

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 16.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://abonnement24.nl/api
@@ -96,6 +100,11 @@ common:
   title: ''
   type: Image
   url: https://abonnement24.nl/opengraph-image?e04d3901158234e3
+- group: other
+  href: https://artifacts.apis.io/abonnement24-nl/privacy/abonnement24-nl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abonnement24-nl-privacy-policy.yml
 created: '2026-10-31'
 description: Abonnement24 is a Dutch comparison platform that helps consumers compare mobile phone contracts, sim‑only plans, internet and TV bundles. It aggregates live prices from major providers such as Odido, Vodafone, KPN, Youfone and others, presenting the total cost over the full contract term, including action prices, regular prices and cashback. The service aims to show transparent, real‑world pricing without hidden fees, enabling users to find the most affordable options.
 image: https://abonnement24.nl/opengraph-image?e04d3901158234e3
@@ -111,25 +120,36 @@ network: true
 overview: 'Abonnement24 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, Comparison, Netherlands, Mobile, and Internet.
 
 
-  Abonnement24''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 12
+  Abonnement24''s developer surface includes engineering blog, support, and 10 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 12.2
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.56
+      facet: regulatory
+      mean: 20.4
+      score: 3.3
+      weight: 0.15
+    base: 18.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.07
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 3.6
-    discoverability: 65.0
+    contract_quality: 28.6
+    developer_ergonomics: 7.1
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -139,7 +159,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 14.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.1
   provenance:
     mcp: first-party
   regulatory:
@@ -147,9 +173,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 6.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +183,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Abonnement24 Nl Domain Security
+  name: Abonnement24 Domain Security
   slug: abonnement24-nl-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: abonnement24-nl

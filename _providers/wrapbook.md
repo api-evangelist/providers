@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -113,6 +117,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/wrapbook-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/wrapbook/terms/wrapbook-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wrapbook-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wrapbook/privacy/wrapbook-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wrapbook-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wrapbook/eligibility/wrapbook-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wrapbook-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wrapbook/ai-preferences/wrapbook-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wrapbook-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wrapbook/data-license/wrapbook-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wrapbook-data-license.yml
 created: '2026-07-17'
 description: Wrapbook is an AI-powered production payroll and accounting platform for film, TV, and commercial production, combining crew onboarding, payroll, accounts payable, purchase orders, production accounting, and real-time cost reporting in one system. It integrates with accounting software including QuickBooks, Sage Intacct, Oracle NetSuite, and Acumatica, and imports budgets from Movie Magic, Hot Budget, and Showbiz. Wrapbook publishes no public developer API, but its production app exposes an RFC 8414 OAuth 2.0 authorization server with 21 read-only accounting, payroll, budget, and purchase-order scopes that power those integrations. Backed by a16z, Bessemer Venture Partners, and Uncork Capital.
 image: https://avatars.githubusercontent.com/u/40865417
@@ -124,8 +153,8 @@ network: true
 overview: 'Wrapbook is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Entertainment, Payroll, Production Accounting, and Accounts Payable.
 
 
-  Wrapbook''s developer surface includes engineering blog, support, signup flow, authentication, changelog, and 11 more developer resources.'
-random_paper: 5
+  Wrapbook''s developer surface includes engineering blog, support, signup flow, authentication, changelog, and 16 more developer resources.'
+random_paper: 11
 scopes:
 - name: Wrapbook Scopes
   scope_count: 21
@@ -133,9 +162,20 @@ scopes:
   summary_line: 21 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.1
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 18.8
+      score: 28.4
+      weight: 0.15
+    base: 22.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.95
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -143,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 23.1
+    operational_transparency: 19.0
+  previous_composite: 24.0
   provenance:
     conformance: first-party
   regulatory:
@@ -157,9 +197,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

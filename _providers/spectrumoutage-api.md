@@ -16,33 +16,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://spectrumoutage.us/api/v1
@@ -196,12 +200,27 @@ common:
   title: ''
   type: Packages
   url: packages/spectrumoutage-api-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/spectrumoutage-api/terms/spectrumoutage-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spectrumoutage-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spectrumoutage-api/privacy/spectrumoutage-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spectrumoutage-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spectrumoutage-api/eligibility/spectrumoutage-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spectrumoutage-api-eligibility.yml
 created: '2026-07-17'
 description: 'Community-powered REST API for live Spectrum internet, TV, and phone outage data across the United States, published by SpectrumOutage.us — an independent outage tracker with no affiliation to Charter Communications or Spectrum. The v1 API exposes eight operations over crowdsourced outage reports: national dashboard statistics with an hourly timeline and service breakdown, a paginated report feed, outage submission, city and state lookups by slug, ZIP-code status (issues_reported / all_clear) with the reports behind it, and map pin/cluster data over a 1h, 24h or 48h window. Access is a bearer API key issued manually by email, or through a free RapidAPI plan; the provider also publishes an OpenAPI 3.0.3 specification, an agent-facing llm.txt on both hosts, a Postman collection, and an open outage dataset mirrored to GitHub, Hugging Face, Kaggle and Figshare.'
 finops:
 - has_sources: true
   method: derived
-  name: Spectrumoutage Api Finops
+  name: SpectrumOutage API Finops
   primary_unit: subscription
   service_category: ''
   slug: spectrumoutage-api-finops
@@ -212,21 +231,21 @@ modified: '2026-10-06'
 name: SpectrumOutage API
 nav: Providers
 network: true
-overview: 'SpectrumOutage API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Map API, Reports API, and 1 more. Tagged areas include Spectrum, Outage, Internet, TV, and Phone.
+overview: 'SpectrumOutage API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Locations API, Map API, Reports API, and 1 more. Tagged areas include Spectrum, Outage, Internet, TV, and Phone.
 
 
   The SpectrumOutage API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SpectrumOutage API''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 21 more developer resources.'
+  SpectrumOutage API''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 24 more developer resources.'
 plans:
-- name: Spectrumoutage Api Plans Pricing
+- name: SpectrumOutage API Plans Pricing
   plan_count: 1
   slug: spectrumoutage-api-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Spectrumoutage Api Rate Limits
+  name: SpectrumOutage API Rate Limits
   slug: spectrumoutage-api-rate-limits
 rules:
 - authorship: generated
@@ -243,23 +262,40 @@ rules:
   slug: spectrumoutage-api-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.5
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 65.4
     developer_ergonomics: 57.7
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 51.2
+    operational_transparency: 38.1
+  previous_composite: 53.5
   provenance:
     conformance: derived
     contracts:
@@ -274,9 +310,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -284,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/spectrumoutage-api/spectrumoutage-api-2026-08-17T082021.png
 security:
 - kind: authentication
-  name: Spectrumoutage Api Authentication
+  name: SpectrumOutage API Authentication
   slug: spectrumoutage-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Spectrumoutage Api Domain Security
+  name: SpectrumOutage API Domain Security
   slug: spectrumoutage-api-domain-security
   summary_line: TLSv1.2
 skill_count: 3

@@ -15,61 +15,55 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 42
   human_in_the_loop: 0
   name: Google Anthos Agentic Access
-  operation_count: 8
+  operation_count: 79
   slug: google-anthos-agentic-access
-  summary_line: 8 operations · 4 acting
-api_count: 1
+  summary_line: 79 operations · 42 acting
+api_count: 2
 apis:
 - description: The Anthos Multicloud API provides programmatic access to manage Anthos clusters running on other public clouds such as AWS and Azure. Developers can use the API to create, update, and delete attached
   name: Anthos Multicloud API
   slug: anthos-multicloud-api
 - baseURL: https://gkeonprem.googleapis.com
   baseurl_source: declared
-  description: Operations for managing bare metal on-premises clusters
-  name: Google Anthos BareMetalClusters API
-  slug: google-anthos-baremetalclusters-api
-- baseURL: https://gkeonprem.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing VMware-based on-premises clusters
-  name: Google Anthos VmwareClusters API
-  slug: google-anthos-vmwareclusters-api
-- baseURL: https://gkeonprem.googleapis.com
-  baseurl_source: declared
-  description: Operations for managing node pools in VMware clusters
-  name: Google Anthos VmwareNodePools API
-  slug: google-anthos-vmwarenodepools-api
-artifact_total: 19
+  description: The Anthos Projects API from Google Anthos — 62 operation(s) for anthos projects.
+  name: Google Anthos Anthos Projects API
+  slug: google-anthos-projects-api
+artifact_total: 24
 collections:
 - collection_type: open
   name: Google Anthos Google GKE On-Prem API
@@ -84,6 +78,103 @@ collections:
   name: Google Anthos Google GKE On-Prem BareMetalClusters VmwareNodePools API
   slug: open-google-anthos-vmwarenodepools-api
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-16334756:1794444104505970
+- group: design
+  href: https://artifacts.apis.io/google-anthos/rules/google-anthos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-anthos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-anthos/rules/google-anthos-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-anthos-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-anthos/vocabulary/google-anthos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-anthos-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-anthos/data-model/google-anthos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-anthos-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-anthos/cli/google-anthos-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-anthos-cli.yml
+- group: design
+  href: https://artifacts.apis.io/google-anthos/errors/google-anthos-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-anthos-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-anthos/conformance/google-anthos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-anthos-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-anthos/llms/google-anthos-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-anthos-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-anthos/well-known/google-anthos-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-anthos-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-anthos/well-known/google-anthos-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-anthos-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-anthos/hosts/google-anthos-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-anthos-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-anthos/packages/google-anthos-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-anthos-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-anthos/packages/google-anthos-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-anthos-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.google.com/accounts/TOS
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/kubernetes-engine/enterprise/docs/deployment-options
 - group: commercial
   href: https://artifacts.apis.io/google-anthos/plans/google-anthos-plans-pricing.yml
   title: ''
@@ -162,31 +253,49 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-anthos.png
 json_schemas:
+- name: BareMetalAdminCluster
+  property_count: 29
+  slug: google-anthos-bare-metal-admin-cluster
+- name: BareMetalCluster
+  property_count: 33
+  slug: google-anthos-bare-metal-cluster
 - name: Google Anthos On-Prem Cluster
   property_count: 11
   slug: google-anthos-cluster
+- name: Policy
+  property_count: 3
+  slug: google-anthos-policy
+- name: VmwareAdminCluster
+  property_count: 30
+  slug: google-anthos-vmware-admin-cluster
+- name: VmwareCluster
+  property_count: 33
+  slug: google-anthos-vmware-cluster
+- name: VmwareNodePool
+  property_count: 15
+  slug: google-anthos-vmware-node-pool
 jsonld:
 - class_count: 0
   name: Google Anthos Context
   property_count: 3
   slug: google-anthos-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Google Anthos
 nav: Providers
 network: true
-overview: 'Google Anthos publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including BareMetalClusters API, VmwareClusters API, VmwareNodePools API, and 1 more. Tagged areas include Container Platform, Hybrid Cloud, Kubernetes, Multi-Cloud, and On-Premises.
+overview: 'Google Anthos is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including Anthos Projects API, and 1 more. Tagged areas include Container Platform, Hybrid Cloud, Kubernetes, Multi-Cloud, and On-Premises.
 
 
-  The Google Anthos catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Anthos catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Anthos'' developer surface includes authentication, getting-started guide, pricing, and 11 more developer resources.'
+  Google Anthos'' developer surface includes sandbox, CLI, support, documentation, authentication, getting-started guide, pricing, and 28 more developer resources.'
 plans:
 - name: Google Anthos Plans Pricing
   plan_count: 3
   slug: google-anthos-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Google Anthos Rate Limits
@@ -203,45 +312,76 @@ rules:
     info: 2
     warn: 3
   slug: google-anthos-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Anthos API Rules
+  rule_count: 64
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 9
+  slug: google-anthos-rules
 scopes:
 - name: Google Anthos Scopes
   scope_count: 1
   slug: google-anthos-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 36.8
+  band: strong
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.47
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 56.7
+    artifact_dirs: 31
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.4
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 56.1
-    developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.8
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 73.1
+    developer_ergonomics: 69.0
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -251,7 +391,7 @@ security:
 - kind: authentication
   name: Google Anthos Authentication
   slug: google-anthos-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Anthos Domain Security
   slug: google-anthos-domain-security

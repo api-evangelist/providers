@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 22
   human_in_the_loop: 0
-  name: Amazon Iot Twinmaker Agentic Access
-  operation_count: 34
+  name: Amazon IoT TwinMaker Agentic Access
+  operation_count: 40
   slug: amazon-iot-twinmaker-agentic-access
-  summary_line: 34 operations · 19 acting
-api_count: 1
+  summary_line: 40 operations · 22 acting
+api_count: 8
 apis:
 - baseURL: https://iottwinmaker.amazonaws.com
   baseurl_source: declared
@@ -91,7 +96,7 @@ apis:
   description: The Iot Twinmaker Operations API from Amazon IoT TwinMaker — 11 operation(s) for iot twinmaker operations.
   name: Amazon IoT TwinMaker Iot Twinmaker Operations API
   slug: amazon-iot-twinmaker-operations-api
-artifact_total: 590
+artifact_total: 647
 collections:
 - collection_type: postman
   name: AWS IoT TwinMaker Pricingplan API
@@ -142,6 +147,107 @@ collections:
   name: AWS IoT TwinMaker Pricingplan Workspaces List API
   slug: open-amazon-iot-twinmaker-workspaces-list-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/rules/amazon-iot-twinmaker-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-twinmaker-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/rules/amazon-iot-twinmaker-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-twinmaker-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/rules/amazon-iot-twinmaker-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-twinmaker-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/vocabulary/amazon-iot-twinmaker-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iot-twinmaker-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/data-model/amazon-iot-twinmaker-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iot-twinmaker-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/cli/amazon-iot-twinmaker-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iot-twinmaker-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/conventions/amazon-iot-twinmaker-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iot-twinmaker-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/lifecycle/amazon-iot-twinmaker-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iot-twinmaker-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/errors/amazon-iot-twinmaker-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-twinmaker-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/conformance/amazon-iot-twinmaker-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iot-twinmaker-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/llms/amazon-iot-twinmaker-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iot-twinmaker-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/well-known/amazon-iot-twinmaker-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iot-twinmaker-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/well-known/amazon-iot-twinmaker-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iot-twinmaker-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/hosts/amazon-iot-twinmaker-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iot-twinmaker-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/vendors/amazon-iot-twinmaker-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iot-twinmaker-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/packages/amazon-iot-twinmaker-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iot-twinmaker-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/packages/amazon-iot-twinmaker-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iot-twinmaker-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-iot-twinmaker/plans/amazon-iot-twinmaker-plans-pricing.yml
   title: ''
@@ -253,6 +359,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-twinmaker-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/terms/amazon-iot-twinmaker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iot-twinmaker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/compliance/amazon-iot-twinmaker-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-iot-twinmaker-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-twinmaker/eligibility/amazon-iot-twinmaker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iot-twinmaker-eligibility.yml
 created: '2026-03-16'
 description: AWS IoT TwinMaker makes it easier for developers to create digital twins of real-world systems such as buildings, factories, and industrial equipment. You can use AWS IoT TwinMaker to build operational digital twin applications to visualize, monitor, and diagnose complex operational systems.
 examples:
@@ -775,13 +896,181 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Iot Twinmaker Finops
+  name: Amazon IoT TwinMaker Finops
   primary_unit: million unified data access api calls (from pricing example)
   service_category: ''
   slug: amazon-iot-twinmaker-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iot-twinmaker.png
 json_schemas:
+- name: BatchPutPropertyValuesRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-batch-put-property-values-request
+- name: BatchPutPropertyValuesResponse
+  property_count: 1
+  slug: amazon-iot-twinmaker-batch-put-property-values-response
+- name: CreateComponentTypeRequest
+  property_count: 11
+  slug: amazon-iot-twinmaker-create-component-type-request
+- name: CreateComponentTypeResponse
+  property_count: 3
+  slug: amazon-iot-twinmaker-create-component-type-response
+- name: CreateEntityRequest
+  property_count: 8
+  slug: amazon-iot-twinmaker-create-entity-request
+- name: CreateEntityResponse
+  property_count: 4
+  slug: amazon-iot-twinmaker-create-entity-response
+- name: CreateSceneRequest
+  property_count: 7
+  slug: amazon-iot-twinmaker-create-scene-request
+- name: CreateSceneResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-create-scene-response
+- name: CreateSyncJobRequest
+  property_count: 4
+  slug: amazon-iot-twinmaker-create-sync-job-request
+- name: CreateSyncJobResponse
+  property_count: 3
+  slug: amazon-iot-twinmaker-create-sync-job-response
+- name: CreateWorkspaceRequest
+  property_count: 5
+  slug: amazon-iot-twinmaker-create-workspace-request
+- name: CreateWorkspaceResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-create-workspace-response
+- name: DeleteComponentTypeRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-delete-component-type-request
+- name: DeleteEntityRequest
+  property_count: 3
+  slug: amazon-iot-twinmaker-delete-entity-request
+- name: DeleteSceneRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-delete-scene-request
+- name: DeleteSyncJobRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-delete-sync-job-request
+- name: DeleteSyncJobResponse
+  property_count: 1
+  slug: amazon-iot-twinmaker-delete-sync-job-response
+- name: DeleteWorkspaceRequest
+  property_count: 1
+  slug: amazon-iot-twinmaker-delete-workspace-request
+- name: ExecuteQueryRequest
+  property_count: 4
+  slug: amazon-iot-twinmaker-execute-query-request
+- name: ExecuteQueryResponse
+  property_count: 3
+  slug: amazon-iot-twinmaker-execute-query-response
+- name: GetComponentTypeResponse
+  property_count: 17
+  slug: amazon-iot-twinmaker-get-component-type-response
+- name: GetEntityResponse
+  property_count: 13
+  slug: amazon-iot-twinmaker-get-entity-response
+- name: GetMetadataTransferJobResponse
+  property_count: 11
+  slug: amazon-iot-twinmaker-get-metadata-transfer-job-response
+- name: GetPricingPlanRequest
+  property_count: 0
+  slug: amazon-iot-twinmaker-get-pricing-plan-request
+- name: GetPricingPlanResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-get-pricing-plan-response
+- name: GetPropertyValueHistoryRequest
+  property_count: 15
+  slug: amazon-iot-twinmaker-get-property-value-history-request
+- name: GetPropertyValueHistoryResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-get-property-value-history-response
+- name: GetPropertyValueRequest
+  property_count: 10
+  slug: amazon-iot-twinmaker-get-property-value-request
+- name: GetPropertyValueResponse
+  property_count: 3
+  slug: amazon-iot-twinmaker-get-property-value-response
+- name: GetSceneRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-get-scene-request
+- name: GetSceneResponse
+  property_count: 11
+  slug: amazon-iot-twinmaker-get-scene-response
+- name: GetSyncJobRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-get-sync-job-request
+- name: GetSyncJobResponse
+  property_count: 7
+  slug: amazon-iot-twinmaker-get-sync-job-response
+- name: GetWorkspaceResponse
+  property_count: 8
+  slug: amazon-iot-twinmaker-get-workspace-response
+- name: ListComponentsRequest
+  property_count: 5
+  slug: amazon-iot-twinmaker-list-components-request
+- name: ListEntitiesRequest
+  property_count: 4
+  slug: amazon-iot-twinmaker-list-entities-request
+- name: ListMetadataTransferJobsRequest
+  property_count: 5
+  slug: amazon-iot-twinmaker-list-metadata-transfer-jobs-request
+- name: ListPropertiesRequest
+  property_count: 6
+  slug: amazon-iot-twinmaker-list-properties-request
+- name: ListSyncResourcesRequest
+  property_count: 5
+  slug: amazon-iot-twinmaker-list-sync-resources-request
+- name: ListTagsForResourceRequest
+  property_count: 3
+  slug: amazon-iot-twinmaker-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-list-tags-for-resource-response
+- name: ListWorkspacesRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-list-workspaces-request
+- name: ListWorkspacesResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-list-workspaces-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-iot-twinmaker-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-iot-twinmaker-untag-resource-response
+- name: UpdateComponentTypeRequest
+  property_count: 10
+  slug: amazon-iot-twinmaker-update-component-type-request
+- name: UpdateComponentTypeResponse
+  property_count: 4
+  slug: amazon-iot-twinmaker-update-component-type-response
+- name: UpdateEntityRequest
+  property_count: 7
+  slug: amazon-iot-twinmaker-update-entity-request
+- name: UpdateEntityResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-update-entity-response
+- name: UpdatePricingPlanRequest
+  property_count: 2
+  slug: amazon-iot-twinmaker-update-pricing-plan-request
+- name: UpdatePricingPlanResponse
+  property_count: 2
+  slug: amazon-iot-twinmaker-update-pricing-plan-response
+- name: UpdateSceneRequest
+  property_count: 6
+  slug: amazon-iot-twinmaker-update-scene-request
+- name: UpdateWorkspaceRequest
+  property_count: 4
+  slug: amazon-iot-twinmaker-update-workspace-request
+- name: UpdateWorkspaceResponse
+  property_count: 1
+  slug: amazon-iot-twinmaker-update-workspace-response
 - name: BatchPutPropertyErrorEntry
   property_count: 1
   slug: iot-twinmaker-batch-put-property-error-entry
@@ -1927,24 +2216,24 @@ modified: '2026-05-19'
 name: Amazon IoT TwinMaker
 nav: Providers
 network: true
-overview: 'Amazon IoT TwinMaker publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pricingplan API, Queries API, Sync Jobs API, and 5 more. Tagged areas include Amazon Web Services, 3D Visualization, Digital Twin, Industrial IoT, and IoT.
+overview: 'Amazon IoT TwinMaker is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Pricingplan API, Queries API, Sync Jobs API, and 5 more. Tagged areas include Amazon Web Services, 3D Visualization, Digital Twin, Industrial IoT, and IoT.
 
 
-  The Amazon IoT TwinMaker catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IoT TwinMaker catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT TwinMaker''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 18 more developer resources.'
+  Amazon IoT TwinMaker''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 42 more developer resources.'
 plans:
-- name: Amazon Iot Twinmaker Plans Pricing
+- name: Amazon IoT TwinMaker Plans Pricing
   plan_count: 10
   slug: amazon-iot-twinmaker-plans-pricing
-- name: Amazon Iot Twinmaker Price Estimates
+- name: Amazon IoT TwinMaker Price Estimates
   plan_count: 0
   slug: amazon-iot-twinmaker-price-estimates
-random_paper: 6
+random_paper: 18
 rate_limits:
-- limit_count: 5
-  name: Amazon Iot Twinmaker Rate Limits
+- limit_count: 2
+  name: Amazon IoT TwinMaker Rate Limits
   slug: amazon-iot-twinmaker-rate-limits
 rules:
 - authorship: generated
@@ -1959,6 +2248,18 @@ rules:
     warn: 3
   slug: amazon-iot-twinmaker-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon IoT TwinMaker API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-iot-twinmaker-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -1971,44 +2272,63 @@ rules:
     warn: 10
   slug: amazon-iot-twinmaker-spectral-rules
 score:
-  band: strong
-  composite: 63.5
+  band: exemplar
+  composite: 77.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 72.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.16
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 42
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 59.9
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 80.5
+    developer_ergonomics: 72.6
+    discoverability: 91.1
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.5
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 12.5
-      total: 8
+      marker_coverage: 88.9
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2016,19 +2336,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iot-twinmaker/amazon-iot-twinmaker-2026-06-20T171712.png
 security:
 - kind: authentication
-  name: Amazon Iot Twinmaker Authentication
+  name: Amazon IoT TwinMaker Authentication
   slug: amazon-iot-twinmaker-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iot Twinmaker Domain Security
+  name: Amazon IoT TwinMaker Domain Security
   slug: amazon-iot-twinmaker-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iot Twinmaker Vulnerability Disclosure
+  name: Amazon IoT TwinMaker Vulnerability Disclosure
   slug: amazon-iot-twinmaker-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iot Twinmaker Trust Center
+  name: Amazon IoT TwinMaker Trust Center
   slug: amazon-iot-twinmaker-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-iot-twinmaker

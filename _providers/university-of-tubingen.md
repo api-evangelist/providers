@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Keyless, read-only JSON REST API of FDAT, the university's institutional research data repository, operated by the Digital Humanities Center on the InvenioRDM platform and served from the university's
@@ -175,13 +179,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-tubingen/terms/university-of-tubingen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-tubingen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-tubingen/privacy/university-of-tubingen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-tubingen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-tubingen/eligibility/university-of-tubingen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-tubingen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-tubingen/data-license/university-of-tubingen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-tubingen-data-license.yml
 created: '2026-06-03'
 description: 'The University of Tübingen (Eberhard Karls Universität Tübingen), founded in 1477, is one of Germany''s oldest public research universities and a member of the German Universities Excellence Initiative, with roughly 27,000 students in Baden-Württemberg. It runs no developer portal, publishes no OpenAPI and issues no API keys, and this profile does not pretend otherwise. What it does operate, on its own uni-tuebingen.de hosts, are four genuinely institution-run machine surfaces: the FDAT research data repository (InvenioRDM, Digital Humanities Center) exposing a keyless JSON REST API with IIIF manifests and DataCite DOIs; an OAI-PMH 2.0 provider on the same host; a second, much older OAI-PMH provider for the University Library''s TOBIAS-lib publication server (DSpace, records back to 1998, xMetaDissPlus); and a Shibboleth SAML 2.0 identity provider registered in DFN-AAI since 2009 and exported to eduGAIN, asserting REFEDS Research & Scholarship and SIRTFI/SIRTFI2. Its DataCite
   membership is verifiable — member AWZY "IKM Universität Tübingen", repository client AWZY.FEDNNV, DOI prefix 10.57754 — as is its ROR record 03a1kwz48. The University Library additionally builds and operates TueFind, its own VuFind derivative, in the open on GitHub, and runs three national subject discovery services on it (ixTheo, RelBib, KrimDok), currently behind a proof-of-work browser challenge. Campus management (alma), the VLE and the licensed library estate sit behind SSO and are not publicly documented APIs. No InvenioRDM, DSpace or VuFind product contract is saved under this institution — those belong to their upstream projects.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Tubingen Finops
+  name: University of Tübingen Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-tubingen-finops
@@ -203,21 +227,32 @@ overview: 'University of Tübingen is listed with 7 APIs on the [APIs.io](https:
   The University of Tübingen catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Tübingen''s developer surface includes engineering blog, API reference, documentation, GitHub presence, support, authentication, and 18 more developer resources.'
+  University of Tübingen''s developer surface includes engineering blog, API reference, documentation, GitHub presence, support, authentication, and 22 more developer resources.'
 plans:
-- name: University Of Tubingen Plans Pricing
+- name: University of Tübingen Plans Pricing
   plan_count: 2
   slug: university-of-tubingen-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: University Of Tubingen Rate Limits
+  name: University of Tübingen Rate Limits
   slug: university-of-tubingen-rate-limits
 score:
   band: thin
-  composite: 31.4
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 31.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.87
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 61.0
     catalog_earned_first_party: 8.0
     catalog_gap: 54.0
@@ -225,12 +260,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 18.0
+    contract_quality: 21.2
     developer_ergonomics: 35.7
     discoverability: 71.4
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +274,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 31.4
+  previous_composite: 32.9
   provenance:
     conformance: first-party
   regulatory:
@@ -247,9 +282,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-tubingen/university-of-tubingen-2026-06-20T200240.png
 security:
 - kind: authentication
-  name: University Of Tubingen Authentication
+  name: University of Tübingen Authentication
   slug: university-of-tubingen-authentication
   summary_line: none/saml2 · 2 schemes
 - kind: domain-security
-  name: University Of Tubingen Domain Security
+  name: University of Tübingen Domain Security
   slug: university-of-tubingen-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-tubingen

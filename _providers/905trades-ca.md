@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 5.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -77,6 +81,21 @@ common:
   title: ''
   type: Website
   url: https://905trades.ca/
+- group: commercial
+  href: https://artifacts.apis.io/905trades-ca/terms/905trades-ca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/905trades-ca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/905trades-ca/privacy/905trades-ca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/905trades-ca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/905trades-ca/eligibility/905trades-ca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/905trades-ca-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: MCP endpoint only accepts POST, no GET spec available
@@ -98,24 +117,35 @@ name: 905 Trades
 nav: Providers
 network: true
 overview: 905 Trades is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Home Services, Trade, Canada, and GTA.
-random_paper: 10
+random_paper: 2
 score:
   band: minimal
-  composite: 6.1
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.28
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.3
+    discoverability: 58.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -124,7 +154,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 8.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 10.3
   provenance:
     mcp: first-party
   regulatory:
@@ -132,9 +168,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +178,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: 905Trades Ca Domain Security
+  name: 905 Trades Domain Security
   slug: 905trades-ca-domain-security
   summary_line: TLSv1.3
 slug: 905trades-ca

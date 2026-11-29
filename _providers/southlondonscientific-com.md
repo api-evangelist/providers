@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/southlondonscientific-com/mcp/southlondonscientific-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/southlondonscientific-com-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/southlondonscientific-com/changelog/southlondonscientific-com-changelog.yml
   title: ''
@@ -90,6 +99,11 @@ common:
   title: ''
   type: Support
   url: https://www.southlondonscientific.com/contact
+- group: other
+  href: https://artifacts.apis.io/southlondonscientific-com/privacy/southlondonscientific-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/southlondonscientific-com-privacy-policy.yml
 coverage:
   checked: '2026-10-30'
   detail: No public developer portal or API reference pages were found on the company's website.
@@ -109,26 +123,37 @@ network: true
 overview: 'southlondonscientific-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Air Quality, Data, Consultancy, and Open Source.
 
 
-  southlondonscientific-com''s developer surface includes changelog, engineering blog, pricing, support, and 7 more developer resources.'
-random_paper: 18
+  southlondonscientific-com''s developer surface includes changelog, engineering blog, pricing, support, and 9 more developer resources.'
+random_paper: 8
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 14.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.08
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 48.2
-    operational_transparency: 18.4
+    developer_ergonomics: 14.3
+    discoverability: 51.7
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -140,17 +165,17 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.8
+  previous_composite: 13.1
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -159,11 +184,11 @@ score:
 screenshot: https://apis.io/screenshots/southlondonscientific-com/southlondonscientific-com-2026-11-03T143553.png
 security:
 - kind: authentication
-  name: Southlondonscientific Com Authentication
+  name: southlondonscientific-com Authentication
   slug: southlondonscientific-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Southlondonscientific Com Domain Security
+  name: southlondonscientific-com Domain Security
   slug: southlondonscientific-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: southlondonscientific-com

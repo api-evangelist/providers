@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 58
   human_in_the_loop: 0
@@ -57,8 +61,8 @@ apis:
 - description: BANCOMAT Pay is a mobile payment service enabling Italian consumers to make e-commerce purchases and P2P transfers through a smartphone app linked to their bank account by phone number and IBAN. Merch
   name: BANCOMAT Pay
   slug: bancomat-pay
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Manage accounts
   name: Bancomat Accounts API
   slug: bancomat-accounts-api
@@ -67,18 +71,20 @@ apis:
   description: Endpoint per il servizio di AIS in cui è possbile ottenere informazioni di un account o semplicemente un check iban
   name: Bancomat AIS Service API
   slug: bancomat-ais-service-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Manage authentication
   name: Bancomat Authentication API
   slug: bancomat-authentication-api
 - baseURL: https://app.flowpay.it/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Banche conformi allo standard PSD2
   name: Bancomat Banche API
   slug: bancomat-banche-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
+  conformant_ops: 2
   description: Banks informations
   name: Bancomat Banks API
   slug: bancomat-banks-api
@@ -92,8 +98,8 @@ apis:
   description: 'Questo endpoint consente di concatenare i pagamenti tra diversi documenti, automatizzando il pagamento di una fattura utilizzando l''importo ricevuto da un''altra fattura attiva. <br> Nota: L''API per qu'
   name: Bancomat Chain API
   slug: bancomat-chain-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: This endpoint allows managing checkout sessions any document client has access to
   name: Bancomat Checkout API
   slug: bancomat-checkout-api
@@ -102,13 +108,13 @@ apis:
   description: Gestione del consenso per l'accesso ai dati bancari
   name: Bancomat Consent API
   slug: bancomat-consent-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Manage construction sites and related entities lifecycle
   name: Bancomat Construction API
   slug: bancomat-construction-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: The Constructions API from Bancomat — 1 operation(s) for constructions.
   name: Bancomat Constructions API
   slug: bancomat-constructions-api
@@ -117,8 +123,8 @@ apis:
   description: The Conti API from Bancomat — 1 operation(s) for conti.
   name: Bancomat Conti API
   slug: bancomat-conti-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: CRUD operations on documents
   name: Bancomat Documents API
   slug: bancomat-documents-api
@@ -127,18 +133,18 @@ apis:
   description: The Fatture API from Bancomat — 3 operation(s) for fatture.
   name: Bancomat Fatture API
   slug: bancomat-fatture-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: '{''$ref'': ''docs/fee_description.md''}'
   name: Bancomat Fee API
   slug: bancomat-fee-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: '{''$ref'': ''docs/invoice_lifecycle.md''}'
   name: Bancomat Invoices API
   slug: bancomat-invoices-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: '{''$ref'': ''docs/kyc_description.md''}'
   name: Bancomat KYC API
   slug: bancomat-kyc-api
@@ -152,8 +158,8 @@ apis:
   description: pagoPA è il sistema nazionale italiano che permette ai cittadini di pagare la pubblica amministrazione. FlowPay partecipa a pagoPA e consente agli utenti di pagare con l'open banking.
   name: Bancomat Pago PA API
   slug: bancomat-pagopa-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Access to payments initiated by FlowPay
   name: Bancomat Payments API
   slug: bancomat-payments-api
@@ -172,8 +178,8 @@ apis:
   description: The Stipendi API from Bancomat — 2 operation(s) for stipendi.
   name: Bancomat Stipendi API
   slug: bancomat-stipendi-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Endpoint for retrieving transactions collected with AIS consent
   name: Bancomat Transactions API
   slug: bancomat-transactions-api
@@ -187,18 +193,19 @@ apis:
   description: Documenti senza Lifecycle
   name: Bancomat Transfer API
   slug: bancomat-transfer-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Lifecycle-free documents
   name: Bancomat Transfers API
   slug: bancomat-transfers-api
 - baseURL: https://app.flowpay.it/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoint di gestione dei webhook
   name: Bancomat Webhook API
   slug: bancomat-webhook-api
-- baseURL: https://app.flowpay.it/api
-  baseurl_source: declared
+- baseURL: https://api.flowpay.it/v2
+  baseurl_source: contract
   description: Manage webhooks
   name: Bancomat Webhooks API
   slug: bancomat-webhooks-api
@@ -433,6 +440,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/bancomat-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/bancomat/terms/bancomat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bancomat-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bancomat/data-license/bancomat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bancomat-data-license.yml
 created: '2024-01-15'
 description: BANCOMAT S.p.A. is Italy's leading payment network operator managing the PagoBancomat debit card scheme, ATM network, and BANCOMAT Pay mobile payment service. Launched in 1983 for ATM withdrawals and expanded in 1986 with PagoBancomat for PIN-based POS payments, the network underpins Italian electronic payment infrastructure. BANCOMAT Pay, introduced in 2019, enables mobile e-commerce and P2P payments linked to bank accounts via phone number and IBAN. Since the 2025-07-22 acquisition of FlowPay S.r.l., a Bank of Italy-authorised payment institution (AISP/PISP), the group also publishes a public open-banking REST API — account information, payment initiation, invoicing, pagoPA notices and webhooks — with OpenAPI contracts on docs.flowpay.it and GitHub.
 features:
@@ -667,18 +684,18 @@ modified: '2026-09-17'
 name: Bancomat
 nav: Providers
 network: true
-overview: 'Bancomat publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AIS Service API, Authentication API, and 27 more. Tagged areas include ATM, Banking, Financial Services, Italy, and Mobile Payments.
+overview: 'Bancomat publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Accounts API, AIS Service API, Authentication API, and 27 more. Tagged areas include ATM, Banking, Financial Services, Italy, and Mobile Payments.
 
 
   The Bancomat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Bancomat''s developer surface includes engineering blog, support, FAQ, CLI, authentication, and 43 more developer resources.'
+  Bancomat''s developer surface includes engineering blog, support, FAQ, CLI, authentication, and 45 more developer resources.'
 plans:
 - name: Bancomat Plans Pricing
   plan_count: 0
   slug: bancomat-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Bancomat Rate Limits
@@ -714,22 +731,39 @@ scopes:
   summary_line: 55 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 58.5
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 20.4
+      score: 37.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.95
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 69.0
     catalog_earned_first_party: 8.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 40.4
     contract_governance: 45.5
-    contract_quality: 77.5
+    contract_quality: 78.3
     developer_ergonomics: 58.9
-    discoverability: 71.4
-    operational_transparency: 39.5
+    discoverability: 73.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -738,7 +772,13 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 58.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -760,9 +800,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 41.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

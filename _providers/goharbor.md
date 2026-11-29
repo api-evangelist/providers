@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 10
-  name: Goharbor Agentic Access
+  name: GoHarbor Agentic Access
   operation_count: 206
   slug: goharbor-agentic-access
   summary_line: 206 operations · 89 acting · 10 human-in-the-loop
@@ -494,12 +498,22 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/goharbor/harbor/blob/4d425b805f318eb8dfe621842c02bef8dc0c0959/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/goharbor/terms/goharbor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goharbor-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/goharbor/data-license/goharbor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goharbor-data-license.yml
 created: '2025-02-17'
 description: 'Harbor is an open source, CNCF-hosted registry that stores, signs and scans OCI artifacts, adding the policy and identity layer a plain container registry lacks: projects, RBAC and robot accounts, vulnerability scanning and SBOM generation, Cosign content trust, tag retention and immutability, quotas, replication between registries and P2P preheat. It is Apache-2.0 and self-hosted, so every API base URL is the operator''s own deployment rather than a vendor endpoint. Harbor publishes a 203-operation v2.0 REST API in its own repository, serves a live Swagger UI from every instance at /devcenter-api-2.0, speaks the OCI Distribution Specification on /v2/, emits ten project event types over webhooks in CloudEvents 1.0 format, and ships an official CLI, Go client, Helm chart and Terraform provider.'
 finops:
 - has_sources: true
   method: derived
-  name: Goharbor Finops
+  name: GoHarbor Finops
   primary_unit: ''
   service_category: ''
   slug: goharbor-finops
@@ -510,21 +524,21 @@ modified: '2026-09-12'
 name: GoHarbor
 nav: Providers
 network: true
-overview: 'GoHarbor publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Replication API, Scan API, and 35 more. Tagged areas include Container Registry, Containers, Artifacts, Vulnerability Scanning, and Supply Chain Security.
+overview: 'GoHarbor publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Health API, Replication API, Scan API, and 35 more. Tagged areas include Container Registry, Containers, Artifacts, Vulnerability Scanning, and Supply Chain Security.
 
 
   The GoHarbor catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  GoHarbor''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, changelog, and 36 more developer resources.'
+  GoHarbor''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, changelog, and 38 more developer resources.'
 plans:
-- name: Goharbor Plans Pricing
+- name: GoHarbor Plans Pricing
   plan_count: 0
   slug: goharbor-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Goharbor Rate Limits
+  name: GoHarbor Rate Limits
   slug: goharbor-rate-limits
 rules:
 - authorship: provider
@@ -540,15 +554,37 @@ rules:
     warn: 1
   slug: goharbor-harbor-spectral-rules
 scopes:
-- name: Goharbor Scopes
+- name: GoHarbor Scopes
   scope_count: 0
   slug: goharbor-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.1
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: 2.87
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.93
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 52.0
     catalog_earned_first_party: 15.0
     catalog_gap: 63.0
@@ -556,16 +592,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 63.6
-    contract_quality: 55.6
+    contract_quality: 57.5
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 52.4
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 62.1
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -582,8 +618,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -591,15 +627,15 @@ score:
 screenshot: https://apis.io/screenshots/goharbor/goharbor-2026-06-20T181946.png
 security:
 - kind: authentication
-  name: Goharbor Authentication
+  name: GoHarbor Authentication
   slug: goharbor-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Goharbor Domain Security
+  name: GoHarbor Domain Security
   slug: goharbor-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Goharbor Vulnerability Disclosure
+  name: GoHarbor Vulnerability Disclosure
   slug: goharbor-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

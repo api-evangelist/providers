@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Earningsfeed Com Agentic Access
+  name: Earnings Feed Agentic Access
   operation_count: 11
   slug: earningsfeed-com-agentic-access
   summary_line: 11 operations · 2 acting
@@ -82,7 +86,7 @@ apis:
   description: Manage webhook endpoints to receive notifications when new SEC filings match your alert preferences. Webhooks are signed with HMAC-SHA256 for verification.
   name: Earnings Feed Webhooks API
   slug: earningsfeed-com-webhooks-api
-artifact_total: 18
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/earningsfeed-com/agentic-access/earningsfeed-com-agentic-access.yml
@@ -211,6 +215,14 @@ coverage:
   state: gated
 created: '2026-11-06'
 description: Earnings Feed provides free access to SEC filings as they are accepted by EDGAR, including 8‑K, 10‑K, 10‑Q, and Form 4 insider trades. Users can search by ticker, filter by form type, and build watchlists with digests. The service offers an API and MCP server for programmatic access to real‑time filing data, supporting financial research and monitoring.
+finops:
+- has_sources: true
+  method: derived
+  name: Earnings Feed Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: earningsfeed-com-finops
+  template: false
 image: https://earningsfeed.com/api/og/home
 json_schemas:
 - name: CompanyProfile
@@ -225,6 +237,9 @@ json_schemas:
 - name: FilingsFeedResponse
   property_count: 4
   slug: earningsfeed-com-filings-feed-response
+- name: InsiderTransactionsResponse
+  property_count: 3
+  slug: earningsfeed-com-insider-transactions-response
 - name: InstitutionalHoldingsResponse
   property_count: 3
   slug: earningsfeed-com-institutional-holdings-response
@@ -241,7 +256,7 @@ modified: '2026-11-06'
 name: Earnings Feed
 nav: Providers
 network: true
-overview: 'Earnings Feed publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Companies API, Filings API, and 3 more. Tagged areas include Finance, SEC, Filings, and Data.
+overview: 'Earnings Feed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Companies API, Filings API, and 3 more. Tagged areas include Finance, SEC, Filings, and Data.
 
 
   The Earnings Feed catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -249,10 +264,10 @@ overview: 'Earnings Feed publishes 6 API contracts indexed on the [APIs.io](http
 
   Earnings Feed''s developer surface includes pricing, documentation, engineering blog, API reference, authentication, and 20 more developer resources.'
 plans:
-- name: Earningsfeed Com Plans Pricing
+- name: Earnings Feed Plans Pricing
   plan_count: 3
   slug: earningsfeed-com-plans-pricing
-random_paper: 15
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -268,21 +283,46 @@ rules:
   slug: earningsfeed-com-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.63
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 69.8
+    artifact_dirs: 28
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 68.1
+    contract_quality: 76.1
     developer_ergonomics: 38.1
-    discoverability: 57.1
-    operational_transparency: 5.3
+    discoverability: 64.3
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,20 +337,20 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Earningsfeed Com Authentication
+  name: Earnings Feed Authentication
   slug: earningsfeed-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Earningsfeed Com Domain Security
+  name: Earnings Feed Domain Security
   slug: earningsfeed-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: earningsfeed-com

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: 1upHealth's managed HL7 FHIR R4 (4.0.1) REST API cloud server, exposing 144 FHIR resource types with SMART-on-FHIR OAuth 2.0 security. Publishes a live CapabilityStatement at /fhir/r4/metadata.
@@ -322,13 +326,28 @@ common:
   title: ''
   type: DataModel
   url: data-model/1uphealth-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/1uphealth/terms/1uphealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1uphealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1uphealth/privacy/1uphealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1uphealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1uphealth/eligibility/1uphealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1uphealth-eligibility.yml
 created: '2026-07-24'
 description: 1upHealth is a US healthcare data interoperability company, founded in 2017 and headquartered in Boston, Massachusetts, that operates an HL7 FHIR-first health data platform for claims and clinical data acquisition, exchange, and compute. Built on a lakehouse architecture, the platform lets health plans, providers, and digital health developers ingest, normalize, store, and query patient and member data as FHIR, and ships modular solutions aligned to US federal interoperability mandates - Patient Access, Provider Access, Payer-to-Payer Data Exchange, Provider Directory, Formulary, and Electronic Prior Authorization (CMS Interoperability & Prior Authorization, CMS-0057-F). 1upHealth runs a managed, HIPAA-compliant FHIR REST API cloud server exposing FHIR R4 (4.0.1), STU3 (3.0.2), and DSTU2 (1.0.2) endpoints, each publishing a live CapabilityStatement, secured with SMART-on-FHIR OAuth 2.0. The company is HITRUST, SOC 2, and HIPAA aligned. Home market is the United States. Developer
   documentation is public at docs.1up.health, while provisioning API credentials and the developer console require an account (gated self-serve / partner onboarding).
 finops:
 - has_sources: true
   method: derived
-  name: 1Uphealth Finops
+  name: 1upHealth Finops
   primary_unit: ''
   service_category: ''
   slug: 1uphealth-finops
@@ -358,39 +377,50 @@ overview: '1upHealth is listed with 10 APIs on the [APIs.io](https://apis.io/) n
   The 1upHealth catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  1upHealth''s developer surface includes documentation, engineering blog, support, signup flow, API reference, getting-started guide, authentication, and 46 more developer resources.'
+  1upHealth''s developer surface includes documentation, engineering blog, support, signup flow, API reference, getting-started guide, authentication, and 49 more developer resources.'
 plans:
-- name: 1Uphealth Plans Pricing
+- name: 1upHealth Plans Pricing
   plan_count: 6
   slug: 1uphealth-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 4
-  name: 1Uphealth Rate Limits
+  name: 1upHealth Rate Limits
   slug: 1uphealth-rate-limits
 scopes:
-- name: 1Uphealth Scopes
+- name: 1upHealth Scopes
   scope_count: 1
   slug: 1uphealth-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 70.4
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.34
+      facet: regulatory
+      mean: 12.1
+      score: 47.7
+      weight: 0.15
+    base: 63.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.86
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 72.0
     catalog_earned_first_party: 24.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 57.0
     developer_ergonomics: 66.1
-    discoverability: 81.7
-    operational_transparency: 84.2
+    discoverability: 83.3
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -398,7 +428,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 70.6
+  previous_composite: 68.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -413,8 +443,8 @@ score:
     regime: Health
     regime_id: health
     score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -423,15 +453,15 @@ score:
 screenshot: https://apis.io/screenshots/1uphealth/1uphealth-2026-07-25T181115.png
 security:
 - kind: authentication
-  name: 1Uphealth Authentication
+  name: 1upHealth Authentication
   slug: 1uphealth-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: 1Uphealth Domain Security
+  name: 1upHealth Domain Security
   slug: 1uphealth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: 1Uphealth Trust Center
+  name: 1upHealth Trust Center
   slug: 1uphealth-trust-center
   summary_line: SOC 2, HIPAA, CSA STAR
 skill_count: 3

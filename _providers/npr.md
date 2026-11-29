@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 2
-  name: Npr Agentic Access
+  name: NPR Agentic Access
   operation_count: 18
   slug: npr-agentic-access
   summary_line: 18 operations · 12 acting · 2 human-in-the-loop
@@ -66,6 +70,7 @@ apis:
   slug: npr-identity-api
 - baseURL: https://listening.api.npr.org/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stationfinder API from NPR — 2 operation(s) for stationfinder.
   name: NPR Stationfinder API
   slug: npr-stationfinder-api
@@ -142,7 +147,7 @@ description: National Public Radio (NPR) APIs. The APIs support station finding,
 finops:
 - has_sources: true
   method: generated
-  name: Npr Finops
+  name: NPR Finops
   primary_unit: request
   service_category: Media / Public Broadcasting
   slug: npr-finops
@@ -153,7 +158,7 @@ modified: '2026-05-19'
 name: NPR
 nav: Providers
 network: true
-overview: 'NPR publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Listening, Authorization API, Identity API, and 1 more. Tagged areas include Media, News, and Radio.
+overview: 'NPR publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Listening, Authorization API, Identity API, and 1 more. Tagged areas include Media, News, and Radio.
 
 
   The NPR catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -161,13 +166,13 @@ overview: 'NPR publishes 4 API contracts indexed on the [APIs.io](https://apis.i
 
   NPR''s developer surface includes authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Npr Plans Pricing
+- name: NPR Plans Pricing
   plan_count: 1
   slug: npr-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Npr Rate Limits
+  name: NPR Rate Limits
   slug: npr-rate-limits
 rules:
 - authorship: generated
@@ -183,13 +188,30 @@ rules:
     warn: 4
   slug: npr-rules
 scopes:
-- name: Npr Scopes
+- name: NPR Scopes
   scope_count: 5
   slug: npr-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: thin
-  composite: 26.2
+  band: emerging
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.02
   coverage:
     artifact_dirs: 17
     catalog_earned: 41.5
@@ -199,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 47.6
+    contract_quality: 51.8
     developer_ergonomics: 16.7
     discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 26.2
+    operational_transparency: 9.5
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -218,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -228,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/npr/npr-2026-06-20T190453.png
 security:
 - kind: authentication
-  name: Npr Authentication
+  name: NPR Authentication
   slug: npr-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Npr Domain Security
+  name: NPR Domain Security
   slug: npr-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: npr

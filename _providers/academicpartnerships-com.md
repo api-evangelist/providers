@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,6 +84,31 @@ common:
   title: ''
   type: Website
   url: http://www.academicpartnerships.com/
+- group: commercial
+  href: https://artifacts.apis.io/academicpartnerships-com/terms/academicpartnerships-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/academicpartnerships-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/academicpartnerships-com/privacy/academicpartnerships-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/academicpartnerships-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/academicpartnerships-com/eligibility/academicpartnerships-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/academicpartnerships-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/academicpartnerships-com/ai-preferences/academicpartnerships-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/academicpartnerships-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/academicpartnerships-com/data-license/academicpartnerships-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/academicpartnerships-com-data-license.yml
 created: '2026-10-22'
 description: Academic Partnerships, now operating as Risepoint, was founded in 2007 to expand access to workforce‑focused education for working adults. Originating from a response to Hurricane Rita’s impact on Texas public universities, the company developed an online education model that improves student outcomes and scales efficiently. Over nearly two decades, Risepoint has partnered with numerous public institutions to deliver flexible, high‑quality learning experiences, aiming to broaden higher‑education accessibility.
 image: https://risepoint.com/wp-content/uploads/2024/09/image-3.jpg
@@ -89,24 +118,35 @@ name: Academic Partnerships
 nav: Providers
 network: true
 overview: Academic Partnerships is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Education Technology, Online Degree Programs, Workforce Education, Marketing Services, and Student Support.
-random_paper: 14
+random_paper: 16
 score:
   band: minimal
-  composite: 9.2
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 12.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.68
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 57.1
+    discoverability: 58.9
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -114,15 +154,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 9.4
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,7 +172,7 @@ score:
 screenshot: https://apis.io/screenshots/academicpartnerships-com/academicpartnerships-com-2026-11-03T120153.png
 security:
 - kind: domain-security
-  name: Academicpartnerships Com Domain Security
+  name: Academic Partnerships Domain Security
   slug: academicpartnerships-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: academicpartnerships-com

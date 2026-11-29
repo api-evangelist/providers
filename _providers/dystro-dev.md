@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
+- acting_count: 50
   human_in_the_loop: 2
-  name: Dystro Dev Agentic Access
+  name: dystro-dev Agentic Access
   operation_count: 113
   slug: dystro-dev-agentic-access
-  summary_line: 113 operations · 54 acting · 2 human-in-the-loop
+  summary_line: 113 operations · 50 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://lovable-anaconda-804.convex.site
@@ -85,6 +89,7 @@ apis:
   slug: dystro-dev-media-api
 - baseURL: https://lovable-anaconda-804.convex.site
   baseurl_source: declared
+  conformant_ops: 0
   description: The meta API from dystro-dev — 11 operation(s) for meta.
   name: dystro-dev Meta API
   slug: dystro-dev-meta-api
@@ -197,6 +202,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/dystro-dev-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/dystro-dev/terms/dystro-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dystro-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dystro-dev/privacy/dystro-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dystro-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dystro-dev/eligibility/dystro-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dystro-dev-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -229,21 +249,21 @@ modified: '2026-10-30'
 name: dystro-dev
 nav: Providers
 network: true
-overview: 'dystro-dev publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, API Keys API, and 8 more. Tagged areas include Company, Developers, Technology, and Integration.
+overview: 'dystro-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Analytics API, API Keys API, and 8 more. Tagged areas include Company, Developers, Technology, and Integration.
 
 
   The dystro-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  dystro-dev''s developer surface includes authentication and 18 more developer resources.'
+  dystro-dev''s developer surface includes authentication and 21 more developer resources.'
 plans:
-- name: Dystro Dev Plans Pricing
+- name: dystro-dev Plans Pricing
   plan_count: 0
   slug: dystro-dev-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Dystro Dev Rate Limits
+  name: dystro-dev Rate Limits
   slug: dystro-dev-rate-limits
 rules:
 - authorship: generated
@@ -259,29 +279,52 @@ rules:
     warn: 3
   slug: dystro-dev-rules
 scopes:
-- name: Dystro Dev Scopes
+- name: dystro-dev Scopes
   scope_count: 6
   slug: dystro-dev-scopes
   summary_line: 6 scopes
 score:
   band: thin
-  composite: 30.0
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.67
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 54.4
+    contract_quality: 63.5
     developer_ergonomics: 18.3
-    discoverability: 56.7
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 33.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,22 +340,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/dystro-dev/dystro-dev-2026-11-03T131149.png
 security:
 - kind: authentication
-  name: Dystro Dev Authentication
+  name: dystro-dev Authentication
   slug: dystro-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dystro Dev Domain Security
+  name: dystro-dev Domain Security
   slug: dystro-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 1

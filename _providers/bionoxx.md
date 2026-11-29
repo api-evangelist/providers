@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Bionoxx does not appear to expose a public developer API; the website provides company information and product descriptions only.
@@ -75,10 +79,21 @@ name: Bionoxx
 nav: Providers
 network: true
 overview: Bionoxx is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Molecular Diagnostics, Bioinformatics, and Health Tech.
-random_paper: 7
+random_paper: 21
 score:
   band: minimal
-  composite: 4.3
+  composite: 3.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 5.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.55
   coverage:
     artifact_dirs: 8
     catalog_earned: 30.0
@@ -100,7 +115,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 4.3
+  previous_composite: 3.5
   provenance:
     mcp: unknown
   regulatory:
@@ -108,9 +123,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

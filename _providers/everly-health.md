@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The OAuth 2.0 authorization server and OpenID Connect provider that fronts the Everlywell member account. It is not a documented developer product — Everly Health publishes no API reference for it — b
@@ -163,6 +167,26 @@ common:
   title: ''
   type: Compliance
   url: conformance/everly-health-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/everly-health/terms/everly-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/everly-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/everly-health/privacy/everly-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/everly-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/everly-health/eligibility/everly-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/everly-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/everly-health/data-license/everly-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/everly-health-data-license.yml
 coverage:
   checked: '2026-08-15'
   detail: Everly Health Solutions' developer hub — a ReadMe site whose own <title> is "PWNHealth APIs" — 302s every path to /password?redirect=..., a site-wide password wall in place since at least 2019, and the API host behind it answers 403 "Missing Authentication Token" on everything except GET /ping.
@@ -197,12 +221,12 @@ network: true
 overview: 'Everly Health is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Digital Health, and Diagnostics.
 
 
-  Everly Health''s developer surface includes engineering blog, support, signup flow, authentication, and 21 more developer resources.'
+  Everly Health''s developer surface includes engineering blog, support, signup flow, authentication, and 25 more developer resources.'
 plans:
 - name: Everly Health Plans Pricing
   plan_count: 0
   slug: everly-health-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Everly Health Rate Limits
@@ -214,23 +238,34 @@ scopes:
   summary_line: 2 scopes · authorizationCode/password
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 21.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.33
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 24.9
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 24.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -239,9 +274,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

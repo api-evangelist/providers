@@ -16,39 +16,44 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 547
-  human_in_the_loop: 265
-  name: Eventscom Agentic Access
+- acting_count: 543
+  human_in_the_loop: 7
+  name: Events.com Agentic Access
   operation_count: 978
   slug: eventscom-agentic-access
-  summary_line: 978 operations · 547 acting · 265 human-in-the-loop
+  summary_line: 978 operations · 543 acting · 7 human-in-the-loop
 api_count: 3
 apis:
 - description: Hosted Model Context Protocol server for the DataGol workbook surface, reachable at the /mcp, /sse and /messages transport paths. Connections are gated on workspace_id, workbook_id and token query par
@@ -196,6 +201,7 @@ apis:
   slug: eventscom-connector-controller-api
 - baseURL: https://datagol-be.events.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The conversation-controller API from Events.com — 3 operation(s) for conversation-controller.
   name: Events.com Conversation Controller API
   slug: eventscom-conversation-controller-api
@@ -216,6 +222,7 @@ apis:
   slug: eventscom-conversation-v2-api
 - baseURL: https://datagol-be.events.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: Custom agent CRUD, runs, and schedule management
   name: Events.com Custom Agents API
   slug: eventscom-custom-agents-api
@@ -1086,12 +1093,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/eventscom-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/eventscom/terms/eventscom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eventscom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eventscom/privacy/eventscom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eventscom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eventscom/eligibility/eventscom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eventscom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eventscom/ai-preferences/eventscom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eventscom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eventscom/data-license/eventscom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eventscom-data-license.yml
 created: '2026-08-04'
 description: Events.com is a La Jolla, California event-technology company founded by Mitch Thrower (co-founder of Active.com / The Active Network) that operates an end-to-end platform for creating, promoting, selling, and discovering events. Its organizer-facing products span ticketing and registration (Sell), digital event marketing (Promote), sponsorship management (Sponsor), on-site check-in and execution (Execute), analytics (Insights), virtual and hybrid events (Virtual), and an embeddable event calendar, alongside a consumer event-discovery destination. Events.com does not publish a public developer program, but its internal DataGol / Saasxl AI and data platform exposes three anonymously reachable OpenAPI 3.x contracts and a hosted Model Context Protocol server on production hosts, covering no-code data tables, ETL and orchestration, BI dashboards, knowledge graphs, custom agents, agent skills, and MCP connectors.
 finops:
 - has_sources: true
   method: derived
-  name: Eventscom Finops
+  name: Events.com Finops
   primary_unit: ticket
   service_category: ''
   slug: eventscom-finops
@@ -1106,21 +1138,21 @@ modified: '2026-08-04'
 name: Events.com
 nav: Providers
 network: true
-overview: 'Events.com publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Config Controller API, Agent Config Migration Controller API, Agent Email Controller API, and 110 more. Tagged areas include Event Management, Ticketing, Event Registration, Event Marketing, and Sponsorship.
+overview: 'Events.com publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Agent Config Controller API, Agent Config Migration Controller API, Agent Email Controller API, and 110 more. Tagged areas include Event Management, Ticketing, Event Registration, Event Marketing, and Sponsorship.
 
 
   The Events.com catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Events.com''s developer surface includes API reference, support, engineering blog, pricing, signup flow, authentication, and 20 more developer resources.'
+  Events.com''s developer surface includes API reference, support, engineering blog, pricing, signup flow, authentication, and 25 more developer resources.'
 plans:
-- name: Eventscom Plans Pricing
+- name: Events.com Plans Pricing
   plan_count: 6
   slug: eventscom-plans-pricing
-- name: Eventscom Price Estimates
+- name: Events.com Price Estimates
   plan_count: 0
   slug: eventscom-price-estimates
-random_paper: 20
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -1136,9 +1168,26 @@ rules:
   slug: eventscom-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 46.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.22
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -1146,13 +1195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 77.7
     contract_governance: 18.2
     contract_quality: 54.9
     developer_ergonomics: 28.0
     discoverability: 80.0
-    operational_transparency: 10.5
-  previous_composite: 51.8
+    operational_transparency: 11.9
+  previous_composite: 51.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1168,9 +1217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1178,11 +1227,11 @@ score:
 screenshot: https://apis.io/screenshots/eventscom/eventscom-2026-08-07T165031.png
 security:
 - kind: authentication
-  name: Eventscom Authentication
+  name: Events.com Authentication
   slug: eventscom-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Eventscom Domain Security
+  name: Events.com Domain Security
   slug: eventscom-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

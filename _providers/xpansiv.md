@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: Real-time, end-of-day and historical transaction-based market data for environmental and energy commodities, sourced from CBL and global intermediaries including Evolution Markets. Delivered as time s
@@ -213,6 +217,7 @@ apis:
   slug: xpansiv-system-api
 - baseURL: https://connect.xpansiv.com/app/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Check the API system health.
   name: Xpansiv System V1 API
   slug: xpansiv-system-v1-api
@@ -427,6 +432,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/xpansiv-connect-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/xpansiv/terms/xpansiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xpansiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xpansiv/privacy/xpansiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xpansiv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xpansiv/eligibility/xpansiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xpansiv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xpansiv/ai-preferences/xpansiv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xpansiv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xpansiv/data-license/xpansiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xpansiv-data-license.yml
 created: '2026-09-04'
 description: Xpansiv is market infrastructure for global environmental and energy commodities — carbon credits, renewable energy certificates, water, low-carbon fuels and recycled materials. It operates CBL, the largest spot exchange for environmental commodities, the Evolution Markets and OTX brokerage and execution desks, the H2OX water market and the ACE and JSEV carbon platforms, alongside the environmental registries it acquired with APX in 2022 — NAR (North American Renewables Registry), TIGR, I-REC, I-TRACK-G and the Xpansiv-powered digital fuels registries. Its public developer portal at developer.xpansiv.com publishes eleven OpenAPI descriptions across Xpansiv Connect (environmental commodity portfolio, retirement and transfer), Xpansiv Managed Solutions, the NAR and TIGR registry client APIs, the Optimal Outcomes suite and the APX Power Markets file registry, plus a FIX 4.4 marketplace protocol specification, Xpansiv Data market-data APIs and a first-party Python SDK.
 finops:
@@ -447,18 +477,18 @@ modified: '2026-09-04'
 name: Xpansiv
 nav: Providers
 network: true
-overview: 'Xpansiv publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Building types API, Clean Transportation API, and 40 more. Tagged areas include Company, Environmental Commodities, Carbon Markets, Renewable Energy Certificates, and Registries.
+overview: 'Xpansiv publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account API, Building types API, Clean Transportation API, and 40 more. Tagged areas include Company, Environmental Commodities, Carbon Markets, Renewable Energy Certificates, and Registries.
 
 
   The Xpansiv catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Xpansiv''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 29 more developer resources.'
+  Xpansiv''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 34 more developer resources.'
 plans:
 - name: Xpansiv Plans Pricing
   plan_count: 0
   slug: xpansiv-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Xpansiv Rate Limits
@@ -483,9 +513,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.7
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.32
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -493,13 +540,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 51.3
+    contract_quality: 56.0
     developer_ergonomics: 78.0
     discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 49.7
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     contracts:
@@ -514,9 +561,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

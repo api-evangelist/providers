@@ -18,19 +18,22 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: derived
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,18 +53,13 @@ agentic_access:
   operation_count: 95
   slug: barchart-agentic-access
   summary_line: 95 operations
-api_count: 2
+api_count: 3
 apis:
 - baseURL: https://ondemand.websol.barchart.com
   baseurl_source: declared
   description: The Charts and Analytics API from Barchart — 5 operation(s) for charts and analytics.
   name: Barchart Charts and Analytics API
   slug: barchart-charts-and-analytics-api
-- baseURL: https://ondemand.websol.barchart.com
-  baseurl_source: declared
-  description: The Cryptocurrency Data API from Barchart — 2 operation(s) for cryptocurrency data.
-  name: Barchart Cryptocurrency Data API
-  slug: barchart-cryptocurrency-data-api
 - baseURL: https://ondemand.websol.barchart.com
   baseurl_source: declared
   description: The Leaderboards and Lists API from Barchart — 3 operation(s) for leaderboards and lists.
@@ -101,7 +100,12 @@ apis:
   description: The ETFs API from Barchart — 2 operation(s) for etfs.
   name: Barchart ET Fs API
   slug: barchart-etfs-api
-artifact_total: 44
+- baseURL: https://ondemand.websol.barchart.com
+  baseurl_source: declared
+  description: The Cryptocurrency Data API from Barchart — 2 operation(s) for cryptocurrency data.
+  name: Barchart Cryptocurrency Data API
+  slug: barchart-cryptocurrency-data-api
+artifact_total: 45
 collections:
 - collection_type: postman
   name: Barchart OnDemand Commodities & Agriculture API
@@ -232,10 +236,10 @@ common:
   type: FinOps
   url: finops/barchart-finops.yml
 - group: docs
-  href: https://artifacts.apis.io/barchart/openapi/_original/barchart-ondemand-official-openapi.yml
+  href: https://artifacts.apis.io/barchart/openapi/barchart-openapi.yaml
   title: ''
   type: OpenAPI
-  url: openapi/_original/barchart-ondemand-official-openapi.yml
+  url: openapi/barchart-openapi.yaml
 - group: build
   href: https://artifacts.apis.io/barchart/packages/barchart-packages.yml
   title: ''
@@ -342,6 +346,31 @@ common:
   title: ''
   type: Blog
   url: https://www.barchart.com/news
+- group: commercial
+  href: https://artifacts.apis.io/barchart/terms/barchart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/barchart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/barchart/privacy/barchart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/barchart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/barchart/eligibility/barchart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/barchart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/barchart/ai-preferences/barchart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/barchart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/barchart/data-license/barchart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/barchart-data-license.yml
 created: '2026-07-11'
 description: Barchart is a leading provider of market data and commodity data, delivering real-time, delayed, and historical financial and reference data across equities, futures, options, forex, cryptocurrencies, ETFs, mutual funds, indexes, and physical commodities. The Barchart OnDemand API is a commercially licensed REST/JSON (also XML and CSV) service hosted at ondemand.websol.barchart.com, authenticated with an apikey and packaged into subscription and enterprise plans. It exposes a broad documented endpoint catalog - getQuote, getHistory, getEquitiesByExchange, getFuturesOptions, getProfile, getCrypto, getGrainBids, getNews, and dozens more - covering quotes, historical time series, fundamentals, corporate actions, options analytics, agricultural and energy commodity data, technicals, and news.
 finops:
@@ -353,77 +382,93 @@ finops:
   slug: barchart-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/barchart.png
+jsonld:
+- class_count: 3
+  name: Barchart Context
+  property_count: 17
+  slug: barchart-context
 layout: provider
 modified: '2026-09-16'
 name: Barchart
 nav: Providers
 network: true
-overview: 'Barchart publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charts and Analytics API, Cryptocurrency Data API, Leaderboards and Lists API, and 7 more. Tagged areas include Market Data, Financial Data, Commodities, Futures, and Options.
+overview: 'Barchart publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Charts and Analytics API, Leaderboards and Lists API, Metadata API, and 7 more. Tagged areas include Market Data, Financial Data, Commodities, Futures, and Options.
 
 
-  The Barchart catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Barchart catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Barchart''s developer surface includes authentication, documentation, signup flow, getting-started guide, support, pricing, engineering blog, and 29 more developer resources.'
+  Barchart''s developer surface includes authentication, documentation, signup flow, getting-started guide, support, pricing, engineering blog, and 34 more developer resources.'
 plans:
 - name: Barchart Plans Pricing
   plan_count: 3
   slug: barchart-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Barchart Rate Limits
   slug: barchart-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 88
+  effective_rule_count: 101
   extends:
   - spectral:oas
   name: Barchart API Rules
-  rule_count: 47
+  rule_count: 60
   severity_counts:
-    error: 43
+    error: 54
     hint: 0
     info: 1
-    warn: 3
+    warn: 5
   slug: barchart-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 53.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.69
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 47.5
+    artifact_dirs: 44
+    catalog_earned: 58.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 67.5
+    catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 53.7
-    developer_ergonomics: 60.1
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 48.1
+    contract_quality: 61.7
+    developer_ergonomics: 64.8
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 10
+      marker_coverage: 52.4
+      total: 21
     mcp: derived
-    skills: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

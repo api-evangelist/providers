@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
-  name: Jetbrains Agentic Access
+  name: JetBrains Agentic Access
   operation_count: 60
   slug: jetbrains-agentic-access
   summary_line: 60 operations · 9 acting · 1 human-in-the-loop
@@ -52,166 +56,401 @@ apis:
   baseurl_source: spec_template
   description: JetBrains Activities API provides access to activity feeds across JetBrains Space, enabling retrieval of recent events, notifications, and user actions for integration with external tools and services
   name: JetBrains Activities API
+  phrasing_intents:
+  - id: listActivities
+    intent: List activity items
+    question: What has happened in YouTrack recently?
+  phrasing_ops: 1
   slug: jetbrains-activities-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Agent pool management
   name: JetBrains Agent Pools API
+  phrasing_intents:
+  - id: listAgentPools
+    intent: List agent pools
+    question: Which agent pools are configured in TeamCity?
+  phrasing_ops: 1
   slug: jetbrains-agent-pools-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Build agent management
   name: JetBrains Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List build agents
+    question: Which build agents are registered with TeamCity?
+  - id: getAgent
+    intent: Get a build agent
+    question: What are the details of one build agent?
+  - id: setAgentEnabled
+    intent: Enable or disable a build agent
+    question: How do I disable a build agent?
+  phrasing_ops: 3
   slug: jetbrains-agents-api
 - baseURL_template: https://{instance}.youtrack.cloud/api
   baseurl_source: spec_template
   description: Agile board management
   name: JetBrains Agile Boards API
+  phrasing_intents:
+  - id: listAgileBoards
+    intent: List agile boards
+    question: Which agile boards exist in my YouTrack instance?
+  - id: getAgileBoard
+    intent: Get an agile board
+    question: What are the details of one agile board?
+  phrasing_ops: 2
   slug: jetbrains-agile-boards-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: HTTP API model and metadata
   name: JetBrains API Model API
+  phrasing_intents:
+  - id: getHttpApiModel
+    intent: Get the HTTP API model
+    question: What does the HTTP API model of JetBrains Space describe?
+  phrasing_ops: 1
   slug: jetbrains-api-model-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: Application management
   name: JetBrains Applications API
+  phrasing_intents:
+  - id: listApplications
+    intent: List registered applications
+    question: Which applications are registered in my Space instance?
+  phrasing_ops: 1
   slug: jetbrains-applications-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: Automation and CI/CD operations
   name: JetBrains Automation API
+  phrasing_intents:
+  - id: listAutomationJobs
+    intent: List a project's automation jobs
+    question: What automation jobs are configured in my project?
+  phrasing_ops: 1
   slug: jetbrains-automation-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Build type/configuration management
   name: JetBrains Build Configurations API
+  phrasing_intents:
+  - id: listBuildTypes
+    intent: List build configurations
+    question: Which build configurations exist in my TeamCity instance?
+  phrasing_ops: 1
   slug: jetbrains-build-configurations-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Build queue management
   name: JetBrains Build Queue API
+  phrasing_intents:
+  - id: listBuildQueue
+    intent: List builds waiting in the queue
+    question: Which builds are waiting to run right now?
+  - id: triggerBuild
+    intent: Trigger a build to run
+    question: How do I kick off a build that's not running yet?
+  phrasing_ops: 2
   slug: jetbrains-build-queue-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Build execution and results
   name: JetBrains Builds API
+  phrasing_intents:
+  - id: listBuilds
+    intent: List builds matching a locator
+    question: How do I see all builds that failed recently?
+  - id: getBuild
+    intent: Get a specific build
+    question: How do I see the details of one build?
+  phrasing_ops: 2
   slug: jetbrains-builds-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: VCS change tracking
   name: JetBrains Changes API
+  phrasing_intents:
+  - id: listChanges
+    intent: List VCS changes
+    question: What changes have been committed to my TeamCity projects?
+  phrasing_ops: 1
   slug: jetbrains-changes-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: Chat and messaging operations
   name: JetBrains Chats API
+  phrasing_intents:
+  - id: listChannels
+    intent: List chat channels
+    question: Which chat channels exist in my Space?
+  - id: sendMessage
+    intent: Send a message to a chat channel
+    question: How do I send a message to a chat channel?
+  phrasing_ops: 2
   slug: jetbrains-chats-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: User group management
   name: JetBrains Groups API
+  phrasing_intents:
+  - id: listUserGroups
+    intent: List user groups
+    question: Which user groups exist in my Hub instance?
+  phrasing_ops: 1
   slug: jetbrains-groups-api
 - baseURL_template: https://{instance}.youtrack.cloud/api
   baseurl_source: spec_template
   description: Issue management operations
   name: JetBrains Issues API
+  phrasing_intents:
+  - id: listIssues
+    intent: Find issues matching a query
+    question: How do I find issues that match a search query?
+  - id: createIssue
+    intent: Create a new issue
+    question: How do I create a bug report issue?
+  - id: getIssue
+    intent: Get an issue's details
+    question: How do I read the details of one issue?
+  - id: updateIssue
+    intent: Update an existing issue
+    question: How do I change the status of an existing issue?
+  - id: deleteIssue
+    intent: Delete an issue
+    question: How do I delete an issue?
+  - id: listIssueComments
+    intent: List comments on an issue
+    question: What comments have been left on an issue?
+  - id: addIssueComment
+    intent: Comment on an issue
+    question: How do I add a comment to an issue?
+  phrasing_ops: 7
   slug: jetbrains-issues-api
 - baseURL_template: https://{instance}.youtrack.cloud/api
   baseurl_source: spec_template
   description: The IssueTags API from JetBrains — 1 operation(s) for issuetags.
   name: JetBrains IssueTags API
+  phrasing_intents:
+  - id: listIssueTags
+    intent: List issue tags
+    question: What tags are defined on my issues?
+  phrasing_ops: 1
   slug: jetbrains-issuetags-api
 - baseURL: https://plugins.jetbrains.com
   baseurl_source: spec
   description: License checking operations
   name: JetBrains Licenses API
+  phrasing_intents:
+  - id: checkPluginLicense
+    intent: Check a plugin's license status
+    question: Is a particular plugin licensed for my IDE?
+  phrasing_ops: 1
   slug: jetbrains-licenses-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: Package repository operations
   name: JetBrains Packages API
+  phrasing_intents:
+  - id: listPackageRepositories
+    intent: List package repositories in a project
+    question: Which package repositories exist in my project?
+  phrasing_ops: 1
   slug: jetbrains-packages-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: Permission management
   name: JetBrains Permissions API
+  phrasing_intents:
+  - id: listPermissions
+    intent: List all permissions
+    question: What permissions are available in JetBrains Hub?
+  phrasing_ops: 1
   slug: jetbrains-permissions-api
 - baseURL: https://plugins.jetbrains.com
   baseurl_source: spec
   description: Plugin download operations
   name: JetBrains Plugin Download API
+  phrasing_intents:
+  - id: downloadPlugin
+    intent: Download a plugin version
+    question: How do I download a specific version of a plugin?
+  phrasing_ops: 1
   slug: jetbrains-plugin-download-api
 - baseURL: https://plugins.jetbrains.com
   baseurl_source: spec
   description: Plugin upload operations
   name: JetBrains Plugin Upload API
+  phrasing_intents:
+  - id: uploadPlugin
+    intent: Upload a plugin or update
+    question: How do I publish a new plugin to the JetBrains Marketplace?
+  phrasing_ops: 1
   slug: jetbrains-plugin-upload-api
 - baseURL: https://plugins.jetbrains.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Plugin listing and search
   name: JetBrains Plugins API
+  phrasing_intents:
+  - id: listPlugins
+    intent: List plugins compatible with an IDE build
+    question: Which plugins work with a given IDE build?
+  - id: getPlugin
+    intent: Get details of one plugin
+    question: What are the details of a specific plugin?
+  - id: searchPlugins
+    intent: Search plugins by keyword
+    question: How do I find plugins by keyword?
+  phrasing_ops: 3
   slug: jetbrains-plugins-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: Project management
   name: JetBrains Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List Hub projects
+    question: Which Hub projects exist in my account?
+  - id: createProject
+    intent: Create a Hub project
+    question: How do I create a new project in Hub?
+  - id: getProject
+    intent: Get a Hub project
+    question: What are the details of a Hub project?
+  - id: getProjectsByProjectLocator
+    intent: Get a project by locator
+    question: How do I get details for one project in TeamCity?
+  - id: getAdminProjects
+    intent: List all projects (admin)
+    question: As an admin, how do I list every project?
+  - id: getAdminProjectsByProjectId
+    intent: Get a project as admin
+    question: Can an admin fetch a project by its ID?
+  phrasing_ops: 6
   slug: jetbrains-projects-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: Role management
   name: JetBrains Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles defined in Hub
+    question: Which roles are defined in JetBrains Hub?
+  phrasing_ops: 1
   slug: jetbrains-roles-api
 - baseURL_template: https://{instance}.youtrack.cloud/api
   baseurl_source: spec_template
   description: Saved search query management
   name: JetBrains Saved Queries API
+  phrasing_intents:
+  - id: listSavedQueries
+    intent: List saved search queries
+    question: Which saved queries have I stored for searching issues?
+  phrasing_ops: 1
   slug: jetbrains-saved-queries-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Server information and metadata
   name: JetBrains Server API
+  phrasing_intents:
+  - id: getServerInfo
+    intent: Get TeamCity server information
+    question: Which version of TeamCity is running on my server?
+  - id: getSwaggerSpec
+    intent: Get the TeamCity REST API specification
+    question: Where can I download the full OpenAPI specification for the TeamCity REST API?
+  phrasing_ops: 2
   slug: jetbrains-server-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: The Services API from JetBrains — 1 operation(s) for services.
   name: JetBrains Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List connected services
+    question: Which services are connected to my Hub?
+  phrasing_ops: 1
   slug: jetbrains-services-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: Team and member management
   name: JetBrains Team Directory API
+  phrasing_intents:
+  - id: listTeamMembers
+    intent: List team member profiles
+    question: Who are the people in my organization's team directory?
+  - id: listTeams
+    intent: List teams in the organization
+    question: Which teams exist in my organization?
+  phrasing_ops: 2
   slug: jetbrains-team-directory-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Test result tracking
   name: JetBrains Tests API
+  phrasing_intents:
+  - id: listTestOccurrences
+    intent: List test results across builds
+    question: Which tests failed across my builds?
+  phrasing_ops: 1
   slug: jetbrains-tests-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: User management
   name: JetBrains Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List Hub users
+    question: Which users exist in our Hub instance?
+  - id: getUser
+    intent: Get a Hub user
+    question: What details are stored for a specific Hub user?
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Who am I authenticated as in Hub?
+  phrasing_ops: 3
   slug: jetbrains-users-api
 - baseURL_template: https://{server}/app/rest
   baseurl_source: spec_template
   description: Version control system root management
   name: JetBrains VCS Roots API
+  phrasing_intents:
+  - id: listVcsRoots
+    intent: List version control roots
+    question: Which VCS roots are configured in TeamCity?
+  phrasing_ops: 1
   slug: jetbrains-vcs-roots-api
 - baseURL_template: https://{instance}.youtrack.cloud/api
   baseurl_source: spec_template
   description: Time tracking and work item management
   name: JetBrains Work Items API
+  phrasing_intents:
+  - id: listWorkItems
+    intent: List work items logged on an issue
+    question: How do I see the time spent on a specific issue?
+  phrasing_ops: 1
   slug: jetbrains-work-items-api
 - baseURL_template: https://{instance}.youtrack.cloud/hub/api/rest
   baseurl_source: spec_template
   description: OAuth2 client management
   name: JetBrains O Auth2 API
+  phrasing_intents:
+  - id: listOAuth2Clients
+    intent: List OAuth2 clients registered in Hub
+    question: Which OAuth2 clients are registered in my Hub instance?
+  phrasing_ops: 1
   slug: jetbrains-oauth2-api
 - baseURL_template: https://{organization}.jetbrains.space/api/http
   baseurl_source: spec_template
   description: Code review operations
   name: JetBrains Codereviews API
+  phrasing_intents:
+  - id: listCodeReviews
+    intent: List code reviews in a project
+    question: Which code reviews exist in my project?
+  phrasing_ops: 1
   slug: jetbrains-codereviews-api
 artifact_total: 91
 collections:
@@ -489,12 +728,17 @@ common:
   title: ''
   type: Issues
   url: https://youtrack.jetbrains.com/
+- group: other
+  href: https://artifacts.apis.io/jetbrains/privacy/jetbrains-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jetbrains-privacy-policy.yml
 created: '2025-01-01'
 description: JetBrains is a software development company that provides integrated development environments, CI/CD tools, issue tracking, and team collaboration platforms for software developers. Their product suite includes IntelliJ IDEA, TeamCity, YouTrack, Space, Hub, and the JetBrains Marketplace, all of which offer APIs for programmatic integration and automation of development workflows.
 finops:
 - has_sources: true
   method: derived
-  name: Jetbrains Finops
+  name: JetBrains Finops
   primary_unit: user
   service_category: ''
   slug: jetbrains-finops
@@ -520,7 +764,7 @@ json_schemas:
   property_count: 7
   slug: user
 json_structures:
-- name: Jetbrains Structure
+- name: JetBrains Structure
   property_count: 0
   slug: jetbrains-structure
 jsonld:
@@ -533,24 +777,24 @@ modified: '2026-05-19'
 name: JetBrains
 nav: Providers
 network: true
-overview: 'JetBrains publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Agent Pools API, Agents API, and 30 more. Tagged areas include CI/CD, Developer Tools, IDE, JetBrains, and IDEs.
+overview: 'JetBrains publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Activities API, Agent Pools API, Agents API, and 30 more. Tagged areas include CI/CD, Developer Tools, IDE, JetBrains, and IDEs.
 
 
   The JetBrains catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  JetBrains'' developer surface includes signup flow, getting-started guide, pricing, authentication, documentation, engineering blog, support, and 28 more developer resources.'
+  JetBrains'' developer surface includes signup flow, getting-started guide, pricing, authentication, documentation, engineering blog, support, and 29 more developer resources.'
 plans:
-- name: Jetbrains Plans Pricing
+- name: JetBrains Plans Pricing
   plan_count: 14
   slug: jetbrains-plans-pricing
-- name: Jetbrains Price Estimates
+- name: JetBrains Price Estimates
   plan_count: 0
   slug: jetbrains-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Jetbrains Rate Limits
+  name: JetBrains Rate Limits
   slug: jetbrains-rate-limits
 rules:
 - authorship: generated
@@ -577,24 +821,41 @@ rules:
     warn: 2
   slug: jetbrains-rules
 score:
-  band: developing
-  composite: 48.4
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.35
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 79.0
     catalog_earned_first_party: 12.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 61.1
-    developer_ergonomics: 36.3
-    discoverability: 69.6
-    operational_transparency: 23.7
-  previous_composite: 55.0
+    contract_quality: 66.5
+    developer_ergonomics: 42.3
+    discoverability: 80.4
+    operational_transparency: 35.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -610,25 +871,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/jetbrains/jetbrains-2026-06-20T183725.png
 security:
 - kind: authentication
-  name: Jetbrains Authentication
+  name: JetBrains Authentication
   slug: jetbrains-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Jetbrains Domain Security
+  name: JetBrains Domain Security
   slug: jetbrains-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jetbrains Vulnerability Disclosure
+  name: JetBrains Vulnerability Disclosure
   slug: jetbrains-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,11 @@ common:
   title: ''
   type: Whitepaper
   url: https://www.orchid.com/whitepaper/english.pdf
+- group: other
+  href: https://artifacts.apis.io/orchid-labs/privacy/orchid-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orchid-labs-privacy-policy.yml
 created: '2026-07-17'
 description: Orchid Labs is the company behind Orchid, an open-source, decentralized marketplace for bandwidth and a privacy-focused VPN. Orchid lets users pay for VPN service through nanopayments settled on a probabilistic payment layer built on Ethereum, using the OXT utility token and Orchid Accounts rather than traditional subscriptions. The stack includes an open-source multi-hop VPN client (Dart), the Orchid DApp for account creation and management, a decentralized directory of bandwidth providers running as smart contracts, and an L2/L3 nanopayment protocol. Backed by a16z, Sequoia Capital, DFJ, and Polychain, Orchid Labs focuses on decentralized privacy infrastructure rather than a conventional developer REST API.
 image: https://www.orchid.com/img/social-embed-2024.png
@@ -92,13 +101,24 @@ network: true
 overview: 'Orchid Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, VPN, Privacy, Decentralized, and Blockchain.
 
 
-  Orchid Labs'' developer surface includes documentation, engineering blog, signup flow, and 7 more developer resources.'
-random_paper: 16
+  Orchid Labs'' developer surface includes documentation, engineering blog, signup flow, and 8 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 13.4
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 14.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.72
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 13.4
+    operational_transparency: 4.8
+  previous_composite: 12.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

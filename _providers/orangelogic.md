@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Orangelogic Agentic Access
+  name: Orange Logic Agentic Access
   operation_count: 44
   slug: orangelogic-agentic-access
   summary_line: 44 operations · 22 acting
@@ -54,7 +58,7 @@ apis:
 - description: Authenticate against an Orange Logic instance and obtain tokens for subsequent calls. Supports OAuth 2.0 (client ID and secret), non-expiring bearer tokens, and basic username/password login. The OAut
   name: Orange Logic Authentication API
   slug: orangelogic-authentication-api
-- baseURL: https://{OrangeLogicURL}/API
+- baseURL: https://{OrangeLogicURL}/webapi
   baseurl_source: declared
   description: Find assets across the DAM with query criteria, field selection, pagination, sorting, and AI-powered semantic search. The confirmed endpoint is GET or POST /API/search/v4.0/search, accepting query, fi
   name: Orange Logic Search API
@@ -241,11 +245,6 @@ apis:
   slug: orangelogic-rotatesecret-22p-v1-api
 - baseURL: https://{OrangeLogicURL}/webapi
   baseurl_source: declared
-  description: The Search API from Orange Logic — 1 operation(s) for search.
-  name: Orange Logic Search API
-  slug: orangelogic-search-api
-- baseURL: https://{OrangeLogicURL}/webapi
-  baseurl_source: declared
   description: The Transaction API from Orange Logic — 1 operation(s) for transaction.
   name: Orange Logic Transaction API
   slug: orangelogic-transaction-api
@@ -279,7 +278,7 @@ apis:
   description: The UploadNewVersion API from Orange Logic — 1 operation(s) for uploadnewversion.
   name: Orange Logic Upload New Version API
   slug: orangelogic-uploadnewversion-api
-artifact_total: 57
+artifact_total: 56
 common:
 - group: agent
   href: https://artifacts.apis.io/orangelogic/agentic-access/orangelogic-agentic-access.yml
@@ -396,12 +395,32 @@ common:
   title: ''
   type: FinOps
   url: finops/orangelogic-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/orangelogic/terms/orangelogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orangelogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orangelogic/privacy/orangelogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orangelogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orangelogic/eligibility/orangelogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orangelogic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/orangelogic/data-license/orangelogic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orangelogic-data-license.yml
 created: '2026-07-05'
 description: Orange Logic builds OrangeDAM (formerly branded Cortex), an enterprise digital asset management (DAM) and media asset management (MAM) platform used by museums, media companies, financial institutions, healthcare, and government archives. OrangeDAM exposes a documented REST API for assets, metadata, search, users, folders, and webhooks. The API is per-instance and customer-gated - every call is made against your own organization's Orange Logic instance host rather than a single shared public gateway, so the base URL is written here as the placeholder https://{OrangeLogicURL}/webapi. Endpoints come in two families - the newer /webapi/ endpoints (each ending in a unique identifier and version, e.g. token_48I_v1) and the legacy /api/ endpoints (with a version number in the path); Orange Logic recommends the /webapi/ family. Responses are JSON or XML. Pricing is enterprise contact-sales only.
 finops:
 - has_sources: true
   method: generated
-  name: Orangelogic Finops
+  name: Orange Logic Finops
   primary_unit: ''
   service_category: Digital Asset Management
   slug: orangelogic-finops
@@ -412,21 +431,21 @@ modified: '2026-10-06'
 name: Orange Logic
 nav: Providers
 network: true
-overview: 'Orange Logic publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, Batcheditfields 4FQ V1 API, Batchupsert 4FY V1 API, and 45 more. Tagged areas include Digital Asset Management, Media Asset Management, MAM, Enterprise, and Metadata.
+overview: 'Orange Logic publishes 33 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Search API, Batcheditfields 4FQ V1 API, Batchupsert 4FY V1 API, and 44 more. Tagged areas include Digital Asset Management, Media Asset Management, MAM, Enterprise, and Metadata.
 
 
   The Orange Logic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Orange Logic''s developer surface includes authentication, engineering blog, documentation, and 22 more developer resources.'
+  Orange Logic''s developer surface includes authentication, engineering blog, documentation, and 26 more developer resources.'
 plans:
-- name: Orangelogic Plans Pricing
+- name: Orange Logic Plans Pricing
   plan_count: 1
   slug: orangelogic-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Orangelogic Rate Limits
+  name: Orange Logic Rate Limits
   slug: orangelogic-rate-limits
 rules:
 - authorship: generated
@@ -442,29 +461,46 @@ rules:
     warn: 5
   slug: orangelogic-rules
 scopes:
-- name: Orangelogic Scopes
+- name: Orange Logic Scopes
   scope_count: 0
   slug: orangelogic-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.9
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 50.7
     developer_ergonomics: 31.0
-    discoverability: 79.5
-    operational_transparency: 13.2
-  previous_composite: 42.4
+    discoverability: 80.4
+    operational_transparency: 16.7
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -479,9 +515,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -489,15 +525,15 @@ score:
 screenshot: https://apis.io/screenshots/orangelogic/orangelogic-2026-08-07T190828.png
 security:
 - kind: authentication
-  name: Orangelogic Authentication
+  name: Orange Logic Authentication
   slug: orangelogic-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Orangelogic Domain Security
+  name: Orange Logic Domain Security
   slug: orangelogic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Orangelogic Trust Center
+  name: Orange Logic Trust Center
   slug: orangelogic-trust-center
   summary_line: HIPAA, GDPR
 slug: orangelogic

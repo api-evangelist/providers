@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -231,14 +235,14 @@ modified: '2026-07-21'
 name: The Climate Corporation
 nav: Providers
 network: true
-overview: 'The Climate Corporation publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boundaries API, Exports API, FarmOrganizations API, and 5 more. Tagged areas include Company, Climate, Agriculture, AgTech, and Digital Agriculture.
+overview: 'The Climate Corporation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Boundaries API, Exports API, FarmOrganizations API, and 5 more. Tagged areas include Company, Climate, Agriculture, AgTech, and Digital Agriculture.
 
 
   The The Climate Corporation catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   The Climate Corporation''s developer surface includes documentation, API reference, signup flow, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -259,23 +263,40 @@ scopes:
   summary_line: 24 scopes · authorizationCode
 score:
   band: developing
-  composite: 43.5
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 57.1
+    contract_quality: 63.0
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 42.1
+    operational_transparency: 4.8
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,9 +312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

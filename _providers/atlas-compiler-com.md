@@ -14,38 +14,42 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 61.8
-  scored_at: '2026-11-06'
+  score: 58.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 38
+- acting_count: 37
   human_in_the_loop: 2
-  name: Atlas Compiler Com Agentic Access
+  name: Atlas Agentic Access
   operation_count: 70
   slug: atlas-compiler-com-agentic-access
-  summary_line: 70 operations · 38 acting · 2 human-in-the-loop
+  summary_line: 70 operations · 37 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.atlas-compiler.com
@@ -55,6 +59,7 @@ apis:
   slug: atlas-compiler-com-api-keys-api
 - baseURL: https://api.atlas-compiler.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Billing API from Atlas — 9 operation(s) for billing.
   name: Atlas Billing API
   slug: atlas-compiler-com-billing-api
@@ -90,6 +95,7 @@ apis:
   slug: atlas-compiler-com-projects-api
 - baseURL: https://api.atlas-compiler.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Atlas — 1 operation(s) for system.
   name: Atlas System API
   slug: atlas-compiler-com-system-api
@@ -108,7 +114,7 @@ apis:
   description: The Workspaces API from Atlas — 5 operation(s) for workspaces.
   name: Atlas Workspaces API
   slug: atlas-compiler-com-workspaces-api
-artifact_total: 26
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/atlas-compiler-com/agentic-access/atlas-compiler-com-agentic-access.yml
@@ -273,6 +279,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Atlas-Compiler
+- group: commercial
+  href: https://artifacts.apis.io/atlas-compiler-com/terms/atlas-compiler-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atlas-compiler-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atlas-compiler-com/privacy/atlas-compiler-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atlas-compiler-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atlas-compiler-com/eligibility/atlas-compiler-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atlas-compiler-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -288,6 +309,14 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Atlas compiles public web content into clean Markdown and typed intermediate representation (IR) for search, data pipelines, knowledge systems, automation, and AI applications. It provides a deterministic web intelligence infrastructure that enables developers to transform web pages into structured data, facilitating integration, analysis, and AI-driven workflows across the internet.
+finops:
+- has_sources: true
+  method: derived
+  name: Atlas Finops
+  primary_unit: ''
+  service_category: ''
+  slug: atlas-compiler-com-finops
+  template: true
 image: https://atlas-compiler.com/atlas-logo.png
 json_schemas:
 - name: ExecutionResultArtifact
@@ -316,21 +345,21 @@ modified: '2026-11-01'
 name: Atlas
 nav: Providers
 network: true
-overview: 'Atlas publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Billing API, Execution API, and 9 more. Tagged areas include Web Intelligence, Data Pipeline, Automation, Artificial Intelligence, and Developer Tools.
+overview: 'Atlas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Keys API, Billing API, Execution API, and 9 more. Tagged areas include Web Intelligence, Data Pipeline, Automation, Artificial Intelligence, and Developer Tools.
 
 
   The Atlas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Atlas'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 28 more developer resources.'
+  Atlas'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 31 more developer resources.'
 plans:
-- name: Atlas Compiler Com Plans Pricing
+- name: Atlas Plans Pricing
   plan_count: 0
   slug: atlas-compiler-com-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 6
-  name: Atlas Compiler Com Rate Limits
+  name: Atlas Rate Limits
   slug: atlas-compiler-com-rate-limits
 rules:
 - authorship: generated
@@ -346,29 +375,52 @@ rules:
     warn: 7
   slug: atlas-compiler-com-rules
 scopes:
-- name: Atlas Compiler Com Scopes
+- name: Atlas Scopes
   scope_count: 0
   slug: atlas-compiler-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.5
+  band: strong
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.46
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.8
+    artifact_dirs: 41
+    catalog_earned: 71.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 35.6
-    contract_quality: 58.6
-    developer_ergonomics: 45.7
-    discoverability: 65.0
-    operational_transparency: 42.1
-  previous_composite: 56.9
+    contract_quality: 67.8
+    developer_ergonomics: 66.0
+    discoverability: 75.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -384,21 +436,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Atlas Compiler Com Authentication
+  name: Atlas Authentication
   slug: atlas-compiler-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Atlas Compiler Com Domain Security
+  name: Atlas Domain Security
   slug: atlas-compiler-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

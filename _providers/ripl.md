@@ -12,33 +12,37 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -111,6 +115,31 @@ common:
   title: ''
   type: Plans
   url: plans/ripl-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/ripl/terms/ripl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ripl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ripl/privacy/ripl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ripl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ripl/eligibility/ripl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ripl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ripl/ai-preferences/ripl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ripl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ripl/data-license/ripl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ripl-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Ripl ships a consumer/SMB social-posting app and no developer program at all — ripl.com/api and ripl.com/developers are 404, the Freshdesk help center has no API, webhook or integration section, and api.ripl.com is a private Rails/Heroku backend whose root 301s to the marketing site and which 404s every spec, docs and /.well-known path; the only machine-readable surface on the domain is the generic Wix Site MCP server Wix mounts at /_api/mcp for every site it hosts.
@@ -144,21 +173,32 @@ network: true
 overview: 'Ripl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Social Media Marketing, Small Business, Content Scheduling, and Marketing.
 
 
-  Ripl''s developer surface includes pricing, engineering blog, support, signup flow, getting-started guide, and 11 more developer resources.'
+  Ripl''s developer surface includes pricing, engineering blog, support, signup flow, getting-started guide, and 16 more developer resources.'
 plans:
 - name: Ripl Plans Pricing
   plan_count: 2
   slug: ripl-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Ripl Rate Limits
   slug: ripl-rate-limits
 score:
   band: emerging
-  composite: 21.3
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.02
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -166,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 21.3
+  previous_composite: 20.0
   provenance:
     mcp: platform-generated
   regulatory:
@@ -180,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

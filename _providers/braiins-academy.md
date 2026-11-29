@@ -17,22 +17,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Read-only JSON API for Braiins Pool, the oldest active Bitcoin mining pool (first block 2010, 1.29M+ BTC mined). Six documented endpoints: pool stats and recent blocks, user profile and rewards, daily'
@@ -344,12 +348,37 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/braiins-academy-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/braiins-academy/terms/braiins-academy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/braiins-academy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/braiins-academy/privacy/braiins-academy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/braiins-academy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/braiins-academy/eligibility/braiins-academy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/braiins-academy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/braiins-academy/ai-preferences/braiins-academy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/braiins-academy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/braiins-academy/data-license/braiins-academy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/braiins-academy-data-license.yml
 created: '2025-03-01'
 description: 'Braiins is a Prague-based Bitcoin mining technology company that operates the world''s longest-running Bitcoin mining pool (Slush Pool, now Braiins Pool, mining since 2010), builds Braiins OS autotuning ASIC firmware, and co-developed Stratum V2, the successor mining-pool protocol. Three of its products publish an API: Braiins OS ships a Public API over both gRPC and REST that runs on the miner itself (63 REST operations, 16 proto3 service files); Braiins Hashpower publishes an OpenAPI 3.1 contract for its spot hashrate marketplace and fixed-duration contracts (35 operations); and Braiins Pool exposes six read-only JSON endpoints for pool, worker and reward statistics. Braiins Manager gates its own public API behind a paid tier. Braiins completed a SOC 2 Type 2 audit in 2025 and publishes a vulnerability disclosure policy with a five-business-day response commitment.'
 finops:
 - has_sources: true
   method: derived
-  name: Braiins Academy Finops
+  name: Braiins Finops
   primary_unit: settled amount during order execution
   service_category: ''
   slug: braiins-academy-finops
@@ -360,21 +389,21 @@ modified: '2026-09-04'
 name: Braiins
 nav: Providers
 network: true
-overview: 'Braiins publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Actions API, Advanced Settings API, and 16 more. Tagged areas include Bitcoin Mining, Cryptocurrency, Mining Pool, Mining Firmware, and Blockchain.
+overview: 'Braiins publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Actions API, Advanced Settings API, and 16 more. Tagged areas include Bitcoin Mining, Cryptocurrency, Mining Pool, Mining Firmware, and Blockchain.
 
 
   The Braiins catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Braiins'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 37 more developer resources.'
+  Braiins'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 42 more developer resources.'
 plans:
-- name: Braiins Academy Plans Pricing
+- name: Braiins Plans Pricing
   plan_count: 1
   slug: braiins-academy-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 4
-  name: Braiins Academy Rate Limits
+  name: Braiins Rate Limits
   slug: braiins-academy-rate-limits
 rules:
 - authorship: generated
@@ -391,9 +420,26 @@ rules:
   slug: braiins-academy-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.87
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -401,12 +447,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 49.4
+    contract_quality: 56.1
     developer_ergonomics: 66.1
-    discoverability: 73.2
-    operational_transparency: 68.4
+    discoverability: 83.9
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -415,7 +461,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 62.6
+  previous_composite: 64.9
   provenance:
     conformance: first-party
     contracts:
@@ -431,8 +477,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -440,19 +486,19 @@ score:
 screenshot: https://apis.io/screenshots/braiins-academy/braiins-academy-2026-06-20T173627.png
 security:
 - kind: authentication
-  name: Braiins Academy Authentication
+  name: Braiins Authentication
   slug: braiins-academy-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Braiins Academy Domain Security
+  name: Braiins Domain Security
   slug: braiins-academy-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Braiins Academy Vulnerability Disclosure
+  name: Braiins Vulnerability Disclosure
   slug: braiins-academy-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Braiins Academy Trust Center
+  name: Braiins Trust Center
   slug: braiins-academy-trust-center
   summary_line: SOC 2 Type 2, ISO 27001
 skill_count: 4
@@ -472,7 +518,6 @@ tags:
 - Mining Pool
 - Mining Firmware
 - Blockchain
-- Stratum V2
 - Hashrate Marketplace
 - Mining Management
 - ASIC

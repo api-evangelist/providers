@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bitsound Com Agentic Access
+  name: Bitsound Agentic Access
   operation_count: 1
   slug: bitsound-com-agentic-access
   summary_line: 1 operation
@@ -48,6 +52,7 @@ api_count: 1
 apis:
 - baseURL: https://bitsound.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Releases API from Bitsound — 1 operation(s) for releases.
   name: Bitsound Releases API
   slug: bitsound-com-releases-api
@@ -116,6 +121,31 @@ common:
   title: ''
   type: Website
   url: https://bitsound.com/
+- group: commercial
+  href: https://artifacts.apis.io/bitsound-com/terms/bitsound-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitsound-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitsound-com/privacy/bitsound-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitsound-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitsound-com/eligibility/bitsound-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitsound-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitsound-com/ai-preferences/bitsound-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitsound-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitsound-com/data-license/bitsound-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitsound-com-data-license.yml
 created: '2026-11-02'
 description: Bitsound is an Austrian music store founded in 1998 that sells lossless audio files (FLAC, ALAC, WAV up to 24‑bit) directly from artists. It offers a subscription‑free, DRM‑free experience, returning 90% of revenue to creators. Customers can browse artists, discover new releases, and purchase high‑quality files without copy protection.
 image: https://bitsound.com/og-image.png
@@ -130,8 +160,8 @@ overview: 'Bitsound publishes 1 API contract indexed on the [APIs.io](https://ap
   The Bitsound catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitsound''s developer surface includes support, changelog, engineering blog, API reference, and 10 more developer resources.'
-random_paper: 12
+  Bitsound''s developer surface includes support, changelog, engineering blog, API reference, and 15 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 61
@@ -146,27 +176,40 @@ rules:
     warn: 1
   slug: bitsound-com-rules
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 38.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.71
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 78.5
-    catalog_max: 115.0
+    catalog_gap: 63.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 65.2
     contract_governance: 31.8
-    contract_quality: 35.5
-    developer_ergonomics: 7.1
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 40.7
+    developer_ergonomics: 14.3
+    discoverability: 64.3
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - austria
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -185,16 +228,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Bitsound Com Domain Security
+  name: Bitsound Domain Security
   slug: bitsound-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bitsound-com

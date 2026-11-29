@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -113,6 +117,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/insighthealth-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/insighthealth/terms/insighthealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insighthealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insighthealth/privacy/insighthealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insighthealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insighthealth/compliance/insighthealth-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/insighthealth-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/insighthealth/eligibility/insighthealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insighthealth-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/insighthealth/ai-preferences/insighthealth-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insighthealth-ai-preferences.yml
 created: '2026-07-17'
 description: 'Insight Health builds AI clinical agents that handle the patient-facing workflows clinical staff spend the most time on: phone answering, fax processing, ambient note-taking, intake, follow-up, referral management, and triage. Built by practicing physicians, the platform is HIPAA compliant and SOC 2 Type II certified, and integrates with the major outpatient EHRs via FHIR R4 and HL7v2. Its voice agent Lumi handled the first known autonomous clinical AI conversation with a patient in October 2023, and the company has since handled more than 4 million patient conversations across 60+ medical specialties. Products include Aura AI Scribe, the Aura Anywhere embedded scribe SDK for EHR vendors, AI FrontDesk, AI Fax Agent, Pre-Visit Intake, Follow-up, Referral Management, and Phone Triage agents.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/insighthealth.png
@@ -124,17 +153,28 @@ network: true
 overview: 'Insight Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Clinical Documentation, and Voice Agents.
 
 
-  Insight Health''s developer surface includes engineering blog, pricing, support, and 13 more developer resources.'
+  Insight Health''s developer surface includes engineering blog, pricing, support, and 18 more developer resources.'
 plans:
-- name: Insighthealth Plans Pricing
+- name: Insight Health Plans Pricing
   plan_count: 7
   slug: insighthealth-plans-pricing
-random_paper: 20
+random_paper: 10
 score:
   band: thin
-  composite: 27.8
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 12.1
+      score: 22.1
+      weight: 0.15
+    base: 26.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.06
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -142,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 27.8
+    operational_transparency: 9.5
+  previous_composite: 28.1
   provenance:
     conformance: first-party
   regulatory:
@@ -161,8 +201,8 @@ score:
     regime: Health
     regime_id: health
     score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,15 +211,15 @@ score:
 screenshot: https://apis.io/screenshots/insighthealth/insighthealth-2026-07-25T222535.png
 security:
 - kind: domain-security
-  name: Insighthealth Domain Security
+  name: Insight Health Domain Security
   slug: insighthealth-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Insighthealth Vulnerability Disclosure
+  name: Insight Health Vulnerability Disclosure
   slug: insighthealth-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Insighthealth Trust Center
+  name: Insight Health Trust Center
   slug: insighthealth-trust-center
   summary_line: SOC 2 Type II, ISO 27001, HIPAA
 slug: insighthealth

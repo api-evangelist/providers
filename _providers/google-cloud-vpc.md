@@ -16,63 +16,67 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 0
-  name: Google Cloud Vpc Agentic Access
-  operation_count: 7
+- acting_count: 95
+  human_in_the_loop: 2
+  name: Google Cloud VPC Agentic Access
+  operation_count: 188
   slug: google-cloud-vpc-agentic-access
-  summary_line: 7 operations · 2 acting
-api_count: 1
+  summary_line: 188 operations · 95 acting · 2 human-in-the-loop
+api_count: 6
 apis:
-- baseURL: https://compute.googleapis.com/compute/v1
+- baseURL: https://servicenetworking.googleapis.com
   baseurl_source: declared
-  description: Manage firewall rules for VPC networks
-  name: Google Cloud VPC Firewalls API
-  slug: google-cloud-vpc-firewalls-api
-- baseURL: https://compute.googleapis.com/compute/v1
+  description: The Operations API from Google Cloud VPC — 3 operation(s) for operations.
+  name: Google Cloud VPC Operations API
+  slug: google-cloud-vpc-operations-api
+- baseURL: https://networkmanagement.googleapis.com
   baseurl_source: declared
-  description: Manage VPC networks
-  name: Google Cloud VPC Networks API
-  slug: google-cloud-vpc-networks-api
-- baseURL: https://compute.googleapis.com/compute/v1
+  description: The Organizations API from Google Cloud VPC — 7 operation(s) for organizations.
+  name: Google Cloud VPC Organizations API
+  slug: google-cloud-vpc-organizations-api
+- baseURL: https://networkconnectivity.googleapis.com
   baseurl_source: declared
-  description: Manage routes for VPC networks
-  name: Google Cloud VPC Routes API
-  slug: google-cloud-vpc-routes-api
-- baseURL: https://compute.googleapis.com/compute/v1
+  description: The Projects API from Google Cloud VPC — 95 operation(s) for projects.
+  name: Google Cloud VPC Projects API
+  slug: google-cloud-vpc-projects-api
+- baseURL: https://servicenetworking.googleapis.com
   baseurl_source: declared
-  description: Manage subnetworks within VPC networks
-  name: Google Cloud VPC Subnetworks API
-  slug: google-cloud-vpc-subnetworks-api
-artifact_total: 19
+  description: The Services API from Google Cloud VPC — 22 operation(s) for services.
+  name: Google Cloud VPC Services API
+  slug: google-cloud-vpc-services-api
+artifact_total: 22
 collections:
 - collection_type: open
   name: Google Cloud VPC Firewalls API
@@ -90,6 +94,128 @@ collections:
   name: Google Cloud VPC API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/rules/google-cloud-vpc-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-vpc-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/rules/google-cloud-vpc-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-vpc-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/json-ld/google-cloud-vpc-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-vpc-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/vocabulary/google-cloud-vpc-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-vpc-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/data-model/google-cloud-vpc-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-vpc-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vpc/cli/google-cloud-vpc-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-vpc-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-vpc/changelog/google-cloud-vpc-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-vpc-changelog.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/terms/deprecation
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com/
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/lifecycle/google-cloud-vpc-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-vpc-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/errors/google-cloud-vpc-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-vpc-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-vpc/conformance/google-cloud-vpc-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-vpc-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-vpc/llms/google-cloud-vpc-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-vpc-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vpc/mcp/google-cloud-vpc-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-vpc-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-vpc/mcp/google-cloud-vpc-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-vpc-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-vpc/well-known/google-cloud-vpc-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-vpc-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-vpc/well-known/google-cloud-vpc-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-vpc-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-vpc/hosts/google-cloud-vpc-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-vpc-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vpc/packages/google-cloud-vpc-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-vpc-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-vpc/packages/google-cloud-vpc-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-vpc-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1983413096:1794451876238438
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-vpc/finops/google-cloud-vpc-finops.yml
   title: ''
@@ -165,35 +291,44 @@ description: Google Cloud Virtual Private Cloud (VPC) provides networking functi
 finops:
 - has_sources: true
   method: derived
-  name: Google Cloud Vpc Finops
+  name: Google Cloud VPC Finops
   primary_unit: 1 gibibyte
   service_category: ''
   slug: google-cloud-vpc-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-vpc.png
+jsonld:
+- class_count: 120
+  name: Google Cloud Vpc Context
+  property_count: 285
+  slug: google-cloud-vpc-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at networkmanagement.googleapis.com requiring OAuth; 4 tools listed.
+  name: Google Cloud VPC MCP (Network Intelligence Center remote MCP server)
+  slug: google-cloud-vpc-mcp-network-intelligence-center-remote-mcp-server
 modified: '2026-05-19'
 name: Google Cloud VPC
 nav: Providers
 network: true
-overview: 'Google Cloud VPC publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Firewalls API, Networks API, Routes API, and 1 more. Tagged areas include Firewall, Google Cloud, Networking, Virtual Networks, and VPC.
+overview: 'Google Cloud VPC publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Operations API, Organizations API, Projects API, and 1 more. Tagged areas include Firewall, Google Cloud, Networking, Virtual Networks, and VPC.
 
 
-  The Google Cloud VPC catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud VPC catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud VPC''s developer surface includes authentication, getting-started guide, pricing, engineering blog, and 11 more developer resources.'
+  Google Cloud VPC''s developer surface includes CLI, changelog, sandbox, documentation, authentication, getting-started guide, pricing, and 34 more developer resources.'
 plans:
-- name: Google Cloud Vpc Plans Pricing
+- name: Google Cloud VPC Plans Pricing
   plan_count: 23
   slug: google-cloud-vpc-plans-pricing
-- name: Google Cloud Vpc Price Estimates
+- name: Google Cloud VPC Price Estimates
   plan_count: 0
   slug: google-cloud-vpc-price-estimates
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 3
-  name: Google Cloud Vpc Rate Limits
+  name: Google Cloud VPC Rate Limits
   slug: google-cloud-vpc-rate-limits
 rules:
 - authorship: generated
@@ -207,45 +342,76 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-vpc-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Google Cloud VPC API Rules
+  rule_count: 66
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 7
+  slug: google-cloud-vpc-rules
 scopes:
-- name: Google Cloud Vpc Scopes
+- name: Google Cloud VPC Scopes
   scope_count: 2
   slug: google-cloud-vpc-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 43.2
+  band: exemplar
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.84
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 72.7
+    artifact_dirs: 38
+    catalog_earned: 89.2
     catalog_earned_first_party: 24.0
-    catalog_gap: 42.4
+    catalog_gap: 25.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 9.8
-    contract_quality: 52.7
-    developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 43.2
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 73.0
+    developer_ergonomics: 66.7
+    discoverability: 80.0
+    operational_transparency: 78.6
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 44.4
+      total: 9
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -253,15 +419,15 @@ score:
 screenshot: https://apis.io/screenshots/google-cloud-vpc/google-cloud-vpc-2026-06-20T182148.png
 security:
 - kind: authentication
-  name: Google Cloud Vpc Authentication
+  name: Google Cloud VPC Authentication
   slug: google-cloud-vpc-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Google Cloud Vpc Domain Security
+  name: Google Cloud VPC Domain Security
   slug: google-cloud-vpc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Cloud Vpc Vulnerability Disclosure
+  name: Google Cloud VPC Vulnerability Disclosure
   slug: google-cloud-vpc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-cloud-vpc

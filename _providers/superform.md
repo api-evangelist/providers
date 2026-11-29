@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -269,14 +273,14 @@ modified: '2026-10-06'
 name: Superform
 nav: Providers
 network: true
-overview: 'Superform publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auxiliary API, Balances API, Contract Checker API, and 12 more. Tagged areas include Company, Defi Yield, DeFi, Vault, and Yield Aggregation.
+overview: 'Superform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Auxiliary API, Balances API, Contract Checker API, and 12 more. Tagged areas include Company, Defi Yield, DeFi, Vault, and Yield Aggregation.
 
 
   The Superform catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Superform''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -292,9 +296,26 @@ rules:
   slug: superform-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -304,11 +325,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.5
+    contract_quality: 59.5
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.8
+    operational_transparency: 4.8
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,9 +345,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

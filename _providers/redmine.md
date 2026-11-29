@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -54,86 +58,216 @@ apis:
   baseurl_source: declared
   description: The Attachments API from Redmine — 1 operation(s) for attachments.
   name: Redmine Attachments API
+  phrasing_intents:
+  - id: getAttachments{id}Json
+    intent: Get an attachment
+    question: How do I download a file attached to a Redmine issue?
+  - id: deleteAttachments{id}Json
+    intent: Delete an attachment
+    question: How do I remove a file attached to an issue?
+  phrasing_ops: 2
   slug: redmine-attachments-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Custom Fields.json API from Redmine — 1 operation(s) for custom fields.json.
   name: Redmine Custom Fields.json API
+  phrasing_intents:
+  - id: getCustomFieldsJson
+    intent: List custom fields
+    question: What custom fields are defined in Redmine?
+  phrasing_ops: 1
   slug: redmine-custom-fields-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Groups.json API from Redmine — 1 operation(s) for groups.json.
   name: Redmine Groups.json API
+  phrasing_intents:
+  - id: getGroupsJson
+    intent: List user groups
+    question: Which user groups exist in Redmine?
+  - id: postGroupsJson
+    intent: Create a user group
+    question: How do I create a new group for users?
+  phrasing_ops: 2
   slug: redmine-groups-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Issue Statuses.json API from Redmine — 1 operation(s) for issue statuses.json.
   name: Redmine Issue Statuses.json API
+  phrasing_intents:
+  - id: getIssueStatusesJson
+    intent: List issue statuses
+    question: What issue statuses are available for tracking issues?
+  phrasing_ops: 1
   slug: redmine-issue-statuses-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Issues API from Redmine — 1 operation(s) for issues.
   name: Redmine Issues API
+  phrasing_intents:
+  - id: getIssues{id}Json
+    intent: Show an issue
+    question: How do I view the details of one issue?
+  - id: putIssues{id}Json
+    intent: Update an issue
+    question: How do I change the status or assignee of an issue?
+  - id: deleteIssues{id}Json
+    intent: Delete an issue
+    question: How do I delete an issue?
+  phrasing_ops: 3
   slug: redmine-issues-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Issues.json API from Redmine — 1 operation(s) for issues.json.
   name: Redmine Issues.json API
+  phrasing_intents:
+  - id: getIssuesJson
+    intent: List issues in a project
+    question: How do I list all issues in a Redmine project?
+  - id: postIssuesJson
+    intent: Create an issue
+    question: How do I create a new issue in a Redmine project?
+  phrasing_ops: 2
   slug: redmine-issues-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The My API from Redmine — 1 operation(s) for my.
   name: Redmine My API
+  phrasing_intents:
+  - id: getMyAccountJson
+    intent: Get my own Redmine account
+    question: How do I see my own user account details in Redmine?
+  phrasing_ops: 1
   slug: redmine-my-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Projects API from Redmine — 1 operation(s) for projects.
   name: Redmine Projects API
+  phrasing_intents:
+  - id: getProjects{id}Json
+    intent: Show a project
+    question: How do I look up a project by its id?
+  - id: putProjects{id}Json
+    intent: Update a project
+    question: How do I rename or change a project's settings?
+  - id: deleteProjects{id}Json
+    intent: Delete a project
+    question: How do I delete a project?
+  phrasing_ops: 3
   slug: redmine-projects-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Projects.json API from Redmine — 1 operation(s) for projects.json.
   name: Redmine Projects.json API
+  phrasing_intents:
+  - id: getProjectsJson
+    intent: List projects
+    question: Which projects exist in my Redmine instance?
+  - id: postProjectsJson
+    intent: Create a project
+    question: How do I create a new project?
+  phrasing_ops: 2
   slug: redmine-projects-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Roles.json API from Redmine — 1 operation(s) for roles.json.
   name: Redmine Roles.json API
+  phrasing_intents:
+  - id: getRolesJson
+    intent: List roles
+    question: What roles are available for assigning users in Redmine?
+  phrasing_ops: 1
   slug: redmine-roles-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Time Entries API from Redmine — 1 operation(s) for time entries.
   name: Redmine Time Entries API
+  phrasing_intents:
+  - id: getTimeEntries{id}Json
+    intent: Show a time entry
+    question: How do I look up one time entry by ID?
+  - id: putTimeEntries{id}Json
+    intent: Update a time entry
+    question: Can I correct the hours on a time entry?
+  - id: deleteTimeEntries{id}Json
+    intent: Delete a time entry
+    question: How do I remove a time entry?
+  phrasing_ops: 3
   slug: redmine-time-entries-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Time Entries.json API from Redmine — 1 operation(s) for time entries.json.
   name: Redmine Time Entries.json API
+  phrasing_intents:
+  - id: getTimeEntriesJson
+    intent: List time entries
+    question: How do I see all time entries logged on my Redmine projects?
+  - id: postTimeEntriesJson
+    intent: Log a time entry
+    question: How do I record hours worked on a Redmine issue?
+  phrasing_ops: 2
   slug: redmine-time-entries-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Trackers.json API from Redmine — 1 operation(s) for trackers.json.
   name: Redmine Trackers.json API
+  phrasing_intents:
+  - id: getTrackersJson
+    intent: List issue trackers
+    question: What issue trackers are available in my Redmine project?
+  phrasing_ops: 1
   slug: redmine-trackers-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Uploads.json API from Redmine — 1 operation(s) for uploads.json.
   name: Redmine Uploads.json API
+  phrasing_intents:
+  - id: postUploadsJson
+    intent: Upload a file to Redmine
+    question: How do I attach a file to a ticket or issue in Redmine?
+  phrasing_ops: 1
   slug: redmine-uploads-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Users API from Redmine — 1 operation(s) for users.
   name: Redmine Users API
+  phrasing_intents:
+  - id: getUsers{id}Json
+    intent: Get a user
+    question: How do I look up a user by ID?
+  - id: putUsers{id}Json
+    intent: Update a user
+    question: Can I change a user's name or email?
+  - id: deleteUsers{id}Json
+    intent: Delete a user
+    question: How do I remove a user from Redmine?
+  phrasing_ops: 3
   slug: redmine-users-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Users.json API from Redmine — 1 operation(s) for users.json.
   name: Redmine Users.json API
+  phrasing_intents:
+  - id: getUsersJson
+    intent: List users
+    question: Who are the users in my Redmine instance?
+  - id: postUsersJson
+    intent: Create a user
+    question: How do I add a new user to Redmine?
+  phrasing_ops: 2
   slug: redmine-users-json-api
 - baseURL: https://<your-redmine-host>
   baseurl_source: declared
   description: The Wiki Pages.json API from Redmine — 1 operation(s) for wiki pages.json.
   name: Redmine Wiki Pages.json API
+  phrasing_intents:
+  - id: getWikiPagesJson
+    intent: List wiki pages
+    question: What pages exist in a project's wiki?
+  - id: postWikiPagesJson
+    intent: Create a wiki page
+    question: How do I create a new page in a wiki?
+  phrasing_ops: 2
   slug: redmine-wiki-pages-json-api
 artifact_total: 40
 collections:
@@ -264,14 +398,14 @@ modified: '2026-05-11'
 name: Redmine
 nav: Providers
 network: true
-overview: 'Redmine publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Custom Fields.json API, Groups.json API, and 15 more. Tagged areas include Project Management, Issue Tracking, Open Source, Ruby on Rails, and Bug Tracking.
+overview: 'Redmine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Attachments API, Custom Fields.json API, Groups.json API, and 15 more. Tagged areas include Project Management, Issue Tracking, Open Source, Ruby on Rails, and Bug Tracking.
 
 
   The Redmine catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Redmine''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
-random_paper: 20
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -287,9 +421,26 @@ rules:
   slug: redmine-rules
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.67
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -299,11 +450,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 41.4
+    contract_quality: 47.0
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 25.2
+    operational_transparency: 4.8
+  previous_composite: 25.7
   provenance:
     agentic_access: derived
     contracts:
@@ -316,9 +467,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

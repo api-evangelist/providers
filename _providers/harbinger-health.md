@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 130
   human_in_the_loop: 0
@@ -219,6 +223,16 @@ common:
   title: ''
   type: Examples
   url: examples/_index.yml
+- group: other
+  href: https://artifacts.apis.io/harbinger-health/privacy/harbinger-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/harbinger-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/harbinger-health/compliance/harbinger-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/harbinger-health-compliance.yml
 created: '2026-08-04'
 description: 'Harbinger Health is a Cambridge, Massachusetts biotechnology company founded out of Flagship Pioneering''s Flagship Labs in 2018 that is building blood-based early cancer detection on the premise that the earliest phases of oncogenesis are marked by the reactivation of core developmental programs. Its proprietary Harbinger HX platform pairs cell-free DNA methylation assay chemistry tuned for low tumour fraction with machine learning operating under biologically informed constraints, and supports cancer signal detection, tumour content estimation and tissue-of-origin inference. RESOLVE, the company''s clinical application of that platform, is positioned to generate clarity in the uncertain window between suspicion of cancer and diagnosis, across cancer types and clinical contexts, and is run out of a CLIA-certified and CAP-accredited high-complexity laboratory. The company raised a 100 million dollar round to expand its blood-based detection suite and is led by CEO Ajit Singh
   with Chief Innovation Officer Tony Shuber, a co-founder of Exact Sciences. Harbinger Health''s API posture is minimal and clinical rather than commercial: there is no developer portal, no published documentation, no OpenAPI, no SDKs, no pricing and no self-serve API access, and the developer., docs., api., portal., status. and trust. subdomains do not resolve. What it does publish is unusual for a company with no developer programme - the corporate site serves a live, anonymously readable WordPress REST API (268 routes across 15 namespaces), an RFC 8414 OAuth 2.1 authorization-server metadata document, an RFC 9728 protected-resource document, and a real Model Context Protocol server namespace gated behind an mcp scope, alongside the WordPress Abilities API. That makes Harbinger Health machine-discoverable at the agent layer while none of its clinical, laboratory or diagnostic capability is exposed programmatically to third parties.'
@@ -248,14 +262,14 @@ modified: '2026-08-04'
 name: Harbinger Health
 nav: Providers
 network: true
-overview: 'Harbinger Health publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Healthcare, Biotechnology, Cancer Detection, and Diagnostics.
+overview: 'Harbinger Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs. Tagged areas include Health, Healthcare, Biotechnology, Cancer Detection, and Diagnostics.
 
 
   The Harbinger Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Harbinger Health''s developer surface includes engineering blog, support, YouTube channel, authentication, code examples, and 31 more developer resources.'
-random_paper: 13
+  Harbinger Health''s developer surface includes engineering blog, support, YouTube channel, authentication, code examples, and 33 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -275,21 +289,38 @@ scopes:
   slug: harbinger-health-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 12.1
+      score: 30.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.22
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    contract_quality: 7.8
+    developer_ergonomics: 30.4
     discoverability: 60.0
     operational_transparency: 0.0
   jurisdiction:
@@ -299,7 +330,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.0
+  previous_composite: 26.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -310,9 +341,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

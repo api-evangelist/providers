@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
@@ -385,6 +389,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/indykite-capture-and-authorize.yml
+- group: commercial
+  href: https://artifacts.apis.io/indykite/terms/indykite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/indykite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/indykite/privacy/indykite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/indykite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/indykite/compliance/indykite-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/indykite-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/indykite/eligibility/indykite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/indykite-eligibility.yml
 created: '2026-07-17'
 description: IndyKite is the runtime control layer for agentic AI. Its enterprise platform applies trust, context, and runtime control across organizational data so autonomous AI agents can act securely, continuously injecting live signals — identity, provenance, freshness, sensitivity, and compliance status — into AI actions and access decisions at the moment they occur. The platform is built on an Identity Knowledge Graph (IKG) and delivers Knowledge-Based Access Control (KBAC), AuthZEN-based authorization, ContX IQ contextual queries, entity matching, and a hosted regional Model Context Protocol (MCP) server. IndyKite exposes a REST API (Capture, DataSchema, ContX IQ, AuthZEN, Entity Matching) and a Config API for managing organizations, projects, applications, app agents, service accounts, authorization policies, knowledge queries, event sinks, and MCP servers, plus a Go SDK and a Terraform provider. Added to the API Evangelist network via the speedinvest portfolio and enriched from
   the provider's public OpenAPI and documentation.
@@ -398,14 +422,14 @@ modified: '2026-09-16'
 name: Indykite
 nav: Providers
 network: true
-overview: 'Indykite publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Agent Credentials API, Application Agents API, Applications API, and 17 more. Tagged areas include Company, Identity, Authorization, Access Control, and Knowledge Graph.
+overview: 'Indykite publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Application Agent Credentials API, Application Agents API, Applications API, and 17 more. Tagged areas include Company, Identity, Authorization, Access Control, and Knowledge Graph.
 
 
   The Indykite catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Indykite''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 28 more developer resources.'
-random_paper: 1
+  Indykite''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 32 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -421,9 +445,26 @@ rules:
   slug: indykite-rules
 score:
   band: strong
-  composite: 54.3
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 50.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.58
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -431,13 +472,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 61.5
+    contract_quality: 68.7
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 54.3
+    operational_transparency: 35.7
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -460,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

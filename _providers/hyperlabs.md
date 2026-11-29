@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public gRPC control and acquisition interface for the HYPERLABS TDR11100 Time Domain Reflectometer. The proto3 service radium.v1.Radium exposes 22 unary RPCs covering readiness and board state, reset,
@@ -422,6 +426,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperlabs/terms/hyperlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyperlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyperlabs/privacy/hyperlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyperlabs-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperlabs/data-license/hyperlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hyperlabs-data-license.yml
 created: '2026-08-01'
 description: 'HYPERLABS, Inc. designs and manufactures signal-integrity products for high-speed digital and datacom test in the United States. Two product classes: ultra-broadband Components (amplifiers, baluns, DC blocks, bias tees, pick-off tees, power dividers, attenuators, terminations, inverters) built for 112 and 224 Gbps PAM-4 applications, and Instruments — USB-powered and USB-controlled TDRs, Signal Path Analyzers, controlled-impedance analyzers and impulse generators with 1-20 channels and rise times as fast as 35 ps. Founded in 1992, with engineering and manufacturing in Louisville, Colorado and Beaverton, Oregon. HYPERLABS publishes two machine-readable contracts: an OpenAPI 3.0.1 definition (175 operations, served with Swagger UI) for the hyperlabs.com product-catalog and customer web backend, and an MIT-licensed proto3 gRPC service definition, radium.v1.Radium, for programmatic control and waveform streaming from the TDR11100 Time Domain Reflectometer. Instrument automation
   is also offered as first-party Windows DLL packages (ZTDR and XTDR) with C++ sample source and manuals.'
@@ -431,14 +450,14 @@ modified: '2026-09-16'
 name: HYPERLABS
 nav: Providers
 network: true
-overview: 'HYPERLABS publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Radium gRPC API (TDR11100), Account API, Admin Datasheets API, and 41 more. Tagged areas include signal-integrity, Test and Measurement, Electronic Components, Instrumentation, and time-domain-reflectometry.
+overview: 'HYPERLABS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Radium gRPC API (TDR11100), Account API, Admin Datasheets API, and 41 more. Tagged areas include Signal Integrity, Test and Measurement, Electronic Components, Instrumentation, and Time Domain Reflectometry.
 
 
   The HYPERLABS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HYPERLABS''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, code examples, and 27 more developer resources.'
-random_paper: 10
+  HYPERLABS''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, code examples, and 30 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -454,9 +473,26 @@ rules:
   slug: hyperlabs-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.42
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -464,13 +500,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 52.3
+    contract_quality: 55.3
     developer_ergonomics: 28.0
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 30.5
+    operational_transparency: 19.0
+  previous_composite: 33.4
   provenance:
     conformance: derived
     contracts:
@@ -485,9 +521,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -495,11 +531,11 @@ score:
 screenshot: https://apis.io/screenshots/hyperlabs/hyperlabs-2026-08-07T170547.png
 security:
 - kind: authentication
-  name: Hyperlabs Authentication
+  name: HYPERLABS Authentication
   slug: hyperlabs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Hyperlabs Domain Security
+  name: HYPERLABS Domain Security
   slug: hyperlabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -512,12 +548,12 @@ skills:
   slug: hyperlabs-resolve-software-and-automation
 slug: hyperlabs
 tags:
-- signal-integrity
+- Signal Integrity
 - Test and Measurement
 - Electronic Components
 - Instrumentation
-- time-domain-reflectometry
-- high-speed-digital
+- Time Domain Reflectometry
+- High Speed Digital
 - Datacom
 - Hardware
 - gRPC

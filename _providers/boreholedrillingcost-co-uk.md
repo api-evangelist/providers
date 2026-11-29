@@ -9,34 +9,6 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
 api_count: 1
 apis:
 - description: Borehole Drilling Cost API provides enquiry tools for obtaining drilling cost quotes via a JSON-RPC MCP server.
@@ -44,6 +16,7 @@ apis:
   slug: borehole-drilling-cost-api
 - baseURL: https://boreholedrillingcost.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Borehole Drilling Cost (https://boreholedrillingcost.co.uk/): the site''s own MCP server, served from its domain. Borehole drilling costs £50–£100 per metre drilled; a full private water supply install'
   name: Borehole Drilling Cost API API
   slug: borehole-drilling-cost-api-api
@@ -124,19 +97,39 @@ common:
   title: ''
   type: TermsOfService
   url: https://boreholedrillingcost.co.uk/terms/
+- group: commercial
+  href: https://artifacts.apis.io/boreholedrillingcost-co-uk/terms/boreholedrillingcost-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boreholedrillingcost-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boreholedrillingcost-co-uk/privacy/boreholedrillingcost-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boreholedrillingcost-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boreholedrillingcost-co-uk/eligibility/boreholedrillingcost-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boreholedrillingcost-co-uk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/boreholedrillingcost-co-uk/data-license/boreholedrillingcost-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boreholedrillingcost-co-uk-data-license.yml
 created: '2026-11-03'
 description: Borehole Drilling Cost UK provides detailed information, pricing guides, and expert advice on drilling water boreholes across the United Kingdom. The site offers cost per metre data, licensing requirements, heat‑pump borehole costs, water testing guidance, and a marketplace for obtaining quotes from local drilling contractors. Updated regularly with market data and regulatory links, it serves homeowners, farmers, and commercial developers seeking reliable borehole cost estimates and related services.
 image: https://boreholedrillingcost.co.uk/og.png
 layout: provider
-modified: '2026-11-03'
+modified: '2026-11-09'
 name: Borehole Drilling Cost UK
 nav: Providers
 network: true
-overview: 'Borehole Drilling Cost UK publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Borehole Drilling Cost API API, and 1 more. Tagged areas include Water, Drilling, Cost, United Kingdom, and Borehole.
+overview: 'Borehole Drilling Cost UK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Borehole Drilling Cost API API, and 1 more. Tagged areas include Water, Drilling, Cost, United Kingdom, and Borehole.
 
 
   The Borehole Drilling Cost UK catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -150,45 +143,13 @@ rules:
     info: 4
     warn: 1
   slug: boreholedrillingcost-co-uk-rules
-score:
-  band: emerging
-  composite: 25.0
-  coverage:
-    artifact_dirs: 13
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 48.4
-    developer_ergonomics: 0.0
-    discoverability: 66.1
-    operational_transparency: 5.3
-  provenance:
-    conformance: derived
-    mcp: unknown
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: domain-security
-  name: Boreholedrillingcost Co Uk Domain Security
+  name: Borehole Drilling Cost UK Domain Security
   slug: boreholedrillingcost-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Boreholedrillingcost Co Uk Vulnerability Disclosure
+  name: Borehole Drilling Cost UK Vulnerability Disclosure
   slug: boreholedrillingcost-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: boreholedrillingcost-co-uk

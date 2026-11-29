@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Everstream Analytics platform API surface (marketed as the Reveal API for real-time incident risk on entities, locations and lanes, and the Explore API for long-range planning data). It powers the
@@ -151,6 +155,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/everstream-analytics_stock/
+- group: commercial
+  href: https://artifacts.apis.io/everstream-analytics/terms/everstream-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/everstream-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/everstream-analytics/privacy/everstream-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/everstream-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/everstream-analytics/compliance/everstream-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/everstream-analytics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/everstream-analytics/eligibility/everstream-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/everstream-analytics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/everstream-analytics/data-license/everstream-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/everstream-analytics-data-license.yml
 created: '2026-08-04'
 description: Everstream Analytics is a supply chain risk analytics and intelligence company whose platform — grown out of DHL's innovation labs — continuously monitors global supply networks and scores risk across suppliers, sites, materials, lanes and shipments. The platform spans global monitoring and alerting, risk assessment and scoring, sub-tier and n-tier network mapping, applied meteorology and weather intelligence, and regulatory/ESG compliance screening (LkSG, CSDDD, UFLPA, CTPAT). Risk intelligence is delivered into customer systems through an Insights-to-Action integration layer offering API connectivity with bidirectional flows, event-driven webhooks, and SFTP batch transfer, with named connectors into SAP Integrated Business Planning, SAP Business Network for Logistics, Oracle TMS, Kinaxis and other planning, sourcing and visibility systems. The API surface (marketed as the Reveal API and Explore API) is documented for customers behind authentication; no public OpenAPI, developer
   portal or SDK has been published as of this profile.
@@ -170,13 +199,24 @@ overview: 'Everstream Analytics is listed with 1 API on the [APIs.io](https://ap
   The Everstream Analytics catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Everstream Analytics'' developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
-random_paper: 11
+  Everstream Analytics'' developer surface includes engineering blog, support, authentication, and 25 more developer resources.'
+random_paper: 19
 score:
   band: thin
-  composite: 32.6
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 34.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.12
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.6
+    operational_transparency: 11.9
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

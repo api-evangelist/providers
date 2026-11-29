@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Nomic Ai Agentic Access
+  name: Nomic AI Agentic Access
   operation_count: 4
   slug: nomic-ai-agentic-access
   summary_line: 4 operations · 3 acting
@@ -184,12 +188,17 @@ common:
   title: ''
   type: FinOps
   url: finops/nomic-ai-finops.yml
+- group: other
+  href: https://artifacts.apis.io/nomic-ai/compliance/nomic-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nomic-ai-compliance.yml
 created: '2026-05-23'
 description: Nomic AI builds open and accessible AI infrastructure. The company is known for the open-source Nomic Embed family (nomic-embed-text-v1.5, nomic-embed-vision-v1.5) of multilingual text and vision embedding models, the Nomic Atlas platform for exploring, labelling, and operationalising unstructured data via interactive 2D maps, and the GPT4All open-source ecosystem for running large language models locally on consumer CPUs and GPUs. The Nomic Atlas REST API at api-atlas.nomic.ai exposes endpoints for datasets, maps, embeddings, file parsing, and task status, with official Python and TypeScript SDKs.
 finops:
 - has_sources: false
   method: generated
-  name: Nomic Ai Finops
+  name: Nomic AI Finops
   primary_unit: ''
   service_category: API
   slug: nomic-ai-finops
@@ -200,21 +209,21 @@ modified: '2026-10-06'
 name: Nomic AI
 nav: Providers
 network: true
-overview: 'Nomic AI publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Embeddings API, Files API, Tasks API, and 9 more. Tagged areas include Embeddings, Data Exploration, LLM, Open Source, and RAG.
+overview: 'Nomic AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Embeddings API, Files API, Tasks API, and 9 more. Tagged areas include Embeddings, Data Exploration, LLM, Open Source, and RAG.
 
 
   The Nomic AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nomic AI''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 13 more developer resources.'
+  Nomic AI''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 14 more developer resources.'
 plans:
-- name: Nomic Ai Plans Pricing
+- name: Nomic AI Plans Pricing
   plan_count: 1
   slug: nomic-ai-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Nomic Ai Rate Limits
+  name: Nomic AI Rate Limits
   slug: nomic-ai-rate-limits
 rules:
 - authorship: generated
@@ -231,9 +240,26 @@ rules:
   slug: nomic-ai-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.91
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -241,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 52.2
+    contract_quality: 58.9
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 33.6
+    discoverability: 73.2
+    operational_transparency: 33.3
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -261,8 +287,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -270,19 +296,19 @@ score:
 screenshot: https://apis.io/screenshots/nomic-ai/nomic-ai-2026-06-20T190456.png
 security:
 - kind: authentication
-  name: Nomic Ai Authentication
+  name: Nomic AI Authentication
   slug: nomic-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nomic Ai Domain Security
+  name: Nomic AI Domain Security
   slug: nomic-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Nomic Ai Vulnerability Disclosure
+  name: Nomic AI Vulnerability Disclosure
   slug: nomic-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Nomic Ai Trust Center
+  name: Nomic AI Trust Center
   slug: nomic-ai-trust-center
   summary_line: SOC 2
 slug: nomic-ai

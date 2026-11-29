@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Invokera provides a platform that turns a project URL into tools usable by AI agents, offering a REST API documented at the public docs site.
@@ -49,6 +53,11 @@ apis:
   slug: invokera-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/invokera-com/mcp/invokera-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/invokera-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/invokera-com/plans/invokera-com-plans-pricing.yml
   title: ''
@@ -112,24 +121,35 @@ network: true
 overview: 'invokera-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Platform, Tools, and Integration.
 
 
-  invokera-com''s developer surface includes documentation, pricing, and 8 more developer resources.'
+  invokera-com''s developer surface includes documentation, pricing, and 9 more developer resources.'
 plans:
-- name: Invokera Com Plans Pricing
+- name: invokera-com Plans Pricing
   plan_count: 3
   slug: invokera-com-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Invokera Com Rate Limits
+  name: invokera-com Rate Limits
   slug: invokera-com-rate-limits
 scopes:
-- name: Invokera Com Scopes
+- name: invokera-com Scopes
   scope_count: 0
   slug: invokera-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.2
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 16.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.03
   coverage:
     artifact_dirs: 21
     catalog_earned: 42.0
@@ -137,26 +157,26 @@ score:
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 60.7
+    developer_ergonomics: 19.0
+    discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 18.2
+  previous_composite: 16.0
   provenance:
     conformance: unknown
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,11 +185,11 @@ score:
 screenshot: https://apis.io/screenshots/invokera-com/invokera-com-2026-11-03T134009.png
 security:
 - kind: authentication
-  name: Invokera Com Authentication
+  name: invokera-com Authentication
   slug: invokera-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Invokera Com Domain Security
+  name: invokera-com Domain Security
   slug: invokera-com-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: invokera-com

@@ -19,7 +19,7 @@ name: Voicera
 nav: Providers
 network: true
 overview: Voicera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Voice, Transcription, and Meetings.
-random_paper: 1
+random_paper: 17
 slug: voicera
 tags:
 - Company

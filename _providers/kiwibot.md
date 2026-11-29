@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The business-to-business delivery API behind Kiwibot's autonomous last-mile fleet, served from a Google Cloud Endpoints gateway at api.kiwibot.com. Probed anonymously on 2026-08-23 the gateway answers
@@ -112,6 +116,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://robot.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/kiwibot/terms/kiwibot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kiwibot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kiwibot/eligibility/kiwibot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kiwibot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kiwibot/ai-preferences/kiwibot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kiwibot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kiwibot/data-license/kiwibot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kiwibot-data-license.yml
 coverage:
   checked: '2026-08-23'
   detail: api.kiwibot.com is a live Google Cloud Endpoints gateway that answers 401 UNAUTHENTICATED on defined resources /deliveries and /zones, but Robot.com publishes no developer portal, reference or spec on any host (developers./docs./api.robot.com do not resolve) — the only published route to a key is the demo-request form at robot.com/contact.
@@ -138,21 +162,32 @@ network: true
 overview: 'Kiwibot is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Autonomous Vehicles, Delivery, and Last Mile Delivery.
 
 
-  Kiwibot''s developer surface includes engineering blog, support, and 12 more developer resources.'
+  Kiwibot''s developer surface includes engineering blog, support, and 16 more developer resources.'
 plans:
 - name: Kiwibot Plans Pricing
   plan_count: 0
   slug: kiwibot-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Kiwibot Rate Limits
   slug: kiwibot-rate-limits
 score:
   band: emerging
-  composite: 17.1
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 17.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -160,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 17.1
+    operational_transparency: 4.8
+  previous_composite: 17.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -179,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

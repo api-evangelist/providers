@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 21.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -216,6 +220,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.weatherbys.bank/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/weatherbys-bank/terms/weatherbys-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weatherbys-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weatherbys-bank/privacy/weatherbys-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weatherbys-bank-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/weatherbys-bank/data-license/weatherbys-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weatherbys-bank-data-license.yml
 created: '2026-07-23'
 description: Weatherbys Bank is a small, family-owned UK private bank, part of the Weatherbys Banking Group, trading since James Weatherby founded the family business in 1770 and incorporated as Weatherbys Bank Limited in 1994. It serves private, business, and racing customers through Weatherbys Private Bank and Weatherbys Racing Bank from offices in London, Wellingborough, and Edinburgh, and is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority (FCA firm reference under Weatherbys Bank Limited). As an FCA-authorised ASPSP it is a regulated participant in UK Open Banking (PSD2), publishing OBIE-conformant surfaces - PUBLIC, unauthenticated Open Data reference APIs (ATM and branch locators, personal and business current account product data) and the FAPI-secured OBIE Read/Write APIs for Account and Transaction Information (AIS), Payment Initiation (PIS), and Confirmation of Funds (CBPII). It is not one of the CMA9 mandated banks. Its Open Banking
   gateway is hosted on Oracle Banking APIs (BaaS) at openbanking.weatherbysbank.com; there is no separately branded public developer portal.
@@ -225,14 +244,14 @@ modified: '2026-10-06'
 name: Weatherbys Bank
 nav: Providers
 network: true
-overview: 'Weatherbys Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATM API, BCA API, Branch API, and 4 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Weatherbys Bank publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including ATM API, BCA API, Branch API, and 4 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Weatherbys Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weatherbys Bank''s developer surface includes authentication, documentation, engineering blog, support, and 23 more developer resources.'
-random_paper: 7
+  Weatherbys Bank''s developer surface includes authentication, documentation, engineering blog, support, and 26 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -253,9 +272,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.9
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 20.4
+      score: 37.0
+      weight: 0.15
+    base: 44.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.76
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -263,12 +293,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.6
+    access_clarity: 69.6
     contract_governance: 31.8
-    contract_quality: 36.4
+    contract_quality: 38.7
     developer_ergonomics: 35.7
     discoverability: 78.6
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +307,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 48.9
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -296,9 +326,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 41.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

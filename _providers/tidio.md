@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -229,11 +233,11 @@ jsonld:
   property_count: 3
   slug: tidio-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Tidio
 nav: Providers
 network: true
-overview: 'Tidio publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Departments API, Lyro API, and 6 more. Tagged areas include Live Chat, Chatbots, Customer Service, Artificial Intelligence, and Help Desk.
+overview: 'Tidio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contacts API, Departments API, Lyro API, and 6 more. Tagged areas include Live Chat, Chatbots, Customer Service, Artificial Intelligence, and Help Desk.
 
 
   The Tidio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -247,7 +251,7 @@ plans:
 - name: Tidio Price Estimates
   plan_count: 0
   slug: tidio-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Tidio Rate Limits
@@ -266,9 +270,26 @@ rules:
   slug: tidio-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.2
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 17.9
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 42.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.98
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
@@ -276,13 +297,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 23.5
-    contract_quality: 57.8
+    contract_quality: 63.3
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 46.2
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -295,9 +316,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

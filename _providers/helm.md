@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -83,7 +87,7 @@ apis:
   description: Standard Helm chart repository endpoints for index and chart download. These endpoints are required for any Helm-compatible chart repository.
   name: Helm Repository API
   slug: helm-repository-api
-artifact_total: 25
+artifact_total: 26
 collections:
 - collection_type: open
   name: Helm Chart Repository API
@@ -206,6 +210,16 @@ common:
   title: ''
   type: ArtifactHub
   url: https://artifacthub.io/
+- group: commercial
+  href: https://artifacts.apis.io/helm/terms/helm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/helm-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/helm/data-license/helm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/helm-data-license.yml
 created: '2025'
 description: Package manager for Kubernetes that helps you define, install, and upgrade complex Kubernetes applications using charts. Helm uses a packaging format called charts, which are collections of files that describe a related set of Kubernetes resources. A chart repository is an HTTP server that houses an index.yaml file and packaged chart archives.
 finops:
@@ -218,6 +232,9 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/helm.png
 json_schemas:
+- name: ChartVersion
+  property_count: 18
+  slug: helm-chart-version
 - name: Helm Chart.yaml
   property_count: 15
   slug: helm-chart-yaml
@@ -240,18 +257,18 @@ modified: '2026-05-19'
 name: Helm
 nav: Providers
 network: true
-overview: 'Helm publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including ChartMuseum API, Charts API, Repository API, and 7 more. Tagged areas include Helm, Charts, Cloud-Native, Container Orchestration, and DevOps.
+overview: 'Helm publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including ChartMuseum API, Charts API, Repository API, and 7 more. Tagged areas include Helm, Charts, Cloud-Native, Container Orchestration, and DevOps.
 
 
   The Helm catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Helm''s developer surface includes documentation, getting-started guide, engineering blog, changelog, and 21 more developer resources.'
+  Helm''s developer surface includes documentation, getting-started guide, engineering blog, changelog, and 23 more developer resources.'
 plans:
 - name: Helm Plans Pricing
   plan_count: 1
   slug: helm-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Helm Rate Limits
@@ -270,9 +287,31 @@ rules:
   slug: helm-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.26
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.27
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 55.7
     catalog_earned_first_party: 0.0
     catalog_gap: 59.4
@@ -280,16 +319,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 54.0
+    contract_quality: 62.4
     developer_ergonomics: 35.7
-    discoverability: 64.3
-    operational_transparency: 36.8
+    discoverability: 57.1
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 40.8
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     contracts:
@@ -303,8 +342,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

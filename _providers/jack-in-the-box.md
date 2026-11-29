@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.3
-  scored_at: '2026-11-06'
+  score: 1.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -116,7 +120,7 @@ created: '2026-05-23'
 description: 'Jack in the Box Inc. (NASDAQ: JACK), founded in 1951 and headquartered in San Diego, California, is a quick-service restaurant company operating and franchising approximately 2,200 Jack in the Box hamburger restaurants across 21 U.S. states. In December 2021 the company acquired Del Taco for $575M; in August 2025 it announced a strategic review of Del Taco and on October 2025 agreed to divest Del Taco (~600 locations) to Yadav Enterprises for $115M, with the transaction closing December 22, 2025. Digital channels include the Jack in the Box mobile app, Jack Pack loyalty program, online ordering, and integrations with third-party delivery platforms (DoorDash, Grubhub, Uber Eats). The company does not publish a public developer API; all digital ordering, loyalty, and franchise systems are operated via internal platforms and partner integrations.'
 examples:
 - key_count: 2
-  name: Jack In The Box Restaurant Menu Item Example
+  name: Jack in the Box Restaurant Menu Item Example
   slug: jack-in-the-box-restaurant-menu-item-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/jack-in-the-box.png
 jsonld:
@@ -136,10 +140,21 @@ overview: 'Jack in the Box is profiled on the [APIs.io](https://apis.io/) networ
 
 
   Jack in the Box''s developer surface includes YouTube channel, code examples, and 15 more developer resources.'
-random_paper: 17
+random_paper: 5
 score:
   band: emerging
-  composite: 11.5
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 13.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.03
   coverage:
     artifact_dirs: 7
     catalog_earned: 42.5
@@ -151,10 +166,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 21.2
+    contract_quality: 25.2
     developer_ergonomics: 0.0
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -162,15 +177,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.5
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -179,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/jack-in-the-box/jack-in-the-box-2026-06-20T183649.png
 security:
 - kind: domain-security
-  name: Jack In The Box Domain Security
+  name: Jack in the Box Domain Security
   slug: jack-in-the-box-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: jack-in-the-box

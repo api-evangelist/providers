@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Accuweather Agentic Access
+  name: AccuWeather Agentic Access
   operation_count: 21
   slug: accuweather-agentic-access
   summary_line: 21 operations
@@ -51,106 +55,211 @@ apis:
   baseurl_source: declared
   description: The Active Storms API from AccuWeather — 1 operation(s) for active storms.
   name: AccuWeather Active Storms API
+  phrasing_intents:
+  - id: getApiActiveStormsByLocationKey
+    intent: List active storms for a location
+    question: What tropical storms are active near a given location?
+  phrasing_ops: 1
   slug: accuweather-active-storms-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Ads API from AccuWeather — 1 operation(s) for ads.
   name: AccuWeather Ads API
+  phrasing_intents:
+  - id: getApiAdsByLocationKey
+    intent: Get ad data for ad slots at a location
+    question: Which ad slots are available at a given location key?
+  phrasing_ops: 1
   slug: accuweather-ads-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Autocomplete API from AccuWeather — 1 operation(s) for autocomplete.
   name: AccuWeather Autocomplete API
+  phrasing_intents:
+  - id: getApiAutocomplete
+    intent: Autocomplete a location name
+    question: How do I suggest city names as a user types a location?
+  phrasing_ops: 1
   slug: accuweather-autocomplete-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Current API from AccuWeather — 1 operation(s) for current.
   name: AccuWeather Current API
+  phrasing_intents:
+  - id: getApiCurrentByLocationKey
+    intent: Get the latest weather for a location
+    question: What is the current temperature and conditions for a city?
+  phrasing_ops: 1
   slug: accuweather-current-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Current Conditions API from AccuWeather — 1 operation(s) for current conditions.
   name: AccuWeather Current Conditions API
+  phrasing_intents:
+  - id: getApiCurrentConditionsByLocationKey
+    intent: Get current weather conditions for a location
+    question: What is the current weather like for a city or location key?
+  phrasing_ops: 1
   slug: accuweather-current-conditions-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Daily API from AccuWeather — 1 operation(s) for daily.
   name: AccuWeather Daily API
+  phrasing_intents:
+  - id: getApiDailyByLocationKey
+    intent: Get the daily forecast for a location
+    question: What will the weather be like each day at a location?
+  phrasing_ops: 1
   slug: accuweather-daily-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Daily Indices API from AccuWeather — 1 operation(s) for daily indices.
   name: AccuWeather Daily Indices API
+  phrasing_intents:
+  - id: getApiDailyIndicesByLocationKey
+    intent: Get daily weather indices for a location
+    question: What daily weather indices are available for a location key?
+  phrasing_ops: 1
   slug: accuweather-daily-indices-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Favorite API from AccuWeather — 1 operation(s) for favorite.
   name: AccuWeather Favorite API
+  phrasing_intents:
+  - id: getApiFavorite
+    intent: Resolve the user's favorite location
+    question: How does the weather app decide which location is my favorite?
+  phrasing_ops: 1
   slug: accuweather-favorite-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Hourly API from AccuWeather — 1 operation(s) for hourly.
   name: AccuWeather Hourly API
+  phrasing_intents:
+  - id: getApiHourlyByLocationKey
+    intent: Get the hourly forecast for a location
+    question: What will the weather be like hour by hour at a location?
+  phrasing_ops: 1
   slug: accuweather-hourly-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Hourlyaq API from AccuWeather — 1 operation(s) for hourlyaq.
   name: AccuWeather Hourlyaq API
+  phrasing_intents:
+  - id: getApiHourlyaqByLocationKey
+    intent: Get hourly air quality for a location
+    question: What is the hourly air quality forecast for a city?
+  phrasing_ops: 1
   slug: accuweather-hourlyaq-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Minutecast API from AccuWeather — 1 operation(s) for minutecast.
   name: AccuWeather Minutecast API
+  phrasing_intents:
+  - id: getApiMinutecastByLocationKey
+    intent: Get a minute-by-minute forecast for a location
+    question: What will the weather be like minute by minute at a location over the next hour?
+  phrasing_ops: 1
   slug: accuweather-minutecast-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Partner API from AccuWeather — 1 operation(s) for partner.
   name: AccuWeather Partner API
+  phrasing_intents:
+  - id: getApiPartnerByLocationKey
+    intent: Get the partner for a location
+    question: Which partner is configured for a given location key?
+  phrasing_ops: 1
   slug: accuweather-partner-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Raine API from AccuWeather — 1 operation(s) for raine.
   name: AccuWeather Raine API
+  phrasing_intents:
+  - id: getApiRaine
+    intent: Get the Raine configuration for a page
+    question: How do I get the Raine configuration for a page?
+  phrasing_ops: 1
   slug: accuweather-raine-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Resolve Location API from AccuWeather — 1 operation(s) for resolve location.
   name: AccuWeather Resolve Location API
+  phrasing_intents:
+  - id: getApiResolveLocation
+    intent: Resolve a location by name or coordinates
+    question: How do I get the location key for a city by its name?
+  phrasing_ops: 1
   slug: accuweather-resolve-location-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Resolve Location Redirect API from AccuWeather — 1 operation(s) for resolve location redirect.
   name: AccuWeather Resolve Location Redirect API
+  phrasing_intents:
+  - id: getApiResolveLocationRedirect
+    intent: Resolve a location to a location key
+    question: How do I get an AccuWeather location key for a postal code?
+  phrasing_ops: 1
   slug: accuweather-resolve-location-redirect-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The StaticMap API from AccuWeather — 1 operation(s) for staticmap.
   name: AccuWeather StaticMap API
+  phrasing_intents:
+  - id: getApiStaticMapByLocationKey
+    intent: Get a static map for a location
+    question: Can I get a static map showing the latest weather for a city?
+  phrasing_ops: 1
   slug: accuweather-staticmap-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Storm API from AccuWeather — 1 operation(s) for storm.
   name: AccuWeather Storm API
+  phrasing_intents:
+  - id: getApiStormByYearByBasinIdByDepressionNumber
+    intent: Get a specific storm's data
+    question: How do I look up one storm by its depression number in a basin?
+  phrasing_ops: 1
   slug: accuweather-storm-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Test API from AccuWeather — 1 operation(s) for test.
   name: AccuWeather Test API
+  phrasing_intents:
+  - id: getApiTestLinkedScope
+    intent: Get the linked scope for testing
+    question: What scope is my test linked to?
+  phrasing_ops: 1
   slug: accuweather-test-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Tropical API from AccuWeather — 1 operation(s) for tropical.
   name: AccuWeather Tropical API
+  phrasing_intents:
+  - id: getApiTropicalByLocationKey
+    intent: Get the latest tropical weather for a location
+    question: What tropical weather is happening right now at a location?
+  phrasing_ops: 1
   slug: accuweather-tropical-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Wintercast API from AccuWeather — 1 operation(s) for wintercast.
   name: AccuWeather Wintercast API
+  phrasing_intents:
+  - id: getApiWintercastByLocationKey
+    intent: Get the latest winter weather forecast for a location
+    question: What is the latest winter forecast for a location?
+  phrasing_ops: 1
   slug: accuweather-wintercast-api
 - baseURL: https://dataservice.accuweather.com
   baseurl_source: declared
   description: The Air Quality API from AccuWeather — 1 operation(s) for air quality.
   name: AccuWeather Air Quality API
+  phrasing_intents:
+  - id: getApiAirQualityByLocationKey
+    intent: Get current air quality for a location
+    question: What is the current air quality index for a city?
+  phrasing_ops: 1
   slug: accuweather-air-quality-api
 artifact_total: 236
 collections:
@@ -218,6 +327,11 @@ collections:
   name: AccuWeather One Active Storms Wintercast API
   slug: open-accuweather-wintercast-api
 common:
+- group: other
+  href: https://artifacts.apis.io/accuweather/capabilities/accuweather-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/accuweather-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -303,175 +417,175 @@ created: '2023-11-22'
 description: AccuWeather provides the world's most sophisticated weather intelligence to make lives simpler, safer, and better. Their mission is to save lives and protect property through accurate weather forecasting and data. The AccuWeather One Platform API delivers current conditions, forecasts (hourly, daily, minutecast), air quality, storm tracking, lifestyle indices, and imagery to tens of billions of API calls daily.
 examples:
 - key_count: 8
-  name: Accuweather Ad Data Example
+  name: AccuWeather Ad Data Example
   slug: accuweather-ad-data-example
 - key_count: 5
-  name: Accuweather Ad Example
+  name: AccuWeather Ad Example
   slug: accuweather-ad-example
 - key_count: 3
-  name: Accuweather Ad Info Example
+  name: AccuWeather Ad Info Example
   slug: accuweather-ad-info-example
 - key_count: 0
-  name: Accuweather Ad Page Info Example
+  name: AccuWeather Ad Page Info Example
   slug: accuweather-ad-page-info-example
 - key_count: 12
-  name: Accuweather Air Quality Example
+  name: AccuWeather Air Quality Example
   slug: accuweather-air-quality-example
 - key_count: 10
-  name: Accuweather Autocomplete Location Example
+  name: AccuWeather Autocomplete Location Example
   slug: accuweather-autocomplete-location-example
 - key_count: 0
-  name: Accuweather Basin Id Example
+  name: AccuWeather Basin Id Example
   slug: accuweather-basin-id-example
 - key_count: 3
-  name: Accuweather Bid Example
+  name: AccuWeather Bid Example
   slug: accuweather-bid-example
 - key_count: 3
-  name: Accuweather Confidence Quantity Example
+  name: AccuWeather Confidence Quantity Example
   slug: accuweather-confidence-quantity-example
 - key_count: 5
-  name: Accuweather Confidence Range Example
+  name: AccuWeather Confidence Range Example
   slug: accuweather-confidence-range-example
 - key_count: 15
-  name: Accuweather Current Conditions Example
+  name: AccuWeather Current Conditions Example
   slug: accuweather-current-conditions-example
 - key_count: 10
-  name: Accuweather Daily Forecast Example
+  name: AccuWeather Daily Forecast Example
   slug: accuweather-daily-forecast-example
 - key_count: 4
-  name: Accuweather Daily Index Example
+  name: AccuWeather Daily Index Example
   slug: accuweather-daily-index-example
 - key_count: 0
-  name: Accuweather Default App Page Options Example
+  name: AccuWeather Default App Page Options Example
   slug: accuweather-default-app-page-options-example
 - key_count: 4
-  name: Accuweather Device Info Example
+  name: AccuWeather Device Info Example
   slug: accuweather-device-info-example
 - key_count: 8
-  name: Accuweather Event Confidence Example
+  name: AccuWeather Event Confidence Example
   slug: accuweather-event-confidence-example
 - key_count: 21
-  name: Accuweather Extended Forecast Information Example
+  name: AccuWeather Extended Forecast Information Example
   slug: accuweather-extended-forecast-information-example
 - key_count: 20
-  name: Accuweather Favorite Location Example
+  name: AccuWeather Favorite Location Example
   slug: accuweather-favorite-location-example
 - key_count: 8
-  name: Accuweather Half Day Forecast Example
+  name: AccuWeather Half Day Forecast Example
   slug: accuweather-half-day-forecast-example
 - key_count: 17
-  name: Accuweather Hourly Forecast Example
+  name: AccuWeather Hourly Forecast Example
   slug: accuweather-hourly-forecast-example
 - key_count: 10
-  name: Accuweather Index Day Example
+  name: AccuWeather Index Day Example
   slug: accuweather-index-day-example
 - key_count: 0
-  name: Accuweather Index Type Example
+  name: AccuWeather Index Type Example
   slug: accuweather-index-type-example
 - key_count: 2
-  name: Accuweather Landmark Reference Example
+  name: AccuWeather Landmark Reference Example
   slug: accuweather-landmark-reference-example
 - key_count: 0
-  name: Accuweather Lifestyle Category Example
+  name: AccuWeather Lifestyle Category Example
   slug: accuweather-lifestyle-category-example
 - key_count: 11
-  name: Accuweather Location Settings Info Example
+  name: AccuWeather Location Settings Info Example
   slug: accuweather-location-settings-info-example
 - key_count: 0
-  name: Accuweather Location Sources Example
+  name: AccuWeather Location Sources Example
   slug: accuweather-location-sources-example
 - key_count: 0
-  name: Accuweather Measurement Display Type Example
+  name: AccuWeather Measurement Display Type Example
   slug: accuweather-measurement-display-type-example
 - key_count: 2
-  name: Accuweather Minute Cast Forecast Example
+  name: AccuWeather Minute Cast Forecast Example
   slug: accuweather-minute-cast-forecast-example
 - key_count: 5
-  name: Accuweather Minute Cast Minute Example
+  name: AccuWeather Minute Cast Minute Example
   slug: accuweather-minute-cast-minute-example
 - key_count: 0
-  name: Accuweather Minute Cast Style Example
+  name: AccuWeather Minute Cast Style Example
   slug: accuweather-minute-cast-style-example
 - key_count: 9
-  name: Accuweather Ortb Content Example
+  name: AccuWeather Ortb Content Example
   slug: accuweather-ortb-content-example
 - key_count: 3
-  name: Accuweather Ortb Data Example
+  name: AccuWeather Ortb Data Example
   slug: accuweather-ortb-data-example
 - key_count: 3
-  name: Accuweather Ortb Publisher Example
+  name: AccuWeather Ortb Publisher Example
   slug: accuweather-ortb-publisher-example
 - key_count: 0
-  name: Accuweather Ortb Relationship Type Example
+  name: AccuWeather Ortb Relationship Type Example
   slug: accuweather-ortb-relationship-type-example
 - key_count: 2
-  name: Accuweather Ortb Segment Example
+  name: AccuWeather Ortb Segment Example
   slug: accuweather-ortb-segment-example
 - key_count: 12
-  name: Accuweather Ortb Site Example
+  name: AccuWeather Ortb Site Example
   slug: accuweather-ortb-site-example
 - key_count: 3
-  name: Accuweather Page Info Example
+  name: AccuWeather Page Info Example
   slug: accuweather-page-info-example
 - key_count: 3
-  name: Accuweather Partner Example
+  name: AccuWeather Partner Example
   slug: accuweather-partner-example
 - key_count: 5
-  name: Accuweather Pollutant Example
+  name: AccuWeather Pollutant Example
   slug: accuweather-pollutant-example
 - key_count: 2
-  name: Accuweather Polygon Example
+  name: AccuWeather Polygon Example
   slug: accuweather-polygon-example
 - key_count: 12
-  name: Accuweather Prebid Timeout Out Vars Example
+  name: AccuWeather Prebid Timeout Out Vars Example
   slug: accuweather-prebid-timeout-out-vars-example
 - key_count: 7
-  name: Accuweather Precipitation Summary Example
+  name: AccuWeather Precipitation Summary Example
   slug: accuweather-precipitation-summary-example
 - key_count: 5
-  name: Accuweather Quantity Range Estimate Example
+  name: AccuWeather Quantity Range Estimate Example
   slug: accuweather-quantity-range-estimate-example
 - key_count: 13
-  name: Accuweather Raine Page View Example
+  name: AccuWeather Raine Page View Example
   slug: accuweather-raine-page-view-example
 - key_count: 13
-  name: Accuweather Recent Location Example
+  name: AccuWeather Recent Location Example
   slug: accuweather-recent-location-example
 - key_count: 3
-  name: Accuweather Session Info Example
+  name: AccuWeather Session Info Example
   slug: accuweather-session-info-example
 - key_count: 21
-  name: Accuweather Storm Example
+  name: AccuWeather Storm Example
   slug: accuweather-storm-example
 - key_count: 0
-  name: Accuweather Storm Icon Example
+  name: AccuWeather Storm Icon Example
   slug: accuweather-storm-icon-example
 - key_count: 29
-  name: Accuweather Storm Position Example
+  name: AccuWeather Storm Position Example
   slug: accuweather-storm-position-example
 - key_count: 0
-  name: Accuweather Theme Type Example
+  name: AccuWeather Theme Type Example
   slug: accuweather-theme-type-example
 - key_count: 8
-  name: Accuweather User Info Example
+  name: AccuWeather User Info Example
   slug: accuweather-user-info-example
 - key_count: 3
-  name: Accuweather User Network Example
+  name: AccuWeather User Network Example
   slug: accuweather-user-network-example
 - key_count: 4
-  name: Accuweather Utm Info Example
+  name: AccuWeather Utm Info Example
   slug: accuweather-utm-info-example
 - key_count: 2
-  name: Accuweather Uv Index Example
+  name: AccuWeather Uv Index Example
   slug: accuweather-uv-index-example
 - key_count: 0
-  name: Accuweather Weather Event Type Example
+  name: AccuWeather Weather Event Type Example
   slug: accuweather-weather-event-type-example
 - key_count: 1
-  name: Accuweather Weather Info Example
+  name: AccuWeather Weather Info Example
   slug: accuweather-weather-info-example
 - key_count: 0
-  name: Accuweather Wind Direction Display Type Example
+  name: AccuWeather Wind Direction Display Type Example
   slug: accuweather-wind-direction-display-type-example
 features:
 - description: Access weather data for 3.5 million+ locations worldwide with hyper-local precision pinpointed to exact latitude and longitude.
@@ -489,7 +603,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Accuweather Finops
+  name: AccuWeather Finops
   primary_unit: request
   service_category: API
   slug: accuweather-finops
@@ -677,175 +791,175 @@ json_schemas:
   property_count: 0
   slug: accuweather-wind-direction-display-type
 json_structures:
-- name: Accuweather Ad Data Structure
+- name: AccuWeather Ad Data Structure
   property_count: 8
   slug: accuweather-ad-data-structure
-- name: Accuweather Ad Info Structure
+- name: AccuWeather Ad Info Structure
   property_count: 3
   slug: accuweather-ad-info-structure
-- name: Accuweather Ad Page Info Structure
+- name: AccuWeather Ad Page Info Structure
   property_count: 0
   slug: accuweather-ad-page-info-structure
-- name: Accuweather Ad Structure
+- name: AccuWeather Ad Structure
   property_count: 5
   slug: accuweather-ad-structure
-- name: Accuweather Air Quality Structure
+- name: AccuWeather Air Quality Structure
   property_count: 12
   slug: accuweather-air-quality-structure
-- name: Accuweather Autocomplete Location Structure
+- name: AccuWeather Autocomplete Location Structure
   property_count: 10
   slug: accuweather-autocomplete-location-structure
-- name: Accuweather Basin Id Structure
+- name: AccuWeather Basin Id Structure
   property_count: 0
   slug: accuweather-basin-id-structure
-- name: Accuweather Bid Structure
+- name: AccuWeather Bid Structure
   property_count: 3
   slug: accuweather-bid-structure
-- name: Accuweather Confidence Quantity Structure
+- name: AccuWeather Confidence Quantity Structure
   property_count: 3
   slug: accuweather-confidence-quantity-structure
-- name: Accuweather Confidence Range Structure
+- name: AccuWeather Confidence Range Structure
   property_count: 5
   slug: accuweather-confidence-range-structure
-- name: Accuweather Current Conditions Structure
+- name: AccuWeather Current Conditions Structure
   property_count: 15
   slug: accuweather-current-conditions-structure
-- name: Accuweather Daily Forecast Structure
+- name: AccuWeather Daily Forecast Structure
   property_count: 10
   slug: accuweather-daily-forecast-structure
-- name: Accuweather Daily Index Structure
+- name: AccuWeather Daily Index Structure
   property_count: 4
   slug: accuweather-daily-index-structure
-- name: Accuweather Default App Page Options Structure
+- name: AccuWeather Default App Page Options Structure
   property_count: 0
   slug: accuweather-default-app-page-options-structure
-- name: Accuweather Device Info Structure
+- name: AccuWeather Device Info Structure
   property_count: 4
   slug: accuweather-device-info-structure
-- name: Accuweather Event Confidence Structure
+- name: AccuWeather Event Confidence Structure
   property_count: 8
   slug: accuweather-event-confidence-structure
-- name: Accuweather Extended Forecast Information Structure
+- name: AccuWeather Extended Forecast Information Structure
   property_count: 21
   slug: accuweather-extended-forecast-information-structure
-- name: Accuweather Favorite Location Structure
+- name: AccuWeather Favorite Location Structure
   property_count: 20
   slug: accuweather-favorite-location-structure
-- name: Accuweather Half Day Forecast Structure
+- name: AccuWeather Half Day Forecast Structure
   property_count: 8
   slug: accuweather-half-day-forecast-structure
-- name: Accuweather Hourly Forecast Structure
+- name: AccuWeather Hourly Forecast Structure
   property_count: 17
   slug: accuweather-hourly-forecast-structure
-- name: Accuweather Index Day Structure
+- name: AccuWeather Index Day Structure
   property_count: 10
   slug: accuweather-index-day-structure
-- name: Accuweather Index Type Structure
+- name: AccuWeather Index Type Structure
   property_count: 0
   slug: accuweather-index-type-structure
-- name: Accuweather Landmark Reference Structure
+- name: AccuWeather Landmark Reference Structure
   property_count: 2
   slug: accuweather-landmark-reference-structure
-- name: Accuweather Lifestyle Category Structure
+- name: AccuWeather Lifestyle Category Structure
   property_count: 0
   slug: accuweather-lifestyle-category-structure
-- name: Accuweather Location Settings Info Structure
+- name: AccuWeather Location Settings Info Structure
   property_count: 11
   slug: accuweather-location-settings-info-structure
-- name: Accuweather Location Sources Structure
+- name: AccuWeather Location Sources Structure
   property_count: 0
   slug: accuweather-location-sources-structure
-- name: Accuweather Measurement Display Type Structure
+- name: AccuWeather Measurement Display Type Structure
   property_count: 0
   slug: accuweather-measurement-display-type-structure
-- name: Accuweather Minute Cast Forecast Structure
+- name: AccuWeather Minute Cast Forecast Structure
   property_count: 2
   slug: accuweather-minute-cast-forecast-structure
-- name: Accuweather Minute Cast Minute Structure
+- name: AccuWeather Minute Cast Minute Structure
   property_count: 5
   slug: accuweather-minute-cast-minute-structure
-- name: Accuweather Minute Cast Style Structure
+- name: AccuWeather Minute Cast Style Structure
   property_count: 0
   slug: accuweather-minute-cast-style-structure
-- name: Accuweather Ortb Content Structure
+- name: AccuWeather Ortb Content Structure
   property_count: 9
   slug: accuweather-ortb-content-structure
-- name: Accuweather Ortb Data Structure
+- name: AccuWeather Ortb Data Structure
   property_count: 3
   slug: accuweather-ortb-data-structure
-- name: Accuweather Ortb Publisher Structure
+- name: AccuWeather Ortb Publisher Structure
   property_count: 3
   slug: accuweather-ortb-publisher-structure
-- name: Accuweather Ortb Relationship Type Structure
+- name: AccuWeather Ortb Relationship Type Structure
   property_count: 0
   slug: accuweather-ortb-relationship-type-structure
-- name: Accuweather Ortb Segment Structure
+- name: AccuWeather Ortb Segment Structure
   property_count: 2
   slug: accuweather-ortb-segment-structure
-- name: Accuweather Ortb Site Structure
+- name: AccuWeather Ortb Site Structure
   property_count: 12
   slug: accuweather-ortb-site-structure
-- name: Accuweather Page Info Structure
+- name: AccuWeather Page Info Structure
   property_count: 3
   slug: accuweather-page-info-structure
-- name: Accuweather Partner Structure
+- name: AccuWeather Partner Structure
   property_count: 3
   slug: accuweather-partner-structure
-- name: Accuweather Pollutant Structure
+- name: AccuWeather Pollutant Structure
   property_count: 5
   slug: accuweather-pollutant-structure
-- name: Accuweather Polygon Structure
+- name: AccuWeather Polygon Structure
   property_count: 2
   slug: accuweather-polygon-structure
-- name: Accuweather Prebid Timeout Out Vars Structure
+- name: AccuWeather Prebid Timeout Out Vars Structure
   property_count: 12
   slug: accuweather-prebid-timeout-out-vars-structure
-- name: Accuweather Precipitation Summary Structure
+- name: AccuWeather Precipitation Summary Structure
   property_count: 7
   slug: accuweather-precipitation-summary-structure
-- name: Accuweather Quantity Range Estimate Structure
+- name: AccuWeather Quantity Range Estimate Structure
   property_count: 5
   slug: accuweather-quantity-range-estimate-structure
-- name: Accuweather Raine Page View Structure
+- name: AccuWeather Raine Page View Structure
   property_count: 13
   slug: accuweather-raine-page-view-structure
-- name: Accuweather Recent Location Structure
+- name: AccuWeather Recent Location Structure
   property_count: 13
   slug: accuweather-recent-location-structure
-- name: Accuweather Session Info Structure
+- name: AccuWeather Session Info Structure
   property_count: 3
   slug: accuweather-session-info-structure
-- name: Accuweather Storm Icon Structure
+- name: AccuWeather Storm Icon Structure
   property_count: 0
   slug: accuweather-storm-icon-structure
-- name: Accuweather Storm Position Structure
+- name: AccuWeather Storm Position Structure
   property_count: 29
   slug: accuweather-storm-position-structure
-- name: Accuweather Storm Structure
+- name: AccuWeather Storm Structure
   property_count: 21
   slug: accuweather-storm-structure
-- name: Accuweather Theme Type Structure
+- name: AccuWeather Theme Type Structure
   property_count: 0
   slug: accuweather-theme-type-structure
-- name: Accuweather User Info Structure
+- name: AccuWeather User Info Structure
   property_count: 8
   slug: accuweather-user-info-structure
-- name: Accuweather User Network Structure
+- name: AccuWeather User Network Structure
   property_count: 3
   slug: accuweather-user-network-structure
-- name: Accuweather Utm Info Structure
+- name: AccuWeather Utm Info Structure
   property_count: 4
   slug: accuweather-utm-info-structure
-- name: Accuweather Uv Index Structure
+- name: AccuWeather Uv Index Structure
   property_count: 2
   slug: accuweather-uv-index-structure
-- name: Accuweather Weather Event Type Structure
+- name: AccuWeather Weather Event Type Structure
   property_count: 0
   slug: accuweather-weather-event-type-structure
-- name: Accuweather Weather Info Structure
+- name: AccuWeather Weather Info Structure
   property_count: 1
   slug: accuweather-weather-info-structure
-- name: Accuweather Wind Direction Display Type Structure
+- name: AccuWeather Wind Direction Display Type Structure
   property_count: 0
   slug: accuweather-wind-direction-display-type-structure
 jsonld:
@@ -858,21 +972,21 @@ modified: '2026-09-16'
 name: AccuWeather
 nav: Providers
 network: true
-overview: 'AccuWeather publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Storms API, Ads API, Autocomplete API, and 18 more. Tagged areas include Weather, Forecast, Meteorology, Location Services, and Air Quality.
+overview: 'AccuWeather publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Active Storms API, Ads API, Autocomplete API, and 18 more. Tagged areas include Weather, Forecast, Meteorology, Location Services, and Air Quality.
 
 
   The AccuWeather catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AccuWeather''s developer surface includes developer portal, getting-started guide, FAQ, pricing, and 15 more developer resources.'
+  AccuWeather''s developer surface includes developer portal, getting-started guide, FAQ, pricing, and 16 more developer resources.'
 plans:
-- name: Accuweather Plans Pricing
+- name: AccuWeather Plans Pricing
   plan_count: 3
   slug: accuweather-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Accuweather Rate Limits
+  name: AccuWeather Rate Limits
   slug: accuweather-rate-limits
 rules:
 - authorship: generated
@@ -900,9 +1014,20 @@ rules:
   slug: accuweather-spectral-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 40.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.85
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -910,13 +1035,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 45.9
+    contract_quality: 49.9
     developer_ergonomics: 44.0
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 42.6
+    operational_transparency: 21.4
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     contracts:
@@ -929,9 +1054,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -940,7 +1065,7 @@ score:
 screenshot: https://apis.io/screenshots/accuweather/accuweather-2026-06-20T163703.png
 security:
 - kind: domain-security
-  name: Accuweather Domain Security
+  name: AccuWeather Domain Security
   slug: accuweather-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: accuweather

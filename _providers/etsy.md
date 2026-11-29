@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
@@ -58,136 +62,457 @@ apis:
   baseurl_source: declared
   description: The BuyerTaxonomy API from Etsy — 2 operation(s) for buyertaxonomy.
   name: Etsy BuyerTaxonomy API
+  phrasing_intents:
+  - id: getBuyerTaxonomyNodes
+    intent: Get the buyer taxonomy hierarchy
+    question: What buyer taxonomy nodes exist for product categories?
+  - id: getPropertiesByBuyerTaxonomyId
+    intent: List properties for a buyer taxonomy node
+    question: Which product properties and scales apply to a buyer taxonomy node?
+  phrasing_ops: 2
   slug: etsy-buyertaxonomy-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Ledger Entry API from Etsy — 2 operation(s) for ledger entry.
   name: Etsy Ledger Entry API
+  phrasing_intents:
+  - id: getShopPaymentAccountLedgerEntry
+    intent: Get one shop payment ledger entry
+    question: How do I see a single payment ledger entry for my shop?
+  - id: getShopPaymentAccountLedgerEntries
+    intent: List shop payment ledger entries
+    question: How do I list payment ledger entries for my shop?
+  phrasing_ops: 2
   slug: etsy-ledger-entry-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Other API from Etsy — 2 operation(s) for other.
   name: Etsy Other API
+  phrasing_intents:
+  - id: ping
+    intent: Check connectivity to the Etsy API
+    question: Is the Etsy API up and reachable from my app?
+  - id: tokenScopes
+    intent: Check what a given access token can do
+    question: What scopes does my current Etsy access token have?
+  phrasing_ops: 2
   slug: etsy-other-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Payment API from Etsy — 3 operation(s) for payment.
   name: Etsy Payment API
+  phrasing_intents:
+  - id: getPaymentAccountLedgerEntryPayments
+    intent: Get payments from a payment account ledger
+    question: How do I see the payments that made up a payment account ledger entry?
+  - id: getShopPaymentByReceiptId
+    intent: Get a payment from a receipt
+    question: How do I find the payment made on a specific receipt?
+  - id: getPayments
+    intent: List payments for a shop
+    question: Which payments has my shop received?
+  phrasing_ops: 3
   slug: etsy-payment-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Review API from Etsy — 2 operation(s) for review.
   name: Etsy Review API
+  phrasing_intents:
+  - id: getReviewsByListing
+    intent: List reviews for a listing
+    question: What reviews have customers left on a particular listing?
+  - id: getReviewsByShop
+    intent: List reviews for a shop
+    question: What reviews have customers left on my shop?
+  phrasing_ops: 2
   slug: etsy-review-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The SellerTaxonomy API from Etsy — 2 operation(s) for sellertaxonomy.
   name: Etsy SellerTaxonomy API
+  phrasing_intents:
+  - id: getSellerTaxonomyNodes
+    intent: Get the seller taxonomy hierarchy
+    question: What categories and subcategories make up the seller taxonomy?
+  - id: getPropertiesByTaxonomyId
+    intent: List product properties for a taxonomy node
+    question: Which product properties and scales apply to a given seller taxonomy node?
+  phrasing_ops: 2
   slug: etsy-sellertaxonomy-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop API from Etsy — 3 operation(s) for shop.
   name: Etsy Shop API
+  phrasing_intents:
+  - id: getShop
+    intent: Get a shop by its ID
+    question: How do I look up a shop's details from its shop ID?
+  - id: updateShop
+    intent: Update a shop's title, announcement or sale message
+    question: How do I change the title or announcement on my shop?
+  - id: getShopByOwnerUserId
+    intent: Find the shop owned by a user
+    question: Which shop does a particular user own?
+  - id: findShops
+    intent: Search shops by name
+    question: How do I find shops whose name matches a word?
+  phrasing_ops: 4
   slug: etsy-shop-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop HolidayPreferences API from Etsy — 2 operation(s) for shop holidaypreferences.
   name: Etsy Shop HolidayPreferences API
+  phrasing_intents:
+  - id: getHolidayPreferences
+    intent: List holidays a shop can set preferences for
+    question: Which holidays can a shop choose to work or not work?
+  - id: updateHolidayPreferences
+    intent: Set whether a shop works on a holiday
+    question: How do I tell Etsy my shop will not process orders on a holiday?
+  phrasing_ops: 2
   slug: etsy-shop-holidaypreferences-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop ProcessingProfiles API from Etsy — 2 operation(s) for shop processingprofiles.
   name: Etsy Shop ProcessingProfiles API
+  phrasing_intents:
+  - id: createShopReadinessStateDefinition
+    intent: Create a processing profile
+    question: How do I add a ready-to-ship processing profile?
+  - id: getShopReadinessStateDefinitions
+    intent: List a shop's processing profiles
+    question: What processing profiles does my shop offer?
+  - id: deleteShopReadinessStateDefinition
+    intent: Delete a processing profile
+    question: Can I delete a processing profile that is still linked to offerings?
+  - id: getShopReadinessStateDefinition
+    intent: Get a processing profile
+    question: What are the processing times of a specific profile?
+  - id: updateShopReadinessStateDefinition
+    intent: Update a processing profile
+    question: Can I change the minimum processing time of a profile?
+  phrasing_ops: 5
   slug: etsy-shop-processingprofiles-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop ProductionPartner API from Etsy — 1 operation(s) for shop productionpartner.
   name: Etsy Shop ProductionPartner API
+  phrasing_intents:
+  - id: getShopProductionPartners
+    intent: List a shop's production partners
+    question: Which production partners can my shop use for fulfillment?
+  phrasing_ops: 1
   slug: etsy-shop-productionpartner-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Receipt API from Etsy — 3 operation(s) for shop receipt.
   name: Etsy Shop Receipt API
+  phrasing_intents:
+  - id: getShopReceipt
+    intent: Get a shop receipt
+    question: How do I look up one receipt on my shop?
+  - id: updateShopReceipt
+    intent: Mark a receipt as shipped or paid
+    question: How do I mark a receipt as shipped?
+  - id: getShopReceipts
+    intent: List a shop's receipts
+    question: Which receipts in my shop have been paid?
+  - id: createReceiptShipment
+    intent: Record tracking for a receipt
+    question: How do I record a tracking number for a receipt?
+  phrasing_ops: 4
   slug: etsy-shop-receipt-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Receipt Transactions API from Etsy — 4 operation(s) for shop receipt transactions.
   name: Etsy Shop Receipt Transactions API
+  phrasing_intents:
+  - id: getShopReceiptTransactionsByListing
+    intent: List transactions for a listing
+    question: Which transactions were made on a particular listing?
+  - id: getShopReceiptTransactionsByReceipt
+    intent: List transactions on a receipt
+    question: What transactions make up a receipt?
+  - id: getShopReceiptTransaction
+    intent: Get one transaction
+    question: How do I look up a single transaction by ID?
+  - id: getShopReceiptTransactionsByShop
+    intent: List a shop's transactions
+    question: What transactions has my shop had overall?
+  phrasing_ops: 4
   slug: etsy-shop-receipt-transactions-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Return Policy API from Etsy — 3 operation(s) for shop return policy.
   name: Etsy Shop Return Policy API
+  phrasing_intents:
+  - id: consolidateShopReturnPolicies
+    intent: Merge two return policies
+    question: How do I merge two return policies so the listings move to one?
+  - id: createShopReturnPolicy
+    intent: Create a return policy
+    question: How do I create a return policy that accepts returns or exchanges?
+  - id: getShopReturnPolicies
+    intent: List a shop's return policies
+    question: What return policies does my shop have?
+  - id: deleteShopReturnPolicy
+    intent: Delete a return policy
+    question: How do I delete a return policy that still has listings?
+  - id: getShopReturnPolicy
+    intent: Get a return policy
+    question: What does a specific return policy say?
+  - id: updateShopReturnPolicy
+    intent: Update a return policy
+    question: How do I change the return deadline on an existing policy?
+  phrasing_ops: 6
   slug: etsy-shop-return-policy-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop Section API from Etsy — 2 operation(s) for shop section.
   name: Etsy Shop Section API
+  phrasing_intents:
+  - id: createShopSection
+    intent: Create a shop section
+    question: How do I add a new section to my shop?
+  - id: getShopSections
+    intent: List a shop's sections
+    question: How do I see the sections in my Etsy shop?
+  - id: deleteShopSection
+    intent: Delete a shop section
+    question: How do I remove a section from my shop?
+  - id: getShopSection
+    intent: Get a shop section
+    question: How do I look up one section in my shop?
+  - id: updateShopSection
+    intent: Rename a shop section
+    question: How do I rename an existing section in my shop?
+  phrasing_ops: 5
   slug: etsy-shop-section-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The Shop ShippingProfile API from Etsy — 7 operation(s) for shop shippingprofile.
   name: Etsy Shop ShippingProfile API
+  phrasing_intents:
+  - id: getShippingCarriers
+    intent: List shipping carriers and mail classes for a country
+    question: Which shipping carriers and mail classes can I offer to buyers in a given country?
+  - id: createShopShippingProfile
+    intent: Create a shipping profile
+    question: How do I set up a new shipping profile for my shop?
+  - id: getShopShippingProfiles
+    intent: List a shop's shipping profiles
+    question: What shipping profiles are set up in my Etsy shop?
+  - id: deleteShopShippingProfile
+    intent: Delete a shipping profile
+    question: How do I remove a shipping profile I no longer offer?
+  - id: getShopShippingProfile
+    intent: Get one shipping profile
+    question: What are the settings of a specific shipping profile?
+  - id: updateShopShippingProfile
+    intent: Update a shipping profile
+    question: Can I change the processing time on an existing shipping profile?
+  - id: createShopShippingProfileDestination
+    intent: Add a destination to a shipping profile
+    question: How do I add a new country to an existing shipping profile?
+  - id: getShopShippingProfileDestinationsByShippingProfile
+    intent: List destinations in a shipping profile
+    question: Which countries or regions does a shipping profile cover?
+  phrasing_ops: 14
   slug: etsy-shop-shippingprofile-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing API from Etsy — 13 operation(s) for shoplisting.
   name: Etsy ShopListing API
+  phrasing_intents:
+  - id: createDraftListing
+    intent: Create a draft listing
+    question: How do I create a draft listing for my shop?
+  - id: getListingsByShop
+    intent: List a shop's listings
+    question: Which listings are in my Etsy shop?
+  - id: deleteListing
+    intent: Delete a listing
+    question: How do I delete a listing from my shop?
+  - id: getListing
+    intent: Get a listing
+    question: What are the details of a specific listing?
+  - id: findAllListingsActive
+    intent: Search all active listings
+    question: What active listings are on Etsy right now?
+  - id: findAllActiveListingsByShop
+    intent: List a shop's active listings
+    question: Which listings in my shop are currently active?
+  - id: getListingsByListingIds
+    intent: Get several listings by ID
+    question: Can I fetch many of my shop's listings at once by their IDs?
+  - id: getFeaturedListingsByShop
+    intent: List a shop's featured listings
+    question: Which listings are featured on my shop page?
+  phrasing_ops: 16
   slug: etsy-shoplisting-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing File API from Etsy — 2 operation(s) for shoplisting file.
   name: Etsy ShopListing File API
+  phrasing_intents:
+  - id: deleteListingFile
+    intent: Delete a file from a digital listing
+    question: What happens to a digital listing when I delete its last file?
+  - id: getListingFile
+    intent: Get a file attached to a digital listing
+    question: How do I download a file attached to a digital listing?
+  - id: getAllListingFiles
+    intent: List all files on a digital listing
+    question: Which files are attached to a digital listing?
+  - id: uploadListingFile
+    intent: Upload or associate a file with a listing
+    question: How do I add a file to a digital listing?
+  phrasing_ops: 4
   slug: etsy-shoplisting-file-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Image API from Etsy — 4 operation(s) for shoplisting image.
   name: Etsy ShopListing Image API
+  phrasing_intents:
+  - id: deleteListingImage
+    intent: Delete a listing image
+    question: How do I remove a photo from a listing without deleting the image file?
+  - id: getListingImage
+    intent: Get one listing image
+    question: What are the details of a single image on a listing?
+  - id: getListingImages
+    intent: List all images on a listing
+    question: What photos are attached to a listing?
+  - id: uploadListingImage
+    intent: Upload or assign a listing image
+    question: How do I add a new photo to a listing?
+  phrasing_ops: 4
   slug: etsy-shoplisting-image-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Inventory API from Etsy — 1 operation(s) for shoplisting inventory.
   name: Etsy ShopListing Inventory API
+  phrasing_intents:
+  - id: getListingInventory
+    intent: Get a listing's inventory
+    question: What is the current inventory on a listing?
+  - id: updateListingInventory
+    intent: Update a listing's inventory
+    question: How do I change the quantity of products on a listing?
+  phrasing_ops: 2
   slug: etsy-shoplisting-inventory-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Offering API from Etsy — 1 operation(s) for shoplisting offering.
   name: Etsy ShopListing Offering API
+  phrasing_intents:
+  - id: getListingOffering
+    intent: Get one offering on a listing product
+    question: How do I look up a single offering on a product of a listing?
+  phrasing_ops: 1
   slug: etsy-shoplisting-offering-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Personalization API from Etsy — 2 operation(s) for shoplisting personalization.
   name: Etsy ShopListing Personalization API
+  phrasing_intents:
+  - id: deleteListingPersonalization
+    intent: Remove personalization questions from a listing
+    question: How do I clear the personalization questions from a listing?
+  - id: updateListingPersonalization
+    intent: Set or replace a listing's personalization questions
+    question: How do I let buyers personalize a listing with text or dropdown questions?
+  - id: getListingPersonalization
+    intent: Get a listing's personalization questions
+    question: What personalization questions are set on a listing?
+  phrasing_ops: 3
   slug: etsy-shoplisting-personalization-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Product API from Etsy — 1 operation(s) for shoplisting product.
   name: Etsy ShopListing Product API
+  phrasing_intents:
+  - id: getListingProduct
+    intent: Get a product from a listing
+    question: What are the details of a product a customer bought from my listing?
+  phrasing_ops: 1
   slug: etsy-shoplisting-product-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Translation API from Etsy — 1 operation(s) for shoplisting translation.
   name: Etsy ShopListing Translation API
+  phrasing_intents:
+  - id: createListingTranslation
+    intent: Create a listing translation
+    question: How do I add a translated title and description for a listing?
+  - id: getListingTranslation
+    intent: Get a listing translation in a language
+    question: How do I get the German translation of a listing?
+  - id: updateListingTranslation
+    intent: Update a listing translation
+    question: How do I change the translated title of a listing?
+  phrasing_ops: 3
   slug: etsy-shoplisting-translation-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing VariationImage API from Etsy — 1 operation(s) for shoplisting variationimage.
   name: Etsy ShopListing VariationImage API
+  phrasing_intents:
+  - id: getListingVariationImages
+    intent: List a listing's variation images
+    question: Which images are shown for each variation of a listing?
+  - id: updateVariationImages
+    intent: Set variation images on a listing
+    question: How do I show different images for each variation of a listing?
+  phrasing_ops: 2
   slug: etsy-shoplisting-variationimage-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The ShopListing Video API from Etsy — 4 operation(s) for shoplisting video.
   name: Etsy ShopListing Video API
+  phrasing_intents:
+  - id: deleteListingVideo
+    intent: Delete a video from a listing
+    question: How do I remove a video from a listing without deleting the video file?
+  - id: getListingVideo
+    intent: Get one video on a listing
+    question: What are the details of a single video attached to a listing?
+  - id: getListingVideos
+    intent: List all videos on a listing
+    question: Which videos are attached to a listing?
+  - id: uploadListingVideo
+    intent: Upload or attach a video to a listing
+    question: How do I add a video to a listing?
+  phrasing_ops: 4
   slug: etsy-shoplisting-video-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The User API from Etsy — 2 operation(s) for user.
   name: Etsy User API
+  phrasing_intents:
+  - id: getUser
+    intent: Look up a user profile by ID
+    question: How do I fetch a buyer's profile from their user ID?
+  - id: getMe
+    intent: Get my own user profile
+    question: What basic info is available for the user making this request?
+  phrasing_ops: 2
   slug: etsy-user-api
 - baseURL: https://openapi.etsy.com
   baseurl_source: declared
   description: The UserAddress API from Etsy — 2 operation(s) for useraddress.
   name: Etsy UserAddress API
+  phrasing_intents:
+  - id: deleteUserAddress
+    intent: Delete one of my addresses
+    question: How do I remove an address from my account?
+  - id: getUserAddress
+    intent: Get one of my addresses
+    question: What does a single address on my account look like?
+  - id: getUserAddresses
+    intent: List my addresses
+    question: Which addresses are on my account?
+  phrasing_ops: 3
   slug: etsy-useraddress-api
 arazzos:
 - description: Read a source listing's images, create a new draft listing, and assign the source image.
@@ -828,12 +1153,12 @@ examples:
   slug: webhooks-webhook-envelope-example
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Etsy Finops
   primary_unit: ''
-  service_category: Marketplace + Payments
+  service_category: ''
   slug: etsy-finops
-  template: false
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/etsy.png
 json_schemas:
 - name: BuyerTaxonomyNodeProperties
@@ -1367,7 +1692,7 @@ modified: '2026-05-30'
 name: Etsy
 nav: Providers
 network: true
-overview: 'Etsy publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open API v3 Webhooks, BuyerTaxonomy API, Ledger Entry API, and 25 more. Tagged areas include Marketplace, E-Commerce, Handmade, Listings, and Order.
+overview: 'Etsy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Open API v3 Webhooks, BuyerTaxonomy API, Ledger Entry API, and 25 more. Tagged areas include Marketplace, E-Commerce, Handmade, Listings, and Order.
 
 
   The Etsy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -1378,7 +1703,7 @@ plans:
 - name: Etsy Plans Pricing
   plan_count: 3
   slug: etsy-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Etsy Rate Limits
@@ -1426,23 +1751,40 @@ scopes:
   summary_line: 20 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.3
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.24
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    artifact_dirs: 29
+    catalog_earned: 67.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 27.3
     contract_quality: 67.6
     developer_ergonomics: 44.0
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 50.3
+    discoverability: 64.3
+    operational_transparency: 35.7
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1456,8 +1798,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,32 +26,36 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: paginated
+    pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.0
-  scored_at: '2026-11-06'
+  score: 54.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
-  name: Github Copilot Agentic Access
-  operation_count: 19
+- acting_count: 43
+  human_in_the_loop: 1
+  name: GitHub Copilot Agentic Access
+  operation_count: 92
   slug: github-copilot-agentic-access
-  summary_line: 19 operations · 5 acting
-api_count: 1
+  summary_line: 92 operations · 43 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - description: API for GitHub Copilot Chat interactions and conversations.
   name: GitHub Copilot Chat API
@@ -72,35 +76,82 @@ apis:
   name: GitHub Copilot Custom Instructions
   slug: github-copilot-custom-instructions
 - baseURL: https://api.github.com
-  baseurl_source: spec
-  description: Organization-level Copilot billing and subscription information
-  name: GitHub Copilot Billing API
-  slug: github-copilot-copilot-billing-api
+  baseurl_source: declared
+  description: Endpoints to manage Copilot using the REST API.
+  name: GitHub Copilot Copilot API
+  phrasing_intents:
+  - id: copilot/copilot-enterprise-one-day-usage-metrics
+    intent: Download a Copilot usage report for one day
+    question: Can I download the Copilot usage report for a single day?
+  - id: copilot/copilot-enterprise-usage-metrics
+    intent: Download the latest 28-day Copilot usage report
+    question: Where can I get the most recent 28-day Copilot usage report for my enterprise?
+  - id: copilot/copilot-enterprise-repos-one-day-report
+    intent: Download the per-repository Copilot report for one day
+    question: Can I see per-repository Copilot usage for a single day?
+  - id: copilot/copilot-enterprise-user-teams-one-day-report
+    intent: Download the user-team Copilot report for one day
+    question: Can I see which user-team pairs joined Copilot on a given day?
+  - id: copilot/copilot-users-one-day-usage-metrics
+    intent: Download a user-level Copilot report for one day
+    question: Can I get user-level Copilot usage for a single day?
+  - id: copilot/copilot-users-usage-metrics
+    intent: Download the latest 28-day user-level Copilot report
+    question: Where can I get the most recent 28-day user-level Copilot report?
+  - id: copilot/get-enterprise-code-review-policy
+    intent: Get the enterprise Copilot code review policy
+    question: Is Copilot code review enabled across my enterprise?
+  - id: copilot/set-enterprise-code-review-policy
+    intent: Set the enterprise Copilot code review policy
+    question: Can I turn on Copilot code review for the whole enterprise?
+  phrasing_ops: 44
+  slug: github-copilot-copilot-api
 - baseURL: https://api.github.com
-  baseurl_source: spec
-  description: Manage content exclusion path rules for organizations
-  name: GitHub Copilot Content Exclusion API
-  slug: github-copilot-copilot-content-exclusion-api
+  baseurl_source: declared
+  description: Endpoints to manage Copilot Spaces using the REST API.
+  name: GitHub Copilot Copilot Spaces API
+  phrasing_intents:
+  - id: copilot-spaces/list-for-org
+    intent: List an organization's Copilot Spaces
+    question: Which Copilot Spaces does my organization own?
+  - id: copilot-spaces/create-for-org
+    intent: Create an organization Copilot Space
+    question: How do I create a shared Copilot Space for my organization?
+  - id: copilot-spaces/get-for-org
+    intent: Get an organization Copilot Space
+    question: What are the details of one specific Copilot Space in my organization?
+  - id: copilot-spaces/update-for-org
+    intent: Update an organization Copilot Space
+    question: How do I rename an existing organization Copilot Space?
+  - id: copilot-spaces/delete-for-org
+    intent: Delete an organization Copilot Space
+    question: How do I permanently delete a Copilot Space my organization owns?
+  - id: copilot-spaces/list-collaborators-for-org
+    intent: List collaborators on an organization Copilot Space
+    question: Who has access to a particular Copilot Space in my organization?
+  - id: copilot-spaces/add-collaborator-for-org
+    intent: Add a collaborator to an organization Copilot Space
+    question: How do I invite a teammate to an organization Copilot Space?
+  - id: copilot-spaces/update-collaborator-for-org
+    intent: Set a collaborator's role in an organization space
+    question: How do I give a user or team access to an organization Copilot Space?
+  phrasing_ops: 28
+  slug: github-copilot-copilot-spaces-api
 - baseURL: https://api.github.com
-  baseurl_source: spec
-  description: Aggregated Copilot usage metrics by organization and team
-  name: GitHub Copilot Metrics API
-  slug: github-copilot-copilot-metrics-api
+  baseurl_source: declared
+  description: The merge-queue API from GitHub Copilot — 0 operation(s) for merge-queue.
+  name: GitHub Copilot Merge Queue API
+  slug: github-copilot-merge-queue-api
 - baseURL: https://api.github.com
-  baseurl_source: spec
-  description: Seat assignment management for organizations
-  name: GitHub Copilot Seats API
-  slug: github-copilot-copilot-seats-api
-- baseURL: https://api.github.com
-  baseurl_source: spec
-  description: Downloadable usage metrics reports for enterprises and organizations
-  name: GitHub Copilot Usage Reports API
-  slug: github-copilot-copilot-usage-reports-api
-- baseURL: https://api.github.com
-  baseurl_source: spec
-  description: Add and remove individual users and teams from Copilot subscriptions
-  name: GitHub Copilot User Management API
-  slug: github-copilot-copilot-user-management-api
+  baseurl_source: declared
+  description: Interact with GitHub Pull Requests.
+  name: GitHub Copilot Pulls API
+  phrasing_intents:
+  - id: pulls/request-copilot-code-review
+    intent: Request a Copilot code review for a pull request
+    question: How do I ask Copilot to review a pull request?
+  phrasing_ops: 1
+  slug: github-copilot-pulls-api
 arazzos:
 - description: List all Copilot seat assignments for an organization and drill into the first seat's details.
   name: GitHub Copilot Audit Seat Assignments
@@ -123,7 +174,11 @@ arazzos:
 - description: Pull organization-wide Copilot metrics, then drill into a specific team's aggregated metrics.
   name: GitHub Copilot Team Metrics Report
   slug: github-copilot-team-metrics-report-workflow
-artifact_total: 193
+artifact_total: 202
+asyncapis:
+- description: ''
+  name: Github Copilot Webhooks
+  slug: github-copilot-webhooks
 collections:
 - collection_type: postman
   name: GitHub Copilot REST API
@@ -150,6 +205,11 @@ collections:
   name: GitHub Copilot REST API
   slug: open-github-copilot
 common:
+- group: design
+  href: https://artifacts.apis.io/github-copilot/asyncapi/github-copilot-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/github-copilot-webhooks.yml
 - group: company
   title: ''
   type: Website
@@ -433,149 +493,179 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.github.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/github-copilot/terms/github-copilot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/github-copilot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/github-copilot/privacy/github-copilot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/github-copilot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/github-copilot/compliance/github-copilot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/github-copilot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/github-copilot/eligibility/github-copilot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/github-copilot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/github-copilot/ai-preferences/github-copilot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/github-copilot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/github-copilot/data-license/github-copilot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/github-copilot-data-license.yml
 created: '2024'
 description: APIs and resources for GitHub Copilot, an AI pair programmer that helps you write code faster.
 examples:
 - key_count: 6
-  name: Github Copilot Addteamstocopilotsubscription Example
+  name: GitHub Copilot Addteamstocopilotsubscription Example
   slug: github-copilot-addteamstocopilotsubscription-example
 - key_count: 6
-  name: Github Copilot Adduserstocopilotsubscription Example
+  name: GitHub Copilot Adduserstocopilotsubscription Example
   slug: github-copilot-adduserstocopilotsubscription-example
 - key_count: 3
-  name: Github Copilot Code Completions Editor Example
+  name: GitHub Copilot Code Completions Editor Example
   slug: github-copilot-code-completions-editor-example
 - key_count: 6
-  name: Github Copilot Code Completions Language Metrics Example
+  name: GitHub Copilot Code Completions Language Metrics Example
   slug: github-copilot-code-completions-language-metrics-example
 - key_count: 5
-  name: Github Copilot Code Completions Model Example
+  name: GitHub Copilot Code Completions Model Example
   slug: github-copilot-code-completions-model-example
 - key_count: 0
-  name: Github Copilot Content Exclusion Rules Example
+  name: GitHub Copilot Content Exclusion Rules Example
   slug: github-copilot-content-exclusion-rules-example
 - key_count: 6
-  name: Github Copilot Copilot Billing Info Example
+  name: GitHub Copilot Copilot Billing Info Example
   slug: github-copilot-copilot-billing-info-example
 - key_count: 2
-  name: Github Copilot Copilot Dotcom Chat Example
+  name: GitHub Copilot Copilot Dotcom Chat Example
   slug: github-copilot-copilot-dotcom-chat-example
 - key_count: 2
-  name: Github Copilot Copilot Dotcom Pull Requests Example
+  name: GitHub Copilot Copilot Dotcom Pull Requests Example
   slug: github-copilot-copilot-dotcom-pull-requests-example
 - key_count: 2
-  name: Github Copilot Copilot Ide Chat Example
+  name: GitHub Copilot Copilot Ide Chat Example
   slug: github-copilot-copilot-ide-chat-example
 - key_count: 3
-  name: Github Copilot Copilot Ide Code Completions Example
+  name: GitHub Copilot Copilot Ide Code Completions Example
   slug: github-copilot-copilot-ide-code-completions-example
 - key_count: 7
-  name: Github Copilot Copilot Metrics Day Example
+  name: GitHub Copilot Copilot Metrics Day Example
   slug: github-copilot-copilot-metrics-day-example
 - key_count: 9
-  name: Github Copilot Copilot Seat Detail Example
+  name: GitHub Copilot Copilot Seat Detail Example
   slug: github-copilot-copilot-seat-detail-example
 - key_count: 2
-  name: Github Copilot Copilot Seats Response Example
+  name: GitHub Copilot Copilot Seats Response Example
   slug: github-copilot-copilot-seats-response-example
 - key_count: 5
-  name: Github Copilot Dotcom Chat Model Example
+  name: GitHub Copilot Dotcom Chat Model Example
   slug: github-copilot-dotcom-chat-model-example
 - key_count: 2
-  name: Github Copilot Error Example
+  name: GitHub Copilot Error Example
   slug: github-copilot-error-example
 - key_count: 6
-  name: Github Copilot Getcopilotbillingfororganization Example
+  name: GitHub Copilot Getcopilotbillingfororganization Example
   slug: github-copilot-getcopilotbillingfororganization-example
 - key_count: 6
-  name: Github Copilot Getcopilotcontentexclusionrules Example
+  name: GitHub Copilot Getcopilotcontentexclusionrules Example
   slug: github-copilot-getcopilotcontentexclusionrules-example
 - key_count: 6
-  name: Github Copilot Getcopilotmetricsfororganization Example
+  name: GitHub Copilot Getcopilotmetricsfororganization Example
   slug: github-copilot-getcopilotmetricsfororganization-example
 - key_count: 6
-  name: Github Copilot Getcopilotmetricsforteam Example
+  name: GitHub Copilot Getcopilotmetricsforteam Example
   slug: github-copilot-getcopilotmetricsforteam-example
 - key_count: 6
-  name: Github Copilot Getcopilotseatforuser Example
+  name: GitHub Copilot Getcopilotseatforuser Example
   slug: github-copilot-getcopilotseatforuser-example
 - key_count: 6
-  name: Github Copilot Getenterprisecopilotusage28Day Example
+  name: GitHub Copilot Getenterprisecopilotusage28Day Example
   slug: github-copilot-getenterprisecopilotusage28day-example
 - key_count: 6
-  name: Github Copilot Getenterprisecopilotusagedaily Example
+  name: GitHub Copilot Getenterprisecopilotusagedaily Example
   slug: github-copilot-getenterprisecopilotusagedaily-example
 - key_count: 6
-  name: Github Copilot Getenterpriseuserscopilotusage28Day Example
+  name: GitHub Copilot Getenterpriseuserscopilotusage28Day Example
   slug: github-copilot-getenterpriseuserscopilotusage28day-example
 - key_count: 6
-  name: Github Copilot Getenterpriseuserscopilotusagedaily Example
+  name: GitHub Copilot Getenterpriseuserscopilotusagedaily Example
   slug: github-copilot-getenterpriseuserscopilotusagedaily-example
 - key_count: 6
-  name: Github Copilot Getorganizationcopilotusage28Day Example
+  name: GitHub Copilot Getorganizationcopilotusage28Day Example
   slug: github-copilot-getorganizationcopilotusage28day-example
 - key_count: 6
-  name: Github Copilot Getorganizationcopilotusagedaily Example
+  name: GitHub Copilot Getorganizationcopilotusagedaily Example
   slug: github-copilot-getorganizationcopilotusagedaily-example
 - key_count: 6
-  name: Github Copilot Getorganizationuserscopilotusage28Day Example
+  name: GitHub Copilot Getorganizationuserscopilotusage28Day Example
   slug: github-copilot-getorganizationuserscopilotusage28day-example
 - key_count: 6
-  name: Github Copilot Getorganizationuserscopilotusagedaily Example
+  name: GitHub Copilot Getorganizationuserscopilotusagedaily Example
   slug: github-copilot-getorganizationuserscopilotusagedaily-example
 - key_count: 3
-  name: Github Copilot Ide Chat Editor Example
+  name: GitHub Copilot Ide Chat Editor Example
   slug: github-copilot-ide-chat-editor-example
 - key_count: 7
-  name: Github Copilot Ide Chat Model Example
+  name: GitHub Copilot Ide Chat Model Example
   slug: github-copilot-ide-chat-model-example
 - key_count: 6
-  name: Github Copilot Listcopilotseats Example
+  name: GitHub Copilot Listcopilotseats Example
   slug: github-copilot-listcopilotseats-example
 - key_count: 2
-  name: Github Copilot Metrics Language Summary Example
+  name: GitHub Copilot Metrics Language Summary Example
   slug: github-copilot-metrics-language-summary-example
 - key_count: 5
-  name: Github Copilot Pull Request Model Example
+  name: GitHub Copilot Pull Request Model Example
   slug: github-copilot-pull-request-model-example
 - key_count: 3
-  name: Github Copilot Pull Request Repository Example
+  name: GitHub Copilot Pull Request Repository Example
   slug: github-copilot-pull-request-repository-example
 - key_count: 6
-  name: Github Copilot Removeteamsfromcopilotsubscription Example
+  name: GitHub Copilot Removeteamsfromcopilotsubscription Example
   slug: github-copilot-removeteamsfromcopilotsubscription-example
 - key_count: 6
-  name: Github Copilot Removeusersfromcopilotsubscription Example
+  name: GitHub Copilot Removeusersfromcopilotsubscription Example
   slug: github-copilot-removeusersfromcopilotsubscription-example
 - key_count: 6
-  name: Github Copilot Seat Breakdown Example
+  name: GitHub Copilot Seat Breakdown Example
   slug: github-copilot-seat-breakdown-example
 - key_count: 1
-  name: Github Copilot Seats Cancelled Response Example
+  name: GitHub Copilot Seats Cancelled Response Example
   slug: github-copilot-seats-cancelled-response-example
 - key_count: 1
-  name: Github Copilot Seats Created Response Example
+  name: GitHub Copilot Seats Created Response Example
   slug: github-copilot-seats-created-response-example
 - key_count: 1
-  name: Github Copilot Selected Teams Request Example
+  name: GitHub Copilot Selected Teams Request Example
   slug: github-copilot-selected-teams-request-example
 - key_count: 1
-  name: Github Copilot Selected Users Request Example
+  name: GitHub Copilot Selected Users Request Example
   slug: github-copilot-selected-users-request-example
 - key_count: 6
-  name: Github Copilot Setcopilotcontentexclusionrules Example
+  name: GitHub Copilot Setcopilotcontentexclusionrules Example
   slug: github-copilot-setcopilotcontentexclusionrules-example
 - key_count: 18
-  name: Github Copilot Simple User Example
+  name: GitHub Copilot Simple User Example
   slug: github-copilot-simple-user-example
 - key_count: 12
-  name: Github Copilot Team Example
+  name: GitHub Copilot Team Example
   slug: github-copilot-team-example
 - key_count: 2
-  name: Github Copilot Usage Report Daily Example
+  name: GitHub Copilot Usage Report Daily Example
   slug: github-copilot-usage-report-daily-example
 - key_count: 3
-  name: Github Copilot Usage Report28 Day Example
+  name: GitHub Copilot Usage Report28 Day Example
   slug: github-copilot-usage-report28-day-example
 features:
 - description: AI-powered inline code suggestions that complete lines, functions, and entire blocks as you type in your IDE.
@@ -601,7 +691,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Github Copilot Finops
+  name: GitHub Copilot Finops
   primary_unit: user
   service_category: ''
   slug: github-copilot-finops
@@ -646,6 +736,9 @@ json_schemas:
 - name: CopilotBillingInfo
   property_count: 6
   slug: github-copilot-copilot-billing-info
+- name: Copilot Code Review Request
+  property_count: 2
+  slug: github-copilot-copilot-code-review-request
 - name: CopilotDotcomChat
   property_count: 2
   slug: github-copilot-copilot-dotcom-chat
@@ -661,12 +754,27 @@ json_schemas:
 - name: CopilotMetricsDay
   property_count: 7
   slug: github-copilot-copilot-metrics-day
+- name: Copilot Organization Details
+  property_count: 7
+  slug: github-copilot-copilot-organization-details
 - name: CopilotSeatDetail
   property_count: 9
   slug: github-copilot-copilot-seat-detail
+- name: Copilot Business Seat Detail
+  property_count: 10
+  slug: github-copilot-copilot-seat-details
 - name: CopilotSeatsResponse
   property_count: 2
   slug: github-copilot-copilot-seats-response
+- name: Copilot Space Collaborator
+  property_count: 0
+  slug: github-copilot-copilot-space-collaborator
+- name: Copilot Space Resource
+  property_count: 6
+  slug: github-copilot-copilot-space-resource
+- name: Space
+  property_count: 13
+  slug: github-copilot-copilot-space
 - name: CopilotBillingInfo
   property_count: 7
   slug: github-copilot-copilotbillinginfo
@@ -721,6 +829,15 @@ json_schemas:
 - name: MetricsLanguageSummary
   property_count: 2
   slug: github-copilot-metricslanguagesummary
+- name: Minimal Repository
+  property_count: 90
+  slug: github-copilot-minimal-repository
+- name: Organization Copilot Code Review Runner Configuration
+  property_count: 5
+  slug: github-copilot-organization-copilot-code-review-runner
+- name: Organization Copilot Code Review Settings
+  property_count: 2
+  slug: github-copilot-organization-copilot-code-review-settings
 - name: PullRequestModel
   property_count: 5
   slug: github-copilot-pull-request-model
@@ -733,6 +850,9 @@ json_schemas:
 - name: PullRequestRepository
   property_count: 3
   slug: github-copilot-pullrequestrepository
+- name: Repository Copilot Code Review Settings
+  property_count: 5
+  slug: github-copilot-repository-copilot-code-review-settings
 - name: SeatBreakdown
   property_count: 6
   slug: github-copilot-seat-breakdown
@@ -788,91 +908,91 @@ json_schemas:
   property_count: 2
   slug: github-copilot-usagereportdaily
 json_structures:
-- name: Github Copilot Code Completions Editor Structure
+- name: GitHub Copilot Code Completions Editor Structure
   property_count: 3
   slug: github-copilot-code-completions-editor-structure
-- name: Github Copilot Code Completions Language Metrics Structure
+- name: GitHub Copilot Code Completions Language Metrics Structure
   property_count: 6
   slug: github-copilot-code-completions-language-metrics-structure
-- name: Github Copilot Code Completions Model Structure
+- name: GitHub Copilot Code Completions Model Structure
   property_count: 5
   slug: github-copilot-code-completions-model-structure
-- name: Github Copilot Content Exclusion Rules Structure
+- name: GitHub Copilot Content Exclusion Rules Structure
   property_count: 0
   slug: github-copilot-content-exclusion-rules-structure
-- name: Github Copilot Copilot Billing Info Structure
+- name: GitHub Copilot Copilot Billing Info Structure
   property_count: 6
   slug: github-copilot-copilot-billing-info-structure
-- name: Github Copilot Copilot Dotcom Chat Structure
+- name: GitHub Copilot Copilot Dotcom Chat Structure
   property_count: 2
   slug: github-copilot-copilot-dotcom-chat-structure
-- name: Github Copilot Copilot Dotcom Pull Requests Structure
+- name: GitHub Copilot Copilot Dotcom Pull Requests Structure
   property_count: 2
   slug: github-copilot-copilot-dotcom-pull-requests-structure
-- name: Github Copilot Copilot Ide Chat Structure
+- name: GitHub Copilot Copilot Ide Chat Structure
   property_count: 2
   slug: github-copilot-copilot-ide-chat-structure
-- name: Github Copilot Copilot Ide Code Completions Structure
+- name: GitHub Copilot Copilot Ide Code Completions Structure
   property_count: 3
   slug: github-copilot-copilot-ide-code-completions-structure
-- name: Github Copilot Copilot Metrics Day Structure
+- name: GitHub Copilot Copilot Metrics Day Structure
   property_count: 7
   slug: github-copilot-copilot-metrics-day-structure
-- name: Github Copilot Copilot Seat Detail Structure
+- name: GitHub Copilot Copilot Seat Detail Structure
   property_count: 9
   slug: github-copilot-copilot-seat-detail-structure
-- name: Github Copilot Copilot Seats Response Structure
+- name: GitHub Copilot Copilot Seats Response Structure
   property_count: 2
   slug: github-copilot-copilot-seats-response-structure
-- name: Github Copilot Dotcom Chat Model Structure
+- name: GitHub Copilot Dotcom Chat Model Structure
   property_count: 5
   slug: github-copilot-dotcom-chat-model-structure
-- name: Github Copilot Error Structure
+- name: GitHub Copilot Error Structure
   property_count: 2
   slug: github-copilot-error-structure
-- name: Github Copilot Ide Chat Editor Structure
+- name: GitHub Copilot Ide Chat Editor Structure
   property_count: 3
   slug: github-copilot-ide-chat-editor-structure
-- name: Github Copilot Ide Chat Model Structure
+- name: GitHub Copilot Ide Chat Model Structure
   property_count: 7
   slug: github-copilot-ide-chat-model-structure
-- name: Github Copilot Metrics Language Summary Structure
+- name: GitHub Copilot Metrics Language Summary Structure
   property_count: 2
   slug: github-copilot-metrics-language-summary-structure
-- name: Github Copilot Pull Request Model Structure
+- name: GitHub Copilot Pull Request Model Structure
   property_count: 5
   slug: github-copilot-pull-request-model-structure
-- name: Github Copilot Pull Request Repository Structure
+- name: GitHub Copilot Pull Request Repository Structure
   property_count: 3
   slug: github-copilot-pull-request-repository-structure
-- name: Github Copilot Seat Breakdown Structure
+- name: GitHub Copilot Seat Breakdown Structure
   property_count: 6
   slug: github-copilot-seat-breakdown-structure
-- name: Github Copilot Seats Cancelled Response Structure
+- name: GitHub Copilot Seats Cancelled Response Structure
   property_count: 1
   slug: github-copilot-seats-cancelled-response-structure
-- name: Github Copilot Seats Created Response Structure
+- name: GitHub Copilot Seats Created Response Structure
   property_count: 1
   slug: github-copilot-seats-created-response-structure
-- name: Github Copilot Selected Teams Request Structure
+- name: GitHub Copilot Selected Teams Request Structure
   property_count: 1
   slug: github-copilot-selected-teams-request-structure
-- name: Github Copilot Selected Users Request Structure
+- name: GitHub Copilot Selected Users Request Structure
   property_count: 1
   slug: github-copilot-selected-users-request-structure
-- name: Github Copilot Simple User Structure
+- name: GitHub Copilot Simple User Structure
   property_count: 18
   slug: github-copilot-simple-user-structure
-- name: Github Copilot Structure
+- name: GitHub Copilot Structure
   property_count: 0
   slug: github-copilot-structure
-- name: Github Copilot Team Structure
+- name: GitHub Copilot Team Structure
   property_count: 12
   slug: github-copilot-team-structure
-- name: Github Copilot Usage Report Daily Structure
+- name: GitHub Copilot Usage Report Daily Structure
   property_count: 2
   slug: github-copilot-usage-report-daily-structure
-- name: Github Copilot Usage Report28 Day Structure
+- name: GitHub Copilot Usage Report28 Day Structure
   property_count: 3
   slug: github-copilot-usage-report28-day-structure
 jsonld:
@@ -889,24 +1009,24 @@ modified: '2026-09-16'
 name: GitHub Copilot
 nav: Providers
 network: true
-overview: 'GitHub Copilot publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Content Exclusion API, Metrics API, and 9 more. Tagged areas include Agents, Artificial Intelligence, Code Generation, Code Review, and Coding Agents.
+overview: 'GitHub Copilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Copilot API, Copilot Spaces API, Merge Queue API, and 7 more. Tagged areas include Agents, Artificial Intelligence, Code Generation, Code Review, and Coding Agents.
 
 
-  The GitHub Copilot catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The GitHub Copilot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  GitHub Copilot''s developer surface includes authentication, changelog, CLI, developer portal, getting-started guide, engineering blog, signup flow, and 55 more developer resources.'
+  GitHub Copilot''s developer surface includes authentication, changelog, CLI, developer portal, getting-started guide, engineering blog, signup flow, and 62 more developer resources.'
 plans:
-- name: Github Copilot Plans Pricing
+- name: GitHub Copilot Plans Pricing
   plan_count: 4
   slug: github-copilot-plans-pricing
-- name: Github Copilot Price Estimates
+- name: GitHub Copilot Price Estimates
   plan_count: 0
   slug: github-copilot-price-estimates
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 11
-  name: Github Copilot Rate Limits
+  name: GitHub Copilot Rate Limits
   slug: github-copilot-rate-limits
 rules:
 - authorship: generated
@@ -921,16 +1041,16 @@ rules:
     warn: 5
   slug: github-copilot-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 110
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: GitHub Copilot API Rules
-  rule_count: 69
+  rule_count: 61
   severity_counts:
-    error: 63
+    error: 48
     hint: 0
     info: 1
-    warn: 5
+    warn: 12
   slug: github-copilot-rules
 - authorship: generated
   effective_rule_count: 61
@@ -945,32 +1065,54 @@ rules:
     warn: 12
   slug: github-copilot-spectral-rules
 scopes:
-- name: Github Copilot Scopes
+- name: GitHub Copilot Scopes
   scope_count: 5
   slug: github-copilot-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.5
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: base
+      contribution: 3.26
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.98
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 49
     catalog_earned: 68.0
     catalog_earned_first_party: 12.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 67.0
+    contract_quality: 70.4
     developer_ergonomics: 65.5
     discoverability: 58.3
-    operational_transparency: 60.5
+    operational_transparency: 64.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 70.1
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -978,7 +1120,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 6
+      total: 21
     mcp: first-party
   regulatory:
     applies: true
@@ -986,8 +1128,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -995,19 +1137,19 @@ score:
 screenshot: https://apis.io/screenshots/github-copilot/github-copilot-2026-06-20T181939.png
 security:
 - kind: authentication
-  name: Github Copilot Authentication
+  name: GitHub Copilot Authentication
   slug: github-copilot-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Github Copilot Domain Security
+  name: GitHub Copilot Domain Security
   slug: github-copilot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Github Copilot Vulnerability Disclosure
+  name: GitHub Copilot Vulnerability Disclosure
   slug: github-copilot-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Github Copilot Trust Center
+  name: GitHub Copilot Trust Center
   slug: github-copilot-trust-center
   summary_line: trust center published
 slug: github-copilot

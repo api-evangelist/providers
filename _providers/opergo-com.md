@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: OperGo provides a custom parts manufacturing platform with quoting and order tracking APIs. Documentation is available at the developer portal.
+  name: OperGo API
+  slug: opergo-api
+artifact_total: 2
+common:
+- group: design
+  href: https://artifacts.apis.io/opergo-com/conformance/opergo-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/opergo-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/opergo-com/llms/opergo-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/opergo-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/opergo-com/hosts/opergo-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/opergo-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/opergo-com/vendors/opergo-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/opergo-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://opergo.com/legal-notice
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://opergo.com/privacy-policy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://dev.opergo.com/
+- group: auth
+  href: https://artifacts.apis.io/opergo-com/security/opergo-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/opergo-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://opergo.com/
+created: '2026-11-20'
+description: OperGo is a custom parts manufacturing platform that offers end‑to‑end production services including CNC machining, injection molding, 3D printing, laser cutting, and assembly. Clients can upload designs, receive instant quotes, and track orders through a unified engine. OperGo operates in Europe and Asia, delivering high‑volume runs with ISO‑9001 certification and NDA‑protected designs.
+image: https://opergo.com/assets/hero-CLDdwZDr.png
+layout: provider
+modified: '2026-11-20'
+name: OperGo
+nav: Providers
+network: true
+overview: 'OperGo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Manufacturing, Custom Parts, CNC, 3D Printing, and Injection Molding.
+
+
+  OperGo''s developer surface includes documentation and 8 more developer resources.'
+random_paper: 2
+score:
+  band: emerging
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 13.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.55
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 13.6
+  provenance:
+    conformance: first-party
+    mcp: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: OperGo Domain Security
+  slug: opergo-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: opergo-com
+tags:
+- Manufacturing
+- Custom Parts
+- CNC
+- 3D Printing
+- Injection Molding
+website: https://opergo.com/
+---

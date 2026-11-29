@@ -1,0 +1,331 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: derived
+    agentic_commerce: self
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: verified
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 31.6
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 6
+  human_in_the_loop: 0
+  name: Within Agentic Access
+  operation_count: 56
+  slug: shopwithin-co-agentic-access
+  summary_line: 56 operations · 6 acting
+api_count: 1
+apis:
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: The boutiques on within.
+  name: Within Boutiques API
+  slug: shopwithin-co-boutiques-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: The designers API from Within — 4 operation(s) for designers.
+  name: Within Designers API
+  slug: shopwithin-co-designers-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: Duty, tax and fees on an order shipped across a border.
+  name: Within Duty API
+  slug: shopwithin-co-duty-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: The ideas API from Within — 2 operation(s) for ideas.
+  name: Within Ideas API
+  slug: shopwithin-co-ideas-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: within's own guides, notes and edits.
+  name: Within Notes API
+  slug: shopwithin-co-notes-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: Pieces on the boutiques' shelves right now.
+  name: Within Pieces API
+  slug: shopwithin-co-pieces-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: Size conversion from named charts.
+  name: Within Sizes API
+  slug: shopwithin-co-sizes-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: The tools by name.
+  name: Within Tools API
+  slug: shopwithin-co-tools-api
+- baseURL: https://shopwithin.co/api/v1
+  baseurl_source: declared
+  description: within's trending chart, updated daily.
+  name: Within Trending API
+  slug: shopwithin-co-trending-api
+artifact_total: 15
+common:
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://dev.shopwithin.co/llms.txt
+- group: agent
+  href: https://artifacts.apis.io/shopwithin-co/agentic-access/shopwithin-co-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/shopwithin-co-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/shopwithin-co/rules/shopwithin-co-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shopwithin-co-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shopwithin-co/json-ld/shopwithin-co-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/shopwithin-co-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/shopwithin-co/vocabulary/shopwithin-co-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/shopwithin-co-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/shopwithin-co/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/shopwithin-co/data-model/shopwithin-co-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/shopwithin-co-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/shopwithin-co/errors/shopwithin-co-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/shopwithin-co-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/shopwithin-co/conformance/shopwithin-co-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shopwithin-co-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/shopwithin-co/llms/shopwithin-co-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shopwithin-co-llms.txt
+- group: build
+  href: https://artifacts.apis.io/shopwithin-co/mcp/shopwithin-co-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/shopwithin-co-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/shopwithin-co/mcp/shopwithin-co-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/shopwithin-co-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/shopwithin-co/well-known/shopwithin-co-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/shopwithin-co-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/shopwithin-co/hosts/shopwithin-co-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shopwithin-co-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/shopwithin-co/vendors/shopwithin-co-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shopwithin-co-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://shopwithin.co/news
+- group: auth
+  href: https://artifacts.apis.io/shopwithin-co/security/shopwithin-co-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/shopwithin-co-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://shopwithin.co
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://shopwithin.co/agents
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://shopwithin.co/agents
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://shopwithin.co/agents
+- group: operate
+  title: ''
+  type: Support
+  url: https://shopwithin.co/contact
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://shopwithin.co/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://shopwithin.co/terms
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/startupbuilders777/within-mcp
+created: '2026-11-21'
+description: Within is a luxury fashion marketplace that curates pieces from independent boutiques worldwide. It provides a single feed where users can discover, browse, and purchase items from boutique stores in their city and beyond. The platform offers a free MCP server for developers to read live inventory, prices, sizes, and shop details without authentication. Within aims to showcase emerging designers and unique luxury items, delivering a social‑shopping experience similar to an Instagram feed but focused on high‑end apparel and accessories.
+image: https://shopwithin.co/og-within.png
+jsonld:
+- class_count: 1
+  name: Shopwithin Co Context
+  property_count: 3
+  slug: shopwithin-co-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at shopwithin.co.
+  name: Within MCP Server
+  slug: shopwithin-co-mcp-yml
+modified: '2026-11-21'
+name: Within
+nav: Providers
+network: true
+overview: 'Within publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Boutiques API, Designers API, Duty API, and 6 more. Tagged areas include Fashion, Marketplace, Luxury, Boutique, and E-Commerce.
+
+
+  The Within catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Within''s developer surface includes API reference, documentation, getting-started guide, support, and 21 more developer resources.'
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Within API Rules
+  rule_count: 63
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 8
+  slug: shopwithin-co-rules
+score:
+  band: thin
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.28
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 47.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 67.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 22.0
+    contract_quality: 56.6
+    developer_ergonomics: 49.3
+    discoverability: 76.7
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 9
+    mcp: first-party
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Within Domain Security
+  slug: shopwithin-co-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: search-pieces
+  slug: shopwithin-co-search_pieces
+slug: shopwithin-co
+tags:
+- Fashion
+- Marketplace
+- Luxury
+- Boutique
+- E-Commerce
+website: https://shopwithin.co
+---

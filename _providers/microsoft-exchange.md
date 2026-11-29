@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -292,7 +296,7 @@ common:
 - group: operate
   title: ''
   type: Deprecation
-  url: https://learn.microsoft.com/en-us/graph/versioning-and-deprecation
+  url: https://learn.microsoft.com/en-us/graph/versioning-and-support
 - group: design
   href: https://artifacts.apis.io/microsoft-exchange/rules/microsoft-exchange-rules.yml
   title: ''
@@ -652,6 +656,31 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/microsoft-exchange-person-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-exchange/terms/microsoft-exchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-exchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-exchange/privacy/microsoft-exchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-exchange-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-exchange/eligibility/microsoft-exchange-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-exchange-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-exchange/ai-preferences/microsoft-exchange-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-exchange-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-exchange/data-license/microsoft-exchange-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-exchange-data-license.yml
 created: '2024-01-01'
 description: A comprehensive API collection for Microsoft Exchange Server and Exchange Online, providing programmatic access to email, calendars, contacts, and other mailbox resources through Microsoft Graph, EWS, PowerShell, Autodiscover, and the Exchange Online Admin API.
 finops:
@@ -898,18 +927,18 @@ modified: '2026-06-20'
 name: Microsoft Exchange
 nav: Providers
 network: true
-overview: 'Microsoft Exchange publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accepted Domains API, Attachments API, Calendars API, and 17 more. Tagged areas include Calendar, Collaboration, Contacts, Email, and Enterprise.
+overview: 'Microsoft Exchange publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accepted Domains API, Attachments API, Calendars API, and 17 more. Tagged areas include Calendar, Collaboration, Contacts, Email, and Enterprise.
 
 
   The Microsoft Exchange catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Exchange''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 70 more developer resources.'
+  Microsoft Exchange''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 75 more developer resources.'
 plans:
 - name: Microsoft Exchange Plans Pricing
   plan_count: 4
   slug: microsoft-exchange-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 7
   name: Microsoft Exchange Rate Limits
@@ -945,23 +974,46 @@ scopes:
   summary_line: 18 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 62.7
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.19
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 45
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 70.7
+    contract_quality: 78.2
     developer_ergonomics: 81.5
-    discoverability: 80.4
-    operational_transparency: 52.6
-  previous_composite: 58.7
+    discoverability: 75.0
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -978,8 +1030,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

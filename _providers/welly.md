@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://getwelly.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/welly/terms/welly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/welly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/welly/privacy/welly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/welly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/welly/eligibility/welly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/welly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/welly/ai-preferences/welly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/welly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/welly/data-license/welly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/welly-data-license.yml
 created: '2026-07-17'
 description: Welly is a health and wellness brand and Certified B Corporation that designs first aid and personal care products, best known for its patterned Flex Fabric adhesive bandages, first aid kits, hydrocolloid blemish and bug-bite patches, and antiseptic wipes. Founded to make caring for everyday cuts, scrapes, and playtime injuries more joyful, Welly sells direct-to-consumer through a Shopify storefront at getwelly.com and via national retail partners. As a consumer packaged-goods company it publishes no public developer API or documentation; this profile is maintained in the API Evangelist network as a company record enriched from its public web presence.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/welly.png
@@ -72,13 +101,24 @@ network: true
 overview: 'Welly is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Wellness, Consumer Packaged Goods, and First Aid.
 
 
-  Welly''s developer surface includes support and 4 more developer resources.'
-random_paper: 5
+  Welly''s developer surface includes support and 9 more developer resources.'
+random_paper: 11
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.01
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 156
   human_in_the_loop: 0
@@ -219,7 +223,7 @@ apis:
   description: The Watchlist V2 API from Daon — 6 operation(s) for watchlist v2.
   name: Daon Watchlist V2 API
   slug: daon-watchlist-v2-api
-artifact_total: 58
+artifact_total: 118
 common:
 - group: auth
   href: https://artifacts.apis.io/daon/well-known/daon-status-security.txt
@@ -412,28 +416,233 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.daon.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/daon/terms/daon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/daon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/daon/privacy/daon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/daon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/daon/eligibility/daon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/daon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/daon/ai-preferences/daon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/daon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/daon/data-license/daon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/daon-data-license.yml
 created: '2026-10-18'
 description: Daon, which calls itself the Digital Identity Trust Company, enables organizations worldwide to proof, verify, authenticate and secure identities across the customer lifecycle. Its product suite includes the IdentityX hosted platform and the TrustX SaaS identity verification and orchestration platform, plus xAuth multi-factor authentication, xProof identity verification (IDV), xFace facial authentication, xVoice voice authentication and xDeTECH synthetic/deepfake detection. Developers integrate through the TrustX REST API documented at docs.trustx.com and through mobile SDKs (face, FIDO, NFC) published in the daoninc GitHub organization.
 image: https://www.daon.com/wp-content/uploads/2024/06/DaonWebDefault.webp
 json_schemas:
+- name: AbstractTrendRecordDto
+  property_count: 9
+  slug: daon-abstract-trend-record-dto
+- name: ApiKey
+  property_count: 14
+  slug: daon-api-key
+- name: ArchiveInflightResponse
+  property_count: 3
+  slug: daon-archive-inflight-response
+- name: ArchivePolicyResponse
+  property_count: 15
+  slug: daon-archive-policy-response
+- name: ArchivePolicyUsageResponse
+  property_count: 3
+  slug: daon-archive-policy-usage-response
+- name: ArchiveProcessInstancesRequest
+  property_count: 4
+  slug: daon-archive-process-instances-request
+- name: ArchiveProcessInstancesResponse
+  property_count: 4
+  slug: daon-archive-process-instances-response
+- name: AuditMessageQueryRequestDto
+  property_count: 9
+  slug: daon-audit-message-query-request-dto
+- name: AuditMessageQueryResponseDto
+  property_count: 2
+  slug: daon-audit-message-query-response-dto
+- name: CloudSecret
+  property_count: 10
+  slug: daon-cloud-secret
+- name: CompletePasscodeAuthenticationResponse
+  property_count: 2
+  slug: daon-complete-passcode-authentication-response
+- name: CompletePasscodeRenewalResponse
+  property_count: 2
+  slug: daon-complete-passcode-renewal-response
+- name: CreateArchivePolicyRequest
+  property_count: 8
+  slug: daon-create-archive-policy-request
+- name: CreateCustomPageRequestDto
+  property_count: 4
+  slug: daon-create-custom-page-request-dto
+- name: CustomPageCreateResponseDto
+  property_count: 7
+  slug: daon-custom-page-create-response-dto
+- name: CustomPageDetailsDto
+  property_count: 14
+  slug: daon-custom-page-details-dto
+- name: CustomPageDto
+  property_count: 12
+  slug: daon-custom-page-dto
+- name: CustomPagePreviewCreateResponseDto
+  property_count: 3
+  slug: daon-custom-page-preview-create-response-dto
+- name: DocumentNumberTrendRecordDto
+  property_count: 10
+  slug: daon-document-number-trend-record-dto
+- name: EmailTrendRecordDto
+  property_count: 10
+  slug: daon-email-trend-record-dto
+- name: JWTTokenResponse
+  property_count: 2
+  slug: daon-jwttoken-response
+- name: PageApiKey
+  property_count: 11
+  slug: daon-page-api-key
+- name: PageCloudSecretDto
+  property_count: 11
+  slug: daon-page-cloud-secret-dto
+- name: PageCustomPageDto
+  property_count: 11
+  slug: daon-page-custom-page-dto
+- name: PageProcessDefinition
+  property_count: 11
+  slug: daon-page-process-definition
+- name: PageProcessInstance
+  property_count: 11
+  slug: daon-page-process-instance
+- name: PageProcessManageProcessInstanceSearchResultDto
+  property_count: 11
+  slug: daon-page-process-manage-process-instance-search-result-dto
+- name: PageProcessTokenLight
+  property_count: 11
+  slug: daon-page-process-token-light
+- name: Page
+  property_count: 11
+  slug: daon-page
 - name: PasscodePolicy
   property_count: 20
   slug: daon-passcode-policy
+- name: PhoneNumberTrendRecordDto
+  property_count: 11
+  slug: daon-phone-number-trend-record-dto
+- name: ProcessArchiveQueryRequestDto
+  property_count: 29
+  slug: daon-process-archive-query-request-dto
+- name: ProcessArchiveQueryResponseDto
+  property_count: 2
+  slug: daon-process-archive-query-response-dto
+- name: ProcessDefinitionTagCreateListDto
+  property_count: 1
+  slug: daon-process-definition-tag-create-list-dto
+- name: ProcessDefinitionTagListDto
+  property_count: 1
+  slug: daon-process-definition-tag-list-dto
+- name: ProcessInstanceArchiveStatusResponse
+  property_count: 2
+  slug: daon-process-instance-archive-status-response
+- name: ProcessInstanceDetailsDto
+  property_count: 23
+  slug: daon-process-instance-details-dto
+- name: ProcessInstanceFraudStateResponse
+  property_count: 4
+  slug: daon-process-instance-fraud-state-response
+- name: ProcessInstanceFullDetailsDto
+  property_count: 30
+  slug: daon-process-instance-full-details-dto
+- name: ProcessManageProcessInstanceSearchResultDto
+  property_count: 18
+  slug: daon-process-manage-process-instance-search-result-dto
+- name: ProcessTokenDto
+  property_count: 22
+  slug: daon-process-token-dto
+- name: ProcessToken
+  property_count: 24
+  slug: daon-process-token
+- name: PushNotificationRecord
+  property_count: 18
+  slug: daon-push-notification-record
+- name: PushNotificationSummary
+  property_count: 13
+  slug: daon-push-notification-summary
+- name: RotateRequest
+  property_count: 3
+  slug: daon-rotate-request
+- name: SendPushNotificationRequest
+  property_count: 5
+  slug: daon-send-push-notification-request
+- name: SendPushNotificationResponse
+  property_count: 1
+  slug: daon-send-push-notification-response
+- name: ShortOIDCSession
+  property_count: 11
+  slug: daon-short-oidcsession
+- name: StartPasscodeAuthenticationResponse
+  property_count: 2
+  slug: daon-start-passcode-authentication-response
+- name: StartPasscodeRegistrationResponse
+  property_count: 3
+  slug: daon-start-passcode-registration-response
+- name: StartPasscodeRenewalResponse
+  property_count: 3
+  slug: daon-start-passcode-renewal-response
+- name: StartTOTPRegRequest
+  property_count: 1
+  slug: daon-start-totpreg-request
+- name: StartTOTPRegistrationResponse
+  property_count: 4
+  slug: daon-start-totpregistration-response
 - name: StoreEventQueryRequest
   property_count: 30
   slug: daon-store-event-query-request
+- name: TenantKey
+  property_count: 9
+  slug: daon-tenant-key
+- name: TOTPValidationRequest
+  property_count: 2
+  slug: daon-totpvalidation-request
+- name: TOTPValidationResult
+  property_count: 2
+  slug: daon-totpvalidation-result
+- name: TrendProcessInstancesResponseDto
+  property_count: 5
+  slug: daon-trend-process-instances-response-dto
+- name: TrendStatisticsResponseDto
+  property_count: 9
+  slug: daon-trend-statistics-response-dto
+- name: UpdateTOTPStatusRequest
+  property_count: 1
+  slug: daon-update-totpstatus-request
 - name: UserAppkey
   property_count: 22
   slug: daon-user-appkey
 - name: UserDataResponse
   property_count: 15
   slug: daon-user-data-response
+- name: UserPasscode
+  property_count: 13
+  slug: daon-user-passcode
 - name: UserPasskey
   property_count: 29
   slug: daon-user-passkey
 - name: User
   property_count: 19
   slug: daon-user
+- name: UserTOTP
+  property_count: 16
+  slug: daon-user-totp
 jsonld:
 - class_count: 120
   name: Daon Context
@@ -444,18 +653,18 @@ modified: '2026-10-18'
 name: Daon
 nav: Providers
 network: true
-overview: 'Daon publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Sessions API, API Keys API, Archive Policies API, and 31 more. Tagged areas include Company, Digital Identity, Identity Verification, Authentication, and Biometrics.
+overview: 'Daon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Admin Sessions API, API Keys API, Archive Policies API, and 31 more. Tagged areas include Company, Digital Identity, Identity Verification, Authentication, and Biometrics.
 
 
   The Daon catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Daon''s developer surface includes changelog, sandbox, authentication, documentation, API reference, support, engineering blog, and 34 more developer resources.'
+  Daon''s developer surface includes changelog, sandbox, authentication, documentation, API reference, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: Daon Plans Pricing
   plan_count: 0
   slug: daon-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Daon Rate Limits
@@ -479,30 +688,47 @@ scopes:
   slug: daon-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.1
+  band: exemplar
+  composite: 69.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 17.9
+      score: 37.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 61.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.52
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 71.2
-    developer_ergonomics: 44.6
-    discoverability: 73.2
-    operational_transparency: 57.9
+    contract_quality: 79.8
+    developer_ergonomics: 61.3
+    discoverability: 83.9
+    operational_transparency: 69.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 65.7
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -518,10 +744,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

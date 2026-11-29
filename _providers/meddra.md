@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 10
   human_in_the_loop: 0
   name: Meddra Agentic Access
   operation_count: 16
   slug: meddra-agentic-access
-  summary_line: 16 operations
+  summary_line: 16 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://mapisbx.meddra.org
@@ -289,11 +293,11 @@ common:
 created: '2026-05-03'
 description: 'MedDRA (Medical Dictionary for Regulatory Activities) is the clinically validated international medical terminology developed under the auspices of the International Council for Harmonisation (ICH) and used by regulatory authorities and the regulated biopharmaceutical industry for adverse event coding, drug safety reporting and pharmacovigilance. It is maintained by the MedDRA Maintenance and Support Services Organization (MSSO), which publishes a new version twice a year in English and more than a dozen translations. The MSSO operates a REST API programme so subscribers can embed MedDRA term search, hierarchy navigation (SOC, HLGT, HLT, PT, LLT), SMQ analysis, version-impact reporting and subscription validation in their own pharmacovigilance and clinical systems. Two API environments are operated: a GxP-assessed one carrying four APIs for validated systems, and a wider non-GxP environment carrying sixteen. Access requires an MSSO subscription.'
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Meddra Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: meddra-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/meddra.png
@@ -311,7 +315,7 @@ modified: '2026-09-17'
 name: Meddra
 nav: Providers
 network: true
-overview: 'Meddra publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Impact API, Details API, Download API, and 12 more. Tagged areas include Medical Terminology, Pharmacovigilance, Drug Safety, Adverse Events, and Regulatory.
+overview: 'Meddra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Data Impact API, Details API, Download API, and 12 more. Tagged areas include Medical Terminology, Pharmacovigilance, Drug Safety, Adverse Events, and Regulatory.
 
 
   The Meddra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -322,7 +326,7 @@ plans:
 - name: Meddra Plans Pricing
   plan_count: 11
   slug: meddra-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Meddra Rate Limits
@@ -345,24 +349,41 @@ scopes:
   slug: meddra-scopes
   summary_line: 3 scopes · implicit
 score:
-  band: developing
-  composite: 40.2
+  band: thin
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 12.1
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 65.7
     catalog_earned_first_party: 12.0
     catalog_gap: 49.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 28.0
-    contract_quality: 50.5
+    contract_quality: 55.0
     developer_ergonomics: 28.0
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 39.2
+    operational_transparency: 14.3
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -378,9 +399,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

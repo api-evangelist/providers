@@ -26,26 +26,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.9
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 13
@@ -1238,6 +1242,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/kinde-account-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/kinde/terms/kinde-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kinde-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kinde/privacy/kinde-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kinde-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kinde/compliance/kinde-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kinde-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kinde/eligibility/kinde-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kinde-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kinde/ai-preferences/kinde-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kinde-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kinde/data-license/kinde-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kinde-data-license.yml
 created: '2026-05-22'
 description: Kinde is a developer-first authentication and customer identity platform that bundles authentication (passwords, passwordless, social, enterprise SSO), authorization (roles, permissions, scopes), B2B organizations, billing, and feature flags into a single integrated product. Founded in Australia, Kinde positions itself as "the fully integrated developer platform — secure and monetize your product from day one" and is used by over 70,000 developers. The platform exposes a Management API for tenant administration and an Account API for end-user self-service flows, both backed by published OpenAPI specs and a large open-source SDK ecosystem on GitHub (TypeScript, React, Next.js, Python, Go, Java, .NET, PHP, Ruby, Elixir, Flutter, iOS, Android, Expo, React Native, SvelteKit, Nuxt, Remix, TanStack Start) plus a Go-based CLI, a Terraform provider, and a Model Context Protocol (MCP) server for AI agents.
 examples:
@@ -1311,13 +1345,13 @@ modified: '2026-09-12'
 name: Kinde
 nav: Providers
 network: true
-overview: 'Kinde publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Applications API, Billing Agreements API, and 28 more. Tagged areas include Authentication, Authorization, Customer Identity, Identity and Access Management, and OAuth.
+overview: 'Kinde publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including API Keys API, Applications API, Billing Agreements API, and 28 more. Tagged areas include Authentication, Authorization, Customer Identity, Identity and Access Management, and OAuth.
 
 
   The Kinde catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Kinde''s developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, changelog, GitHub presence, and 97 more developer resources.'
+  Kinde''s developer surface includes authentication, developer portal, signup flow, pricing, engineering blog, changelog, GitHub presence, and 103 more developer resources.'
 plans:
 - name: Kinde Plans Pricing
   plan_count: 6
@@ -1325,7 +1359,7 @@ plans:
 - name: Kinde Price Estimates
   plan_count: 0
   slug: kinde-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 6
   name: Kinde Rate Limits
@@ -1361,23 +1395,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 88.8
+  composite: 89.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 78.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 89.3
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 51
     catalog_earned: 90.0
     catalog_earned_first_party: 24.0
     catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 68.8
+    contract_quality: 70.0
     developer_ergonomics: 91.1
     discoverability: 68.3
-    operational_transparency: 92.1
-  previous_composite: 88.7
+    operational_transparency: 83.3
+  previous_composite: 89.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1394,8 +1445,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

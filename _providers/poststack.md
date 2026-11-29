@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: EU-hosted email API for transactional and marketing email, with contacts, broadcasts, and analytics
@@ -71,6 +75,11 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: other
+  href: https://artifacts.apis.io/poststack/compliance/poststack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/poststack-compliance.yml
 created: '2026-05-28'
 description: EU-hosted email API for transactional and marketing email, with contacts, broadcasts, and analytics
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/poststack.png
@@ -82,13 +91,24 @@ network: true
 overview: 'PostStack is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Email and Public APIs.
 
 
-  PostStack''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 4
+  PostStack''s developer surface includes engineering blog and 6 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 10.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.62
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -96,21 +116,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 46.4
-    operational_transparency: 10.5
-  previous_composite: 10.2
+    operational_transparency: 9.5
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -119,17 +140,17 @@ score:
 screenshot: https://apis.io/screenshots/poststack/poststack-2026-06-20T192019.png
 security:
 - kind: domain-security
-  name: Poststack Domain Security
+  name: PostStack Domain Security
   slug: poststack-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Poststack Vulnerability Disclosure
+  name: PostStack Vulnerability Disclosure
   slug: poststack-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Poststack Trust Center
+  name: PostStack Trust Center
   slug: poststack-trust-center
-  summary_line: ISO 27001, GDPR
+  summary_line: GDPR
 slug: poststack
 tags:
 - Email

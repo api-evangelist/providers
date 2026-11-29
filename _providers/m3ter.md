@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 175
+- acting_count: 213
   human_in_the_loop: 0
-  name: M3Ter Agentic Access
-  operation_count: 323
+  name: M3ter Agentic Access
+  operation_count: 390
   slug: m3ter-agentic-access
-  summary_line: 323 operations · 175 acting
+  summary_line: 390 operations · 213 acting
 api_count: 1
 apis:
 - baseURL: https://api.m3ter.com
@@ -640,7 +644,7 @@ description: 'm3ter is a usage-based billing and metering engine providing real-
 finops:
 - has_sources: false
   method: generated
-  name: M3Ter Finops
+  name: M3ter Finops
   primary_unit: request
   service_category: API
   slug: m3ter-finops
@@ -651,7 +655,7 @@ modified: '2026-05-19'
 name: M3ter
 nav: Providers
 network: true
-overview: 'M3ter publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AccountPlan API, Aggregation API, and 63 more. Tagged areas include FinOps, Usage-Based Billing, Metering, Billing, and Pricing.
+overview: 'M3ter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Account API, AccountPlan API, Aggregation API, and 63 more. Tagged areas include FinOps, Usage-Based Billing, Metering, Billing, and Pricing.
 
 
   The M3ter catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -659,13 +663,13 @@ overview: 'M3ter publishes 66 API contracts indexed on the [APIs.io](https://api
 
   M3ter''s developer surface includes authentication, documentation, API reference, engineering blog, and 12 more developer resources.'
 plans:
-- name: M3Ter Plans Pricing
+- name: M3ter Plans Pricing
   plan_count: 3
   slug: m3ter-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: M3Ter Rate Limits
+  name: M3ter Rate Limits
   slug: m3ter-rate-limits
 rules:
 - authorship: generated
@@ -681,29 +685,46 @@ rules:
     warn: 17
   slug: m3ter-rules
 scopes:
-- name: M3Ter Scopes
+- name: M3ter Scopes
   scope_count: 6
   slug: m3ter-scopes
   summary_line: 6 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 46.3
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 39.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.75
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 52.2
+    contract_quality: 57.1
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 45.6
+    operational_transparency: 16.7
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     contracts:
@@ -717,8 +738,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -726,19 +747,19 @@ score:
 screenshot: https://apis.io/screenshots/m3ter/m3ter-2026-06-20T184823.png
 security:
 - kind: authentication
-  name: M3Ter Authentication
+  name: M3ter Authentication
   slug: m3ter-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: M3Ter Domain Security
+  name: M3ter Domain Security
   slug: m3ter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: M3Ter Vulnerability Disclosure
+  name: M3ter Vulnerability Disclosure
   slug: m3ter-vulnerability-disclosure
   summary_line: Bugcrowd
 - kind: trust-center
-  name: M3Ter Trust Center
+  name: M3ter Trust Center
   slug: m3ter-trust-center
   summary_line: SOC 2
 slug: m3ter

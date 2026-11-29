@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,62 +11,57 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
+- acting_count: 20
+  human_in_the_loop: 1
   name: Google Cloud Composer Agentic Access
-  operation_count: 8
+  operation_count: 31
   slug: google-cloud-composer-agentic-access
-  summary_line: 8 operations · 3 acting
+  summary_line: 31 operations · 20 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://composer.googleapis.com
   baseurl_source: declared
-  description: Operations for managing Composer environments
-  name: Google Cloud Composer Environments API
-  slug: google-cloud-composer-environments-api
-- baseURL: https://composer.googleapis.com
-  baseurl_source: declared
-  description: Long-running operation management
-  name: Google Cloud Composer Operations API
-  slug: google-cloud-composer-operations-api
-- baseURL: https://composer.googleapis.com
-  baseurl_source: declared
-  description: Operations for listing available image versions
-  name: Google Cloud Composer image versions API
-  slug: google-cloud-composer-image-versions-api
-artifact_total: 21
+  description: The Cloud Composer Projects API from Google Cloud Composer — 21 operation(s) for cloud composer projects.
+  name: Google Cloud Composer Cloud Composer Projects API
+  slug: google-cloud-composer-projects-api
+artifact_total: 27
 collections:
 - collection_type: postman
   name: Google Cloud Composer Environments API
@@ -90,6 +85,98 @@ collections:
   name: Google Cloud Composer API
   slug: open-google-cloud-composer
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/rules/google-cloud-composer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-composer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/rules/google-cloud-composer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-composer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/vocabulary/google-cloud-composer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-composer-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-composer/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/data-model/google-cloud-composer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-composer-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-composer/cli/google-cloud-composer-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-composer-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-composer/changelog/google-cloud-composer-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-composer-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/conventions/google-cloud-composer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-composer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/lifecycle/google-cloud-composer-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-composer-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/errors/google-cloud-composer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-composer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-composer/conformance/google-cloud-composer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-composer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-composer/llms/google-cloud-composer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-composer-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-composer/well-known/google-cloud-composer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-composer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-composer/hosts/google-cloud-composer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-composer-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-composer/packages/google-cloud-composer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-composer-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-composer/packages/google-cloud-composer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-composer-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-452358027:1794446615910342
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-composer/plans/google-cloud-composer-plans-pricing.yml
   title: ''
@@ -113,7 +200,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.google.com/
+  url: https://cloud.google.com/composer
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -188,8 +275,28 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-composer-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-composer/terms/google-cloud-composer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-composer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-composer/eligibility/google-cloud-composer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-composer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-composer/ai-preferences/google-cloud-composer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-composer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-composer/data-license/google-cloud-composer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-composer-data-license.yml
 created: '2026-03-13'
-description: Google Cloud Composer is a fully managed workflow orchestration service built on Apache Airflow. It helps users author, schedule, and monitor data pipelines that span across clouds and on-premises data centers.
+description: Google Cloud Composer is a fully managed workflow orchestration service built on Apache Airflow. It helps users author, schedule, and monitor data pipelines that span across clouds and on-premises data centers. Google now brands the service Managed Service for Apache Airflow (Gen 2 / Gen 3, Airflow 3); the REST API remains Cloud Composer API v1 at composer.googleapis.com with official client libraries in Python, Node.js, Java, Go, .NET and Ruby.
 finops:
 - has_sources: true
   method: derived
@@ -200,9 +307,24 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-composer.png
 json_schemas:
+- name: CheckUpgradeRequest
+  property_count: 1
+  slug: google-cloud-composer-check-upgrade-request
 - name: Google Cloud Composer Environment
   property_count: 7
   slug: google-cloud-composer-environment
+- name: LoadSnapshotRequest
+  property_count: 5
+  slug: google-cloud-composer-load-snapshot-request
+- name: Operation
+  property_count: 5
+  slug: google-cloud-composer-operation
+- name: UserWorkloadsConfigMap
+  property_count: 2
+  slug: google-cloud-composer-user-workloads-config-map
+- name: UserWorkloadsSecret
+  property_count: 2
+  slug: google-cloud-composer-user-workloads-secret
 jsonld:
 - class_count: 8
   name: Google Cloud Composer Context
@@ -213,20 +335,20 @@ modified: '2026-05-19'
 name: Google Cloud Composer
 nav: Providers
 network: true
-overview: 'Google Cloud Composer publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Environments API, Operations API, and image versions API. Tagged areas include Apache Airflow, Data Pipeline, Google Cloud, and Workflow Orchestration.
+overview: 'Google Cloud Composer is listed with 1 API on the [APIs.io](https://apis.io/) network: Cloud Composer Projects API. Tagged areas include Apache Airflow, Data Pipeline, Google Cloud, Workflow Orchestration, and Managed Airflow.
 
 
-  The Google Cloud Composer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Composer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Composer''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Composer''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 38 more developer resources.'
 plans:
 - name: Google Cloud Composer Plans Pricing
   plan_count: 17
   slug: google-cloud-composer-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Google Cloud Composer Rate Limits
   slug: google-cloud-composer-rate-limits
 rules:
@@ -241,45 +363,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-composer-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Composer API Rules
+  rule_count: 64
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 3
+  slug: google-cloud-composer-rules
 scopes:
 - name: Google Cloud Composer Scopes
   scope_count: 1
   slug: google-cloud-composer-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 53.2
+  band: exemplar
+  composite: 71.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.27
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 66.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.4
+    artifact_dirs: 44
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 58.1
-    developer_ergonomics: 48.8
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 53.2
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 75.3
+    developer_ergonomics: 72.0
+    discoverability: 73.2
+    operational_transparency: 71.4
+  previous_composite: 71.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -298,11 +452,19 @@ security:
   name: Google Cloud Composer Vulnerability Disclosure
   slug: google-cloud-composer-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: run-airflow-command
+  slug: google-cloud-composer-run-airflow-command
+- name: snapshot-environment
+  slug: google-cloud-composer-snapshot-environment
 slug: google-cloud-composer
 tags:
 - Apache Airflow
 - Data Pipeline
 - Google Cloud
 - Workflow Orchestration
-website: https://www.google.com/
+- Managed Airflow
+- Orchestration
+website: https://cloud.google.com/composer
 ---

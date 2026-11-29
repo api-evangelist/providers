@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.3
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 0
-  name: Department Of State Agentic Access
+  name: Department of State Agentic Access
   operation_count: 158
   slug: department-of-state-agentic-access
   summary_line: 158 operations · 93 acting
@@ -249,13 +253,28 @@ common:
   title: ''
   type: OpenData
   url: https://www.state.gov/data.json
+- group: commercial
+  href: https://artifacts.apis.io/department-of-state/terms/department-of-state-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/department-of-state-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/department-of-state/privacy/department-of-state-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/department-of-state-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/department-of-state/data-license/department-of-state-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/department-of-state-data-license.yml
 created: '2024-12-03'
 description: 'The U.S. Department of State leads U.S. foreign policy, conducts diplomacy with foreign governments, issues U.S. passports and visas, supports U.S. citizens abroad, and publishes country-specific information and travel advisories. It operates no unified developer portal and issues no API keys, but it does serve several real, anonymous, machine-readable surfaces: the state.gov Content API at https://www.state.gov/wp-json, where 473 WordPress REST routes expose press releases, briefings, reports, biographies, bureaus and country and policy content as structured JSON with no credential; the Office of the Historian Ebook Catalog API, an OPDS Catalog 1.1 feed of the Foreign Relations of the United States series and the only surface the Department documents on a developer page of its own; a DCAT-US 3.0 open data catalog of 397 datasets at https://www.state.gov/data.json; and the Travel Advisories RSS feed. Discovery is the weak point rather than supply — none of the nine State hosts
   probed serves any /.well-known/ document, three of the four State APIs listed in the federal inventory have been retired without notice, and travel.state.gov and the Bureau of Consular Affairs data catalog refuse non-browser clients outright.'
 finops:
 - has_sources: false
   method: generated
-  name: Department Of State Finops
+  name: Department of State Finops
   primary_unit: request
   service_category: API
   slug: department-of-state-finops
@@ -312,15 +331,15 @@ overview: 'Department of State publishes 5 API contracts indexed on the [APIs.io
   The Department of State catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Department of State''s developer surface includes engineering blog, authentication, developer portal, documentation, API reference, support, and 29 more developer resources.'
+  Department of State''s developer surface includes engineering blog, authentication, developer portal, documentation, API reference, support, and 32 more developer resources.'
 plans:
-- name: Department Of State Plans Pricing
+- name: Department of State Plans Pricing
   plan_count: 0
   slug: department-of-state-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Department Of State Rate Limits
+  name: Department of State Rate Limits
   slug: department-of-state-rate-limits
 rules:
 - authorship: unmarked
@@ -336,9 +355,26 @@ rules:
   slug: state-rules
 score:
   band: thin
-  composite: 28.0
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.56
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -346,18 +382,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 44.6
     discoverability: 53.6
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.0
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,8 +405,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -378,15 +414,15 @@ score:
 screenshot: https://apis.io/screenshots/department-of-state/department-of-state-2026-10-11T103654.png
 security:
 - kind: authentication
-  name: Department Of State Authentication
+  name: Department of State Authentication
   slug: department-of-state-authentication
   summary_line: none/http · 2 schemes
 - kind: domain-security
-  name: Department Of State Domain Security
+  name: Department of State Domain Security
   slug: department-of-state-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Department Of State Vulnerability Disclosure
+  name: Department of State Vulnerability Disclosure
   slug: department-of-state-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

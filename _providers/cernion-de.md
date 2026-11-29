@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 563
-  human_in_the_loop: 55
-  name: Cernion De Agentic Access
-  operation_count: 1285
+- acting_count: 547
+  human_in_the_loop: 23
+  name: Cernion Agentic Access
+  operation_count: 1297
   slug: cernion-de-agentic-access
-  summary_line: 1285 operations · 563 acting · 55 human-in-the-loop
+  summary_line: 1297 operations · 547 acting · 23 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.cernion.de
@@ -55,21 +59,25 @@ apis:
   slug: cernion-de-actor-personas-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Manifest API from Cernion — 6 operation(s) for agent manifest.
   name: Cernion Agent Manifest API
   slug: cernion-de-agent-manifest-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: Runtime-managed receipt documents (v0.54.0 foundation). PouchDB-backed CRUD, validation, lifecycle status transitions, and auditable soft-delete.
   name: Cernion Agent Receipts API
   slug: cernion-de-agent-receipts-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Sidecar API from Cernion — 5 operation(s) for agent sidecar.
   name: Cernion Agent Sidecar API
   slug: cernion-de-agent-sidecar-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The agnes-bottleneck API from Cernion — 2 operation(s) for agnes-bottleneck.
   name: Cernion Agnes Bottleneck API
   slug: cernion-de-agnes-bottleneck-api
@@ -80,6 +88,7 @@ apis:
   slug: cernion-de-ai-agent-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The altdaten-assessment API from Cernion — 2 operation(s) for altdaten-assessment.
   name: Cernion Altdaten Assessment API
   slug: cernion-de-altdaten-assessment-api
@@ -90,6 +99,7 @@ apis:
   slug: cernion-de-analytics-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The Assets API from Cernion — 16 operation(s) for assets.
   name: Cernion Assets API
   slug: cernion-de-assets-api
@@ -100,6 +110,7 @@ apis:
   slug: cernion-de-authentication-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The automatisierungsradar API from Cernion — 2 operation(s) for automatisierungsradar.
   name: Cernion Automatisierungsradar API
   slug: cernion-de-automatisierungsradar-api
@@ -760,6 +771,7 @@ apis:
   slug: cernion-de-znp-api
 - baseURL: https://api.cernion.de
   baseurl_source: declared
+  conformant_ops: 0
   description: The Backup And Restore API from Cernion — 8 operation(s) for backup and restore.
   name: Cernion Backup And Restore API
   slug: cernion-de-backup-and-restore-api
@@ -899,14 +911,14 @@ modified: '2026-11-03'
 name: Cernion
 nav: Providers
 network: true
-overview: 'Cernion publishes 144 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actor Personas API, Agent Manifest API, Agent Receipts API, and 141 more. Tagged areas include Energy, Utilities, Data Platform, Decision Support, and Germany.
+overview: 'Cernion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 144 APIs, including Actor Personas API, Agent Manifest API, Agent Receipts API, and 141 more. Tagged areas include Energy, Utilities, Data Platform, Decision Support, and Germany.
 
 
   The Cernion catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Cernion''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -921,22 +933,55 @@ rules:
     warn: 12
   slug: cernion-de-rules
 score:
-  band: thin
-  composite: 30.4
+  band: developing
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 37.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.2
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 45.8
-    developer_ergonomics: 36.3
-    discoverability: 66.1
+    contract_quality: 50.3
+    developer_ergonomics: 58.9
+    discoverability: 73.2
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - germany
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - dach
+    - europe
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -952,20 +997,20 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
-  name: Cernion De Authentication
+  name: Cernion Authentication
   slug: cernion-de-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cernion De Domain Security
+  name: Cernion Domain Security
   slug: cernion-de-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

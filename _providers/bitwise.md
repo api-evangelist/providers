@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -152,6 +156,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitwise/terms/bitwise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitwise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitwise/privacy/bitwise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitwise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitwise/eligibility/bitwise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitwise-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitwise/data-license/bitwise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitwise-data-license.yml
 created: '2026-07-17'
 description: Bitwise Asset Management is a crypto-focused investment manager (founded 2017, offices in San Francisco, New York, London, and Frankfurt) offering crypto index funds, ETFs, separately managed accounts, private funds, and staking products across 70+ vehicles including the Bitwise 10 Crypto Index (BITW) and spot Bitcoin (BITB) and Ethereum (ETHW) ETFs. Bitwise publishes a read-only market-data API for its indexes, ETFs, and fund data via a public Postman developer portal, covering index metadata, historical daily index values, index constituents (prices/supplies/weights), and per-fund data (NAV, AUM, holdings, crypto-per-share, performance). API keys are issued on request. This profile was enriched by the API Evangelist pipeline from the provider's public developer surface.
 image: https://bitwiseinvestments.com/favicon.ico
@@ -160,14 +184,14 @@ modified: '2026-07-18'
 name: Bitwise
 nav: Providers
 network: true
-overview: 'Bitwise publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Funds API, Indexes API, and ET Fs API. Tagged areas include Company, Fintech, Cryptocurrency, Asset Management, and Market Data.
+overview: 'Bitwise publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Funds API, Indexes API, and ET Fs API. Tagged areas include Company, Fintech, Cryptocurrency, Asset Management, and Market Data.
 
 
   The Bitwise catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitwise''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 12 more developer resources.'
-random_paper: 15
+  Bitwise''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 16 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -183,9 +207,20 @@ rules:
   slug: bitwise-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 34.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.92
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -193,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.9
     developer_ergonomics: 63.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 33.0
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -216,8 +251,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

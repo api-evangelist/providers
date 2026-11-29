@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Dealops API provides programmatic access to catalog, quotes, deals, and approvals. Base URL is https://api.dealops.com/external/v1 as documented.
@@ -141,6 +145,26 @@ common:
   title: ''
   type: Website
   url: https://dealops.com/
+- group: commercial
+  href: https://artifacts.apis.io/dealops/terms/dealops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dealops-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dealops/privacy/dealops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dealops-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dealops/eligibility/dealops-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dealops-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dealops/data-license/dealops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dealops-data-license.yml
 coverage:
   checked: '2026-10-22'
   detail: Documentation provides base URL and authentication details but no OpenAPI or other machine‑readable contract is publicly available.
@@ -190,8 +214,8 @@ overview: 'Dealops is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Dealops catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dealops'' developer surface includes authentication, getting-started guide, documentation, and 15 more developer resources.'
-random_paper: 0
+  Dealops'' developer surface includes authentication, getting-started guide, documentation, and 19 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Dealops Rate Limits
@@ -211,23 +235,34 @@ rules:
   slug: dealops-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 32.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.86
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 23.7
-    developer_ergonomics: 22.6
+    contract_quality: 26.4
+    developer_ergonomics: 33.3
     discoverability: 71.4
-    operational_transparency: 31.6
-  previous_composite: 31.1
+    operational_transparency: 28.6
+  previous_composite: 33.9
   provenance:
     conformance: derived
     contracts:
@@ -241,13 +276,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/dealops/dealops-2026-11-03T130355.png
 security:
 - kind: authentication
@@ -265,6 +301,6 @@ tags:
 - Pricing
 - Artificial Intelligence
 - Software-as-a-Service
-- Revenue-Optimization
+- Revenue Optimization
 website: https://dealops.com/
 ---

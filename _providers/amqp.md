@@ -120,19 +120,19 @@ created: '2025'
 description: AMQP (Advanced Message Queuing Protocol) is an open standard for message-oriented middleware governed by OASIS and standardized as ISO/IEC 19464. AMQP 1.0 enables interoperable, asynchronous communication between applications across different platforms and vendors. It defines a wire-level protocol supporting reliable queuing, flexible routing, publish/subscribe, and request/reply messaging patterns. Major implementations include Apache ActiveMQ/Artemis, RabbitMQ, Azure Service Bus, Red Hat AMQ, and Apache Qpid.
 examples:
 - key_count: 5
-  name: Amqp Binding Example
+  name: AMQP Binding Example
   slug: amqp-binding-example
 - key_count: 6
-  name: Amqp Exchange Example
+  name: AMQP Exchange Example
   slug: amqp-exchange-example
 - key_count: 7
-  name: Amqp Message Example
+  name: AMQP Message Example
   slug: amqp-message-example
 - key_count: 14
-  name: Amqp Message Properties Example
+  name: AMQP Message Properties Example
   slug: amqp-message-properties-example
 - key_count: 5
-  name: Amqp Queue Example
+  name: AMQP Queue Example
   slug: amqp-queue-example
 features:
 - description: Guaranteed delivery with acknowledgment and persistence support.
@@ -154,7 +154,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Amqp Finops
+  name: AMQP Finops
   primary_unit: request
   service_category: API
   slug: amqp-finops
@@ -190,19 +190,19 @@ json_schemas:
   property_count: 5
   slug: amqp-queue
 json_structures:
-- name: Amqp Binding Structure
+- name: AMQP Binding Structure
   property_count: 5
   slug: amqp-binding-structure
-- name: Amqp Exchange Structure
+- name: AMQP Exchange Structure
   property_count: 6
   slug: amqp-exchange-structure
-- name: Amqp Message Properties Structure
+- name: AMQP Message Properties Structure
   property_count: 14
   slug: amqp-message-properties-structure
-- name: Amqp Message Structure
+- name: AMQP Message Structure
   property_count: 7
   slug: amqp-message-structure
-- name: Amqp Queue Structure
+- name: AMQP Queue Structure
   property_count: 5
   slug: amqp-queue-structure
 jsonld:
@@ -243,13 +243,13 @@ overview: 'AMQP is listed with 1 API on the [APIs.io](https://apis.io/) network:
 
   AMQP''s developer surface includes developer portal, documentation, and 18 more developer resources.'
 plans:
-- name: Amqp Plans Pricing
+- name: AMQP Plans Pricing
   plan_count: 3
   slug: amqp-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Amqp Rate Limits
+  name: AMQP Rate Limits
   slug: amqp-rate-limits
 rules:
 - authorship: generated
@@ -289,7 +289,7 @@ rules:
 screenshot: https://apis.io/screenshots/amqp/amqp-2026-06-20T171940.png
 security:
 - kind: domain-security
-  name: Amqp Domain Security
+  name: AMQP Domain Security
   slug: amqp-domain-security
   summary_line: TLSv1.3
 slug: amqp

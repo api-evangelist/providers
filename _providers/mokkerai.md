@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Early-access v2 REST API that replaces product-photo backgrounds with AI-generated scenes and upscales images — the same functionality as the Mokker web app. Documented with a POST /v2/replace-backgro
@@ -87,6 +91,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mokker.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/mokkerai/terms/mokkerai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mokkerai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mokkerai/privacy/mokkerai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mokkerai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mokkerai/eligibility/mokkerai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mokkerai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mokkerai/ai-preferences/mokkerai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mokkerai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mokkerai/data-license/mokkerai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mokkerai-data-license.yml
 created: '2026-07-17'
 description: Mokker AI is an AI product-photography tool that replaces the background of a product photo with a realistic, AI-generated scene and upscales images, turning a plain product shot into studio-quality marketing imagery without Photoshop. It serves e-commerce sellers and marketers across categories like cosmetics, electronics, furniture, and jewellery. Mokker is now part of soona (soona.co/mokker) and exposes a v2 REST API in early access that offers the same background-replacement and upscale capabilities as its web app, with free API credits for developers building integrations. Mokker is backed by Point Nine and was added to the API Evangelist network as a portfolio lead.
 image: https://framerusercontent.com/assets/xdLOSfokuQlszbASX5TOpMKlZw.jpg
@@ -98,17 +127,28 @@ network: true
 overview: 'Mokker.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Image Processing, Product Photography, and E-Commerce.
 
 
-  Mokker.ai''s developer surface includes pricing, engineering blog, signup flow, support, and 6 more developer resources.'
+  Mokker.ai''s developer surface includes pricing, engineering blog, signup flow, support, and 11 more developer resources.'
 plans:
-- name: Mokkerai Plans Pricing
+- name: Mokker.ai Plans Pricing
   plan_count: 4
   slug: mokkerai-plans-pricing
-random_paper: 11
+random_paper: 19
 score:
   band: emerging
-  composite: 25.1
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 25.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.39
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -116,13 +156,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 25.1
+  previous_composite: 24.4
   provenance:
     mcp: derived
   regulatory:
@@ -130,9 +170,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +181,7 @@ score:
 screenshot: https://apis.io/screenshots/mokkerai/mokkerai-2026-08-07T184055.png
 security:
 - kind: domain-security
-  name: Mokkerai Domain Security
+  name: Mokker.ai Domain Security
   slug: mokkerai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: mokkerai

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The CoreView Public API provides programmatic access to Microsoft 365 governance operations — delegated administration, operators, platform reporting, license pools, and customer/tenant management — v
@@ -149,6 +153,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/coreview-fka-4ward365-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/coreview-fka-4ward365/terms/coreview-fka-4ward365-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coreview-fka-4ward365-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coreview-fka-4ward365/privacy/coreview-fka-4ward365-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coreview-fka-4ward365-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coreview-fka-4ward365/eligibility/coreview-fka-4ward365-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coreview-fka-4ward365-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coreview-fka-4ward365/ai-preferences/coreview-fka-4ward365-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coreview-fka-4ward365-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coreview-fka-4ward365/data-license/coreview-fka-4ward365-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coreview-fka-4ward365-data-license.yml
 created: '2026-07-17'
 description: CoreView (formerly 4ward365) is an enterprise Microsoft 365 governance, security, and automation platform. It secures the configuration, identity, and access layers of Microsoft 365 tenants and provides delegated administration, license management, reporting, and workflow automation. CoreView exposes a Public API secured with OAuth 2.0 / OpenID Connect (client-credentials flow) through a regional API proxy, plus a CoreFlow Workflow API for triggering and monitoring automation runs. Datacenters are available across the EU, East US, Canada, UK, Australia, and US Government (FedRAMP) regions. This profile was surfaced as a portfolio company of Insight Partners and enriched from CoreView's public developer documentation.
 image: https://logo.clearbit.com/coreview.com
@@ -160,18 +189,29 @@ network: true
 overview: 'CoreView (FKA 4ward365) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Microsoft 365, SaaS Management, Governance, and Security.
 
 
-  CoreView (FKA 4ward365)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 16 more developer resources.'
-random_paper: 8
+  CoreView (FKA 4ward365)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 21 more developer resources.'
+random_paper: 6
 scopes:
-- name: Coreview Fka 4Ward365 Scopes
+- name: CoreView (FKA 4ward365) Scopes
   scope_count: 14
   slug: coreview-fka-4ward365-scopes
   summary_line: 14 scopes · clientCredentials
 score:
   band: thin
-  composite: 36.1
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 34.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.76
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -179,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 36.1
+    operational_transparency: 19.0
+  previous_composite: 36.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -200,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -211,15 +251,15 @@ score:
 screenshot: https://apis.io/screenshots/coreview-fka-4ward365/coreview-fka-4ward365-2026-07-25T210431.png
 security:
 - kind: authentication
-  name: Coreview Fka 4Ward365 Authentication
+  name: CoreView (FKA 4ward365) Authentication
   slug: coreview-fka-4ward365-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Coreview Fka 4Ward365 Domain Security
+  name: CoreView (FKA 4ward365) Domain Security
   slug: coreview-fka-4ward365-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Coreview Fka 4Ward365 Trust Center
+  name: CoreView (FKA 4ward365) Trust Center
   slug: coreview-fka-4ward365-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27018, CIS, FedRAMP, IRAP, GDPR
 slug: coreview-fka-4ward365

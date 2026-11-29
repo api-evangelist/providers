@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
-  human_in_the_loop: 13
+  human_in_the_loop: 0
   name: Predoc Agentic Access
   operation_count: 40
   slug: predoc-agentic-access
-  summary_line: 40 operations · 13 acting · 13 human-in-the-loop
+  summary_line: 40 operations · 13 acting
 api_count: 1
 apis:
 - baseURL: https://partner-sandbox.predoc.ai/api/v1
@@ -83,7 +87,7 @@ apis:
   description: The Retrieval API from Predoc — 2 operation(s) for retrieval.
   name: Predoc Retrieval API
   slug: predoc-retrieval-api
-artifact_total: 23
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Predoc Webhooks
@@ -255,10 +259,23 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/predoc/privacy/predoc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/predoc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/predoc/compliance/predoc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/predoc-compliance.yml
 created: '2026-07-17'
 description: Predoc is an AI-native medical records platform that automates the retrieval, aggregation, normalization, de-duplication, and structured delivery of complete patient histories. It queries health information exchanges (HIEs) and initiates outreach to non-connected providers, ingests faxes, PDFs, and digital formats, and delivers clean, FHIR-compliant clinical data to healthcare organizations and clinical research teams via a REST Partner API, file exports, or direct EHR integration. The Predoc Partner API (v1.4.1) exposes patient management, record-retrieval requests, record uploads, granular clinical document endpoints (medications, labs, imaging, procedures, notes, vaccines, allergies), clinical summaries, and webhook event notifications, secured with short-lived JWT bearer tokens.
 image: https://cdn.prod.website-files.com/6827c1994862c627993a82d8/688c883a300cc1480f08f8a1_favicon_32.png
 json_schemas:
+- name: AnonymousRecordUploadStatusRespDto
+  property_count: 6
+  slug: predoc-anonymous-record-upload-status-resp-dto
 - name: CreateCrrInpDto
   property_count: 13
   slug: predoc-create-crr-inp-dto
@@ -268,15 +285,45 @@ json_schemas:
 - name: CreatePatientWithCrrV2InpDto
   property_count: 23
   slug: predoc-create-patient-with-crr-v2-inp-dto
+- name: CreateWebhookConfigRespDto
+  property_count: 4
+  slug: predoc-create-webhook-config-resp-dto
+- name: GetAccessTokenInput
+  property_count: 2
+  slug: predoc-get-access-token-input
+- name: GetAccessTokenResponse
+  property_count: 1
+  slug: predoc-get-access-token-response
 - name: ModifyCrrInpDto
   property_count: 13
   slug: predoc-modify-crr-inp-dto
 - name: PatientInfoResponseDto
   property_count: 14
   slug: predoc-patient-info-response-dto
+- name: PatientSummaryResDto
+  property_count: 4
+  slug: predoc-patient-summary-res-dto
+- name: RecordUploadV2InpDto
+  property_count: 6
+  slug: predoc-record-upload-v2-inp-dto
+- name: RetrievalCloseRespDto
+  property_count: 4
+  slug: predoc-retrieval-close-resp-dto
+- name: RetrievalStatusRespDto
+  property_count: 7
+  slug: predoc-retrieval-status-resp-dto
 - name: UpdatePatientInformationInpDto
   property_count: 11
   slug: predoc-update-patient-information-inp-dto
+- name: WebhookConfigRespDto
+  property_count: 7
+  slug: predoc-webhook-config-resp-dto
+- name: WebhookConfigurationCreateInpDto
+  property_count: 5
+  slug: predoc-webhook-configuration-create-inp-dto
+- name: WebhookConfigurationUpdateInpDto
+  property_count: 5
+  slug: predoc-webhook-configuration-update-inp-dto
 jsonld:
 - class_count: 120
   name: Predoc Context
@@ -287,13 +334,13 @@ modified: '2026-07-20'
 name: Predoc
 nav: Providers
 network: true
-overview: 'Predoc publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documents API, Events API, and 4 more. Tagged areas include Company, Healthcare, Medical Records, Health Information Exchange, and FHIR.
+overview: 'Predoc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Documents API, Events API, and 4 more. Tagged areas include Company, Healthcare, Medical Records, Health Information Exchange, and FHIR.
 
 
   The Predoc catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Predoc''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 29 more developer resources.'
+  Predoc''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 31 more developer resources.'
 random_paper: 13
 rules:
 - authorship: generated
@@ -310,23 +357,40 @@ rules:
   slug: predoc-rules
 score:
   band: strong
-  composite: 59.8
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 12.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 73.4
+    contract_quality: 75.3
     developer_ergonomics: 66.1
-    discoverability: 74.1
-    operational_transparency: 47.4
-  previous_composite: 55.0
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,9 +410,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

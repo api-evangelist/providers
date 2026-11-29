@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,21 +41,22 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Spoton Agentic Access
+  name: SpotOn Agentic Access
   operation_count: 26
   slug: spoton-agentic-access
   summary_line: 26 operations · 2 acting
 api_count: 15
 apis:
-- baseURL: https://restaurantapi.spoton.com/posexport/v1
-  baseurl_source: declared
+- baseURL: https://api.seatninja.com
+  baseurl_source: contract
   description: Available reservation times and wait-time lookups.
   name: SpotOn Availability API
   slug: spoton-availability-api
@@ -106,13 +110,13 @@ apis:
   description: Hierarchical report categories used to group menu items.
   name: SpotOn Report Categories API
   slug: spoton-report-categories-api
-- baseURL: https://restaurantapi.spoton.com/posexport/v1
-  baseurl_source: declared
+- baseURL: https://api.seatninja.com
+  baseurl_source: contract
   description: Create and manage guest reservations.
   name: SpotOn Reservations API
   slug: spoton-reservations-api
-- baseURL: https://restaurantapi.spoton.com/posexport/v1
-  baseurl_source: declared
+- baseURL: https://api.seatninja.com
+  baseurl_source: contract
   description: Restaurants accessible with the API key.
   name: SpotOn Restaurants API
   slug: spoton-restaurants-api
@@ -121,8 +125,8 @@ apis:
   description: Employee shift clock-in and clock-out records.
   name: SpotOn Time Clock Entries API
   slug: spoton-time-clock-entries-api
-- baseURL: https://restaurantapi.spoton.com/posexport/v1
-  baseurl_source: declared
+- baseURL: https://api.seatninja.com
+  baseurl_source: contract
   description: Add guests to a restaurant waitlist.
   name: SpotOn Waitlist API
   slug: spoton-waitlist-api
@@ -422,7 +426,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Spoton Finops
+  name: SpotOn Finops
   primary_unit: ''
   service_category: Restaurant Technology + Payments
   slug: spoton-finops
@@ -647,13 +651,13 @@ overview: 'SpotOn is listed with 15 APIs on the [APIs.io](https://apis.io/) netw
 
   SpotOn''s developer surface includes authentication, documentation, pricing, support, engineering blog, and 15 more developer resources.'
 plans:
-- name: Spoton Plans Pricing
+- name: SpotOn Plans Pricing
   plan_count: 3
   slug: spoton-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 3
-  name: Spoton Rate Limits
+  name: SpotOn Rate Limits
   slug: spoton-rate-limits
 rules:
 - authorship: generated
@@ -682,22 +686,45 @@ rules:
 score:
   band: developing
   composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 19.5
+      score: 14.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 31.3
+    contract_quality: 35.6
     developer_ergonomics: 65.5
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 35.3
+    discoverability: 78.6
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -710,9 +737,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -720,15 +747,15 @@ score:
 screenshot: https://apis.io/screenshots/spoton/spoton-2026-06-20T194358.png
 security:
 - kind: authentication
-  name: Spoton Authentication
+  name: SpotOn Authentication
   slug: spoton-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spoton Domain Security
+  name: SpotOn Domain Security
   slug: spoton-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Spoton Trust Center
+  name: SpotOn Trust Center
   slug: spoton-trust-center
   summary_line: SOC 2, PCI DSS
 slug: spoton

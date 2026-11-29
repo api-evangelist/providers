@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Drop-in OpenAI API offering 40+ models via a single base URL and av_mcp_ key.
@@ -89,6 +93,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://avots.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/avots-ai/terms/avots-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avots-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avots-ai/privacy/avots-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avots-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avots-ai/eligibility/avots-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avots-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avots-ai/ai-preferences/avots-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avots-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avots-ai/data-license/avots-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avots-ai-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: The provider documents an OpenAI-compatible API at https://avots.ai/openai but offers no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC, or WSDL contract.
@@ -108,40 +137,57 @@ network: true
 overview: 'avots.ai is listed with 1 API on the [APIs.io](https://apis.io/) network: OpenAI-compatible API. Tagged areas include Artificial Intelligence, Subscription, Generative AI, Platform, and Aggregator.
 
 
-  avots.ai''s developer surface includes pricing and 8 more developer resources.'
+  avots.ai''s developer surface includes pricing and 13 more developer resources.'
 plans:
-- name: Avots Ai Plans Pricing
+- name: avots.ai Plans Pricing
   plan_count: 0
   slug: avots-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Avots Ai Rate Limits
+  name: avots.ai Rate Limits
   slug: avots-ai-rate-limits
 scopes:
-- name: Avots Ai Scopes
+- name: avots.ai Scopes
   scope_count: 0
   slug: avots-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 16.6
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    base: 22.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.14
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 20.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.1
   provenance:
     conformance: unknown
     mcp: derived
@@ -150,9 +196,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,11 +206,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Avots Ai Authentication
+  name: avots.ai Authentication
   slug: avots-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Avots Ai Domain Security
+  name: avots.ai Domain Security
   slug: avots-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: avots-ai

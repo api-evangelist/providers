@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 3.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/withco-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/withco/terms/withco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/withco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/withco/privacy/withco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/withco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/withco/eligibility/withco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/withco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/withco/ai-preferences/withco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/withco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/withco/data-license/withco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/withco-data-license.yml
 created: '2026-07-17'
 description: Withco, now operating as With at with.us (the original with.co domain 301-redirects there), is rebuilding main street one share at a time. The company helps small business owners buy the commercial buildings they operate in, stacking the owner's investment, seller financing, and community investor capital to meet the deal price, grounding offers in comparable sales, and giving each business a public investor page to tell its story to potential backers. Withco is a consumer/community real-estate platform and publishes no public developer API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/withco.png
@@ -99,13 +128,24 @@ network: true
 overview: 'Withco is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Small Business, Commercial Real Estate, and Investing.
 
 
-  Withco''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 6
+  Withco''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.53
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,21 +153,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 11.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

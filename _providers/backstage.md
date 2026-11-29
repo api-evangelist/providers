@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-11-06'
+  score: 60.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 24
   human_in_the_loop: 0
   name: Backstage Agentic Access
   operation_count: 67
   slug: backstage-agentic-access
-  summary_line: 67 operations · 25 acting
+  summary_line: 67 operations · 24 acting
 api_count: 13
 apis:
 - baseURL: https://{backstageHost}/api/scaffolder
@@ -233,6 +237,11 @@ collections:
   name: Backstage Auth Actions Token Verification API
   slug: open-backstage-token-verification-api
 common:
+- group: other
+  href: https://artifacts.apis.io/backstage/capabilities/backstage-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/backstage-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -664,18 +673,18 @@ modified: '2026-09-04'
 name: Backstage
 nav: Providers
 network: true
-overview: 'Backstage publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Authentication API, Authorization API, and 20 more. Tagged areas include Developer Portal, Internal Developer Platform, Software Catalog, Open Source, and Platform Engineering.
+overview: 'Backstage publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Actions API, Authentication API, Authorization API, and 20 more. Tagged areas include Developer Portal, Internal Developer Platform, Software Catalog, Open Source, and Platform Engineering.
 
 
   The Backstage catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Backstage''s developer surface includes sandbox, changelog, CLI, API reference, support, authentication, documentation, and 42 more developer resources.'
+  Backstage''s developer surface includes sandbox, changelog, CLI, API reference, support, authentication, documentation, and 43 more developer resources.'
 plans:
 - name: Backstage Plans Pricing
   plan_count: 4
   slug: backstage-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 6
   name: Backstage Rate Limits
@@ -723,9 +732,26 @@ scopes:
   summary_line: 1 scope
 score:
   band: strong
-  composite: 61.6
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 54.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.55
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 42
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -733,13 +759,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 45.5
-    contract_quality: 62.0
+    contract_quality: 62.1
     developer_ergonomics: 86.9
     discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 61.6
+    operational_transparency: 54.8
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -756,8 +782,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

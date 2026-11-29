@@ -1,0 +1,454 @@
+---
+access_model:
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - rate-limits
+  - security
+  - sandbox
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    pagination_ratio: partial
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    reversibility_documented: verified
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 61.8
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 92
+  human_in_the_loop: 1
+  name: TokPortal Agentic Access
+  operation_count: 176
+  slug: tokportal-com-agentic-access
+  summary_line: 176 operations · 92 acting · 1 human-in-the-loop
+api_count: 1
+apis:
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Account Configuration API from TokPortal — 3 operation(s) for account configuration.
+  name: TokPortal Account Configuration API
+  slug: tokportal-com-account-configuration-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Accounts API from TokPortal — 38 operation(s) for accounts.
+  name: TokPortal Accounts API
+  slug: tokportal-com-accounts-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: Model discovery, quoted generation, assets and a separate USD wallet.
+  name: TokPortal AI API
+  slug: tokportal-com-ai-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Analytics API from TokPortal — 19 operation(s) for analytics.
+  name: TokPortal Analytics API
+  slug: tokportal-com-analytics-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Bundles API from TokPortal — 8 operation(s) for bundles.
+  name: TokPortal Bundles API
+  slug: tokportal-com-bundles-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Comments API from TokPortal — 19 operation(s) for comments.
+  name: TokPortal Comments API
+  slug: tokportal-com-comments-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Credits API from TokPortal — 4 operation(s) for credits.
+  name: TokPortal Credits API
+  slug: tokportal-com-credits-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Messages API from TokPortal — 2 operation(s) for messages.
+  name: TokPortal Messages API
+  slug: tokportal-com-messages-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Profile API from TokPortal — 1 operation(s) for profile.
+  name: TokPortal Profile API
+  slug: tokportal-com-profile-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Reference API from TokPortal — 2 operation(s) for reference.
+  name: TokPortal Reference API
+  slug: tokportal-com-reference-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Uploads API from TokPortal — 5 operation(s) for uploads.
+  name: TokPortal Uploads API
+  slug: tokportal-com-uploads-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Videos API from TokPortal — 15 operation(s) for videos.
+  name: TokPortal Videos API
+  slug: tokportal-com-videos-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Warming API from TokPortal — 5 operation(s) for warming.
+  name: TokPortal Warming API
+  slug: tokportal-com-warming-api
+- baseURL: https://app.tokportal.com/api/ext
+  baseurl_source: declared
+  description: The Webhooks API from TokPortal — 6 operation(s) for webhooks.
+  name: TokPortal Webhooks API
+  slug: tokportal-com-webhooks-api
+artifact_total: 33
+asyncapis:
+- description: ''
+  name: Tokportal Com Webhooks
+  slug: tokportal-com-webhooks
+common:
+- group: agent
+  href: https://artifacts.apis.io/tokportal-com/agentic-access/tokportal-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/tokportal-com-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/tokportal-com/rate-limits/tokportal-com-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/tokportal-com-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/tokportal-com/plans/tokportal-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/tokportal-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/rules/tokportal-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/tokportal-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/json-ld/tokportal-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/tokportal-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/vocabulary/tokportal-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/tokportal-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/tokportal-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/asyncapi/tokportal-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/tokportal-com-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/data-model/tokportal-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/tokportal-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/tokportal-com/changelog/tokportal-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/tokportal-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/conventions/tokportal-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/tokportal-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/conventions/tokportal-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/tokportal-com-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/tokportal-com/sandbox/tokportal-com-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/tokportal-com-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/tokportal-com/authentication/tokportal-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/tokportal-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/lifecycle/tokportal-com-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/tokportal-com-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/errors/tokportal-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/tokportal-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/tokportal-com/conformance/tokportal-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/tokportal-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/tokportal-com/llms/tokportal-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/tokportal-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/tokportal-com/well-known/tokportal-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/tokportal-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/tokportal-com/hosts/tokportal-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/tokportal-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/tokportal-com/vendors/tokportal-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/tokportal-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/tokportal-com/packages/tokportal-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/tokportal-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/tokportal-com/packages/tokportal-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/tokportal-com-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.tokportal.com/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.tokportal.com/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.tokportal.com/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://app.tokportal.com/auth/signin
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.tokportal.com
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developers.tokportal.com/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.tokportal.com/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.tokportal.com/getting-started
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.tokportal.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.tokportal.com/api-reference/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/tokportal
+- group: auth
+  href: https://artifacts.apis.io/tokportal-com/security/tokportal-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/tokportal-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://tokportal.com/
+created: '2026-11-26'
+description: TokPortal offers a platform for businesses to create and manage real TikTok and Instagram accounts in multiple countries, starting with the United States. It provides tools to publish content at scale, warm accounts with niche‑specific activity, and view analytics on views, engagement and follower growth. The service integrates with existing workflows via dashboards, APIs and AI assistants, enabling bulk account creation, scheduling and comment handling.
+image: https://www.tokportal.com/opengraph.jpg
+json_schemas:
+- name: BatchConfigureVideosRequest
+  property_count: 2
+  slug: tokportal-com-batch-configure-videos-request
+- name: ConfigureVideoRequest
+  property_count: 28
+  slug: tokportal-com-configure-video-request
+- name: CreateBulkBundlesRequest
+  property_count: 14
+  slug: tokportal-com-create-bulk-bundles-request
+- name: CreateBundleRequest
+  property_count: 16
+  slug: tokportal-com-create-bundle-request
+- name: CreditCostsResponse
+  property_count: 1
+  slug: tokportal-com-credit-costs-response
+- name: WebhookEventsResponse
+  property_count: 1
+  slug: tokportal-com-webhook-events-response
+jsonld:
+- class_count: 120
+  name: Tokportal Com Context
+  property_count: 311
+  slug: tokportal-com-context
+layout: provider
+modified: '2026-11-26'
+name: TokPortal
+nav: Providers
+network: true
+overview: 'TokPortal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account Configuration API, Accounts API, AI API, and 11 more. Tagged areas include TikTok, Instagram, Account Creation, Content Publishing, and Analytics.
+
+
+  The TokPortal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+
+
+  TokPortal''s developer surface includes changelog, sandbox, authentication, pricing, engineering blog, getting-started guide, documentation, and 29 more developer resources.'
+plans:
+- name: TokPortal Plans Pricing
+  plan_count: 5
+  slug: tokportal-com-plans-pricing
+random_paper: 4
+rate_limits:
+- limit_count: 1
+  name: TokPortal Rate Limits
+  slug: tokportal-com-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: TokPortal API Rules
+  rule_count: 60
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 3
+    warn: 14
+  slug: tokportal-com-rules
+score:
+  band: strong
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.3
+  coverage:
+    artifact_dirs: 28
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 70.4
+    developer_ergonomics: 68.5
+    discoverability: 73.2
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 1
+      marker_coverage: 7.1
+      total: 14
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: TokPortal Authentication
+  slug: tokportal-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: TokPortal Domain Security
+  slug: tokportal-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 5
+skills:
+- name: tokportal-com-create-and-approve-comment-task
+  slug: tokportal-com-create-and-approve-comment-task
+- name: tokportal-com-create-and-publish-bundle
+  slug: tokportal-com-create-and-publish-bundle
+- name: tokportal-com-create-and-test-webhook
+  slug: tokportal-com-create-and-test-webhook
+- name: tokportal-com-refresh-analytics
+  slug: tokportal-com-refresh-analytics
+- name: tokportal-com-send-reply-and-check
+  slug: tokportal-com-send-reply-and-check
+slug: tokportal-com
+tags:
+- TikTok
+- Instagram
+- Account Creation
+- Content Publishing
+- Analytics
+- Social Distribution
+- Workflow Integration
+website: https://tokportal.com/
+---

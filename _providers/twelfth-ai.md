@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.4
-  scored_at: '2026-11-06'
+  score: 74.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Twelfth Ai Agentic Access
+  name: twelfth-ai Agentic Access
   operation_count: 2
   slug: twelfth-ai-agentic-access
   summary_line: 2 operations
@@ -63,6 +67,11 @@ asyncapis:
   name: Twelfth Ai Webhooks
   slug: twelfth-ai-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/twelfth-ai/mcp/twelfth-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/twelfth-ai-hosted-mcp.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -213,6 +222,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://twelfth.ai/legals/privacy
+- group: commercial
+  href: https://artifacts.apis.io/twelfth-ai/terms/twelfth-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twelfth-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twelfth-ai/privacy/twelfth-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twelfth-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twelfth-ai/compliance/twelfth-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/twelfth-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/twelfth-ai/eligibility/twelfth-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twelfth-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/twelfth-ai/ai-preferences/twelfth-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twelfth-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/twelfth-ai/data-license/twelfth-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twelfth-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -248,14 +287,14 @@ modified: '2026-10-20'
 name: twelfth-ai
 nav: Providers
 network: true
-overview: 'twelfth-ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Tasks API and Workspace API. Tagged areas include Company, Retail, Commerce, Artificial Intelligence, and Workspace.
+overview: 'twelfth-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Tasks API and Workspace API. Tagged areas include Company, Retail, Commerce, Artificial Intelligence, and Workspace.
 
 
   The twelfth-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  twelfth-ai''s developer surface includes pricing, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 26 more developer resources.'
-random_paper: 5
+  twelfth-ai''s developer surface includes pricing, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 33 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -270,30 +309,41 @@ rules:
     warn: 1
   slug: twelfth-ai-rules
 score:
-  band: developing
-  composite: 48.3
+  band: strong
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 60.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.79
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 62.8
+    artifact_dirs: 32
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 74.6
-    developer_ergonomics: 34.5
-    discoverability: 74.1
-    operational_transparency: 31.6
+    contract_quality: 74.0
+    developer_ergonomics: 57.1
+    discoverability: 93.3
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.1
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,16 +352,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -319,19 +369,19 @@ score:
 screenshot: https://apis.io/screenshots/twelfth-ai/twelfth-ai-2026-11-03T145306.png
 security:
 - kind: authentication
-  name: Twelfth Ai Authentication
+  name: twelfth-ai Authentication
   slug: twelfth-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Twelfth Ai Domain Security
+  name: twelfth-ai Domain Security
   slug: twelfth-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Twelfth Ai Vulnerability Disclosure
+  name: twelfth-ai Vulnerability Disclosure
   slug: twelfth-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Twelfth Ai Trust Center
+  name: twelfth-ai Trust Center
   slug: twelfth-ai-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: twelfth-ai

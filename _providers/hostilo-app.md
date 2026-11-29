@@ -1,0 +1,343 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    reversibility_documented: documented
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 57.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: Hostilo Agentic Access
+  operation_count: 11
+  slug: hostilo-app-agentic-access
+  summary_line: 11 operations · 5 acting
+api_count: 1
+apis:
+- baseURL: https://hostilo.app/api/v1
+  baseurl_source: declared
+  description: 'Multi-file projects: several files at once or a ZIP.'
+  name: Hostilo Files API
+  slug: hostilo-app-files-api
+- baseURL: https://hostilo.app/api/v1
+  baseurl_source: declared
+  description: List, read, create and publish sites.
+  name: Hostilo Sites API
+  slug: hostilo-app-sites-api
+- baseURL: https://hostilo.app/api/v1
+  baseurl_source: declared
+  description: Page views and visitors.
+  name: Hostilo Statistics API
+  slug: hostilo-app-statistics-api
+- baseURL: https://hostilo.app/api/v1
+  baseurl_source: declared
+  description: Ready-made Hostilo designs for createSite.
+  name: Hostilo Templates API
+  slug: hostilo-app-templates-api
+- baseURL: https://hostilo.app/api/v1
+  baseurl_source: declared
+  description: Version history and one-call restore.
+  name: Hostilo Versions API
+  slug: hostilo-app-versions-api
+artifact_total: 19
+common:
+- group: agent
+  href: https://artifacts.apis.io/hostilo-app/agentic-access/hostilo-app-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/hostilo-app-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/hostilo-app/rules/hostilo-app-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hostilo-app-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hostilo-app/json-ld/hostilo-app-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hostilo-app-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hostilo-app/vocabulary/hostilo-app-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hostilo-app-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/hostilo-app/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/hostilo-app/data-model/hostilo-app-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/hostilo-app-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/hostilo-app/security/hostilo-app-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/hostilo-app-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/hostilo-app/authentication/hostilo-app-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/hostilo-app-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/hostilo-app/errors/hostilo-app-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/hostilo-app-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/hostilo-app/conformance/hostilo-app-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/hostilo-app-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/hostilo-app/llms/hostilo-app-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hostilo-app-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/hostilo-app/well-known/hostilo-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/hostilo-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/hostilo-app/well-known/hostilo-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hostilo-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hostilo-app/hosts/hostilo-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hostilo-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hostilo-app/vendors/hostilo-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hostilo-app-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hostilo.app/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hostilo.app/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://hostilo.app/login
+- group: auth
+  href: https://artifacts.apis.io/hostilo-app/security/hostilo-app-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/hostilo-app-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/hostilo-app/security/hostilo-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hostilo-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://hostilo.app/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://hostilo.app/docs
+- group: company
+  title: ''
+  type: Blog
+  url: https://hostilo.app/blog/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://hostilo.app/#pricing
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://hostilo.app/status
+created: '2026-11-11'
+description: Hostilo provides a free, no‑card static hosting platform that lets users paste HTML generated by AI models like ChatGPT or Claude, preview it, and publish a shareable HTTPS link. The service runs entirely in the browser, requires no GitHub account, build steps, or server setup, and offers a free plan for unlimited public sites. It targets developers and hobbyists looking for quick AI‑generated web content hosting.
+image: https://hostilo.app/og/home-en.jpg
+json_schemas:
+- name: CreateSiteRequest
+  property_count: 8
+  slug: hostilo-app-create-site-request
+- name: GetSiteResponse
+  property_count: 16
+  slug: hostilo-app-get-site-response
+- name: ImportResponse
+  property_count: 10
+  slug: hostilo-app-import-response
+- name: ImportZipRequest
+  property_count: 5
+  slug: hostilo-app-import-zip-request
+- name: PublishFilesRequest
+  property_count: 5
+  slug: hostilo-app-publish-files-request
+- name: SiteStatsResponse
+  property_count: 12
+  slug: hostilo-app-site-stats-response
+jsonld:
+- class_count: 19
+  name: Hostilo App Context
+  property_count: 58
+  slug: hostilo-app-context
+layout: provider
+modified: '2026-11-11'
+name: Hostilo
+nav: Providers
+network: true
+overview: 'Hostilo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Files API, Sites API, Statistics API, and 2 more. Tagged areas include Company, Hosting, Artificial Intelligence, Free, and Static.
+
+
+  The Hostilo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Hostilo''s developer surface includes authentication, documentation, engineering blog, pricing, and 21 more developer resources.'
+random_paper: 18
+rules:
+- authorship: generated
+  effective_rule_count: 116
+  extends:
+  - spectral:oas
+  name: Hostilo API Rules
+  rule_count: 75
+  severity_counts:
+    error: 73
+    hint: 0
+    info: 1
+    warn: 1
+  slug: hostilo-app-rules
+score:
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.92
+  coverage:
+    artifact_dirs: 21
+    catalog_earned: 62.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 52.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 36.2
+    contract_governance: 22.0
+    contract_quality: 76.7
+    developer_ergonomics: 25.6
+    discoverability: 83.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 5
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Hostilo Authentication
+  slug: hostilo-app-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Hostilo Domain Security
+  slug: hostilo-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Hostilo Vulnerability Disclosure
+  slug: hostilo-app-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: hostilo-app-create-and-publish-site
+  slug: hostilo-app-create-and-publish-site
+- name: hostilo-app-restore-site-version
+  slug: hostilo-app-restore-site-version
+slug: hostilo-app
+tags:
+- Company
+- Hosting
+- Artificial Intelligence
+- Free
+- Static
+website: https://hostilo.app/
+---

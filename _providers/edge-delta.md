@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -356,6 +360,31 @@ common:
   title: ''
   type: Website
   url: https://edgedelta.com
+- group: commercial
+  href: https://artifacts.apis.io/edge-delta/terms/edge-delta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edge-delta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edge-delta/privacy/edge-delta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edge-delta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/edge-delta/eligibility/edge-delta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edge-delta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/edge-delta/ai-preferences/edge-delta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/edge-delta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/edge-delta/data-license/edge-delta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edge-delta-data-license.yml
 created: '2026-07-17'
 description: Edge Delta is an AI-powered observability platform that pairs enterprise-grade telemetry pipelines with agentic AI Teammates for SRE, security, and DevOps teams. Its intelligent pipelines control and route logs, metrics, traces, and events from any source to any destination with in-stream reduction, shaping, and enrichment, while AI Teammates continuously analyze streaming production data to automate root cause analysis and reduce alert fatigue. Edge Delta exposes a public REST API (X-ED-API-Token auth) for managing pipeline configurations, integrations, dashboards, lookup tables, and rehydrations, plus querying logs, metrics, and events — complemented by the edx CLI, an official MCP server, a Terraform provider, and published Agent Skills.
 finops:
@@ -376,13 +405,13 @@ modified: '2026-10-06'
 name: Edge Delta
 nav: Providers
 network: true
-overview: 'Edge Delta publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Add Source API, Agent Configs API, and 16 more. Tagged areas include Company, Observability, Telemetry Pipelines, Logging, and Metrics.
+overview: 'Edge Delta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Access API, Add Source API, Agent Configs API, and 16 more. Tagged areas include Company, Observability, Telemetry Pipelines, Logging, and Metrics.
 
 
   The Edge Delta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Edge Delta''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Edge Delta''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Edge Delta Plans Pricing
   plan_count: 3
@@ -390,7 +419,7 @@ plans:
 - name: Edge Delta Price Estimates
   plan_count: 0
   slug: edge-delta-price-estimates
-random_paper: 12
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -406,23 +435,40 @@ rules:
   slug: edge-delta-rules
 score:
   band: strong
-  composite: 63.8
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.16
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 51.9
+    contract_quality: 56.5
     developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 62.5
+    operational_transparency: 33.3
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -442,9 +488,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

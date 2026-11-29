@@ -22,30 +22,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Weights And Biases Agentic Access
+  name: Weights & Biases Agentic Access
   operation_count: 29
   slug: weights-and-biases-agentic-access
   summary_line: 29 operations · 27 acting
@@ -89,6 +93,7 @@ apis:
   slug: weights-and-biases-refs-api
 - baseURL: https://api.wandb.ai/graphql
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service API from Weights & Biases — 2 operation(s) for service.
   name: Weights & Biases Service API
   slug: weights-and-biases-service-api
@@ -215,12 +220,17 @@ common:
   title: ''
   type: FinOps
   url: finops/weights-and-biases-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/weights-and-biases/data-license/weights-and-biases-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weights-and-biases-data-license.yml
 created: '2026-05-08'
 description: Weights & Biases is the ML developer platform for experiment tracking, model registry, artifact management, sweeps, reports, and (Weave) GenAI evaluation. The W&B API is primarily a GraphQL endpoint, surfaced through a Python `wandb.Api` SDK.
 finops:
 - has_sources: true
   method: derived
-  name: Weights And Biases Finops
+  name: Weights & Biases Finops
   primary_unit: subscription
   service_category: ''
   slug: weights-and-biases-finops
@@ -235,24 +245,24 @@ modified: '2026-05-08'
 name: Weights & Biases
 nav: Providers
 network: true
-overview: 'Weights & Biases publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Costs API, Feedback API, and 8 more. Tagged areas include Machine Learning, MLOps, Experiment Tracking, Model Registry, and Generative AI.
+overview: 'Weights & Biases publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Calls API, Costs API, Feedback API, and 8 more. Tagged areas include Machine Learning, MLOps, Experiment Tracking, Model Registry, and Generative AI.
 
 
   The Weights & Biases catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Weights & Biases'' developer surface includes authentication, developer portal, pricing, and 15 more developer resources.'
+  Weights & Biases'' developer surface includes authentication, developer portal, pricing, and 16 more developer resources.'
 plans:
-- name: Weights And Biases Plans Pricing
+- name: Weights & Biases Plans Pricing
   plan_count: 4
   slug: weights-and-biases-plans-pricing
-- name: Weights And Biases Price Estimates
+- name: Weights & Biases Price Estimates
   plan_count: 0
   slug: weights-and-biases-price-estimates
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Weights And Biases Rate Limits
+  name: Weights & Biases Rate Limits
   slug: weights-and-biases-rate-limits
 rules:
 - authorship: generated
@@ -269,9 +279,31 @@ rules:
   slug: weights-and-biases-rules
 score:
   band: developing
-  composite: 47.2
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    - against: base
+      contribution: 5.78
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.06
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -279,16 +311,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 46.7
+    contract_quality: 54.0
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 47.2
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     contracts:
@@ -302,8 +334,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,15 +343,15 @@ score:
 screenshot: https://apis.io/screenshots/weights-and-biases/weights-and-biases-2026-06-20T201349.png
 security:
 - kind: authentication
-  name: Weights And Biases Authentication
+  name: Weights & Biases Authentication
   slug: weights-and-biases-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Weights And Biases Domain Security
+  name: Weights & Biases Domain Security
   slug: weights-and-biases-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Weights And Biases Vulnerability Disclosure
+  name: Weights & Biases Vulnerability Disclosure
   slug: weights-and-biases-vulnerability-disclosure
   summary_line: no policy recorded
 slug: weights-and-biases

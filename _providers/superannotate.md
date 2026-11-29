@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.4
-  scored_at: '2026-11-06'
+  score: 13.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API and Python SDK for managing annotation projects, datasets, folders, items, annotations, annotation classes, exports, custom metadata, subsets, images, and team operations on the SuperAnnotate
@@ -112,12 +116,17 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/superannotate-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/superannotate/compliance/superannotate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/superannotate-compliance.yml
 created: 2026-06-12
 description: SuperAnnotate is an AI data annotation platform purpose-built for computer vision and NLP teams that need to build, fine-tune, and iterate machine learning models with high-quality training data. The platform provides a Python SDK and REST API for managing annotation projects, datasets, folders, items, annotation classes, exports, and team workflows programmatically. SuperAnnotate's Orchestrate module enables event-driven automation pipelines with configurable compute hours, while Agent Hub offers MCP server integration for AI agent workflows. The platform integrates natively with AWS, GCP, Azure, Databricks, and Snowflake, supporting enterprise-grade data governance and security requirements.
 finops:
 - has_sources: false
   method: generated
-  name: Superannotate Finops
+  name: SuperAnnotate Finops
   primary_unit: ''
   service_category: ''
   slug: superannotate-finops
@@ -133,7 +142,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.superannotate.com over HTTP; 10 tools listed.
   name: SuperAnnotate MCP Server
   slug: superannotate
-modified: 2026-06-12
+modified: '2026-06-12'
 name: SuperAnnotate
 nav: Providers
 network: true
@@ -143,35 +152,46 @@ overview: 'SuperAnnotate is listed with 1 API on the [APIs.io](https://apis.io/)
   The SuperAnnotate catalog on APIs.io includes 1 JSON-LD context.
 
 
-  SuperAnnotate''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  SuperAnnotate''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Superannotate Plans Pricing
+- name: SuperAnnotate Plans Pricing
   plan_count: 3
   slug: superannotate-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Superannotate Rate Limits
+  name: SuperAnnotate Rate Limits
   slug: superannotate-rate-limits
 score:
   band: emerging
-  composite: 24.3
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    base: 23.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.04
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 23.7
-  previous_composite: 22.2
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 23.0
   provenance:
     mcp: first-party
   regulatory:
@@ -179,9 +199,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,11 +210,11 @@ score:
 screenshot: https://apis.io/screenshots/superannotate/superannotate-2026-06-20T194708.png
 security:
 - kind: domain-security
-  name: Superannotate Domain Security
+  name: SuperAnnotate Domain Security
   slug: superannotate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Superannotate Trust Center
+  name: SuperAnnotate Trust Center
   slug: superannotate-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: superannotate

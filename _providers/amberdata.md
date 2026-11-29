@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,8 +57,8 @@ apis:
   description: Low-latency real-time WebSocket streaming over a JSON-RPC 2.0 subscribe interface for spot trades and prices, DEX data, and on-chain events, authenticated with the x-api-key header.
   name: Amberdata WebSocket Streaming API
   slug: websocket-streaming
-- baseURL: https://api.amberdata.com/defi
-  baseurl_source: declared
+- baseURL: https://api.amberdata.com
+  baseurl_source: contract
   description: Decentralized finance (DEX and lending) data.
   name: Amberdata DeFi API
   slug: amberdata-defi-api
@@ -63,8 +67,8 @@ apis:
   description: Futures and perpetuals market data and derivatives analytics (funding rates, open interest, liquidations, basis).
   name: Amberdata Futures API
   slug: amberdata-futures-api
-- baseURL: https://api.amberdata.com/blockchains
-  baseurl_source: declared
+- baseURL: https://api.amberdata.com
+  baseurl_source: contract
   description: On-chain blockchain data (blocks, transactions, addresses, tokens).
   name: Amberdata On-Chain API
   slug: amberdata-on-chain-api
@@ -73,8 +77,8 @@ apis:
   description: Options market data and volatility analytics (implied volatility, Greeks, surfaces, term structures).
   name: Amberdata Options API
   slug: amberdata-options-api
-- baseURL: https://api.amberdata.com/markets/spot/analytics
-  baseurl_source: declared
+- baseURL: https://api.amberdata.com/markets
+  baseurl_source: contract
   description: Spot market analytics across supported exchanges (order-book depth, trade analytics).
   name: Amberdata Spot API
   slug: amberdata-spot-api
@@ -431,7 +435,7 @@ modified: '2026-07-22'
 name: Amberdata
 nav: Providers
 network: true
-overview: 'Amberdata publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket Streaming API, DeFi API, Futures API, and 25 more. Tagged areas include Cryptocurrency, Blockchain, Market Data, Digital Assets, and Derivatives.
+overview: 'Amberdata publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including WebSocket Streaming API, DeFi API, Futures API, and 25 more. Tagged areas include Cryptocurrency, Blockchain, Market Data, Digital Assets, and Derivatives.
 
 
   The Amberdata catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -442,7 +446,7 @@ plans:
 - name: Amberdata Plans Pricing
   plan_count: 2
   slug: amberdata-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Amberdata Rate Limits
@@ -462,23 +466,40 @@ rules:
   slug: amberdata-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 48.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.32
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
     catalog_gap: 66.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 15.9
-    contract_quality: 59.9
+    contract_quality: 60.2
     developer_ergonomics: 57.7
     discoverability: 76.7
-    operational_transparency: 50.0
-  previous_composite: 43.6
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -494,10 +515,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

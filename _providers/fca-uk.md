@@ -18,16 +18,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Read-only REST API over the Financial Services Register, the FCA's public record of authorised firms, individuals, funds and appointed representatives. Resources are addressed by Firm Reference Number
@@ -160,6 +164,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fca-uk-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/fca-uk/terms/fca-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fca-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fca-uk/privacy/fca-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fca-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fca-uk/eligibility/fca-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fca-uk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fca-uk/ai-preferences/fca-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fca-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fca-uk/data-license/fca-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fca-uk-data-license.yml
 created: '2026-07-25'
 description: 'The Financial Conduct Authority (FCA) is the United Kingdom''s conduct regulator for around 42,000 financial services firms and the prudential regulator for most non-bank firms, operating alongside the Prudential Regulation Authority under the dual-regulation model. In insurance the FCA owns conduct regulation of general insurance and protection markets through ICOBS and the Consumer Duty, authorises and supervises insurers, Lloyd''s managing agents, MGAs, brokers and appointed representatives, and publishes market-wide insurance data such as the annual General Insurance Value Measures. Its API posture is that of a regulator, not a carrier: there is no open-insurance obligation in the UK and the FCA publishes no insurance product API of its own. It does operate two genuine public APIs. The Financial Services Register API at register.fca.org.uk/services/V0.1 exposes firm, individual and fund authorisation records including insurance permissions and appointed-representative relationships;
   access is free and self-serve but the developer portal and its reference documentation sit behind a Salesforce registration login, and authentication is by X-Auth-Email and X-Auth-Key headers. The data publication API at api.data.fca.org.uk is an anonymous OpenSearch-style query interface over FIRDS and FITRS file artefacts, documented in the FCA''s own published technical specifications — markets reference data, not insurance data. Neither API has an OpenAPI definition. Everything else the FCA publishes for the insurance market is documents and spreadsheets: the Handbook, market bulletins, consultation papers, and XLSX data releases. The FCA''s Open Finance roadmap of 14 April 2026 names insurance as an in-scope sector but remains a vision document, with a formal discussion paper on the first scheme not due until Q4 2026, so no insurance data-sharing API mandate exists. No ACORD reference appears anywhere on fca.org.uk.'
@@ -172,17 +201,28 @@ network: true
 overview: 'Financial Conduct Authority is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Regulator, Market Infrastructure, and Financial Services.
 
 
-  Financial Conduct Authority''s developer surface includes documentation, engineering blog, API reference, signup flow, support, pricing, authentication, and 18 more developer resources.'
-random_paper: 15
+  Financial Conduct Authority''s developer surface includes documentation, engineering blog, API reference, signup flow, support, pricing, authentication, and 23 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Fca Uk Rate Limits
+  name: Financial Conduct Authority Rate Limits
   slug: fca-uk-rate-limits
 score:
   band: thin
-  composite: 29.9
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 30.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.9
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -190,12 +230,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,7 +244,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 29.9
+  previous_composite: 30.9
   provenance:
     conformance: first-party
   regulatory:
@@ -213,8 +253,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/fca-uk/fca-uk-2026-07-25T214305.png
 security:
 - kind: authentication
-  name: Fca Uk Authentication
+  name: Financial Conduct Authority Authentication
   slug: fca-uk-authentication
   summary_line: apiKey/none · 2 schemes
 - kind: domain-security
-  name: Fca Uk Domain Security
+  name: Financial Conduct Authority Domain Security
   slug: fca-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: fca-uk

@@ -23,34 +23,38 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
+- acting_count: 15
   human_in_the_loop: 0
-  name: Tradingview Agentic Access
-  operation_count: 47
+  name: TradingView Agentic Access
+  operation_count: 48
   slug: tradingview-agentic-access
-  summary_line: 47 operations · 18 acting
+  summary_line: 48 operations · 15 acting
 api_count: 1
 apis:
 - description: Open-source (Apache-2.0) HTML5-canvas financial charting library — the flagship first-party client SDK, distributed on npm as lightweight-charts.
@@ -97,8 +101,13 @@ apis:
   description: The Trading API from TradingView — 10 operation(s) for trading.
   name: TradingView Trading API
   slug: tradingview-trading-api
-artifact_total: 29
+artifact_total: 44
 common:
+- group: other
+  href: https://artifacts.apis.io/tradingview/capabilities/tradingview-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tradingview-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/tradingview/agentic-access/tradingview-agentic-access.yml
   title: ''
@@ -342,20 +351,97 @@ common:
   title: ''
   type: Partners
   url: https://www.tradingview.com/brokerage-integration/
+- group: commercial
+  href: https://artifacts.apis.io/tradingview/terms/tradingview-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tradingview-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tradingview/privacy/tradingview-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tradingview-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tradingview/compliance/tradingview-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tradingview-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tradingview/eligibility/tradingview-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tradingview-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tradingview/ai-preferences/tradingview-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tradingview-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tradingview/data-license/tradingview-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tradingview-data-license.yml
 created: '2026-07-17'
 description: 'TradingView is a charting, social, and market-data platform for traders and investors, and one of the most-visited finance sites in the world. Its developer surface is delivered primarily as client-side, embeddable UI components and self-hosted JavaScript charting libraries rather than a hosted market-data REST API: the open-source (Apache-2.0) Lightweight Charts library, the free self-hosted Advanced Charts (Charting Library) with its custom Datafeed API, the Trading Platform library, and a large catalog of copy-paste embeddable widgets (charts, tickers, heatmaps, screeners, economic calendars). For brokerages, TradingView publishes a Broker Integration REST API contract that a broker implements to enable order entry and account management directly from the chart. Client libraries ship on npm (lightweight-charts), with official iOS and Android wrappers, and the organization runs a self-hosted bug bounty program. TradingView also operates an official remote MCP server (beta)
   at https://mcp.tradingview.com/mcp, authenticated with OAuth 2.1 against a TradingView account and included in Essential plans and above.'
+finops:
+- has_sources: true
+  method: derived
+  name: TradingView Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: tradingview-finops
+  template: false
 image: https://www.tradingview.com/static/images/logo-preview.png
 json_schemas:
+- name: AuthorizeResponse
+  property_count: 2
+  slug: tradingview-authorize-response
+- name: ConfigResponse
+  property_count: 2
+  slug: tradingview-config-response
+- name: DepthResponse
+  property_count: 2
+  slug: tradingview-depth-response
+- name: Depth
+  property_count: 2
+  slug: tradingview-depth
+- name: ErrorMessage
+  property_count: 3
+  slug: tradingview-error-message
+- name: ErrorResponse
+  property_count: 3
+  slug: tradingview-error-response
+- name: GroupListResponse
+  property_count: 2
+  slug: tradingview-group-list-response
+- name: Locale
+  property_count: 0
+  slug: tradingview-locale
+- name: MappingResponse
+  property_count: 2
+  slug: tradingview-mapping-response
 - name: OrdersHistoryResponse
   property_count: 3
   slug: tradingview-orders-history-response
 - name: OrdersResponse
   property_count: 2
   slug: tradingview-orders-response
+- name: PermissionsResponse
+  property_count: 2
+  slug: tradingview-permissions-response
+- name: PingMessage
+  property_count: 1
+  slug: tradingview-ping-message
 - name: PlaceModifyPreviewOrderCommon
   property_count: 14
   slug: tradingview-place-modify-preview-order-common
+- name: QuotesMessage
+  property_count: 0
+  slug: tradingview-quotes-message
+- name: QuotesResponse
+  property_count: 2
+  slug: tradingview-quotes-response
 - name: StreamNotificationsMessage
   property_count: 4
   slug: tradingview-stream-notifications-message
@@ -365,6 +451,9 @@ json_schemas:
 - name: StreamingDailyBarResponse
   property_count: 8
   slug: tradingview-streaming-daily-bar-response
+- name: SuccessResponse
+  property_count: 1
+  slug: tradingview-success-response
 jsonld:
 - class_count: 112
   name: Tradingview Context
@@ -379,21 +468,21 @@ modified: '2026-11-05'
 name: TradingView
 nav: Providers
 network: true
-overview: 'TradingView publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authorization API, Broker Configuration API, and 7 more. Tagged areas include Company, Consumer, Charts, Charting Library, and Financial Data.
+overview: 'TradingView publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Authorization API, Broker Configuration API, and 7 more. Tagged areas include Company, Consumer, Charts, Charting Library, and Financial Data.
 
 
   The TradingView catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TradingView''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 46 more developer resources.'
+  TradingView''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 53 more developer resources.'
 plans:
-- name: Tradingview Plans Pricing
+- name: TradingView Plans Pricing
   plan_count: 6
   slug: tradingview-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Tradingview Rate Limits
+  name: TradingView Rate Limits
   slug: tradingview-rate-limits
 rules:
 - authorship: generated
@@ -409,32 +498,54 @@ rules:
     warn: 11
   slug: tradingview-rules
 scopes:
-- name: Tradingview Scopes
+- name: TradingView Scopes
   scope_count: 1
   slug: tradingview-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 65.2
+  band: exemplar
+  composite: 67.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.13
+      facet: regulatory
+      mean: 20.6
+      score: 48.1
+      weight: 0.15
+    - against: base
+      contribution: -1.55
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.33
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 82.8
+    artifact_dirs: 46
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 35.1
+  delta: 1.1
   facets:
-    access_clarity: 71.1
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 61.2
+    contract_quality: 66.6
     developer_ergonomics: 56.5
     discoverability: 76.7
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 30.1
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -451,25 +562,24 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 48.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/tradingview/tradingview-2026-09-02T164111.png
 security:
 - kind: authentication
-  name: Tradingview Authentication
+  name: TradingView Authentication
   slug: tradingview-authentication
   summary_line: http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Tradingview Domain Security
+  name: TradingView Domain Security
   slug: tradingview-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tradingview Vulnerability Disclosure
+  name: TradingView Vulnerability Disclosure
   slug: tradingview-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

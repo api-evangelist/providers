@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Abbyseo Com Agentic Access
+  name: Abby SEO Agentic Access
   operation_count: 5
   slug: abbyseo-com-agentic-access
   summary_line: 5 operations · 2 acting
@@ -62,7 +66,7 @@ apis:
   description: The Scan API from Abby SEO — 3 operation(s) for scan.
   name: Abby SEO Scan API
   slug: abbyseo-com-scan-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/abbyseo-com/agentic-access/abbyseo-com-agentic-access.yml
@@ -215,8 +219,41 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.abbyseo.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/abbyseo-com/terms/abbyseo-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abbyseo-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abbyseo-com/privacy/abbyseo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abbyseo-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abbyseo-com/eligibility/abbyseo-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abbyseo-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/abbyseo-com/ai-preferences/abbyseo-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abbyseo-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/abbyseo-com/data-license/abbyseo-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abbyseo-com-data-license.yml
 created: '2026-10-31'
 description: Abby SEO offers a free SEO audit tool and website checker that runs 20 on‑page, technical, and content checks, then provides exact fixes ready to copy and paste. The service scans for sitemap, robots.txt, schema, canonical tags, Core Web Vitals and other SEO factors, delivering performance and trust scores. It operates without upsell walls or dark patterns, presenting results in a clear, actionable format for site owners and marketers.
+finops:
+- has_sources: true
+  method: derived
+  name: Abby SEO Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: abbyseo-com-finops
+  template: false
 image: https://www.abbyseo.com/static/images/og-image.png?v=20260420
 json_schemas:
 - name: ScanQueued
@@ -242,21 +279,21 @@ modified: '2026-10-31'
 name: Abby SEO
 nav: Providers
 network: true
-overview: 'Abby SEO publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Email Results API and Scan API. Tagged areas include SEO, Audit, Tool, Free, and Websites.
+overview: 'Abby SEO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Email Results API and Scan API. Tagged areas include SEO, Audit, Tool, Free, and Websites.
 
 
   The Abby SEO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Abby SEO''s developer surface includes getting-started guide, documentation, engineering blog, support, pricing, and 27 more developer resources.'
+  Abby SEO''s developer surface includes getting-started guide, documentation, engineering blog, support, pricing, and 32 more developer resources.'
 plans:
-- name: Abbyseo Com Plans Pricing
+- name: Abby SEO Plans Pricing
   plan_count: 5
   slug: abbyseo-com-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Abbyseo Com Rate Limits
+  name: Abby SEO Rate Limits
   slug: abbyseo-com-rate-limits
 rules:
 - authorship: generated
@@ -272,24 +309,47 @@ rules:
     warn: 1
   slug: abbyseo-com-rules
 score:
-  band: developing
-  composite: 47.1
+  band: strong
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.44
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 86.8
+    artifact_dirs: 35
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 61.1
-    developer_ergonomics: 27.9
-    discoverability: 65.0
-    operational_transparency: 42.1
-  previous_composite: 55.0
+    contract_quality: 66.5
+    developer_ergonomics: 42.1
+    discoverability: 85.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,25 +365,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Abbyseo Com Authentication
+  name: Abby SEO Authentication
   slug: abbyseo-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Abbyseo Com Domain Security
+  name: Abby SEO Domain Security
   slug: abbyseo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Abbyseo Com Vulnerability Disclosure
+  name: Abby SEO Vulnerability Disclosure
   slug: abbyseo-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

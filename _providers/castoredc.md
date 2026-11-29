@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 44
   human_in_the_loop: 0
-  name: Castoredc Agentic Access
-  operation_count: 34
+  name: Castor Agentic Access
+  operation_count: 173
   slug: castoredc-agentic-access
-  summary_line: 34 operations · 6 acting
+  summary_line: 173 operations · 44 acting
 api_count: 1
 apis:
 - baseURL: https://data.castoredc.com/api
@@ -69,6 +73,7 @@ apis:
   slug: castoredc-castor-internal-api
 - baseURL: https://data.castoredc.com/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The country API from Castor — 2 operation(s) for country.
   name: Castor Country API
   slug: castoredc-country-api
@@ -390,7 +395,7 @@ description: Castor (Castor EDC / CDMS) is a cloud electronic data capture (EDC)
 finops:
 - has_sources: true
   method: generated
-  name: Castoredc Finops
+  name: Castor Finops
   primary_unit: ''
   service_category: Healthcare and Life Sciences
   slug: castoredc-finops
@@ -401,7 +406,7 @@ modified: '2026-07-05'
 name: Castor
 nav: Providers
 network: true
-overview: 'Castor publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Beta API, Castor Internal API, and 42 more. Tagged areas include Clinical Trials, Electronic Data Capture, EDC, Clinical Data Management, and Healthcare.
+overview: 'Castor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Metadata API, Beta API, Castor Internal API, and 42 more. Tagged areas include Clinical Trials, Electronic Data Capture, EDC, Clinical Data Management, and Healthcare.
 
 
   The Castor catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -409,13 +414,13 @@ overview: 'Castor publishes 45 API contracts indexed on the [APIs.io](https://ap
 
   Castor''s developer surface includes authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
-- name: Castoredc Plans Pricing
+- name: Castor Plans Pricing
   plan_count: 3
   slug: castoredc-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 3
-  name: Castoredc Rate Limits
+  name: Castor Rate Limits
   slug: castoredc-rate-limits
 rules:
 - authorship: generated
@@ -431,29 +436,46 @@ rules:
     warn: 13
   slug: castoredc-rules
 scopes:
-- name: Castoredc Scopes
+- name: Castor Scopes
   scope_count: 3
   slug: castoredc-scopes
   summary_line: 3 scopes · clientCredentials
 score:
   band: thin
-  composite: 31.0
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.04
+      facet: regulatory
+      mean: 12.1
+      score: 25.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.84
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 51.3
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 30.1
+    contract_quality: 55.9
+    developer_ergonomics: 22.6
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -467,8 +489,8 @@ score:
     regime: Health
     regime_id: health
     score: 25.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -476,15 +498,15 @@ score:
 screenshot: https://apis.io/screenshots/castoredc/castoredc-2026-07-25T204743.png
 security:
 - kind: authentication
-  name: Castoredc Authentication
+  name: Castor Authentication
   slug: castoredc-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Castoredc Domain Security
+  name: Castor Domain Security
   slug: castoredc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Castoredc Vulnerability Disclosure
+  name: Castor Vulnerability Disclosure
   slug: castoredc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: castoredc

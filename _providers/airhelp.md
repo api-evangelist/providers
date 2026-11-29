@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AirHelp
+- group: commercial
+  href: https://artifacts.apis.io/airhelp/terms/airhelp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airhelp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airhelp/privacy/airhelp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airhelp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airhelp/eligibility/airhelp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airhelp-eligibility.yml
 created: '2026-07-17'
 description: AirHelp is a passenger-rights platform that helps air travelers claim compensation for delayed, cancelled, and overbooked flights under regulations such as EU 261, UK 261, and similar laws worldwide. It handles the full claims process on a "no win, no fee" basis, managing paperwork, airline negotiations, and legal escalation on the passenger's behalf, and offers an AirHelp+ membership adding fast-track claims, flight-disruption assistance, and airport lounge access. AirHelp operates a consumer web funnel and mobile apps plus a network of travel-brand, corporate, and affiliate partnerships, but does not publish a public developer API, developer portal, or client SDKs; its GitHub organization hosts internal engineering tooling rather than API client libraries. This profile was seeded as a Y Combinator portfolio company and enriched by the API Evangelist pipeline from AirHelp's public web surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/airhelp.png
@@ -84,13 +103,24 @@ network: true
 overview: 'Airhelp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Flight Compensation, Passenger Rights, and Consumer.
 
 
-  Airhelp''s developer surface includes support, engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 21
+  Airhelp''s developer surface includes support, engineering blog, signup flow, and 8 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 13.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.68
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +128,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 10.2
+    discoverability: 55.4
+    operational_transparency: 4.8
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

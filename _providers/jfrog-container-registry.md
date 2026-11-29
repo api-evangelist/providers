@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JFrog Container Registry is a free, hybrid, and multi-cloud Docker registry and Helm chart repository for managing and distributing container images with advanced access control and vulnerability scan
@@ -232,12 +236,22 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://jfrog.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/jfrog-container-registry/privacy/jfrog-container-registry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jfrog-container-registry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jfrog-container-registry/compliance/jfrog-container-registry-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jfrog-container-registry-compliance.yml
 created: '2026-03-26'
 description: JFrog Container Registry is a free, hybrid, and multi-cloud Docker registry and Helm chart repository for managing and distributing container images. It provides advanced access control, vulnerability scanning, and scales to support enterprise container workflows across any cloud or on-premises infrastructure.
 finops:
 - has_sources: true
   method: derived
-  name: Jfrog Container Registry Finops
+  name: JFrog Container Registry Finops
   primary_unit: 1 server
   service_category: ''
   slug: jfrog-container-registry-finops
@@ -258,48 +272,59 @@ overview: 'JFrog Container Registry is listed with 1 API on the [APIs.io](https:
   The JFrog Container Registry catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  JFrog Container Registry''s developer surface includes documentation, getting-started guide, pricing, engineering blog, signup flow, CLI, authentication, and 32 more developer resources.'
+  JFrog Container Registry''s developer surface includes documentation, getting-started guide, pricing, engineering blog, signup flow, CLI, authentication, and 34 more developer resources.'
 plans:
-- name: Jfrog Container Registry Plans Pricing
+- name: JFrog Container Registry Plans Pricing
   plan_count: 7
   slug: jfrog-container-registry-plans-pricing
-- name: Jfrog Container Registry Price Estimates
+- name: JFrog Container Registry Price Estimates
   plan_count: 0
   slug: jfrog-container-registry-price-estimates
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Jfrog Container Registry Rate Limits
+  name: JFrog Container Registry Rate Limits
   slug: jfrog-container-registry-rate-limits
 scopes:
-- name: Jfrog Container Registry Scopes
+- name: JFrog Container Registry Scopes
   scope_count: 5
   slug: jfrog-container-registry-scopes
   summary_line: 5 scopes
 score:
   band: strong
-  composite: 64.5
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 57.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.73
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 69.0
     discoverability: 68.3
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.7
+  previous_composite: 61.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -310,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -320,19 +345,19 @@ score:
 screenshot: https://apis.io/screenshots/jfrog-container-registry/jfrog-container-registry-2026-06-20T183727.png
 security:
 - kind: authentication
-  name: Jfrog Container Registry Authentication
+  name: JFrog Container Registry Authentication
   slug: jfrog-container-registry-authentication
   summary_line: 9 schemes
 - kind: domain-security
-  name: Jfrog Container Registry Domain Security
+  name: JFrog Container Registry Domain Security
   slug: jfrog-container-registry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jfrog Container Registry Vulnerability Disclosure
+  name: JFrog Container Registry Vulnerability Disclosure
   slug: jfrog-container-registry-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Jfrog Container Registry Trust Center
+  name: JFrog Container Registry Trust Center
   slug: jfrog-container-registry-trust-center
   summary_line: SOC 2 Type II, SOC 3, ISO/IEC 27001, ISO/IEC 27701
 skill_count: 7

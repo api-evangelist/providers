@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 49.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 79
+- acting_count: 80
   human_in_the_loop: 7
-  name: Xdata Kr Agentic Access
-  operation_count: 150
+  name: xdata-kr Agentic Access
+  operation_count: 163
   slug: xdata-kr-agentic-access
-  summary_line: 150 operations · 79 acting · 7 human-in-the-loop
+  summary_line: 163 operations · 80 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - description: The AppCredential API from xdata-kr — 3 operation(s) for appcredential.
@@ -254,6 +258,26 @@ common:
   title: ''
   type: Support
   url: https://xdata.kr/support/faq
+- group: commercial
+  href: https://artifacts.apis.io/xdata-kr/terms/xdata-kr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xdata-kr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xdata-kr/privacy/xdata-kr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xdata-kr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xdata-kr/eligibility/xdata-kr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xdata-kr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xdata-kr/ai-preferences/xdata-kr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xdata-kr-ai-preferences.yml
 created: '2026-10-31'
 description: xdata-kr provides an AI-driven automation data and API platform offering over 200 automated services across tax, finance, marketing, and workflow automation. Users can integrate AI models like Claude and ChatGPT via REST APIs to streamline tasks such as tax filing, payroll, corporate banking, and advertising analytics. The platform includes a marketplace of data products, customizable AI pipelines, and a developer portal for building and deploying automated workflows.
 image: https://xboss.biz/og-image.jpg
@@ -267,18 +291,18 @@ modified: '2026-10-31'
 name: xdata-kr
 nav: Providers
 network: true
-overview: 'xdata-kr publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Credential API, Auth API, Auth Handoff API, and 28 more. Tagged areas include Artificial Intelligence, Automation, Data, API Platform, and Finance.
+overview: 'xdata-kr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including App Credential API, Auth API, Auth Handoff API, and 28 more. Tagged areas include Artificial Intelligence, Automation, Data, API Platform, and Finance.
 
 
   The xdata-kr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  xdata-kr''s developer surface includes authentication, documentation, API reference, pricing, support, and 19 more developer resources.'
+  xdata-kr''s developer surface includes authentication, documentation, API reference, pricing, support, and 23 more developer resources.'
 plans:
-- name: Xdata Kr Plans Pricing
+- name: xdata-kr Plans Pricing
   plan_count: 3
   slug: xdata-kr-plans-pricing
-random_paper: 4
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -293,29 +317,52 @@ rules:
     warn: 1
   slug: xdata-kr-rules
 scopes:
-- name: Xdata Kr Scopes
+- name: xdata-kr Scopes
   scope_count: 0
   slug: xdata-kr-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.77
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 55.8
     catalog_earned_first_party: 12.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 49.2
-    developer_ergonomics: 27.4
-    discoverability: 48.2
+    contract_quality: 51.6
+    developer_ergonomics: 42.9
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 46.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,21 +377,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Xdata Kr Authentication
+  name: xdata-kr Authentication
   slug: xdata-kr-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Xdata Kr Domain Security
+  name: xdata-kr Domain Security
   slug: xdata-kr-domain-security
   summary_line: TLSv1.3
 slug: xdata-kr

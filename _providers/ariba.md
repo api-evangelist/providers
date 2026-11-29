@@ -15,32 +15,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 8
+  human_in_the_loop: 0
+  name: Ariba Agentic Access
+  operation_count: 19
+  slug: ariba-agentic-access
+  summary_line: 19 operations · 8 acting
 api_count: 6
 apis:
 - description: Provides synchronous and asynchronous access to operational procurement data including requisitions, purchase orders, receipts, and invoices for reporting and analytics purposes.
@@ -296,38 +308,152 @@ apis:
   baseurl_source: declared
   description: Process and manage invoices including creation, approval workflows, status tracking, and payment reconciliation.
   name: Ariba Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have been received from a supplier?
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I submit an invoice from a supplier to Ariba?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the line items and tax details on a specific invoice?
+  - id: approveInvoice
+    intent: Approve an invoice for payment
+    question: How do I approve an invoice so it can be paid?
+  - id: rejectInvoice
+    intent: Reject an invoice
+    question: How do I return an invoice to a supplier with a reason?
+  phrasing_ops: 5
   slug: ariba-invoices-api
 - baseURL: https://openapi.ariba.com/api/approval
   baseurl_source: declared
   description: Manage individual line items within purchase orders including quantities, pricing, delivery schedules, and accounting assignments.
   name: Ariba Purchase Order Line Items API
+  phrasing_intents:
+  - id: listPurchaseOrderLineItems
+    intent: List a purchase order's line items
+    question: What line items are on a purchase order?
+  - id: getPurchaseOrderLineItem
+    intent: Get one line item on a purchase order
+    question: How do I look up a single line item on a purchase order?
+  phrasing_ops: 2
   slug: ariba-purchase-order-line-items-api
 - baseURL: https://openapi.ariba.com/api/approval
   baseurl_source: declared
   description: Create, retrieve, update, and manage purchase orders across the SAP Ariba Network. Supports standard and service purchase orders including new, change, cancel, and close operations.
   name: Ariba Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have been sent to a supplier?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I create a purchase order for a supplier?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What are the line items and shipping address on a purchase order?
+  - id: updatePurchaseOrder
+    intent: Change a purchase order
+    question: How do I change the quantity or price on an existing purchase order?
+  - id: cancelPurchaseOrder
+    intent: Cancel a purchase order
+    question: Can I cancel a purchase order that has already been confirmed?
+  phrasing_ops: 5
   slug: ariba-purchase-orders-api
 - baseURL: https://openapi.ariba.com/api/approval
   baseurl_source: declared
   description: Record goods receipts and service confirmations against purchase orders to support three-way matching.
   name: Ariba Receipts API
+  phrasing_intents:
+  - id: listReceipts
+    intent: List receipts for a purchase order
+    question: Which goods receipts or service confirmations have been recorded against a purchase order?
+  - id: createReceipt
+    intent: Record a goods receipt or service confirmation
+    question: How do I record that I received the goods on a purchase order?
+  phrasing_ops: 2
   slug: ariba-receipts-api
 - baseURL: https://openapi.ariba.com/api/approval
   baseurl_source: declared
   description: Create and manage purchase requisitions that initiate the procurement process and flow into purchase orders upon approval.
   name: Ariba Requisitions API
+  phrasing_intents:
+  - id: listRequisitions
+    intent: List purchase requisitions
+    question: Which purchase requisitions have I created?
+  - id: createRequisition
+    intent: Create a purchase requisition
+    question: How do I start a new purchase requisition?
+  - id: getRequisition
+    intent: Get a requisition
+    question: What is the approval status of a requisition?
+  phrasing_ops: 3
   slug: ariba-requisitions-api
 - baseURL: https://openapi.ariba.com/api/approval
   baseurl_source: declared
   description: Access and manage supplier profiles, onboarding, qualifications, performance, and risk assessments on the SAP Ariba Network.
   name: Ariba Suppliers API
+  phrasing_intents:
+  - id: listSuppliers
+    intent: List suppliers on the Ariba Network
+    question: Which suppliers are qualified to sell a given commodity code?
+  - id: getSupplier
+    intent: Get a supplier profile
+    question: What certifications and addresses are on file for a supplier?
+  phrasing_ops: 2
   slug: ariba-suppliers-api
-artifact_total: 99
+artifact_total: 102
 asyncapis:
 - description: ''
   name: Ariba Event Surface
   slug: ariba-event-surface
 common:
+- group: agent
+  href: https://artifacts.apis.io/ariba/agentic-access/ariba-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/ariba-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/ariba/rules/ariba-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ariba-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ariba/json-ld/ariba-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ariba-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ariba/vocabulary/ariba-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/ariba-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/ariba/errors/ariba-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ariba-problem-types.yml
+- group: other
+  href: https://artifacts.apis.io/ariba/overlays/ariba-invoices-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ariba-invoices-api-phrasing-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/ariba/hosts/ariba-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ariba-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/ariba/vendors/ariba-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ariba-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ariba/packages/ariba-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ariba-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/ariba/finops/ariba-finops.yml
   title: ''
@@ -468,11 +594,6 @@ common:
   title: ''
   type: Packages
   url: packages/ariba-packages.yml
-- group: agent
-  href: https://artifacts.apis.io/ariba/llms/ariba-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/ariba-llms.txt
 - group: design
   href: https://artifacts.apis.io/ariba/conformance/ariba-conformance.yml
   title: ''
@@ -543,6 +664,31 @@ common:
   title: ''
   type: ProviderAPIInventory
   url: catalog/ariba-api-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/ariba/terms/ariba-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ariba-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ariba/privacy/ariba-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ariba-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ariba/eligibility/ariba-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ariba-eligibility.yml
+coverage:
+  checked: '2026-11-25'
+  detail: SAP Ariba's 114 REST APIs are listed anonymously on the SAP Business Accelerator Hub, but spec downloads redirect to SAP ID login and the openapi.ariba.com gateway (including /mcp) answers 403 without OAuth client credentials, an application key and a realm grant.
+  evidence:
+  - status: 403
+    url: https://openapi.ariba.com/mcp
+  - status: 403
+    url: https://www.ariba.com/
+  reason: auth-required
+  state: gated
 created: '2024-01-01'
 description: 'SAP Ariba is the procurement and supply-chain collaboration business of SAP: strategic sourcing, contract management, procure-to-pay, supplier lifecycle and performance, supplier risk, catalog management, and the SAP Business Network that connects buyers and suppliers. Its API surface is one of the largest enterprise contract estates in the catalog - 114 REST APIs published in the SAP Business Accelerator Hub package SAPAribaOpenAPIs, plus 144 SOAP web services - all routed through the openapi.ariba.com gateway behind OAuth 2.0 client credentials, an application key, and a per-realm authorization grant. Ariba also authored cXML, the Commerce XML interchange standard the wider procurement market still runs on. The catalog metadata is anonymously readable; the specifications themselves are not - every OpenAPI download redirects to an SAP ID login.'
 finops:
@@ -558,6 +704,10 @@ json_schemas:
   property_count: 28
   slug: sap-ariba-purchase-order
 jsonld:
+- class_count: 33
+  name: Ariba Context
+  property_count: 124
+  slug: ariba-context
 - class_count: 0
   name: Sap Ariba Context
   property_count: 14
@@ -567,18 +717,18 @@ modified: '2026-08-29'
 name: Ariba
 nav: Providers
 network: true
-overview: 'Ariba publishes 89 API contracts indexed on the [APIs.io](https://apis.io/) network, including Invoices API, Purchase Order Line Items API, Purchase Orders API, and 86 more. Tagged areas include B2B, Catalog Management, Compliance, Contracts, and Enterprise.
+overview: 'Ariba publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 89 APIs, including Invoices API, Purchase Order Line Items API, Purchase Orders API, and 86 more. Tagged areas include B2B, Catalog Management, Compliance, Contracts, and Enterprise.
 
 
-  The Ariba catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Ariba catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 1 Spectral governance ruleset.
 
 
-  Ariba''s developer surface includes getting-started guide, code examples, engineering blog, documentation, API reference, support, signup flow, and 41 more developer resources.'
+  Ariba''s developer surface includes getting-started guide, code examples, engineering blog, documentation, API reference, support, signup flow, and 52 more developer resources.'
 plans:
 - name: Ariba Plans Pricing
   plan_count: 0
   slug: ariba-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 11
   name: Ariba Rate Limits
@@ -596,26 +746,49 @@ rules:
     info: 1
     warn: 2
   slug: ariba-rules
+scopes:
+- name: Ariba Scopes
+  scope_count: 0
+  slug: ariba-scopes
+  summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.5
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.54
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 57.5
+    artifact_dirs: 43
+    catalog_earned: 61.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 57.5
+    catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 3.8
   facets:
-    access_clarity: 6.6
-    contract_governance: 31.8
-    contract_quality: 66.8
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 76.3
-  previous_composite: 45.7
+    access_clarity: 10.6
+    contract_governance: 35.6
+    contract_quality: 75.5
+    developer_ergonomics: 32.1
+    discoverability: 76.8
+    operational_transparency: 71.4
+  previous_composite: 46.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -628,9 +801,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

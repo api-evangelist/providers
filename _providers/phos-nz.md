@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -83,22 +87,33 @@ nav: Providers
 network: true
 overview: phos-nz is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Property Management, Wellington, and NZ.
 plans:
-- name: Phos Nz Plans Pricing
+- name: phos-nz Plans Pricing
   plan_count: 0
   slug: phos-nz-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Phos Nz Rate Limits
+  name: phos-nz Rate Limits
   slug: phos-nz-rate-limits
 scopes:
-- name: Phos Nz Scopes
+- name: phos-nz Scopes
   scope_count: 0
   slug: phos-nz-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 6.2
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 6.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.31
   coverage:
     artifact_dirs: 22
     catalog_earned: 27.0
@@ -127,7 +142,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 6.2
+  previous_composite: 5.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -137,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -148,11 +163,11 @@ score:
 screenshot: https://apis.io/screenshots/phos-nz/phos-nz-2026-11-03T141156.png
 security:
 - kind: authentication
-  name: Phos Nz Authentication
+  name: phos-nz Authentication
   slug: phos-nz-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Phos Nz Domain Security
+  name: phos-nz Domain Security
   slug: phos-nz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: phos-nz

@@ -23,67 +23,163 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 18
   human_in_the_loop: 1
   name: Prove Agentic Access
   operation_count: 26
   slug: prove-agentic-access
-  summary_line: 26 operations · 19 acting · 1 human-in-the-loop
+  summary_line: 26 operations · 18 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: Phone-based authentication and device binding.
   name: Prove Auth API
+  phrasing_intents:
+  - id: authStartRequest
+    intent: Start a phone authentication flow
+    question: How do I begin a phone-based login for a known customer?
+  - id: authContinueRequest
+    intent: Send intermediate possession data for phone auth
+    question: How do I pass the customer's possession response back to complete phone auth?
+  - id: authFinishRequest
+    intent: Complete a phone authentication flow
+    question: How do I get the final result of a phone-based login?
+  - id: v3DeviceRevokeRequest
+    intent: Revoke a bound device
+    question: How do I stop a phone from being used for passive authentication?
+  phrasing_ops: 4
   slug: prove-auth-api
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: OAuth 2.0 token issuance.
   name: Prove Authentication API
+  phrasing_intents:
+  - id: v3TokenRequest
+    intent: Get an access token for the Prove API
+    question: How do I get a bearer token to call the Prove API?
+  phrasing_ops: 1
   slug: prove-authentication-api
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: Cross-domain linking of identity scopes.
   name: Prove Domain API
+  phrasing_intents:
+  - id: v3DomainLinkRequest
+    intent: Link this domain to another
+    question: How do I share identities between two domains?
+  - id: v3DomainConfirmLinkRequest
+    intent: Confirm a pending domain link
+    question: How do I accept a pending domain link request?
+  - id: v3DomainUnlinkRequest
+    intent: Unlink two domains
+    question: How do I stop sharing identities between two domains?
+  - id: v3DomainIDRequest
+    intent: Get details of this domain
+    question: What are the details of my domain?
+  - id: v3DomainLinkedRequest
+    intent: List domains linked to this one
+    question: Which domains is this domain linked to?
+  phrasing_ops: 5
   slug: prove-domain-api
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: Persistent identity lifecycle management.
   name: Prove Identity API
+  phrasing_intents:
+  - id: v3BatchGetIdentities
+    intent: List enrolled identities
+    question: Which identities are enrolled in Prove?
+  - id: v3EnrollIdentity
+    intent: Enroll a phone number as an identity
+    question: How do I enroll a customer's phone number for persistent recognition?
+  - id: v3BatchEnrollIdentities
+    intent: Enroll many identities at once
+    question: Can I enroll up to 100 identities in one request?
+  - id: v3GetIdentitiesByPhoneNumber
+    intent: Look up identities by phone number
+    question: Which identities are enrolled under a given phone number?
+  - id: v3GetIdentity
+    intent: Get an enrolled identity
+    question: What attributes are stored on a specific enrolled identity?
+  - id: v3DisenrollIdentity
+    intent: Disenroll an identity
+    question: How do I remove a customer's phone number from Prove?
+  - id: v3CrossDomainIdentity
+    intent: Share an identity across domains
+    question: How do I resolve an identity across linked domains?
+  phrasing_ops: 7
   slug: prove-identity-api
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: Ordered Pre-Fill verification flow - start, validate, challenge, complete.
   name: Prove Identity Verification API
+  phrasing_intents:
+  - id: v3StartRequest
+    intent: Start a phone-based identity verification
+    question: How do I verify a user's phone number for identity proofing?
+  - id: v3ValidateRequest
+    intent: Confirm phone possession
+    question: How do I confirm the user actually has the phone number?
+  - id: v3ChallengeRequest
+    intent: Challenge the user with a knowledge question
+    question: How do I ask the user a knowledge challenge before completing verification?
+  - id: v3CompleteRequest
+    intent: Complete the Pre-Fill verification
+    question: How do I submit the user's claimed identity and get the KYC evaluation?
+  phrasing_ops: 4
   slug: prove-identity-verification-api
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: Identity discovery and verified attribute retrieval.
   name: Prove Pre-Fill API
+  phrasing_intents:
+  - id: v3DiscoverRequest
+    intent: Discover which identity attributes I can pre-fill
+    question: Which verified identity attributes can I pre-fill on my form for this phone number?
+  - id: v3FetchRequest
+    intent: Fetch verified values for pre-fill attributes
+    question: How do I get the actual verified values for the attributes I discovered?
+  phrasing_ops: 2
   slug: prove-pre-fill-api
 - baseURL: https://platform.proveapis.com/v3
   baseurl_source: declared
   description: Unified Authentication possession and trust evaluation.
   name: Prove Trust Score API
+  phrasing_intents:
+  - id: v3UnifyRequest
+    intent: Start a Unified Authentication flow
+    question: How do I passively recognize a returning customer with phone possession?
+  - id: v3UnifyBindRequest
+    intent: Bind a Prove Key to a Unify session
+    question: How do I bind a Prove Key to a phone number?
+  - id: v3UnifyStatusRequest
+    intent: Get a Unify session's trust result
+    question: Did the customer prove possession of their phone in a Unify session?
+  phrasing_ops: 3
   slug: prove-trust-score-api
 artifact_total: 50
 collections:
@@ -309,6 +405,31 @@ common:
   title: ''
   type: SignUp
   url: https://portal.prove.com/en/signup
+- group: commercial
+  href: https://artifacts.apis.io/prove/terms/prove-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prove-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prove/privacy/prove-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prove-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prove/eligibility/prove-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prove-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prove/ai-preferences/prove-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prove-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prove/data-license/prove-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prove-data-license.yml
 created: '2026-06-21'
 description: Prove is a phone-centric digital identity verification and authentication platform. The Prove API (v3) uses the consumer's mobile phone number and cryptographic possession signals to power Pre-Fill identity prefill, passive Trust Score verification, Unified Authentication, phone-based Auth and a persistent Identity Manager - all behind an OAuth 2.0 client-credentials REST interface served from regional hosts (https://platform.proveapis.com/v3 for the US, https://platform.eu.proveapis.com/v3 for the EU, with UAT sandboxes for each). Official server SDKs ship for TypeScript, Go, Java and .NET, plus web and mobile Auth client SDKs and a public Postman workspace.
 finops:
@@ -398,18 +519,18 @@ modified: '2026-10-08'
 name: Prove
 nav: Providers
 network: true
-overview: 'Prove publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Authentication API, Domain API, and 4 more. Tagged areas include Identity Verification, Authentication, Phone Intelligence, KYC, and Fraud Prevention.
+overview: 'Prove publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Auth API, Authentication API, Domain API, and 4 more. Tagged areas include Identity Verification, Authentication, Phone Intelligence, KYC, and Fraud Prevention.
 
 
   The Prove catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Prove''s developer surface includes sandbox, authentication, documentation, engineering blog, support, signup flow, and 36 more developer resources.'
+  Prove''s developer surface includes sandbox, authentication, documentation, engineering blog, support, signup flow, and 41 more developer resources.'
 plans:
 - name: Prove Plans Pricing
   plan_count: 0
   slug: prove-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Prove Rate Limits
@@ -433,24 +554,41 @@ scopes:
   slug: prove-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.6
+  band: strong
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.47
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 62.7
-    developer_ergonomics: 48.2
-    discoverability: 75.8
-    operational_transparency: 21.1
-  previous_composite: 51.0
+    contract_quality: 68.6
+    developer_ergonomics: 53.0
+    discoverability: 86.7
+    operational_transparency: 28.6
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -466,10 +604,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

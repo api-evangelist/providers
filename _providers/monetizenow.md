@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.monetizeplatform.com
@@ -332,13 +336,48 @@ common:
   title: ''
   type: DomainSecurity
   url: security/monetizenow-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/monetizenow/terms/monetizenow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monetizenow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monetizenow/privacy/monetizenow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monetizenow-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/monetizenow/deprecation/monetizenow-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/monetizenow-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monetizenow/compliance/monetizenow-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/monetizenow-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/monetizenow/eligibility/monetizenow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/monetizenow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/monetizenow/ai-preferences/monetizenow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/monetizenow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/monetizenow/data-license/monetizenow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monetizenow-data-license.yml
 created: '2026-07-17'
 description: 'MonetizeNow is an enterprise monetization platform that unifies quoting, billing, and usage metering into a single quote-to-cash system for B2B SaaS companies. It combines a CPQ/quote builder with guided selling, a billing engine supporting subscriptions, credits, and usage-based pricing, multi-currency payments (via Stripe), dunning, revenue recognition, and real-time usage metering. The platform exposes a REST API (base https://api.monetizeplatform.com) authenticated with an x-api-key header: 156 operations across 124 paths covering accounts, contacts, addresses, bill groups, quotes, opportunities, contracts, subscriptions, invoices, payments, payment methods, credits, credit notes, products, offerings, rates, price uplift, usage events, trials, account documents for e-signature, and a self-service checkout flow, plus a 30-event webhook surface. MonetizeNow publishes OpenAPI 3.0.3 per operation inside its ReadMe reference rather than as one downloadable document, and it operates
   an OAuth-protected hosted MCP server at https://mcp.monetizeplatform.com/mcp that appears nowhere in its documentation. Pre-built connectors integrate Salesforce, HubSpot, Attio, NetSuite, QuickBooks, Xero, DocuSign, Adobe Sign, Anrok, Avalara, and Taxwire. MonetizeNow is backed by Uncork Capital.'
 finops:
 - has_sources: true
   method: derived
-  name: Monetizenow Finops
+  name: MonetizeNow Finops
   primary_unit: ''
   service_category: ''
   slug: monetizenow-finops
@@ -349,21 +388,21 @@ modified: '2026-09-16'
 name: MonetizeNow
 nav: Providers
 network: true
-overview: 'MonetizeNow publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Overview API, Account Document API, and 18 more. Tagged areas include Company, Monetization, Billing, Subscription, and Usage-Based Pricing.
+overview: 'MonetizeNow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Account Overview API, Account Document API, and 18 more. Tagged areas include Company, Monetization, Billing, Subscription, and Usage-Based Pricing.
 
 
   The MonetizeNow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MonetizeNow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 32 more developer resources.'
+  MonetizeNow''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 39 more developer resources.'
 plans:
-- name: Monetizenow Plans Pricing
+- name: MonetizeNow Plans Pricing
   plan_count: 0
   slug: monetizenow-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Monetizenow Rate Limits
+  name: MonetizeNow Rate Limits
   slug: monetizenow-rate-limits
 rules:
 - authorship: generated
@@ -379,29 +418,46 @@ rules:
     warn: 11
   slug: monetizenow-rules
 scopes:
-- name: Monetizenow Scopes
+- name: MonetizeNow Scopes
   scope_count: 0
   slug: monetizenow-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.7
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.8
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 53.4
+    contract_quality: 54.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 78.9
-  previous_composite: 53.4
+    operational_transparency: 76.2
+  previous_composite: 60.8
   provenance:
     conformance: first-party
     contracts:
@@ -417,8 +473,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -426,19 +482,19 @@ score:
 screenshot: https://apis.io/screenshots/monetizenow/monetizenow-2026-08-07T184153.png
 security:
 - kind: authentication
-  name: Monetizenow Authentication
+  name: MonetizeNow Authentication
   slug: monetizenow-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Monetizenow Domain Security
+  name: MonetizeNow Domain Security
   slug: monetizenow-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Monetizenow Vulnerability Disclosure
+  name: MonetizeNow Vulnerability Disclosure
   slug: monetizenow-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Monetizenow Trust Center
+  name: MonetizeNow Trust Center
   slug: monetizenow-trust-center
   summary_line: SOC 2 Type II, GDPR, Independent penetration testing
 skill_count: 3

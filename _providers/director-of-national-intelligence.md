@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.odni.gov/wp-json
@@ -180,10 +184,10 @@ created: '2024-07-11'
 description: The Office of the Director of National Intelligence (ODNI) leads intelligence integration across the United States Intelligence Community. The DNI serves as head of the IC, principal intelligence adviser to the President, and oversees and coordinates the foreign and domestic activities of the 18 IC elements. ODNI houses the National Counterterrorism Center, the National Counterintelligence and Security Center, the Office of Economic Security and Emerging Technologies, the Mission Integration and Policy & Capabilities directorates, and the IC Inspector General. ODNI publishes no developer program and no machine-readable specification of its own; its public content — newsroom press releases, remarks, interviews, the Annual Threat Assessment, the annual IC transparency reports, IC directives and NCTC counterterrorism guides — is served from a WordPress site at www.odni.gov whose REST API answers anonymously and is catalogued here.
 examples:
 - key_count: 9
-  name: Director Of National Intelligence Taxonomies
+  name: Director of National Intelligence Taxonomies
   slug: director-of-national-intelligence-taxonomies
 - key_count: 16
-  name: Director Of National Intelligence Types
+  name: Director of National Intelligence Types
   slug: director-of-national-intelligence-types
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/director-of-national-intelligence.png
 layout: provider
@@ -191,7 +195,7 @@ modified: '2026-09-16'
 name: Director of National Intelligence
 nav: Providers
 network: true
-overview: 'Director of National Intelligence publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Media API, News API, and 4 more. Tagged areas include Federal Government, Intelligence, National Security, Government, and Public Sector.
+overview: 'Director of National Intelligence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Discovery API, Media API, News API, and 4 more. Tagged areas include Federal Government, Intelligence, National Security, Government, and Public Sector.
 
 
   The Director of National Intelligence catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -199,13 +203,13 @@ overview: 'Director of National Intelligence publishes 7 API contracts indexed o
 
   Director of National Intelligence''s developer surface includes authentication, engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Director Of National Intelligence Plans Pricing
+- name: Director of National Intelligence Plans Pricing
   plan_count: 0
   slug: director-of-national-intelligence-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Director Of National Intelligence Rate Limits
+  name: Director of National Intelligence Rate Limits
   slug: director-of-national-intelligence-rate-limits
 rules:
 - authorship: generated
@@ -222,9 +226,20 @@ rules:
   slug: director-of-national-intelligence-rules
 score:
   band: emerging
-  composite: 16.9
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 16.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.54
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -234,7 +249,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 16.6
+    contract_quality: 18.6
     developer_ergonomics: 13.7
     discoverability: 57.1
     operational_transparency: 0.0
@@ -243,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.9
+  previous_composite: 16.5
   provenance:
     conformance: first-party
     contracts:
@@ -258,9 +273,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -269,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/director-of-national-intelligence/director-of-national-intelligence-2026-06-20T180032.png
 security:
 - kind: authentication
-  name: Director Of National Intelligence Authentication
+  name: Director of National Intelligence Authentication
   slug: director-of-national-intelligence-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Director Of National Intelligence Domain Security
+  name: Director of National Intelligence Domain Security
   slug: director-of-national-intelligence-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 2

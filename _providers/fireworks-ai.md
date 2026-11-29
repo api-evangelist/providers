@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,28 +40,39 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 227
-  human_in_the_loop: 2
-  name: Fireworks Ai Agentic Access
-  operation_count: 411
+- acting_count: 110
+  human_in_the_loop: 1
+  name: Fireworks AI Agentic Access
+  operation_count: 206
   slug: fireworks-ai-agentic-access
-  summary_line: 411 operations · 227 acting · 2 human-in-the-loop
+  summary_line: 206 operations · 110 acting · 1 human-in-the-loop
 api_count: 5
 apis:
 - baseURL: https://api.fireworks.ai/inference/v1
   baseurl_source: declared
   description: The anthropic-messages.openapi_other API from Fireworks AI — 1 operation(s) for anthropic-messages.openapi_other.
   name: Fireworks AI anthropic-messages.openapi_other API
+  phrasing_intents:
+  - id: messages_post
+    intent: Send a message in a conversation
+    question: How do I send a user message to a model and get a reply back?
+  phrasing_ops: 1
   slug: fireworks-ai-anthropic-messages-openapi-other-api
 - baseURL: https://api.fireworks.ai/inference/v1
   baseurl_source: declared
   description: The gateway-extra.openapi_Gateway API from Fireworks AI — 1 operation(s) for gateway-extra.openapi_gateway.
   name: Fireworks AI gateway-extra.openapi_Gateway API
+  phrasing_intents:
+  - id: Gateway_UploadDatasetFile
+    intent: Upload a file into a dataset
+    question: How do I add a file to an existing dataset?
+  phrasing_ops: 1
   slug: fireworks-ai-gateway-extra-openapi-gateway-api
 - baseURL: https://api.fireworks.ai/inference/v1
   baseurl_source: declared
@@ -69,11 +83,33 @@ apis:
   baseurl_source: declared
   description: The responses.openapi_other API from Fireworks AI — 2 operation(s) for responses.openapi_other.
   name: Fireworks AI Responses.openapi Other API
+  phrasing_intents:
+  - id: create_response_v1_responses_post
+    intent: Generate a model response
+    question: How do I get a model to answer a question?
+  - id: list_responses_v1_responses_get
+    intent: List my model responses
+    question: Which model responses have I generated?
+  - id: get_response_v1_responses__response_id__get
+    intent: Get a model response
+    question: What did a specific response say?
+  - id: delete_response_v1_responses__response_id__delete
+    intent: Delete a model response
+    question: Can I permanently delete a response?
+  phrasing_ops: 4
   slug: fireworks-ai-responses-openapi-other-api
 - baseURL: https://api.fireworks.ai/inference/v1
   baseurl_source: declared
   description: The text-completion.openapi_other API from Fireworks AI — 2 operation(s) for text-completion.openapi_other.
   name: Fireworks AI Text Completion.openapi Other API
+  phrasing_intents:
+  - id: create_completion_v1_completions_post
+    intent: Generate a text completion from a prompt
+    question: How do I get a model to finish a piece of text I give it?
+  - id: create_chat_completion_v1_chat_completions_post
+    intent: Send a chat message and get a model reply
+    question: How do I have a chat conversation with a model over the API?
+  phrasing_ops: 2
   slug: fireworks-ai-text-completion-openapi-other-api
 artifact_total: 29
 asyncapis:
@@ -127,6 +163,11 @@ collections:
   name: Fireworks Text Completion API
   slug: open-fireworks-ai-text-completion
 common:
+- group: other
+  href: https://artifacts.apis.io/fireworks-ai/capabilities/fireworks-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fireworks-ai-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -190,7 +231,7 @@ description: Fireworks AI is a production-grade inference platform for open-sour
 finops:
 - has_sources: true
   method: generated
-  name: Fireworks Ai Finops
+  name: Fireworks AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: fireworks-ai-finops
@@ -211,15 +252,15 @@ overview: 'Fireworks AI publishes 5 API contracts indexed on the [APIs.io](https
   The Fireworks AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fireworks AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
+  Fireworks AI''s developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Fireworks Ai Plans Pricing
+- name: Fireworks AI Plans Pricing
   plan_count: 22
   slug: fireworks-ai-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 9
-  name: Fireworks Ai Rate Limits
+  name: Fireworks AI Rate Limits
   slug: fireworks-ai-rate-limits
 rules:
 - authorship: generated
@@ -236,23 +277,40 @@ rules:
   slug: fireworks-ai-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.86
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 67.8
     catalog_earned_first_party: 24.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 11.4
-    contract_quality: 44.9
+    contract_quality: 46.9
     developer_ergonomics: 31.0
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 37.9
+    operational_transparency: 33.3
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +324,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -276,11 +334,11 @@ score:
 screenshot: https://apis.io/screenshots/fireworks-ai/fireworks-ai-2026-06-20T181235.png
 security:
 - kind: authentication
-  name: Fireworks Ai Authentication
+  name: Fireworks AI Authentication
   slug: fireworks-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fireworks Ai Domain Security
+  name: Fireworks AI Domain Security
   slug: fireworks-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fireworks-ai

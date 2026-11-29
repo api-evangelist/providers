@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.hevn.finance/api/v1
@@ -59,11 +63,7 @@ apis:
   slug: hevn-inc-apps-transfer-api
 - baseURL: https://api.hevn.finance/api/v1
   baseurl_source: declared
-  description: The auth API from Hevn Inc — 7 operation(s) for auth.
-  name: Hevn Inc Auth API
-  slug: hevn-inc-auth-api
-- baseURL: https://api.hevn.finance/api/v1
-  baseurl_source: declared
+  conformant_ops: 0
   description: The Balance API from Hevn Inc — 20 operation(s) for balance.
   name: Hevn Inc Balance API
   slug: hevn-inc-balance-api
@@ -94,16 +94,12 @@ apis:
   slug: hevn-inc-devices-api
 - baseURL: https://api.hevn.finance/api/v1
   baseurl_source: declared
-  description: The documents API from Hevn Inc — 7 operation(s) for documents.
-  name: Hevn Inc Documents API
-  slug: hevn-inc-documents-api
-- baseURL: https://api.hevn.finance/api/v1
-  baseurl_source: declared
   description: The Exports API from Hevn Inc — 8 operation(s) for exports.
   name: Hevn Inc Exports API
   slug: hevn-inc-exports-api
 - baseURL: https://api.hevn.finance/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Hevn Inc — 1 operation(s) for health.
   name: Hevn Inc Health API
   slug: hevn-inc-health-api
@@ -157,11 +153,6 @@ apis:
   description: The tee-local API from Hevn Inc — 5 operation(s) for tee-local.
   name: Hevn Inc Tee Local API
   slug: hevn-inc-tee-local-api
-- baseURL: https://api.hevn.finance/api/v1
-  baseurl_source: declared
-  description: The Transactions API from Hevn Inc — 9 operation(s) for transactions.
-  name: Hevn Inc Transactions API
-  slug: hevn-inc-transactions-api
 - baseURL: https://api.hevn.finance/api/v1
   baseurl_source: declared
   description: The User API from Hevn Inc — 21 operation(s) for user.
@@ -237,6 +228,21 @@ apis:
   description: The 2 FA API from Hevn — 10 operation(s) for 2 fa.
   name: Hevn 2 FA API
   slug: hevn-inc-2-fa-api
+- baseURL: https://api.hevn.finance
+  baseurl_source: declared
+  description: The Auth API from Hevn — 10 operation(s) for auth.
+  name: Hevn Auth API
+  slug: hevn-inc-auth-api
+- baseURL: https://api.hevn.finance
+  baseurl_source: declared
+  description: The Documents API from Hevn — 9 operation(s) for documents.
+  name: Hevn Documents API
+  slug: hevn-inc-documents-api
+- baseURL: https://api.hevn.finance/api/v1
+  baseurl_source: declared
+  description: The Transactions API from Hevn — 14 operation(s) for transactions.
+  name: Hevn Transactions API
+  slug: hevn-inc-transactions-api
 artifact_total: 80
 collections:
 - collection_type: open
@@ -472,12 +478,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hevn-inc/terms/hevn-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hevn-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hevn-inc/privacy/hevn-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hevn-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hevn-inc/eligibility/hevn-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hevn-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hevn-inc/ai-preferences/hevn-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hevn-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hevn-inc/data-license/hevn-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hevn-inc-data-license.yml
 created: '2026-07-17'
 description: 'HEVN Inc (Y Combinator S26) is a fintech platform that lets non-US companies operate in USD without a US entity. It opens named virtual business accounts with sponsor banks across the US, Europe, the UK, the UAE, Latin America, and Puerto Rico, issues zero-FX USD business cards, and moves money across ACH, SEPA, SWIFT, and UAE FTS rails as well as USDC stablecoin rails on Base. HEVN is agent-first: its REST API, first-party CLI (hevn-cli), and hosted MCP server expose account, contact, transfer, invoice, contract, card, and KYB operations to AI coding agents, guarded by per-API-key spend permissions and idempotency keys.'
 finops:
 - has_sources: true
   method: derived
-  name: Hevn Inc Finops
+  name: Hevn Finops
   primary_unit: account plan
   service_category: ''
   slug: hevn-inc-finops
@@ -492,24 +523,24 @@ modified: '2026-10-06'
 name: Hevn
 nav: Providers
 network: true
-overview: 'Hevn publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inc Activity API, Inc Apps API, Inc Apps Transfer API, and 36 more. Tagged areas include Company, Financial Services, Fintech, Banking, and Payments.
+overview: 'Hevn publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Inc Activity API, Inc Apps API, Inc Apps Transfer API, and 36 more. Tagged areas include Company, Financial Services, Fintech, Banking, and Payments.
 
 
   The Hevn catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hevn''s developer surface includes engineering blog, pricing, documentation, API reference, getting-started guide, signup flow, CLI, and 23 more developer resources.'
+  Hevn''s developer surface includes engineering blog, pricing, documentation, API reference, getting-started guide, signup flow, CLI, and 28 more developer resources.'
 plans:
-- name: Hevn Inc Plans Pricing
+- name: Hevn Plans Pricing
   plan_count: 3
   slug: hevn-inc-plans-pricing
-- name: Hevn Inc Price Estimates
+- name: Hevn Price Estimates
   plan_count: 0
   slug: hevn-inc-price-estimates
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Hevn Inc Rate Limits
+  name: Hevn Rate Limits
   slug: hevn-inc-rate-limits
 rules:
 - authorship: generated
@@ -526,27 +557,50 @@ rules:
   slug: hevn-inc-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 54.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.31
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 49.2
+    contract_quality: 57.3
     developer_ergonomics: 68.5
     discoverability: 71.7
-    operational_transparency: 23.7
-  previous_composite: 56.1
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.3
   provenance:
     conformance: derived
     contracts:
-      callable: 88.7
+      callable: 87.3
       derived: 0
       marker_coverage: 0.0
       total: 71
@@ -557,9 +611,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -567,11 +621,11 @@ score:
 screenshot: https://apis.io/screenshots/hevn-inc/hevn-inc-2026-07-25T221107.png
 security:
 - kind: authentication
-  name: Hevn Inc Authentication
+  name: Hevn Authentication
   slug: hevn-inc-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Hevn Inc Domain Security
+  name: Hevn Domain Security
   slug: hevn-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

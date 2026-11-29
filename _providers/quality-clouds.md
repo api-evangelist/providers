@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API para el orquestador QAI
@@ -45,6 +49,11 @@ apis:
   slug: qai-orchestrator-api
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/quality-clouds/mcp/quality-clouds-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/quality-clouds-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/quality-clouds/plans/quality-clouds-plans-pricing.yml
   title: ''
@@ -108,6 +117,26 @@ common:
   title: ''
   type: Website
   url: https://qualityclouds.ai
+- group: commercial
+  href: https://artifacts.apis.io/quality-clouds/terms/quality-clouds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quality-clouds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quality-clouds/compliance/quality-clouds-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/quality-clouds-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/quality-clouds/eligibility/quality-clouds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quality-clouds-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quality-clouds/ai-preferences/quality-clouds-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quality-clouds-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -136,43 +165,54 @@ network: true
 overview: 'Quality Clouds is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud, Quality, Monitoring, and Analytics.
 
 
-  Quality Clouds'' developer surface includes getting-started guide, engineering blog, and 12 more developer resources.'
+  Quality Clouds'' developer surface includes getting-started guide, engineering blog, and 17 more developer resources.'
 plans:
 - name: Quality Clouds Plans Pricing
   plan_count: 4
   slug: quality-clouds-plans-pricing
-random_paper: 8
+random_paper: 16
 score:
-  band: emerging
-  composite: 22.4
+  band: thin
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 27.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.23
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 28.0
+    developer_ergonomics: 14.3
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 28.2
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

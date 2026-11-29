@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 asyncapis:
@@ -145,12 +149,37 @@ common:
   title: ''
   type: Conformance
   url: conformance/octane-ai-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/octane-ai/terms/octane-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/octane-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/octane-ai/privacy/octane-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octane-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/octane-ai/eligibility/octane-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/octane-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/octane-ai/ai-preferences/octane-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/octane-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/octane-ai/data-license/octane-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/octane-ai-data-license.yml
 created: '2026-07-17'
 description: 'Octane AI is an AI-powered quiz and product-recommendation platform for Shopify merchants, turning storefront browsers into buyers with no-code personalized quizzes, zero-party data capture, and its CORE-1 recommendation engine. It integrates with 50+ marketing, CRM, and automation tools (Klaviyo, Attentive, Postscript, Recharge, Gorgias, Zapier, Alloy) and syncs shopper data in real time. Its developer surface is client-side rather than a public REST API: an embeddable quiz widget that dispatches a documented set of browser JavaScript events (octane.quiz.*), custom CSS/JS injection hooks, a headless-store integration path, and a per-account API key plus webhook secret used for integrations and outbound webhook verification. Backed by Bullpen Capital and General Catalyst.'
 finops:
 - has_sources: true
   method: derived
-  name: Octane Ai Finops
+  name: Octane AI Finops
   primary_unit: subscription
   service_category: ''
   slug: octane-ai-finops
@@ -167,24 +196,35 @@ overview: 'Octane AI is profiled on the [APIs.io](https://apis.io/) network. Tag
   The Octane AI catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Octane AI''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 15 more developer resources.'
+  Octane AI''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 20 more developer resources.'
 plans:
-- name: Octane Ai Plans Pricing
+- name: Octane AI Plans Pricing
   plan_count: 3
   slug: octane-ai-plans-pricing
-- name: Octane Ai Price Estimates
+- name: Octane AI Price Estimates
   plan_count: 0
   slug: octane-ai-price-estimates
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Octane Ai Rate Limits
+  name: Octane AI Rate Limits
   slug: octane-ai-rate-limits
 score:
   band: developing
-  composite: 46.9
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.05
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
@@ -192,13 +232,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 46.9
+    operational_transparency: 21.4
+  previous_composite: 45.0
   provenance:
     conformance: first-party
   regulatory:
@@ -212,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/octane-ai/octane-ai-2026-08-07T185929.png
 security:
 - kind: authentication
-  name: Octane Ai Authentication
+  name: Octane AI Authentication
   slug: octane-ai-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Octane Ai Domain Security
+  name: Octane AI Domain Security
   slug: octane-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: octane-ai

@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -36,128 +39,362 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
-  name: Segment Agentic Access
-  operation_count: 72
+  name: Twilio Segment Agentic Access
+  operation_count: 66
   slug: segment-agentic-access
-  summary_line: 72 operations · 34 acting
+  summary_line: 66 operations · 34 acting
 api_count: 4
 apis:
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for merging two user identities together.
   name: segment Alias API
+  phrasing_intents:
+  - id: alias
+    intent: Merge two user identities
+    question: How do I link a signed-in user to the anonymous user they were before signing up?
+  phrasing_ops: 1
   slug: segment-alias-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for sending multiple calls in a single request.
   name: segment Batch API
+  phrasing_intents:
+  - id: batch
+    intent: Send a batch of events
+    question: How do I send many identify, track or page calls in one request?
+  phrasing_ops: 1
   slug: segment-batch-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for browsing the Segment catalog of available sources and destination integrations.
   name: segment Catalog API
+  phrasing_intents:
+  - id: listCatalogSources
+    intent: List source integrations in the catalog
+    question: Which source integrations are available in the Segment catalog?
+  - id: getCatalogSource
+    intent: Get a source integration from the catalog
+    question: How do I look up one source integration by its metadata ID?
+  - id: listCatalogDestinations
+    intent: List destination integrations in the catalog
+    question: Which destination integrations are available in the Segment catalog?
+  - id: getCatalogDestination
+    intent: Get a destination integration from the catalog
+    question: How do I look up one destination integration by its metadata ID?
+  phrasing_ops: 4
   slug: segment-catalog-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://platform.segmentapis.com/v1beta
+  baseurl_source: contract
   description: Operations for managing destinations where collected data is sent.
   name: segment Destinations API
+  phrasing_intents:
+  - id: listDestinations
+    intent: List destinations on a source
+    question: Which destinations are connected to a source in my workspace?
+  - id: createDestination
+    intent: Connect a new destination to a source
+    question: How do I send data from a source to a new destination?
+  - id: getDestination
+    intent: Get a destination on a source
+    question: Is a particular destination on my source enabled?
+  - id: updateDestination
+    intent: Enable, disable or reconfigure a destination
+    question: Can I turn a destination on or off without deleting it?
+  - id: deleteDestination
+    intent: Disconnect a destination from a source
+    question: How do I stop a source sending data to a destination?
+  - id: getDestinations
+    intent: List all destinations in a workspace
+    question: Which destinations exist across my whole workspace?
+  - id: postDestinations
+    intent: Create a destination connected to a source
+    question: How do I create a destination and connect it to a source in one step?
+  - id: getDestinationsByDestinationId
+    intent: Get a destination by ID
+    question: What settings does a destination have when I only know its ID?
+  phrasing_ops: 10
   slug: segment-destinations-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for retrieving events associated with a user or account profile.
   name: segment Events API
+  phrasing_intents:
+  - id: getUserEvents
+    intent: Get a user's events
+    question: What actions has a particular user taken?
+  phrasing_ops: 1
   slug: segment-events-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for retrieving external identifiers linked to a user or account profile.
   name: segment External IDs API
+  phrasing_intents:
+  - id: getUserExternalIds
+    intent: Get the external IDs for a user
+    question: Which external IDs are linked to a particular user profile?
+  - id: getAccountExternalIds
+    intent: Get the external IDs for an account
+    question: What external IDs are associated with an account profile?
+  phrasing_ops: 2
   slug: segment-external-ids-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for managing custom functions that transform or enrich data flowing through Segment.
   name: segment Functions API
+  phrasing_intents:
+  - id: listFunctions
+    intent: List custom functions in the workspace
+    question: Which custom functions have I written in my workspace?
+  - id: createFunction
+    intent: Create a custom function
+    question: How do I write a custom function that runs on every event?
+  - id: getFunction
+    intent: Get a custom function
+    question: What code does a particular function contain?
+  - id: updateFunction
+    intent: Update a custom function
+    question: Can I change the code of an existing function?
+  - id: deleteFunction
+    intent: Delete a custom function
+    question: How do I remove a custom function I no longer use?
+  phrasing_ops: 5
   slug: segment-functions-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for associating users with groups or organizations.
   name: segment Group API
+  phrasing_intents:
+  - id: group
+    intent: Record which company a user belongs to
+    question: How do I record that a user is part of a company or organization?
+  phrasing_ops: 1
   slug: segment-group-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for identifying users and associating traits with them.
   name: segment Identify API
+  phrasing_intents:
+  - id: identify
+    intent: Record a user's traits
+    question: How do I record a user's email and name in Segment?
+  phrasing_ops: 1
   slug: segment-identify-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for managing labels used to organize and control access to workspace resources.
   name: segment Labels API
+  phrasing_intents:
+  - id: listLabels
+    intent: List labels in the workspace
+    question: What labels are defined in my Segment workspace?
+  - id: createLabel
+    intent: Create a label
+    question: How do I create a new label to organize sources or destinations?
+  - id: deleteLabel
+    intent: Delete a label
+    question: How do I remove a label from my workspace?
+  phrasing_ops: 3
   slug: segment-labels-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for retrieving linked profiles and relationships.
   name: segment Links API
+  phrasing_intents:
+  - id: getUserLinks
+    intent: List linked profiles for a user
+    question: Which account-level profiles is a given user linked to?
+  phrasing_ops: 1
   slug: segment-links-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for recording page views on websites.
   name: segment Page API
+  phrasing_intents:
+  - id: page
+    intent: Record a page view
+    question: How do I record that a user viewed a page on my website?
+  phrasing_ops: 1
   slug: segment-page-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for retrieving user and account profile data from Segment Unify.
   name: segment Profiles API
+  phrasing_intents:
+  - id: getUserMetadata
+    intent: Get metadata for a user profile
+    question: When was a user profile created and last updated?
+  phrasing_ops: 1
   slug: segment-profiles-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for managing data privacy regulations and suppression requests.
   name: segment Regulations API
+  phrasing_intents:
+  - id: listRegulations
+    intent: List data privacy regulation requests
+    question: Which suppression or deletion requests are open in my workspace?
+  - id: createRegulation
+    intent: Submit a suppression or deletion request
+    question: How do I suppress a customer's data under a privacy regulation?
+  phrasing_ops: 2
   slug: segment-regulations-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for recording screen views in mobile applications.
   name: segment Screen API
+  phrasing_intents:
+  - id: screen
+    intent: Record a screen view in a mobile app
+    question: How do I record that a user opened a screen in my mobile app?
+  phrasing_ops: 1
   slug: segment-screen-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://platform.segmentapis.com/v1beta
+  baseurl_source: contract
   description: Operations for managing data collection sources within a workspace.
   name: segment Sources API
+  phrasing_intents:
+  - id: listSources
+    intent: List sources in a workspace
+    question: Which sources exist in a workspace?
+  - id: createSource
+    intent: Create a source in a workspace
+    question: How do I add a new source to a workspace?
+  - id: getSource
+    intent: Get a source by name in a workspace
+    question: What are the settings of a source named in a workspace?
+  - id: deleteSource
+    intent: Delete a source from a workspace
+    question: How do I remove a source from a workspace by name?
+  - id: getSources
+    intent: List all sources in the workspace
+    question: Can I list every source in my workspace with its write key?
+  - id: postSources
+    intent: Create a source with a slug and metadata
+    question: How do I create a source using a slug and metadata ID?
+  - id: getSourcesBySourceId
+    intent: Get a source by ID
+    question: What are the settings of a source when I know its ID?
+  - id: updateSource
+    intent: Update a source's settings
+    question: How do I change the settings of an existing source?
+  phrasing_ops: 9
   slug: segment-sources-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://api.segment.io/v1
+  baseurl_source: contract
   description: Operations for tracking events and actions performed by users.
   name: segment Track API
+  phrasing_intents:
+  - id: track
+    intent: Record a user action
+    question: How do I record a user clicking a button?
+  phrasing_ops: 1
   slug: segment-track-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://platform.segmentapis.com/v1beta
+  baseurl_source: contract
   description: Operations for managing tracking plans that enforce data schemas.
   name: segment Tracking Plans API
+  phrasing_intents:
+  - id: listTrackingPlans
+    intent: List tracking plans in a workspace
+    question: Which tracking plans exist in my workspace?
+  - id: createTrackingPlan
+    intent: Create a tracking plan in a workspace
+    question: How do I create a new tracking plan in a workspace?
+  - id: getTrackingPlans
+    intent: List tracking plans across the workspace
+    question: What tracking plans exist across my whole workspace?
+  - id: postTrackingPlans
+    intent: Create a tracking plan with rules
+    question: How do I create a tracking plan with its own rules?
+  - id: getTrackingPlan
+    intent: Get a tracking plan by ID
+    question: How do I look up one tracking plan by its ID?
+  - id: updateTrackingPlan
+    intent: Update a tracking plan's name or description
+    question: Can I rename an existing tracking plan?
+  - id: deleteTrackingPlan
+    intent: Delete a tracking plan
+    question: How do I delete a tracking plan from the workspace?
+  phrasing_ops: 7
   slug: segment-tracking-plans-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for retrieving computed and custom traits for user and account profiles.
   name: segment Traits API
+  phrasing_intents:
+  - id: getUserTraits
+    intent: Get a user's traits
+    question: What traits are stored for a customer by their email address?
+  - id: getAccountTraits
+    intent: Get an account's traits
+    question: What traits are stored for a company account?
+  phrasing_ops: 2
   slug: segment-traits-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for managing transformations that modify event data before it reaches destinations.
   name: segment Transformations API
+  phrasing_intents:
+  - id: listTransformations
+    intent: List source transformations
+    question: Which transformations are applied to my sources?
+  - id: createTransformation
+    intent: Create a source transformation
+    question: How do I rename events or properties as they flow from a source?
+  - id: getTransformation
+    intent: Get a transformation
+    question: What condition and property renames does a transformation use?
+  - id: updateTransformation
+    intent: Update a transformation
+    question: How do I rename an event after a transformation?
+  - id: deleteTransformation
+    intent: Delete a transformation
+    question: How do I remove a transformation from a source?
+  phrasing_ops: 5
   slug: segment-transformations-api
 - baseURL: https://api.segmentapis.com
   baseurl_source: declared
   description: Operations for managing data warehouse connections, including creating and configuring warehouse destinations.
   name: segment Warehouses API
+  phrasing_intents:
+  - id: listWarehouses
+    intent: List data warehouse connections
+    question: Which data warehouses are connected to my workspace?
+  - id: createWarehouse
+    intent: Connect a new data warehouse
+    question: How do I connect a new warehouse to my workspace?
+  - id: getWarehouse
+    intent: Get a warehouse connection
+    question: How do I look up one warehouse connection by ID?
+  - id: updateWarehouse
+    intent: Update a warehouse connection
+    question: How do I turn off a warehouse connection without deleting it?
+  - id: deleteWarehouse
+    intent: Delete a warehouse connection
+    question: How do I disconnect a warehouse from my workspace?
+  phrasing_ops: 5
   slug: segment-warehouses-api
-- baseURL: https://api.segmentapis.com
-  baseurl_source: declared
+- baseURL: https://platform.segmentapis.com/v1beta
+  baseurl_source: contract
   description: Operations for retrieving workspace information and configuration.
   name: segment Workspaces API
+  phrasing_intents:
+  - id: getWorkspace
+    intent: Look up a workspace by name
+    question: How do I get the details of a workspace when I know its name?
+  - id: getWorkspace
+    intent: Get my workspace
+    question: Which workspace does my access token belong to?
+  phrasing_ops: 2
   slug: segment-workspaces-api
 artifact_total: 106
 asyncapis:
@@ -381,7 +618,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Segment Finops
+  name: Twilio Segment Finops
   primary_unit: ''
   service_category: ''
   slug: segment-finops
@@ -479,7 +716,7 @@ json_schemas:
   property_count: 4
   slug: segment-workspace
 json_structures:
-- name: Segment Structure
+- name: Twilio Segment Structure
   property_count: 0
   slug: segment-structure
 jsonld:
@@ -492,7 +729,7 @@ modified: '2026-05-19'
 name: Twilio Segment
 nav: Providers
 network: true
-overview: 'Twilio Segment publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including segment Alias API, segment Batch API, segment Catalog API, and 19 more. Tagged areas include Company, Customer Data Platform, CDP, Identity Resolution, and Event Streaming.
+overview: 'Twilio Segment publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including segment Alias API, segment Batch API, segment Catalog API, and 19 more. Tagged areas include Company, Customer Data Platform, CDP, Identity Resolution, and Event Streaming.
 
 
   The Twilio Segment catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -500,13 +737,13 @@ overview: 'Twilio Segment publishes 22 API contracts indexed on the [APIs.io](ht
 
   Twilio Segment''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, authentication, and 19 more developer resources.'
 plans:
-- name: Segment Plans Pricing
+- name: Twilio Segment Plans Pricing
   plan_count: 2
   slug: segment-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 4
-  name: Segment Rate Limits
+  name: Twilio Segment Rate Limits
   slug: segment-rate-limits
 rules:
 - authorship: generated
@@ -534,9 +771,26 @@ rules:
   slug: segment-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 43.8
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.37
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 60.5
     catalog_earned_first_party: 8.0
     catalog_gap: 54.5
@@ -544,13 +798,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 66.2
+    contract_quality: 68.0
     developer_ergonomics: 50.0
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 43.8
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     contracts:
@@ -563,9 +823,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -573,11 +833,11 @@ score:
 screenshot: https://apis.io/screenshots/segment/segment-2026-06-20T193639.png
 security:
 - kind: authentication
-  name: Segment Authentication
+  name: Twilio Segment Authentication
   slug: segment-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Segment Domain Security
+  name: Twilio Segment Domain Security
   slug: segment-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: segment

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -91,6 +95,11 @@ common:
   title: ''
   type: Compliance
   url: https://blitzy.com/trust
+- group: other
+  href: https://artifacts.apis.io/blitzy/compliance/blitzy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blitzy-compliance.yml
 created: '2026-07-17'
 description: Blitzy is an autonomous software development platform for enterprises with large legacy codebases. It reverse-engineers existing code into a knowledge graph, then orchestrates thousands of AI agents to modernize software and build new applications at the scale of 1 million to over 100 million lines of code, autonomously completing roughly 80% of a project before human engineers review and approve the result. Rather than training its own foundation models, Blitzy composes leading third-party models (Gemini, GPT, Claude). Founded by Brian Elliott (CEO) and Sid Pardeshi (CTO), the company is headquartered in Cambridge, Massachusetts with an office in Pune, India, and is backed by Northzone.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/blitzy.png
@@ -102,30 +111,41 @@ network: true
 overview: 'Blitzy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Software Development, Code Generation, and Autonomous Agents.
 
 
-  Blitzy''s developer surface includes pricing, engineering blog, and 9 more developer resources.'
+  Blitzy''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
 plans:
 - name: Blitzy Plans Pricing
   plan_count: 5
   slug: blitzy-plans-pricing
-random_paper: 22
+random_paper: 20
 score:
   band: emerging
-  composite: 14.3
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 15.1
+      score: 10.9
+      weight: 0.15
+    base: 15.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.95
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 5.3
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -133,15 +153,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.4
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,7 +181,7 @@ security:
 - kind: trust-center
   name: Blitzy Trust Center
   slug: blitzy-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2
 slug: blitzy
 tags:
 - Company

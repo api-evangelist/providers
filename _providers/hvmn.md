@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: platform
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-native commerce surface for the Ketone-IQ (HVMN) Shopify store: a Universal Commerce Protocol (UCP) merchant profile and live MCP endpoint for catalog search, cart, and buyer-approved checkout, '
@@ -113,6 +117,31 @@ common:
   title: ''
   type: Website
   url: https://ketone.com
+- group: commercial
+  href: https://artifacts.apis.io/hvmn/terms/hvmn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hvmn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hvmn/eligibility/hvmn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hvmn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hvmn/ai-preferences/hvmn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hvmn-ai-preferences.yml
+- group: other
+  href: https://artifacts.apis.io/hvmn/privacy/hvmn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hvmn-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hvmn/data-license/hvmn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hvmn-data-license.yml
 created: '2026-07-17'
 description: 'HVMN (Health Via Modern Nutrition), now operating as Ketone-IQ, is an a16z-backed human-performance nutrition company founded by Geoffrey Woo and Michael Brandt. It pioneered exogenous ketone products, including the Ketone-IQ drinkable ketone shot and ketone ester, sold direct-to-consumer through its Shopify-powered online store at ketone.com (hvmn.com now redirects to ketone.com). The storefront is agent-native: it publishes /llms.txt and /agents.md agent instructions and implements the Universal Commerce Protocol (UCP) with a live MCP endpoint for agent-driven catalog search, cart, and buyer-approved checkout, backed by Shopify Customer Account OAuth 2.0 / OpenID Connect authentication.'
 image: https://ketone.com/cdn/shop/files/OG_Home_Page_1200x1200.jpg?v=1781009088
@@ -128,18 +157,29 @@ network: true
 overview: 'HVMN is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Nutrition, Ketones, and Supplements.
 
 
-  HVMN''s developer surface includes engineering blog, authentication, documentation, pricing, and 11 more developer resources.'
-random_paper: 9
+  HVMN''s developer surface includes engineering blog, authentication, documentation, pricing, and 16 more developer resources.'
+random_paper: 25
 scopes:
-- name: Hvmn Scopes
+- name: HVMN Scopes
   scope_count: 4
   slug: hvmn-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 22.7
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 22.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.59
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -147,13 +187,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 22.7
+  previous_composite: 24.6
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -162,9 +202,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/hvmn/hvmn-2026-08-07T170422.png
 security:
 - kind: authentication
-  name: Hvmn Authentication
+  name: HVMN Authentication
   slug: hvmn-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Hvmn Domain Security
+  name: HVMN Domain Security
   slug: hvmn-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hvmn

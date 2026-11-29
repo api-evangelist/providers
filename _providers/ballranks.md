@@ -11,8 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +37,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 50.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ballranks Agentic Access
+  name: Ball Ranks Agentic Access
   operation_count: 4
   slug: ballranks-agentic-access
   summary_line: 4 operations
@@ -50,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://ballranks.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Read-only fantasy basketball and football rankings and projections: four GET operations (weekly, season and player rankings, player projections).'
   name: Ball Ranks API
   slug: ballranks-rankings-and-projections-api
@@ -191,6 +195,31 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/Ollynov/ball-ranks-skills
+- group: commercial
+  href: https://artifacts.apis.io/ballranks/terms/ballranks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ballranks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ballranks/privacy/ballranks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ballranks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ballranks/eligibility/ballranks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ballranks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ballranks/ai-preferences/ballranks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ballranks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ballranks/data-license/ballranks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ballranks-data-license.yml
 created: '2026-10-08'
 description: Ball Ranks provides AI‑driven fantasy sports rankings and projections for football and basketball. The 2026 platform offers free basic rankings and a Premium tier with deeper models, player histories, and a BallChat AI assistant. It serves data via a versioned REST API and a read‑only MCP server, supporting API keys for higher limits. The service is aimed at adult fantasy sports participants and explicitly excludes wagering.
 image: https://ballranks.com/football/ranks/opengraph-image
@@ -209,7 +238,7 @@ overview: 'Ball Ranks publishes 1 API contract indexed on the [APIs.io](https://
   The Ball Ranks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ball Ranks'' developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, getting-started guide, and 23 more developer resources.'
+  Ball Ranks'' developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, getting-started guide, and 28 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -226,30 +255,41 @@ rules:
   slug: ballranks-rules
 score:
   band: developing
-  composite: 40.7
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 50.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 59.9
-    developer_ergonomics: 37.4
-    discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 49.2
+    contract_quality: 60.7
+    developer_ergonomics: 55.2
+    discoverability: 85.0
+    operational_transparency: 28.6
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 1
     mcp: first-party
   regulatory:
@@ -257,10 +297,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -268,11 +308,11 @@ score:
 screenshot: https://apis.io/screenshots/ballranks/ballranks-2026-11-03T121526.png
 security:
 - kind: authentication
-  name: Ballranks Authentication
+  name: Ball Ranks Authentication
   slug: ballranks-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ballranks Domain Security
+  name: Ball Ranks Domain Security
   slug: ballranks-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

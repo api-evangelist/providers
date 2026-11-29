@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cerevance-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cerevance/terms/cerevance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cerevance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cerevance/privacy/cerevance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cerevance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cerevance/eligibility/cerevance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cerevance-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cerevance/data-license/cerevance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cerevance-data-license.yml
 created: '2026-07-17'
 description: Cerevance is a clinical-stage biopharmaceutical company developing novel therapeutics for central nervous system (CNS) disorders. Its proprietary NETSseq platform profiles gene expression across specific human brain cell types from post-mortem tissue to identify previously undiscovered, cell-type-specific drug targets, powering a pipeline of small-molecule candidates for Parkinson's disease, Alzheimer's disease, epilepsy, and other neurodegenerative and psychiatric conditions. Surfaced as a portfolio company of GV; profiled in the API Evangelist network. Cerevance publishes no public API, developer portal, or SDK.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cerevance.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Cerevance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Biotechnology, Pharmaceuticals, and Drug Discovery.
 
 
-  Cerevance''s developer surface includes engineering blog, support, and 4 more developer resources.'
+  Cerevance''s developer surface includes engineering blog, support, and 8 more developer resources.'
 random_paper: 4
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.33
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

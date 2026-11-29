@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,24 +41,25 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.9
-  scored_at: '2026-11-06'
+  score: 61.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1793
-  human_in_the_loop: 17
+- acting_count: 1791
+  human_in_the_loop: 11
   name: Optimizely Agentic Access
   operation_count: 3530
   slug: optimizely-agentic-access
-  summary_line: 3530 operations · 1793 acting · 17 human-in-the-loop
+  summary_line: 3530 operations · 1791 acting · 11 human-in-the-loop
 api_count: 37
 apis:
 - description: Optimizely's hosted remote Model Context Protocol server for Web and Feature Experimentation, on the Opal MCP platform. Tools are prefixed exp_ and cover querying projects/flags/experiments/environmen
   name: Optimizely Remote MCP Server — Experimentation
   slug: mcp-experimentation
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.campaign.episerver.net/rest
+  baseurl_source: contract
   description: Manage campaign assets such as images and media files.
   name: Optimizely Assets API
   phrasing_intents:
@@ -126,8 +130,8 @@ apis:
     question: Can I change an existing audience's conditions?
   phrasing_ops: 4
   slug: optimizely-audiences-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.cmp.optimizely.com/v0
+  baseurl_source: contract
   description: Manage content campaigns and editorial calendar entries.
   name: Optimizely Campaigns API
   phrasing_intents:
@@ -227,8 +231,8 @@ apis:
     question: How do I permanently delete a catalog?
   phrasing_ops: 5
   slug: optimizely-catalogs-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.cmp.optimizely.com/v0
+  baseurl_source: contract
   description: Manage content items including articles and other content types within the CMP content repository.
   name: Optimizely Content API
   phrasing_intents:
@@ -327,8 +331,8 @@ apis:
     question: How do I download the JSON datafile the SDK uses for an environment?
   phrasing_ops: 7
   slug: optimizely-environments-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.cmp.optimizely.com/v3
+  baseurl_source: contract
   description: Send customer events to ODP for tracking actions, behaviors, and interactions across channels.
   name: Optimizely Events API
   phrasing_intents:
@@ -464,8 +468,8 @@ apis:
     question: Can I bring archived flags back into use?
   phrasing_ops: 8
   slug: optimizely-flags-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.cmp.optimizely.com/v0
+  baseurl_source: contract
   description: Manage labels used for categorizing and organizing content.
   name: Optimizely Labels API
   phrasing_intents:
@@ -477,8 +481,8 @@ apis:
     question: How are my CMP labels organized into groups?
   phrasing_ops: 2
   slug: optimizely-labels-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.campaign.episerver.net/rest
+  baseurl_source: contract
   description: Manage mailing lists used for campaign distribution.
   name: Optimizely Mailing Lists API
   phrasing_intents:
@@ -490,8 +494,8 @@ apis:
     question: What are the details of a specific mailing list?
   phrasing_ops: 2
   slug: optimizely-mailing-lists-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.us1.odp.optimizely.com/v3
+  baseurl_source: contract
   description: Create, update, and manage objects such as products, orders, and custom entities in ODP.
   name: Optimizely Objects API
   phrasing_intents:
@@ -568,8 +572,8 @@ apis:
     question: How do I delete several CMS page variants at once?
   phrasing_ops: 15
   slug: optimizely-pages-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.zaius.com/v3
+  baseurl_source: contract
   description: Create, update, and retrieve customer profiles with unified identity resolution.
   name: Optimizely Profiles API
   phrasing_intents:
@@ -603,8 +607,8 @@ apis:
     question: What happens to experiments, audiences and events when a project is deleted?
   phrasing_ops: 5
   slug: optimizely-projects-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.campaign.episerver.net/rest
+  baseurl_source: contract
   description: Manage recipients and recipient lists for email campaigns.
   name: Optimizely Recipients API
   phrasing_intents:
@@ -653,8 +657,8 @@ apis:
     question: How do I switch a feature flag off in one environment?
   phrasing_ops: 4
   slug: optimizely-rulesets-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.zaius.com/v3
+  baseurl_source: contract
   description: Manage the ODP schema including domain objects and their fields.
   name: Optimizely Schema API
   phrasing_intents:
@@ -672,8 +676,8 @@ apis:
     question: How do I add a new field to an existing object type?
   phrasing_ops: 4
   slug: optimizely-schema-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.zaius.com/v3
+  baseurl_source: contract
   description: Query customer segments and audience definitions.
   name: Optimizely Segments API
   phrasing_intents:
@@ -692,8 +696,8 @@ apis:
     question: Which sites are configured in my Optimizely CMS instance?
   phrasing_ops: 1
   slug: optimizely-sites-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.campaign.episerver.net/rest
+  baseurl_source: contract
   description: Manage smart campaigns that automate multi-step marketing workflows.
   name: Optimizely Smart Campaigns API
   phrasing_intents:
@@ -723,8 +727,8 @@ apis:
     question: How do I move a smart campaign into the Activated status?
   phrasing_ops: 65
   slug: optimizely-smart-campaigns-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.cmp.optimizely.com/v0
+  baseurl_source: contract
   description: Manage content tasks, assignments, and workflow steps within the content marketing platform.
   name: Optimizely Tasks API
   phrasing_intents:
@@ -754,8 +758,8 @@ apis:
     question: Where do I read the creative brief written for a task?
   phrasing_ops: 46
   slug: optimizely-tasks-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.campaign.episerver.net/rest
+  baseurl_source: contract
   description: Send transactional emails triggered by recipient actions or events.
   name: Optimizely Transactional Mail API
   phrasing_intents:
@@ -764,8 +768,8 @@ apis:
     question: How do I send an order confirmation or password reset email to one recipient?
   phrasing_ops: 1
   slug: optimizely-transactional-mail-api
-- baseURL: https://api.optimizely.com/v2
-  baseurl_source: declared
+- baseURL: https://api.campaign.episerver.net/rest
+  baseurl_source: contract
   description: Manage unsubscribe lists for opt-out recipients.
   name: Optimizely Unsubscribes API
   phrasing_intents:
@@ -11183,6 +11187,31 @@ common:
   title: ''
   type: Blog
   url: https://www.optimizely.com/insights/blog/
+- group: commercial
+  href: https://artifacts.apis.io/optimizely/terms/optimizely-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/optimizely-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/optimizely/privacy/optimizely-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optimizely-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/optimizely/compliance/optimizely-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/optimizely-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/optimizely/eligibility/optimizely-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/optimizely-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/optimizely/data-license/optimizely-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/optimizely-data-license.yml
 created: '2025-03-04'
 description: Optimizely is a digital experience platform that provides A/B testing, feature flagging, content management, and commerce solutions for enterprises. Their developer platform offers a comprehensive suite of REST and GraphQL APIs spanning experimentation, content delivery, customer data, campaign management, and e-commerce capabilities.
 features:
@@ -11924,18 +11953,18 @@ modified: '2026-09-16'
 name: Optimizely
 nav: Providers
 network: true
-overview: 'Optimizely publishes 414 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Attributes API, Audiences API, and 411 more. Tagged areas include A/B Testing, Content Management, Customer Data, E-Commerce, and Experimentation.
+overview: 'Optimizely publishes 37 API contracts, indexed on the [APIs.io](https://apis.io/) network as 414 APIs, including Assets API, Attributes API, Audiences API, and 411 more. Tagged areas include A/B Testing, Content Management, Customer Data, E-Commerce, and Experimentation.
 
 
   The Optimizely catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Optimizely''s developer surface includes CLI, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 81 more developer resources.'
+  Optimizely''s developer surface includes CLI, sandbox, changelog, documentation, API reference, getting-started guide, pricing, and 86 more developer resources.'
 plans:
 - name: Optimizely Plans Pricing
   plan_count: 0
   slug: optimizely-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 8
   name: Optimizely Rate Limits
@@ -11983,35 +12012,58 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 77.7
+  composite: 78.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 67.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.23
   coverage:
-    artifact_dirs: 43
+    artifact_dirs: 51
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 70.3
+    contract_quality: 71.1
     developer_ergonomics: 58.3
-    discoverability: 90.8
-    operational_transparency: 92.1
+    discoverability: 91.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 79.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 78.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 97.0
-      derived: 3
-      marker_coverage: 4.1
+      derived: 0
+      marker_coverage: 3.4
       total: 410
     mcp: first-party
     skills: first-party
@@ -12027,8 +12079,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

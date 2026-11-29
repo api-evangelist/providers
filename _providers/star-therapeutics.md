@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Star Therapeutics website at star-therapeutics.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -159,6 +163,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/star-therapeutics/terms/star-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/star-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/star-therapeutics/privacy/star-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/star-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/star-therapeutics/eligibility/star-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/star-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/star-therapeutics/ai-preferences/star-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/star-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/star-therapeutics/data-license/star-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/star-therapeutics-data-license.yml
 created: '2026-08-05'
 description: Star Therapeutics is a clinical-stage biotechnology company headquartered at 201 Haskins Way in South San Francisco, California, that transforms the lives of patients with serious diseases by discovering and developing best-in-class antibody therapies, with an initial focus on hematology and immunology. It operates a hub-and-spoke model, building a family of companies that each pursue a distinct area of novel biology, and it develops each programme under a pipeline-in-a-product strategy in which a single antibody is advanced across multiple related indications rather than one. The company emerged from stealth in February 2022 having raised $100 million since inception, added a $90 million round in September 2023, and closed an oversubscribed $125 million Series D in September 2025 to move its lead asset into a registrational programme. Its two named spokes are Vega Therapeutics, whose VGA039 is a first-in-class monoclonal antibody against Protein S developed as a subcutaneous
   therapy for von Willebrand disease and other bleeding disorders, and Electra Therapeutics, which targets SIRP proteins with ELA-026 in secondary hemophagocytic lymphohistiocytosis. VGA039 has received FDA Orphan Drug, Fast Track, Rare Pediatric Disease and Breakthrough Therapy designations; Incyte completed its acquisition of Vega Therapeutics, a wholly owned subsidiary of Star Therapeutics, in July 2026. Star Therapeutics runs no developer program and publishes no product API, developer portal, or API documentation. The only machine-readable surface reachable without credentials is the WordPress REST content API behind star-therapeutics.com, catalogued here.
@@ -171,27 +200,38 @@ network: true
 overview: 'Star Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Hematology, and Immunology.
 
 
-  Star Therapeutics'' developer surface includes product news, authentication, and 23 more developer resources.'
-random_paper: 8
+  Star Therapeutics'' developer surface includes product news, authentication, and 28 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 15.5
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.04
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 58.9
+    developer_ergonomics: 23.2
+    discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 16.4
+  previous_composite: 18.0
   provenance:
     conformance: derived
     skills: derived
@@ -200,9 +240,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -237,6 +277,6 @@ tags:
 - Antibody Therapeutics
 - Clinical Trials
 - Life Sciences
-- content-api
+- Content API
 website: https://star-therapeutics.com/
 ---

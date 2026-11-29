@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 154
+- acting_count: 174
   human_in_the_loop: 1
   name: Kubeshop Agentic Access
-  operation_count: 311
+  operation_count: 365
   slug: kubeshop-agentic-access
-  summary_line: 311 operations · 154 acting · 1 human-in-the-loop
+  summary_line: 365 operations · 174 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://api.testkube.io
@@ -475,6 +479,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kubeshop-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kubeshop/terms/kubeshop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kubeshop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kubeshop/privacy/kubeshop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kubeshop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kubeshop/compliance/kubeshop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kubeshop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kubeshop/eligibility/kubeshop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kubeshop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kubeshop/ai-preferences/kubeshop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kubeshop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kubeshop/data-license/kubeshop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kubeshop-data-license.yml
 created: '2026-07-17'
 description: Kubeshop is the company behind Testkube, an open-core, Kubernetes-native test orchestration platform. Testkube runs agents inside Kubernetes clusters under a central control plane, orchestrating tests written for existing frameworks — Cypress, Playwright, k6, JMeter, pytest and others — then aggregating executions, logs, artifacts, JUnit reports, flakiness metrics and cross-environment insights for engineering teams. It is configured declaratively through Kubernetes Custom Resource Definitions (TestWorkflow, Webhook, TestTrigger), installed via Helm, and driven by a first-party CLI. Kubeshop publishes three OpenAPI 3.0.1 documents — an open-source API, a standalone agent API and a commercial control-plane API — plus a gRPC service definition and a hosted Model Context Protocol server exposing 30 tools to AI assistants over OAuth 2.1. The company is backed by Insight Partners.
 finops:
@@ -495,13 +529,13 @@ modified: '2026-10-06'
 name: Kubeshop
 nav: Providers
 network: true
-overview: 'Kubeshop publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifacts API, Cluster Resources API, Executions API, and 23 more. Tagged areas include Company, Testing, Kubernetes, Continuous Integration, and Developer Tools.
+overview: 'Kubeshop publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Artifacts API, Cluster Resources API, Executions API, and 23 more. Tagged areas include Company, Testing, Kubernetes, Continuous Integration, and Developer Tools.
 
 
   The Kubeshop catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kubeshop''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Kubeshop''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Kubeshop Plans Pricing
   plan_count: 6
@@ -509,7 +543,7 @@ plans:
 - name: Kubeshop Price Estimates
   plan_count: 0
   slug: kubeshop-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Kubeshop Rate Limits
@@ -534,22 +568,39 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 62.8
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.5
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 55.7
+    contract_quality: 56.8
     developer_ergonomics: 73.2
     discoverability: 73.3
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   previous_composite: 62.5
   provenance:
     agentic_access: derived
@@ -566,9 +617,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

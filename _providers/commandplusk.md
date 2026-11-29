@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: API for CMD+K platform
@@ -178,6 +182,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/organization/commandplusk
+- group: commercial
+  href: https://artifacts.apis.io/commandplusk/terms/commandplusk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/commandplusk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/commandplusk/privacy/commandplusk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/commandplusk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/commandplusk/eligibility/commandplusk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/commandplusk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/commandplusk/ai-preferences/commandplusk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/commandplusk-ai-preferences.yml
 coverage:
   checked: '2026-10-16'
   detail: No OpenAPI or other machine‑readable contract found on api.commandplusk.com despite probing common spec endpoints.
@@ -191,7 +215,7 @@ description: CMD+K provides an in‑product AI assistant platform that lets soft
 finops:
 - has_sources: true
   method: derived
-  name: Commandplusk Finops
+  name: CMD+K Finops
   primary_unit: subscription
   service_category: ''
   slug: commandplusk-finops
@@ -236,15 +260,15 @@ overview: 'CMD+K is listed with 4 APIs on the [APIs.io](https://apis.io/) networ
   The CMD+K catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CMD+K''s developer surface includes API reference, changelog, authentication, documentation, getting-started guide, support, engineering blog, and 20 more developer resources.'
+  CMD+K''s developer surface includes API reference, changelog, authentication, documentation, getting-started guide, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Commandplusk Plans Pricing
+- name: CMD+K Plans Pricing
   plan_count: 3
   slug: commandplusk-plans-pricing
-- name: Commandplusk Price Estimates
+- name: CMD+K Price Estimates
   plan_count: 0
   slug: commandplusk-price-estimates
-random_paper: 22
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -259,24 +283,41 @@ rules:
     warn: 0
   slug: commandplusk-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.37
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 33.3
-    contract_quality: 24.9
-    developer_ergonomics: 32.1
-    discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 49.5
+    contract_quality: 28.5
+    developer_ergonomics: 52.4
+    discoverability: 81.7
+    operational_transparency: 14.3
+  previous_composite: 49.4
   provenance:
     conformance: first-party
     contracts:
@@ -290,21 +331,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/commandplusk/commandplusk-2026-11-03T124923.png
 security:
 - kind: authentication
-  name: Commandplusk Authentication
+  name: CMD+K Authentication
   slug: commandplusk-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Commandplusk Domain Security
+  name: CMD+K Domain Security
   slug: commandplusk-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: commandplusk

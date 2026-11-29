@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Captapi Com Agentic Access
+  name: captapi-com Agentic Access
   operation_count: 190
   slug: captapi-com-agentic-access
   summary_line: 190 operations · 7 acting
@@ -372,6 +376,21 @@ common:
   title: ''
   type: Login
   url: https://captapi.com/login
+- group: commercial
+  href: https://artifacts.apis.io/captapi-com/terms/captapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/captapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/captapi-com/privacy/captapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/captapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/captapi-com/eligibility/captapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/captapi-com-eligibility.yml
 created: '2026-10-30'
 description: Captapi provides a unified API platform that aggregates social media video, post, comment, and engagement data across dozens of major platforms such as YouTube, TikTok, Instagram, Facebook, Twitter, Reddit, and more. Developers can retrieve transcripts, AI‑generated summaries, follower counts, and detailed metrics with a single request, enabling rapid integration of social insights into apps, dashboards, and services. The service offers free credits, tiered pricing, and extensive documentation for easy onboarding.
 image: https://captapi.com/opengraph-image?ae7fc76d7b9dba07
@@ -401,14 +420,14 @@ modified: '2026-10-30'
 name: captapi-com
 nav: Providers
 network: true
-overview: 'captapi-com publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Amazon Shop API, Batch API, and 36 more. Tagged areas include Company, Social Media, Data Aggregation, and Video.
+overview: 'captapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Account API, Amazon Shop API, Batch API, and 36 more. Tagged areas include Company, Social Media, Data Aggregation, and Video.
 
 
   The captapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  captapi-com''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, signup flow, and 22 more developer resources.'
-random_paper: 22
+  captapi-com''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, signup flow, and 25 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -423,24 +442,47 @@ rules:
     warn: 1
   slug: captapi-com-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.96
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 64.4
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 48.1
+    contract_quality: 75.0
+    developer_ergonomics: 40.5
+    discoverability: 64.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -455,26 +497,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/captapi-com/captapi-com-2026-11-03T123222.png
 security:
 - kind: authentication
-  name: Captapi Com Authentication
+  name: captapi-com Authentication
   slug: captapi-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Captapi Com Domain Security
+  name: captapi-com Domain Security
   slug: captapi-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Captapi Com Vulnerability Disclosure
+  name: captapi-com Vulnerability Disclosure
   slug: captapi-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: captapi-com

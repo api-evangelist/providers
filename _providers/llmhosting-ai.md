@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Llmhosting Ai Agentic Access
+  name: llmhosting-ai Agentic Access
   operation_count: 4
   slug: llmhosting-ai-agentic-access
   summary_line: 4 operations
@@ -53,16 +57,19 @@ apis:
   slug: llmhosting-ai-gpu-history-csv-api
 - baseURL: https://llmhosting.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Gpu History.json API from llmhosting-ai — 1 operation(s) for gpu history.json.
   name: llmhosting-ai Gpu History.json API
   slug: llmhosting-ai-gpu-history-json-api
 - baseURL: https://llmhosting.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Gpu Prices.json API from llmhosting-ai — 1 operation(s) for gpu prices.json.
   name: llmhosting-ai Gpu Prices.json API
   slug: llmhosting-ai-gpu-prices-json-api
 - baseURL: https://llmhosting.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Prices.json API from llmhosting-ai — 1 operation(s) for prices.json.
   name: llmhosting-ai Prices.json API
   slug: llmhosting-ai-prices-json-api
@@ -147,14 +154,14 @@ modified: '2026-10-30'
 name: llmhosting-ai
 nav: Providers
 network: true
-overview: 'llmhosting-ai publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gpu History.csv API, Gpu History.json API, Gpu Prices.json API, and 1 more. Tagged areas include Company, LLM, Pricing, GPU, and Comparison.
+overview: 'llmhosting-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Gpu History.csv API, Gpu History.json API, Gpu Prices.json API, and 1 more. Tagged areas include Company, LLM, Pricing, GPU, and Comparison.
 
 
   The llmhosting-ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   llmhosting-ai''s developer surface includes documentation, API reference, pricing, and 12 more developer resources.'
-random_paper: 16
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -169,24 +176,35 @@ rules:
     warn: 1
   slug: llmhosting-ai-rules
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    base: 28.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.58
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 41.0
-    developer_ergonomics: 8.3
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 25.9
+    contract_quality: 46.7
+    developer_ergonomics: 16.7
+    discoverability: 83.9
+    operational_transparency: 9.5
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -201,21 +219,21 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/llmhosting-ai/llmhosting-ai-2026-11-03T134953.png
 security:
 - kind: domain-security
-  name: Llmhosting Ai Domain Security
+  name: llmhosting-ai Domain Security
   slug: llmhosting-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Llmhosting Ai Vulnerability Disclosure
+  name: llmhosting-ai Vulnerability Disclosure
   slug: llmhosting-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: llmhosting-ai

@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Benchgecko Ai Agentic Access
+  name: BenchGecko Agentic Access
   operation_count: 6
   slug: benchgecko-ai-agentic-access
   summary_line: 6 operations
@@ -52,16 +56,19 @@ api_count: 1
 apis:
 - baseURL: https://benchgecko.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: BenchGecko's own tests (CC BY 4.0)
   name: BenchGecko Gecko Tests API
   slug: benchgecko-ai-gecko-tests-api
 - baseURL: https://benchgecko.ai
   baseurl_source: declared
+  conformant_ops: 4
   description: Live model catalog, scores and prices
   name: BenchGecko Models API
   slug: benchgecko-ai-models-api
 - baseURL: https://benchgecko.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Price history and per-provider offers
   name: BenchGecko Pricing API
   slug: benchgecko-ai-pricing-api
@@ -176,6 +183,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/benchgecko
+- group: commercial
+  href: https://artifacts.apis.io/benchgecko-ai/terms/benchgecko-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/benchgecko-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/benchgecko-ai/privacy/benchgecko-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benchgecko-ai-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/benchgecko-ai/ai-preferences/benchgecko-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/benchgecko-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/benchgecko-ai/data-license/benchgecko-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/benchgecko-ai-data-license.yml
 created: '2026-11-02'
 description: BenchGecko provides an AI economy dashboard that tracks models, agents, pricing, companies, and market trends. It offers the Gecko Pulse, Bubble Index, mindshare metrics, frontier race analysis, and a live feed of new AI models and price changes, updated daily. The platform aims to give fresh intelligence for stakeholders in the artificial intelligence landscape.
 image: https://benchgecko.ai/logo-final-combo.svg
@@ -188,21 +215,21 @@ modified: '2026-11-02'
 name: BenchGecko
 nav: Providers
 network: true
-overview: 'BenchGecko publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Gecko Tests API, Models API, and Pricing API. Tagged areas include Artificial Intelligence, Economy, Dashboards, Analytics, and Market Intelligence.
+overview: 'BenchGecko publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Gecko Tests API, Models API, and Pricing API. Tagged areas include Artificial Intelligence, Economy, Dashboards, Analytics, and Market Intelligence.
 
 
   The BenchGecko catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BenchGecko''s developer surface includes pricing, changelog, API reference, engineering blog, and 20 more developer resources.'
+  BenchGecko''s developer surface includes pricing, changelog, API reference, engineering blog, and 24 more developer resources.'
 plans:
-- name: Benchgecko Ai Plans Pricing
+- name: BenchGecko Plans Pricing
   plan_count: 0
   slug: benchgecko-ai-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Benchgecko Ai Rate Limits
+  name: BenchGecko Rate Limits
   slug: benchgecko-ai-rate-limits
 rules:
 - authorship: generated
@@ -218,27 +245,46 @@ rules:
     warn: 1
   slug: benchgecko-ai-rules
 scopes:
-- name: Benchgecko Ai Scopes
+- name: BenchGecko Scopes
   scope_count: 0
   slug: benchgecko-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.4
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 41.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.01
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 43.5
-    developer_ergonomics: 23.1
-    discoverability: 65.8
-    operational_transparency: 18.4
+    contract_quality: 49.3
+    developer_ergonomics: 32.6
+    discoverability: 76.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,20 +300,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Benchgecko Ai Authentication
+  name: BenchGecko Authentication
   slug: benchgecko-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Benchgecko Ai Domain Security
+  name: BenchGecko Domain Security
   slug: benchgecko-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

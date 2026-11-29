@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 293
   human_in_the_loop: 0
-  name: Limble Cmms Agentic Access
+  name: Limble CMMS Agentic Access
   operation_count: 412
   slug: limble-cmms-agentic-access
   summary_line: 412 operations · 293 acting
@@ -220,6 +224,11 @@ collections:
   name: Limble API V2 Assets Work Request Submissions API
   slug: open-limble-cmms-work-request-submissions-api
 common:
+- group: other
+  href: https://artifacts.apis.io/limble-cmms/capabilities/limble-cmms-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/limble-cmms-capability-edges.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -280,11 +289,6 @@ common:
   title: ''
   type: ChangeLog
   url: https://limble.com/releases
-- group: docs
-  href: https://artifacts.apis.io/limble-cmms/openapi/limble-cmms-limble-api-v2-openapi.yml
-  title: ''
-  type: OpenAPI
-  url: openapi/limble-cmms-limble-api-v2-openapi.yml
 - group: agent
   href: https://artifacts.apis.io/limble-cmms/mcp/limble-cmms-mcp.yml
   title: ''
@@ -431,40 +435,55 @@ common:
   title: ''
   type: Signup
   url: https://limble.com/register/
+- group: commercial
+  href: https://artifacts.apis.io/limble-cmms/terms/limble-cmms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/limble-cmms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/limble-cmms/privacy/limble-cmms-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/limble-cmms-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/limble-cmms/eligibility/limble-cmms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/limble-cmms-eligibility.yml
 created: '2026-06-05'
 description: Limble CMMS is a cloud-based computerized maintenance management system (CMMS) for manufacturing, facilities, and fleet maintenance teams. The Limble REST API V2 provides programmatic access to assets, locations, work orders, preventive maintenance schedules, parts inventory, purchase orders, vendors, users, and webhooks across regionally distributed endpoints covering North America, Canada, Australia, and Europe.
 examples:
 - key_count: 2
-  name: Limble Cmms Create Asset Example
+  name: Limble CMMS Create Asset Example
   slug: limble-cmms-create-asset-example
 - key_count: 2
-  name: Limble Cmms Create Part Example
+  name: Limble CMMS Create Part Example
   slug: limble-cmms-create-part-example
 - key_count: 2
-  name: Limble Cmms Create Task Example
+  name: Limble CMMS Create Task Example
   slug: limble-cmms-create-task-example
 - key_count: 2
-  name: Limble Cmms Create Webhook Example
+  name: Limble CMMS Create Webhook Example
   slug: limble-cmms-create-webhook-example
 - key_count: 2
-  name: Limble Cmms List Assets Example
+  name: Limble CMMS List Assets Example
   slug: limble-cmms-list-assets-example
 - key_count: 2
-  name: Limble Cmms List Parts Example
+  name: Limble CMMS List Parts Example
   slug: limble-cmms-list-parts-example
 - key_count: 2
-  name: Limble Cmms List Purchase Orders Example
+  name: Limble CMMS List Purchase Orders Example
   slug: limble-cmms-list-purchase-orders-example
 - key_count: 2
-  name: Limble Cmms List Tasks Example
+  name: Limble CMMS List Tasks Example
   slug: limble-cmms-list-tasks-example
 - key_count: 2
-  name: Limble Cmms List Vendors Example
+  name: Limble CMMS List Vendors Example
   slug: limble-cmms-list-vendors-example
 finops:
 - has_sources: true
   method: derived
-  name: Limble Cmms Finops
+  name: Limble CMMS Finops
   primary_unit: ''
   service_category: ''
   slug: limble-cmms-finops
@@ -496,28 +515,28 @@ json_schemas:
   property_count: 21
   slug: limble-cmms-work-request-submission
 json_structures:
-- name: Limble Cmms Asset Structure
+- name: Limble CMMS Asset Structure
   property_count: 0
   slug: limble-cmms-asset-structure
-- name: Limble Cmms Location Structure
+- name: Limble CMMS Location Structure
   property_count: 0
   slug: limble-cmms-location-structure
-- name: Limble Cmms Part Structure
+- name: Limble CMMS Part Structure
   property_count: 0
   slug: limble-cmms-part-structure
-- name: Limble Cmms Purchase Order Structure
+- name: Limble CMMS Purchase Order Structure
   property_count: 0
   slug: limble-cmms-purchase-order-structure
-- name: Limble Cmms Task Structure
+- name: Limble CMMS Task Structure
   property_count: 0
   slug: limble-cmms-task-structure
-- name: Limble Cmms User Structure
+- name: Limble CMMS User Structure
   property_count: 0
   slug: limble-cmms-user-structure
-- name: Limble Cmms Vendor Structure
+- name: Limble CMMS Vendor Structure
   property_count: 0
   slug: limble-cmms-vendor-structure
-- name: Limble Cmms Work Request Submission Structure
+- name: Limble CMMS Work Request Submission Structure
   property_count: 0
   slug: limble-cmms-work-request-submission-structure
 jsonld:
@@ -534,21 +553,21 @@ modified: '2026-06-05'
 name: Limble CMMS
 nav: Providers
 network: true
-overview: 'Limble CMMS publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Routes API, and 2 more. Tagged areas include CMMS, Maintenance Management, Asset Management, Manufacturing, and Facility Management.
+overview: 'Limble CMMS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Routes API, and 2 more. Tagged areas include CMMS, Maintenance Management, Asset Management, Manufacturing, and Facility Management.
 
 
   The Limble CMMS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Limble CMMS''s developer surface includes API reference, getting-started guide, support, signup flow, changelog, authentication, documentation, and 40 more developer resources.'
+  Limble CMMS''s developer surface includes API reference, getting-started guide, support, signup flow, changelog, authentication, documentation, and 43 more developer resources.'
 plans:
-- name: Limble Cmms Plans Pricing
+- name: Limble CMMS Plans Pricing
   plan_count: 3
   slug: limble-cmms-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 6
-  name: Limble Cmms Rate Limits
+  name: Limble CMMS Rate Limits
   slug: limble-cmms-rate-limits
 rules:
 - authorship: generated
@@ -575,28 +594,45 @@ rules:
   slug: limble-cmms-rules
 score:
   band: exemplar
-  composite: 76.9
+  composite: 74.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 68.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.8
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 75.3
     catalog_earned_first_party: 24.0
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 14.4
     contract_quality: 77.5
     developer_ergonomics: 63.7
     discoverability: 75.0
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 75.5
+  previous_composite: 74.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -619,8 +655,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -628,19 +664,19 @@ score:
 screenshot: https://apis.io/screenshots/limble-cmms/limble-cmms-2026-06-20T184528.png
 security:
 - kind: authentication
-  name: Limble Cmms Authentication
+  name: Limble CMMS Authentication
   slug: limble-cmms-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Limble Cmms Domain Security
+  name: Limble CMMS Domain Security
   slug: limble-cmms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Limble Cmms Vulnerability Disclosure
+  name: Limble CMMS Vulnerability Disclosure
   slug: limble-cmms-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Limble Cmms Trust Center
+  name: Limble CMMS Trust Center
   slug: limble-cmms-trust-center
   summary_line: SOC 2, GDPR
 slug: limble-cmms

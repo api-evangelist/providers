@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -112,6 +116,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@LindusHealth
+- group: other
+  href: https://artifacts.apis.io/lindus-health/privacy/lindus-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lindus-health-privacy-policy.yml
 created: '2026-07-17'
 description: Lindus Health is a next-generation contract research organization (CRO) that runs clinical trials end to end for biotech and pharmaceutical sponsors. It pairs Citrus, an AI-assisted trial operating system connecting patient identification through final data capture, with centralized patient identification and enrollment (AI-powered EHR querying, digital pre-screening, centralized patient support), flexible site models spanning site-based, hybrid and fully virtual delivery, and integrated clinical services from protocol design through database lock. Its platform surface covers EDC, eSource, ePRO/eCOA, eConsent and CTMS. The company operates across the US, UK and Europe with APAC partnerships, employs over 160 staff, and works in cardiometabolic, respiratory, psychiatry, women's health and dermatology. Commercial engagements are performance-based with milestone pricing. Lindus Health publishes no public developer API, developer portal or API documentation; its public technical
   footprint is two open-source CDISC clinical-data repositories.
@@ -124,13 +133,24 @@ network: true
 overview: 'Lindus Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Clinical Trials, and Clinical Research.
 
 
-  Lindus Health''s developer surface includes engineering blog, product news, support, YouTube channel, and 13 more developer resources.'
-random_paper: 10
+  Lindus Health''s developer surface includes engineering blog, product news, support, YouTube channel, and 14 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 12.1
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 12.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.81
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,13 +158,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
-    operational_transparency: 2.6
-  previous_composite: 12.1
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 11.8
   provenance:
     conformance: derived
   regulatory:
@@ -152,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://heysavant.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/savant/terms/savant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/savant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/savant/privacy/savant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/savant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/savant/eligibility/savant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/savant-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/savant/ai-preferences/savant-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/savant-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/savant/data-license/savant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/savant-data-license.yml
 created: '2026-07-17'
 description: Savant (heysavant.com) is a Y Combinator (Spring 2026) startup building an operational memory layer for AI-native enterprises. It integrates with existing company tools such as Slack, Salesforce, and Google Workspace to capture both documented and undocumented operational knowledge, including procedures, exceptions, judgment calls, and edge cases, then structures that knowledge and serves it to employees and AI agents at critical decision moments. Founded in 2026 in San Francisco by Anthony Kim (CEO) and Kevin Yu (CTO), Savant positions itself as the company brain that every AI-native enterprise runs on. As of this profile the company publishes a marketing site, product guides, a changelog, a status page, and support and legal pages, but exposes no public developer API, SDK, or API reference surface.
 image: https://heysavant.com/savant-og-image.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Savant is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Knowledge Management, Artificial Intelligence, AI Agents, and Enterprise Knowledge.
 
 
-  Savant''s developer surface includes documentation, changelog, support, and 5 more developer resources.'
-random_paper: 5
+  Savant''s developer surface includes documentation, changelog, support, and 10 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 15.6
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 17.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.61
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
-    operational_transparency: 31.6
-  previous_composite: 15.6
+    operational_transparency: 28.6
+  previous_composite: 16.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

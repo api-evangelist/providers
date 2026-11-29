@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Agent-facing commerce API for the Beekeeper''s Naturals storefront, exposed over the Model Context Protocol as the Universal Commerce Protocol (UCP) Shopping service. The endpoint is advertised by the '
@@ -148,6 +152,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/beekeepers-naturals-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/beekeepers-naturals/terms/beekeepers-naturals-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beekeepers-naturals-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beekeepers-naturals/privacy/beekeepers-naturals-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beekeepers-naturals-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beekeepers-naturals/eligibility/beekeepers-naturals-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beekeepers-naturals-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beekeepers-naturals/ai-preferences/beekeepers-naturals-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beekeepers-naturals-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beekeepers-naturals/data-license/beekeepers-naturals-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beekeepers-naturals-data-license.yml
 created: '2026-08-02'
 description: 'Beekeeper''s Naturals is a direct-to-consumer bee-derived wellness and supplement brand founded in 2017 by Carly Stein Kremer, selling propolis throat sprays, B.LXR royal-jelly brain fuel, superfood honey, bee pollen and kids'' immunity products through beekeepersnaturals.com and retail partners. The company has no traditional developer program, but its Shopify-hosted storefront publishes a genuine machine-readable agent surface: a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live MCP endpoint at /api/ucp/mcp implementing the UCP Shopping service (catalog search, cart, checkout, order), an agent instruction document at /agents.md mirrored to /llms.txt, an agentic-discovery sitemap, OIDC/OAuth discovery for Shopify customer accounts, and read-only storefront product/collection JSON endpoints.'
 image: https://www.beekeepersnaturals.com/cdn/shop/files/BestSeller-1200x630.webp?v=1776441784
@@ -163,18 +192,29 @@ network: true
 overview: 'Beekeeper''s Naturals is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Consumer Packaged Goods, and Health and Wellness.
 
 
-  Beekeeper''s Naturals'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 2
+  Beekeeper''s Naturals'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 20
 scopes:
-- name: Beekeepers Naturals Scopes
+- name: Beekeeper's Naturals Scopes
   scope_count: 4
   slug: beekeepers-naturals-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 33.8
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 31.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.33
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -182,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 33.8
+  previous_composite: 34.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -198,9 +238,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,11 +249,11 @@ score:
 screenshot: https://apis.io/screenshots/beekeepers-naturals/beekeepers-naturals-2026-08-07T162251.png
 security:
 - kind: authentication
-  name: Beekeepers Naturals Authentication
+  name: Beekeeper's Naturals Authentication
   slug: beekeepers-naturals-authentication
   summary_line: openIdConnect/oauth2/none · 3 schemes
 - kind: domain-security
-  name: Beekeepers Naturals Domain Security
+  name: Beekeeper's Naturals Domain Security
   slug: beekeepers-naturals-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

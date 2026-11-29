@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Car Api Agentic Access
-  operation_count: 17
+  name: Car API (carapi.app) Agentic Access
+  operation_count: 34
   slug: car-api-agentic-access
-  summary_line: 17 operations · 1 acting
+  summary_line: 34 operations · 1 acting
 api_count: 1
 apis:
 - description: The CarAPI VIN Decoder API decodes Vehicle Identification Numbers into structured vehicle attributes including year, make, model, trim, body type, engine, transmission, and other specifications. It re
@@ -75,16 +79,19 @@ apis:
   slug: car-api-auth-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bodies API from Car API (carapi.app) — 1 operation(s) for bodies.
   name: Car API (carapi.app) Bodies API
   slug: car-api-bodies-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Colors (Exterior) API from Car API (carapi.app) — 1 operation(s) for colors (exterior).
   name: Car API (carapi.app) Colors (Exterior) API
   slug: car-api-colors-exterior-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Colors (Interior) API from Car API (carapi.app) — 1 operation(s) for colors (interior).
   name: Car API (carapi.app) Colors (Interior) API
   slug: car-api-colors-interior-api
@@ -95,26 +102,31 @@ apis:
   slug: car-api-data-feeds-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Engines API from Car API (carapi.app) — 1 operation(s) for engines.
   name: Car API (carapi.app) Engines API
   slug: car-api-engines-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 3
   description: The Makes API from Car API (carapi.app) — 1 operation(s) for makes.
   name: Car API (carapi.app) Makes API
   slug: car-api-makes-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mileages API from Car API (carapi.app) — 1 operation(s) for mileages.
   name: Car API (carapi.app) Mileages API
   slug: car-api-mileages-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Models API from Car API (carapi.app) — 1 operation(s) for models.
   name: Car API (carapi.app) Models API
   slug: car-api-models-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Trims API from Car API (carapi.app) — 2 operation(s) for trims.
   name: Car API (carapi.app) Trims API
   slug: car-api-trims-api
@@ -130,6 +142,7 @@ apis:
   slug: car-api-vin-decoder-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 3
   description: The Years API from Car API (carapi.app) — 1 operation(s) for years.
   name: Car API (carapi.app) Years API
   slug: car-api-years-api
@@ -140,11 +153,13 @@ apis:
   slug: car-api-license-plate-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The OBD Codes API from Car API (carapi.app) — 2 operation(s) for obd codes.
   name: Car API (carapi.app) OBD Codes API
   slug: car-api-obd-codes-api
 - baseURL: https://carapi.app/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Sub Models API from Car API (carapi.app) — 1 operation(s) for sub models.
   name: Car API (carapi.app) Sub Models API
   slug: car-api-sub-models-api
@@ -284,12 +299,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://carapi.app/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/car-api/terms/car-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/car-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/car-api/privacy/car-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/car-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/car-api/eligibility/car-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/car-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/car-api/ai-preferences/car-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/car-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/car-api/data-license/car-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/car-api-data-license.yml
 created: '2024-07-11'
 description: CarAPI is a developer-friendly vehicle API and database that provides programmatic access to automotive data including makes, models, trims, bodies, engines, mileage, VIN decoding, license plate decoding, OBD-II diagnostic codes, and power sports vehicle information. The platform follows a freemium model - its public vehicle dataset is available without an account, and paid plans unlock higher daily request limits and production use. The API is REST/JSON with JWT authentication and ships with OpenAPI, Swagger, ReDoc, and Postman documentation.
 finops:
 - has_sources: true
   method: generated
-  name: Car Api Finops
+  name: Car API (carapi.app) Finops
   primary_unit: ''
   service_category: Automotive Data API
   slug: car-api-finops
@@ -330,7 +370,7 @@ json_schemas:
   property_count: 0
   slug: car-api-year
 json_structures:
-- name: Car Api Structure
+- name: Car API (carapi.app) Structure
   property_count: 0
   slug: car-api-structure
 layout: provider
@@ -338,21 +378,21 @@ modified: '2026-05-19'
 name: Car API (carapi.app)
 nav: Providers
 network: true
-overview: 'Car API (carapi.app) publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Auth API, Bodies API, and 18 more. Tagged areas include Automobiles, Automotive Data, Cars, License Plate Decoder, and OBD-II.
+overview: 'Car API (carapi.app) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Auth API, Bodies API, and 18 more. Tagged areas include Automobiles, Automotive Data, Cars, License Plate Decoder, and OBD-II.
 
 
   The Car API (carapi.app) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Car API (carapi.app)''s developer surface includes authentication, documentation, pricing, FAQ, signup flow, and 14 more developer resources.'
+  Car API (carapi.app)''s developer surface includes authentication, documentation, pricing, FAQ, signup flow, and 19 more developer resources.'
 plans:
-- name: Car Api Plans Pricing
+- name: Car API (carapi.app) Plans Pricing
   plan_count: 4
   slug: car-api-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Car Api Rate Limits
+  name: Car API (carapi.app) Rate Limits
   slug: car-api-rate-limits
 rules:
 - authorship: generated
@@ -368,23 +408,40 @@ rules:
   slug: car-api-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 13.2
+      score: 11.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 9.8
-    contract_quality: 52.9
+    contract_quality: 57.7
     developer_ergonomics: 22.6
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 35.2
+    operational_transparency: 11.9
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -397,9 +454,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -407,11 +464,11 @@ score:
 screenshot: https://apis.io/screenshots/car-api/car-api-2026-06-20T173946.png
 security:
 - kind: authentication
-  name: Car Api Authentication
+  name: Car API (carapi.app) Authentication
   slug: car-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Car Api Domain Security
+  name: Car API (carapi.app) Domain Security
   slug: car-api-domain-security
   summary_line: TLSv1.3
 slug: car-api

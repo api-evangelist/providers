@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.yoodli.ai/api
@@ -226,6 +231,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/yoodli-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/yoodli/terms/yoodli-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yoodli-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yoodli/compliance/yoodli-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/yoodli-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/yoodli/eligibility/yoodli-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yoodli-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yoodli/ai-preferences/yoodli-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yoodli-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yoodli/data-license/yoodli-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yoodli-data-license.yml
 created: '2026-09-04'
 description: 'Yoodli is a Seattle-based AI communication coaching company, founded in 2021 by former Google engineers and spun out of the Allen Institute for AI incubator. Its platform runs AI roleplays and speech analysis so sales, leadership, L&D and customer-facing teams can rehearse high-stakes conversations — pitches, interviews, performance reviews, discovery calls — and get private, rubric-scored feedback on filler words, pacing, and content. Yoodli publishes a REST API (OpenAPI 3.1.0, base https://app.yoodli.ai/api) for administrative programmatic access: managing Organization members, User Groups (hubs), invites and membership expirations, Multi Org seat allocation, and downloading a recording''s rubric goal scores, coaching feedback, reviewer comments and transcript. It also ships a Web Embed API (iframe + postMessage) for embedding Yoodli activities in a host application, and a remote MCP server over its ReadMe developer portal.'
 finops:
@@ -246,13 +276,13 @@ modified: '2026-09-04'
 name: Yoodli
 nav: Providers
 network: true
-overview: 'Yoodli publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Multi Org Management API, Organization User Management API, Speech API, and 1 more. Tagged areas include Artificial Intelligence, Communications, Coaching, Learning and Development, and Sales Enablement.
+overview: 'Yoodli publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Multi Org Management API, Organization User Management API, Speech API, and 1 more. Tagged areas include Artificial Intelligence, Communications, Coaching, Learning and Development, and Sales Enablement.
 
 
   The Yoodli catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Yoodli''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 28 more developer resources.'
+  Yoodli''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 33 more developer resources.'
 plans:
 - name: Yoodli Plans Pricing
   plan_count: 5
@@ -260,7 +290,7 @@ plans:
 - name: Yoodli Price Estimates
   plan_count: 0
   slug: yoodli-price-estimates
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Yoodli Rate Limits
@@ -280,22 +310,39 @@ rules:
   slug: yoodli-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 18.8
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.13
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 59.4
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +350,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.3
+  previous_composite: 61.1
   provenance:
     conformance: derived
     contracts:
@@ -318,9 +365,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

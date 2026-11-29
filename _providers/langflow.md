@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 2
@@ -122,7 +126,7 @@ apis:
   description: The Workflow API from Langflow — 2 operation(s) for workflow.
   name: Langflow Workflow API
   slug: langflow-workflow-api
-artifact_total: 70
+artifact_total: 99
 collections:
 - collection_type: open
   name: Langflow Base API
@@ -390,6 +394,16 @@ common:
   title: ''
   type: Owner
   url: https://www.ibm.com/products/datastax
+- group: commercial
+  href: https://artifacts.apis.io/langflow/terms/langflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/langflow-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/langflow/data-license/langflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/langflow-data-license.yml
 created: '2026-05-24T00:00:00.000Z'
 description: Langflow is an open-source low-code visual builder for AI agents, RAG pipelines, and LangChain-based workflows. It pairs a drag-and-drop React Flow frontend with a FastAPI backend that exposes every flow as a REST API, an MCP server, and an OpenAI-compatible Responses endpoint. Components are editable Python and ship with integrations across most major LLMs, vector stores, and observability platforms. Langflow was acquired by DataStax in 2025; DataStax itself was acquired by IBM and the deal closed on May 28, 2025, making Langflow an IBM property while remaining MIT-licensed open source. The project is the canonical reference implementation for visually composing LangChain agents — 149k+ GitHub stars, distributed via PyPI, Docker, Helm, and native Desktop apps, with a hosted cloud option run by DataStax.
 examples:
@@ -430,21 +444,108 @@ features:
 - Hosted Langflow Cloud offering operated by IBM DataStax (post-acquisition)
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/langflow.png
 json_schemas:
+- name: Body_build_flow_api_v1_build__flow_id__flow_post
+  property_count: 3
+  slug: langflow-body-build-flow-api-v1-build-flow-id-flow-post
+- name: Body_build_public_tmp_api_v1_build_public_tmp__flow_id__flow_post
+  property_count: 2
+  slug: langflow-body-build-public-tmp-api-v1-build-public-tmp-flow-id-flow-post
+- name: Body_experimental_run_flow_api_v1_run_advanced__flow_id_or_name__post
+  property_count: 5
+  slug: langflow-body-experimental-run-flow-api-v1-run-advanced-flow-id-or-name-post
+- name: Body_simplified_run_flow_api_v1_run__flow_id_or_name__post
+  property_count: 2
+  slug: langflow-body-simplified-run-flow-api-v1-run-flow-id-or-name-post
+- name: Body_upload_file_api_v1_files_upload__flow_id__post
+  property_count: 1
+  slug: langflow-body-upload-file-api-v1-files-upload-flow-id-post
+- name: Body_upload_user_file_api_v2_files__post
+  property_count: 1
+  slug: langflow-body-upload-user-file-api-v2-files-post
+- name: CancelFlowResponse
+  property_count: 2
+  slug: langflow-cancel-flow-response
+- name: ComponentOutput
+  property_count: 4
+  slug: langflow-component-output
+- name: ComposerUrlResponse
+  property_count: 5
+  slug: langflow-composer-url-response
+- name: ConfigResponse
+  property_count: 19
+  slug: langflow-config-response
+- name: ErrorDetail
+  property_count: 3
+  slug: langflow-error-detail
+- name: FlowEventCreate
+  property_count: 2
+  slug: langflow-flow-event-create
+- name: FlowEventResponse
+  property_count: 3
+  slug: langflow-flow-event-response
+- name: FlowEventsResponse
+  property_count: 2
+  slug: langflow-flow-events-response
 - name: FlowRead
   property_count: 19
   slug: langflow-flow
+- name: HealthResponse
+  property_count: 3
+  slug: langflow-health-response
+- name: JobStatus
+  property_count: 0
+  slug: langflow-job-status
+- name: UploadFileResponse
+  property_count: 5
+  slug: langflow-langflow-api-schemas-upload-file-response
+- name: UploadFileResponse
+  property_count: 2
+  slug: langflow-langflow-api-v1-schemas-upload-file-response
+- name: File
+  property_count: 8
+  slug: langflow-langflow-services-database-models-file-model-file
 - name: MCPServerConfig
   property_count: 5
   slug: langflow-mcp-server
+- name: MCPInstallRequest
+  property_count: 2
+  slug: langflow-mcpinstall-request
+- name: MCPProjectUpdateRequest
+  property_count: 2
+  slug: langflow-mcpproject-update-request
 - name: MessageResponse
   property_count: 15
   slug: langflow-message
+- name: OpenAIResponsesRequest
+  property_count: 7
+  slug: langflow-open-airesponses-request
 - name: FolderReadWithFlows
   property_count: 6
   slug: langflow-project
+- name: PublicConfigResponse
+  property_count: 8
+  slug: langflow-public-config-response
+- name: RunResponse
+  property_count: 2
+  slug: langflow-run-response
+- name: TraceListResponse
+  property_count: 3
+  slug: langflow-trace-list-response
+- name: TraceRead
+  property_count: 12
+  slug: langflow-trace-read
 - name: UserRead
   property_count: 10
   slug: langflow-user
+- name: WorkflowExecutionRequest
+  property_count: 4
+  slug: langflow-workflow-execution-request
+- name: WorkflowStopRequest
+  property_count: 1
+  slug: langflow-workflow-stop-request
+- name: WorkflowStopResponse
+  property_count: 2
+  slug: langflow-workflow-stop-response
 json_structures:
 - name: Langflow Flow Structure
   property_count: 10
@@ -459,14 +560,14 @@ modified: '2026-09-16'
 name: Langflow
 nav: Providers
 network: true
-overview: 'Langflow publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Base API, Chat API, Files API, and 12 more. Tagged areas include Artificial Intelligence, Agents, Workflows, Low-Code, and Visual Builder.
+overview: 'Langflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Base API, Chat API, Files API, and 12 more. Tagged areas include Artificial Intelligence, Agents, Workflows, Low-Code, and Visual Builder.
 
 
   The Langflow catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Langflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, tooling, code examples, and 46 more developer resources.'
-random_paper: 18
+  Langflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, tooling, code examples, and 48 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -498,9 +599,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.5
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 41.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.03
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -508,13 +626,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 57.3
+    contract_quality: 67.7
     developer_ergonomics: 57.1
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 41.5
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -527,9 +645,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

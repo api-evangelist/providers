@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -388,6 +392,11 @@ common:
   title: ''
   type: FinOps
   url: finops/bubble-finops.yml
+- group: other
+  href: https://artifacts.apis.io/bubble/compliance/bubble-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bubble-compliance.yml
 created: '2026-05-06'
 description: Bubble is a no-code application development platform that lets builders ship full-stack web and mobile apps without writing code. Bubble exposes three developer APIs — the Data API for CRUD against the app database, the Workflow API for triggering backend automations, and a JavaScript Plugin API for extending the platform with custom actions and elements. Server-side consumption is metered in Workload Units (WU) bundled into a tiered subscription (Free, Starter, Growth, Team, Enterprise) with overage pricing for additional WU and storage.
 examples:
@@ -480,13 +489,13 @@ modified: '2026-05-19'
 name: Bubble
 nav: Providers
 network: true
-overview: 'Bubble publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action API, Context API, Element API, and 1 more. Tagged areas include No-Code, Application Platform, Database, Workflow Automation, and Plugins.
+overview: 'Bubble publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Action API, Context API, Element API, and 1 more. Tagged areas include No-Code, Application Platform, Database, Workflow Automation, and Plugins.
 
 
   The Bubble catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Bubble''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, signup flow, developer portal, and 50 more developer resources.'
+  Bubble''s developer surface includes authentication, documentation, getting-started guide, API reference, pricing, signup flow, developer portal, and 51 more developer resources.'
 plans:
 - name: Bubble Plans Pricing
   plan_count: 6
@@ -494,7 +503,7 @@ plans:
 - name: Bubble Price Estimates
   plan_count: 0
   slug: bubble-price-estimates
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 12
   name: Bubble Rate Limits
@@ -524,10 +533,27 @@ rules:
     warn: 6
   slug: bubble-rules
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.95
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
@@ -535,13 +561,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 50.2
+    contract_quality: 54.7
     developer_ergonomics: 58.3
     discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 54.1
+    operational_transparency: 54.8
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
     contracts:
@@ -555,8 +581,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

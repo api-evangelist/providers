@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Dronedeploy Agentic Access
+  name: DroneDeploy Agentic Access
   operation_count: 1
   slug: dronedeploy-agentic-access
   summary_line: 1 operation · 1 acting
@@ -202,12 +206,32 @@ common:
   title: ''
   type: FinOps
   url: finops/dronedeploy-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/dronedeploy/terms/dronedeploy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dronedeploy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dronedeploy/privacy/dronedeploy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dronedeploy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dronedeploy/eligibility/dronedeploy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dronedeploy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dronedeploy/data-license/dronedeploy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dronedeploy-data-license.yml
 created: '2026-07-04'
 description: DroneDeploy is a drone mapping, reality capture, and aerial analytics platform for construction, energy, agriculture, and inspection. Its developer platform is a GraphQL API (endpoint https://www.dronedeploy.com/graphql) that lets Enterprise and Developer Partner accounts query and mutate DroneDeploy data - organizations, projects, map plans, exports, annotations/issues, images, and webhooks - using a single strongly typed, Relay-style (cursor-paginated) schema rooted at the `viewer` object. A set of legacy REST APIs (Map Processing / Map Engine as a Service, Plan API, Export API) also remains available, but DroneDeploy recommends the GraphQL API for most integrations.
 finops:
 - has_sources: true
   method: generated
-  name: Dronedeploy Finops
+  name: DroneDeploy Finops
   primary_unit: ''
   service_category: Geospatial and Reality Capture
   slug: dronedeploy-finops
@@ -229,21 +253,32 @@ network: true
 overview: 'DroneDeploy is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Projects and Plans API, Maps and Exports API, Annotations and Issues API, and 4 more. Tagged areas include Drone Mapping, Reality Capture, Aerial Analytics, Geospatial, and GraphQL.
 
 
-  DroneDeploy''s developer surface includes authentication, developer portal, sandbox, signup flow, support, engineering blog, YouTube channel, and 19 more developer resources.'
+  DroneDeploy''s developer surface includes authentication, developer portal, sandbox, signup flow, support, engineering blog, YouTube channel, and 23 more developer resources.'
 plans:
-- name: Dronedeploy Plans Pricing
+- name: DroneDeploy Plans Pricing
   plan_count: 3
   slug: dronedeploy-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Dronedeploy Rate Limits
+  name: DroneDeploy Rate Limits
   slug: dronedeploy-rate-limits
 score:
   band: thin
-  composite: 29.9
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 32.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.9
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
@@ -251,13 +286,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 56.7
-    discoverability: 73.3
-    operational_transparency: 26.3
-  previous_composite: 29.9
+    discoverability: 80.0
+    operational_transparency: 26.2
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     mcp: first-party
@@ -266,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -277,11 +312,11 @@ score:
 screenshot: https://apis.io/screenshots/dronedeploy/dronedeploy-2026-07-25T212423.png
 security:
 - kind: authentication
-  name: Dronedeploy Authentication
+  name: DroneDeploy Authentication
   slug: dronedeploy-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dronedeploy Domain Security
+  name: DroneDeploy Domain Security
   slug: dronedeploy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dronedeploy

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,92 +22,270 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Digi Key Agentic Access
+  name: Digi-Key Agentic Access
   operation_count: 58
   slug: digi-key-agentic-access
   summary_line: 58 operations · 12 acting
 api_count: 22
 apis:
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/Barcoding/v3
+  baseurl_source: contract
   description: The Barcoding API from Digi-Key — 4 operation(s) for barcoding.
   name: Digi-Key Barcoding API
+  phrasing_intents:
+  - id: ProductBarcode
+    intent: Convert a legacy product barcode
+    question: How do I get the Digi-Key and manufacturer part numbers from a legacy product barcode?
+  - id: Product2DBarcode
+    intent: Convert a product 2D barcode
+    question: How do I read a QR code from a product label to get part numbers?
+  - id: PackListBarcode
+    intent: Convert a pack list barcode
+    question: How do I read the pack list barcode on the lower left of a shipment pack list?
+  - id: PackList2DBarcode
+    intent: Convert a pack list 2D barcode
+    question: How do I read the 2D pack list barcode in the upper right corner?
+  phrasing_ops: 4
   slug: digi-key-barcoding-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: http://api.digikey.com/SupplyChain/v1
+  baseurl_source: contract
   description: The BondedInventory API from Digi-Key — 5 operation(s) for bondedinventory.
   name: Digi-Key Bonded Inventory API
+  phrasing_intents:
+  - id: GetLocations
+    intent: List bonded inventory locations
+    question: Which locations have bonded inventory authorized for my account?
+  - id: GetAllProducts
+    intent: List all bonded products across locations
+    question: What products have bonded inventory across all my locations?
+  - id: GetOneLocation
+    intent: Get one bonded location
+    question: What details are stored for a single bonded location?
+  - id: GetLocationProducts
+    intent: List bonded products at one location
+    question: Which products have bonded inventory at a specific location?
+  - id: GetProductByPartNumber
+    intent: Get bonded quantity for a part at a location
+    question: How much of a specific part is bonded at a location?
+  phrasing_ops: 5
   slug: digi-key-bondedinventory-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/CustomerResource/v1
+  baseurl_source: contract
   description: The CustomerResource API from Digi-Key — 1 operation(s) for customerresource.
   name: Digi-Key Customer Resource API
+  phrasing_intents:
+  - id: AssociatedAccounts
+    intent: Look up accounts linked to my customer ID
+    question: Which account IDs are linked to my Digi-Key Customer ID?
+  phrasing_ops: 1
   slug: digi-key-customerresource-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/mylists/v1
+  baseurl_source: contract
   description: The Lists API from Digi-Key — 5 operation(s) for lists.
   name: Digi-Key Lists API
+  phrasing_intents:
+  - id: GetListByListId
+    intent: Get a list
+    question: What items are in one of my lists?
+  - id: DeleteList
+    intent: Delete a list
+    question: How do I delete a list I no longer need?
+  - id: Lists
+    intent: List my lists
+    question: Which lists have I saved?
+  - id: CreateList
+    intent: Create a list
+    question: How do I create a new list to save parts?
+  - id: IsValidListName
+    intent: Check if a list name is taken
+    question: Is a list name already in use by my account?
+  - id: UpdateListName
+    intent: Rename a list
+    question: How do I rename an existing list?
+  - id: ValidListName
+    intent: Suggest a valid list name
+    question: What name would be valid if my preferred list name is taken?
+  phrasing_ops: 7
   slug: digi-key-lists-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/orderstatus/v4
+  baseurl_source: contract
   description: The OrderHistory API from Digi-Key — 2 operation(s) for orderhistory.
   name: Digi-Key Order History API
+  phrasing_intents:
+  - id: SearchOrders
+    intent: List orders placed in a date range
+    question: What orders did I place last month?
+  - id: RetrieveSalesOrder
+    intent: Get one order by its ID
+    question: How do I look up a single order when I know its ID?
+  phrasing_ops: 2
   slug: digi-key-orderhistory-api
 - baseURL: https://api.digikey.com/OrderManagement/v1
   baseurl_source: declared
   description: The OrderManagement API from Digi-Key — 8 operation(s) for ordermanagement.
   name: Digi-Key Order Management API
+  phrasing_intents:
+  - id: SalesOrderById
+    intent: Get a sales order by ID
+    question: How do I look up a sales order by its Digi-Key order ID?
+  - id: SalesOrdersByPoNumber
+    intent: Find sales orders by purchase order number
+    question: Can I find the sales orders attached to a purchase order number?
+  - id: ChangeEligibility
+    intent: Check if a sales order can be changed
+    question: Is a sales order still eligible to be changed?
+  - id: NextAvailableDeliveryDate
+    intent: Estimate the earliest delivery date
+    question: When is the earliest I can expect my order to be delivered?
+  - id: SalesOrderDetails
+    intent: List the line items of a sales order
+    question: What products are on a sales order and how many of each?
+  - id: SalesOrderDetailById
+    intent: Get one line item of a sales order
+    question: Can I fetch a single product line from a sales order?
+  - id: SalesOrderSchedules
+    intent: List delivery schedules for a line item
+    question: Which shipments are planned for a product line on my order?
+  - id: ReplaceSchedule
+    intent: Replace all delivery schedules for a line item
+    question: Can I overwrite every planned shipment for a product line?
+  phrasing_ops: 10
   slug: digi-key-ordermanagement-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/Ordering/v3
+  baseurl_source: contract
   description: The Orders API from Digi-Key — 1 operation(s) for orders.
   name: Digi-Key Orders API
+  phrasing_intents:
+  - id: Order
+    intent: Place a new order
+    question: How do I place a new order with Digi-Key?
+  phrasing_ops: 1
   slug: digi-key-orders-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/packinglist
+  baseurl_source: contract
   description: The PackList API from Digi-Key — 3 operation(s) for packlist.
   name: Digi-Key Pack List API
+  phrasing_intents:
+  - id: GetPackingList
+    intent: Get the packing list for an invoice
+    question: Where do I get the packing list for a Digi-Key invoice?
+  - id: GetPackingListBySalesOrderId
+    intent: List packing lists for a sales order
+    question: What packing lists were created for one sales order?
+  - id: GetPackingListByPoNumber
+    intent: List packing lists for a purchase order
+    question: Which packing lists were created against a purchase order?
+  phrasing_ops: 3
   slug: digi-key-packlist-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/mylists/v1
+  baseurl_source: contract
   description: The Parts API from Digi-Key — 2 operation(s) for parts.
   name: Digi-Key Parts API
+  phrasing_intents:
+  - id: GetPartFromListByUniqueId
+    intent: Get a part from a shopping list
+    question: How do I look up one part by its unique ID in a list?
+  - id: UpdatePartFromListByUniqueId
+    intent: Update a part in a shopping list
+    question: How do I change the notes or reference designator on a part in my list?
+  - id: DeletePartFromListByUniqueId
+    intent: Remove a part from a shopping list
+    question: How do I remove a part from my shopping list by its unique ID?
+  - id: GetPartsByListId
+    intent: List all parts in a shopping list
+    question: What parts are in my shopping list?
+  - id: AddPartsToListId
+    intent: Add parts to a shopping list
+    question: How do I add new parts to a shopping list?
+  phrasing_ops: 5
   slug: digi-key-parts-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/ChangeNotifications/v3
+  baseurl_source: contract
   description: The Pcn API from Digi-Key — 1 operation(s) for pcn.
   name: Digi-Key Pcn API
+  phrasing_intents:
+  - id: ProductChangeNotifications
+    intent: Get change notifications for a product
+    question: What has changed on a product I'm watching?
+  phrasing_ops: 1
   slug: digi-key-pcn-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/quoting/v4
+  baseurl_source: contract
   description: The Quotes API from Digi-Key — 3 operation(s) for quotes.
   name: Digi-Key Quotes API
+  phrasing_intents:
+  - id: CreateQuote
+    intent: Create a quote
+    question: How do I start a new quote for a customer?
+  - id: AllQuotes
+    intent: List my quotes
+    question: Which quotes have I created?
+  - id: AddProductsToQuote
+    intent: Add products to a quote
+    question: How do I add parts to an existing quote?
+  - id: ProductsFromQuote
+    intent: List the products in a quote
+    question: What parts are in a particular quote?
+  - id: GetQuote
+    intent: Get a quote's details
+    question: How do I see the details of one quote?
+  phrasing_ops: 5
   slug: digi-key-quotes-api
-- baseURL: https://api.digikey.com/OrderManagement/v1
-  baseurl_source: declared
+- baseURL: https://api.digikey.com/products/v4
+  baseurl_source: contract
   description: The Product Search API from Digi-Key — 14 operation(s) for product search.
   name: Digi-Key Product Search API
+  phrasing_intents:
+  - id: KeywordSearch
+    intent: Search products by keyword or part number
+    question: How do I find a part by its manufacturer part number?
+  - id: ProductPricing
+    intent: Get pricing for a product
+    question: What does a part cost in my currency?
+  - id: ProductDetails
+    intent: Get full details for a product
+    question: Where can I read the full description and specs of a part?
+  - id: PackageTypeByQuantity
+    intent: Find packaging for a quantity (deprecated)
+    question: Which packaging type should I use for a given quantity?
+  - id: Manufacturers
+    intent: List product manufacturers
+    question: Which manufacturers are available in the product catalog?
+  - id: Media
+    intent: Get media for a product
+    question: Where can I find images and videos for a part?
+  - id: Categories
+    intent: List product categories
+    question: What product categories are in the catalog?
+  - id: CategoriesById
+    intent: Get a product category
+    question: What are the details of one product category?
+  phrasing_ops: 14
   slug: digi-key-product-search-api
 artifact_total: 58
 common:
@@ -269,6 +447,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.digikey.com/en/help/Privacy
+- group: commercial
+  href: https://artifacts.apis.io/digi-key/terms/digi-key-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digi-key-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digi-key/privacy/digi-key-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digi-key-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/digi-key/deprecation/digi-key-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/digi-key-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digi-key/eligibility/digi-key-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digi-key-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/digi-key/data-license/digi-key-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digi-key-data-license.yml
 created: '2026-05-28'
 description: DigiKey is a global distributor of electronic components. Its developer portal (developer.digikey.com) publishes OAuth 2.0 REST APIs on api.digikey.com for product search, pricing and inventory (Product Information V4), product change notifications, quoting, ordering, order status and order management, MyLists, supply chain (consigned inventory locations), barcode decoding and packing lists, with a sandbox at sandbox-api.digikey.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/digi-key.png
@@ -391,21 +594,21 @@ modified: '2026-10-19'
 name: Digi-Key
 nav: Providers
 network: true
-overview: 'Digi-Key publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Barcoding API, Bonded Inventory API, Customer Resource API, and 9 more. Tagged areas include Shopping, Public APIs, Electronic Components, Distribution, and Ordering.
+overview: 'Digi-Key publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Barcoding API, Bonded Inventory API, Customer Resource API, and 9 more. Tagged areas include Shopping, Public APIs, Electronic Components, Distribution, and Ordering.
 
 
   The Digi-Key catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Digi-Key''s developer surface includes changelog, sandbox, authentication, documentation, API reference, support, FAQ, and 27 more developer resources.'
+  Digi-Key''s developer surface includes changelog, sandbox, authentication, documentation, API reference, support, FAQ, and 32 more developer resources.'
 plans:
-- name: Digi Key Plans Pricing
+- name: Digi-Key Plans Pricing
   plan_count: 0
   slug: digi-key-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 9
-  name: Digi Key Rate Limits
+  name: Digi-Key Rate Limits
   slug: digi-key-rate-limits
 rules:
 - authorship: generated
@@ -421,29 +624,52 @@ rules:
     warn: 2
   slug: digi-key-rules
 scopes:
-- name: Digi Key Scopes
+- name: Digi-Key Scopes
   scope_count: 1
   slug: digi-key-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 47.2
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.91
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 57.8
-    developer_ergonomics: 51.8
-    discoverability: 78.6
-    operational_transparency: 46.1
-  previous_composite: 53.2
+    contract_quality: 64.6
+    developer_ergonomics: 58.9
+    discoverability: 71.4
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -459,21 +685,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/digi-key/digi-key-2026-07-25T212002.png
 security:
 - kind: authentication
-  name: Digi Key Authentication
+  name: Digi-Key Authentication
   slug: digi-key-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Digi Key Domain Security
+  name: Digi-Key Domain Security
   slug: digi-key-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

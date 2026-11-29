@@ -4,6 +4,6 @@ layout: provider
 name: regulation
 nav: Providers
 network: true
-random_paper: 2
+random_paper: 16
 slug: regulation
 ---

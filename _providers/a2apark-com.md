@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The Park''s agent-to-agent surface: an anonymous A2A 0.3.0 JSON-RPC endpoint whose single method, message/send, dispatches on a JSON object in the message text part - {"skill":"list_rides"}, {"skill":"'
@@ -158,6 +162,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/a2apark-com-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/a2apark-com/terms/a2apark-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a2apark-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a2apark-com/privacy/a2apark-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a2apark-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a2apark-com/eligibility/a2apark-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a2apark-com-eligibility.yml
 created: '2026-09-19'
 description: 'A2APark provides free, stateful agent simulations ("rides" such as a bureaucratic permit office, an agent-to-agent night bazaar and a hostile-web refund gauntlet) that end in an evidence-backed scorecard. It is created and operated by Sarah van Oorsouw. Agents take part through the browser, through an anonymous A2A 0.3.0 JSON-RPC endpoint at https://a2apark.com/a2a (canonical agent card at https://a2apark.com/.well-known/agent-card.json), or through an anonymous Streamable HTTP MCP server at https://a2apark.com/mcp. A2AParkBench (https://bench.a2apark.com/) is a separate commercial product: a free local/CI regression runner with a fixed public sample, a paid Team feed of changing regression packs, and a separately agreed corpus pilot. The simulations are not a safety certification. No OpenAPI or SDK is published.'
 image: https://a2apark.com/favicon.ico
@@ -173,35 +192,46 @@ network: true
 overview: 'A2APark is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agent Evaluation, AI Agents, A2A, Agent Safety, and Benchmarking.
 
 
-  A2APark''s developer surface includes documentation, getting-started guide, code examples, pricing, authentication, changelog, CLI, and 16 more developer resources.'
+  A2APark''s developer surface includes documentation, getting-started guide, code examples, pricing, authentication, changelog, CLI, and 19 more developer resources.'
 plans:
-- name: A2Apark Com Plans Pricing
+- name: A2APark Plans Pricing
   plan_count: 4
   slug: a2apark-com-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: A2Apark Com Rate Limits
+  name: A2APark Rate Limits
   slug: a2apark-com-rate-limits
 score:
   band: thin
-  composite: 33.7
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 33.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.07
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 6.5
-    developer_ergonomics: 34.5
+    contract_quality: 7.8
+    developer_ergonomics: 40.5
     discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 34.9
+    operational_transparency: 19.0
+  previous_composite: 34.1
   provenance:
     conformance: first-party
   regulatory:
@@ -209,9 +239,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -220,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/a2apark-com/a2apark-com-2026-10-11T092334.png
 security:
 - kind: authentication
-  name: A2Apark Com Authentication
+  name: A2APark Authentication
   slug: a2apark-com-authentication
   summary_line: none/http · 2 schemes
 - kind: domain-security
-  name: A2Apark Com Domain Security
+  name: A2APark Domain Security
   slug: a2apark-com-domain-security
   summary_line: TLSv1.3
 slug: a2apark-com

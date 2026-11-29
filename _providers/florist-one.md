@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -230,6 +234,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.floristone.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/florist-one/terms/florist-one-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/florist-one-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/florist-one/privacy/florist-one-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/florist-one-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/florist-one/deprecation/florist-one-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/florist-one-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/florist-one/eligibility/florist-one-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/florist-one-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/florist-one/ai-preferences/florist-one-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/florist-one-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/florist-one/data-license/florist-one-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/florist-one-data-license.yml
 created: '2025-02-24'
 description: Florist One is an online flower delivery service that specializes in creating and delivering floral arrangements through a network of local florists across the United States and Canada. Florist One offers a free REST web service that lets developers integrate flower products, ordering, and delivery into their own applications. The API is documented for use from any common web language including Java, PHP, ASP.NET, JavaScript, Node, Python, Perl, Ruby, and ColdFusion.
 finops:
@@ -246,18 +280,18 @@ modified: '2026-09-10'
 name: Florist One
 nav: Providers
 network: true
-overview: 'Florist One publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affiliate API, FlowerShop API, GiftBaskets API, and 2 more. Tagged areas include Delivery, E-Commerce, Florists, Flowers, and Gifts.
+overview: 'Florist One publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Affiliate API, FlowerShop API, GiftBaskets API, and 2 more. Tagged areas include Delivery, E-Commerce, Florists, Flowers, and Gifts.
 
 
   The Florist One catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Florist One''s developer surface includes authentication, documentation, FAQ, getting-started guide, support, signup flow, and 24 more developer resources.'
+  Florist One''s developer surface includes authentication, documentation, FAQ, getting-started guide, support, signup flow, and 30 more developer resources.'
 plans:
 - name: Florist One Plans Pricing
   plan_count: 1
   slug: florist-one-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Florist One Rate Limits
@@ -277,9 +311,26 @@ rules:
   slug: florist-one-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -287,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 59.6
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 51.3
     developer_ergonomics: 49.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 42.6
+    operational_transparency: 16.7
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

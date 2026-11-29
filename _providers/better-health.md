@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,6 +103,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/better-health-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/better-health/terms/better-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/better-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/better-health/privacy/better-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/better-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/better-health/eligibility/better-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/better-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/better-health/ai-preferences/better-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/better-health-ai-preferences.yml
 created: '2026-07-17'
 description: Better Health (Better Health Supplies) is a modern, direct-to-consumer medical supplier that ships home medical supplies for chronic conditions straight to patients' doorsteps. The company covers diabetes and continuous glucose monitors (CGMs), incontinence, urology and self-catheterization, ostomy, and wound care categories, carrying leading brands and pairing product fulfillment with insurance-benefit navigation and one-on-one peer and clinical support. Better Health operates a Shopify-based storefront at joinbetter.com plus an education-focused community blog, and is backed by General Catalyst. It is cataloged in the API Evangelist network as a healthcare company profile; it publishes a consumer commerce experience rather than a first-party developer API, so this record captures its public web, security, and identity surface.
 image: http://joinbetter.com/cdn/shop/files/better-health-bg_1200x1200.png?v=1747645316
@@ -110,13 +134,24 @@ network: true
 overview: 'Better Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Supplies, Diabetes, and CGM.
 
 
-  Better Health''s developer surface includes engineering blog, support, getting-started guide, signup flow, and 10 more developer resources.'
-random_paper: 1
+  Better Health''s developer surface includes engineering blog, support, getting-started guide, signup flow, and 14 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 16.7
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 17.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.24
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.7
+  previous_composite: 17.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

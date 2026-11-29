@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -360,6 +364,31 @@ common:
   title: ''
   type: OpenCollection
   url: collections/ortto.opencollection.json
+- group: commercial
+  href: https://artifacts.apis.io/ortto/terms/ortto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ortto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ortto/privacy/ortto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ortto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ortto/compliance/ortto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ortto-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ortto/eligibility/ortto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ortto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ortto/ai-preferences/ortto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ortto-ai-preferences.yml
 created: '2026-06-25'
 description: Ortto (formerly Autopilot) is a marketing automation, customer data platform (CDP), and analytics product. Its REST API at https://api.ap3api.com/v1 lets applications create and update people/contacts and accounts, send custom activity events, manage tags, retrieve campaign reports, and send transactional email and SMS, all authenticated with a custom API key via the X-Api-Key header, with EU and AU service endpoints for accounts in those data-residency regions. Ortto also runs a first-party hosted MCP server, released in version 1.27 (December 2025), giving agents a read-heavy surface over campaigns, contacts, audiences, reports, schema and knowledge-base content. Ortto publishes no machine-readable OpenAPI; the specifications here are scaffolded from its help-center API reference. Ortto announced in April 2026 that it is joining Canva.
 finops:
@@ -380,18 +409,18 @@ modified: '2026-08-13'
 name: Ortto
 nav: Providers
 network: true
-overview: 'Ortto publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activities API, Campaigns API, and 3 more. Tagged areas include Marketing Automation, CDP, Customer Data Platform, Analytics, and Email.
+overview: 'Ortto publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Activities API, Campaigns API, and 3 more. Tagged areas include Marketing Automation, CDP, Customer Data Platform, Analytics, and Email.
 
 
   The Ortto catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ortto''s developer surface includes authentication, documentation, engineering blog, changelog, getting-started guide, support, signup flow, and 37 more developer resources.'
+  Ortto''s developer surface includes authentication, documentation, engineering blog, changelog, getting-started guide, support, signup flow, and 42 more developer resources.'
 plans:
 - name: Ortto Plans Pricing
   plan_count: 5
   slug: ortto-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 14
   name: Ortto Rate Limits
@@ -411,9 +440,26 @@ rules:
   slug: ortto-rules
 score:
   band: exemplar
-  composite: 67.5
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.96
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -421,13 +467,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 56.1
     developer_ergonomics: 67.3
     discoverability: 75.0
-    operational_transparency: 89.5
-  previous_composite: 67.5
+    operational_transparency: 83.3
+  previous_composite: 67.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -450,8 +496,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

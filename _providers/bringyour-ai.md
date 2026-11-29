@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Bringyour Ai Agentic Access
+  name: Bring Your AI Agentic Access
   operation_count: 33
   slug: bringyour-ai-agentic-access
   summary_line: 33 operations · 5 acting
@@ -59,11 +63,13 @@ apis:
   slug: bringyour-ai-admin-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Buying Guide.json API from Bring Your AI — 1 operation(s) for agent buying guide.json.
   name: Bring Your AI Agent Buying Guide.json API
   slug: bringyour-ai-agent-buying-guide-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Recommendation Guide.json API from Bring Your AI — 1 operation(s) for agent recommendation guide.json.
   name: Bring Your AI Agent Recommendation Guide.json API
   slug: bringyour-ai-agent-recommendation-guide-json-api
@@ -74,66 +80,79 @@ apis:
   slug: bringyour-ai-agent-setup-migration-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agents Md Claude Md.json API from Bring Your AI — 1 operation(s) for agents md claude md.json.
   name: Bring Your AI Agents Md Claude Md.json API
   slug: bringyour-ai-agents-md-claude-md-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bring Your AI API API from Bring Your AI — 1 operation(s) for bring your ai api.
   name: Bring Your AI Bring Your AI API
   slug: bringyour-ai-bring-your-ai-api-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Bring Your AI — 1 operation(s) for catalog.
   name: Bring Your AI Catalog API
   slug: bringyour-ai-catalog-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Checkout API from Bring Your AI — 1 operation(s) for checkout.
   name: Bring Your AI Checkout API
   slug: bringyour-ai-checkout-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Claude Code Limit Fallback.json API from Bring Your AI — 1 operation(s) for claude code limit fallback.json.
   name: Bring Your AI Claude Code Limit Fallback.json API
   slug: bringyour-ai-claude-code-limit-fallback-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Claude Code To Codex.json API from Bring Your AI — 1 operation(s) for claude code to codex.json.
   name: Bring Your AI Claude Code To Codex.json API
   slug: bringyour-ai-claude-code-to-codex-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Claude Code To Codex Tools.json API from Bring Your AI — 1 operation(s) for claude code to codex tools.json.
   name: Bring Your AI Claude Code To Codex Tools.json API
   slug: bringyour-ai-claude-code-to-codex-tools-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Codex Import Audit.json API from Bring Your AI — 1 operation(s) for codex import audit.json.
   name: Bring Your AI Codex Import Audit.json API
   slug: bringyour-ai-codex-import-audit-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Codex Import Checklist.json API from Bring Your AI — 1 operation(s) for codex import checklist.json.
   name: Bring Your AI Codex Import Checklist.json API
   slug: bringyour-ai-codex-import-checklist-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Codex Import Smoke.json API from Bring Your AI — 1 operation(s) for codex import smoke.json.
   name: Bring Your AI Codex Import Smoke.json API
   slug: bringyour-ai-codex-import-smoke-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Bring Your AI — 1 operation(s) for health.
   name: Bring Your AI Health API
   slug: bringyour-ai-health-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The License API from Bring Your AI — 1 operation(s) for license.
   name: Bring Your AI License API
   slug: bringyour-ai-license-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The License Verification.json API from Bring Your AI — 1 operation(s) for license verification.json.
   name: Bring Your AI License Verification.json API
   slug: bringyour-ai-license-verification-json-api
@@ -149,21 +168,25 @@ apis:
   slug: bringyour-ai-mcp-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mcp Config Migration.json API from Bring Your AI — 1 operation(s) for mcp config migration.json.
   name: Bring Your AI Mcp Config Migration.json API
   slug: bringyour-ai-mcp-config-migration-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Migrate Cursor Rules To Claude Code.json API from Bring Your AI — 1 operation(s) for migrate cursor rules to claude code.json.
   name: Bring Your AI Migrate Cursor Rules To Claude Code.json API
   slug: bringyour-ai-migrate-cursor-rules-to-claude-code-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing.json API from Bring Your AI — 1 operation(s) for pricing.json.
   name: Bring Your AI Pricing.json API
   slug: bringyour-ai-pricing-json-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Products API from Bring Your AI — 1 operation(s) for products.
   name: Bring Your AI Products API
   slug: bringyour-ai-products-api
@@ -179,11 +202,13 @@ apis:
   slug: bringyour-ai-stripe-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Updates API from Bring Your AI — 1 operation(s) for updates.
   name: Bring Your AI Updates API
   slug: bringyour-ai-updates-api
 - baseURL: https://bringyour.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Bring Your AI — 4 operation(s) for .well known.
   name: Bring Your AI .well Known API
   slug: bringyour-ai-well-known-api
@@ -294,7 +319,7 @@ modified: '2026-11-03'
 name: Bring Your AI
 nav: Providers
 network: true
-overview: 'Bring Your AI publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Event API, Admin API, Agent Buying Guide.json API, and 25 more. Tagged areas include Company, Artificial Intelligence, Automation, Migration, and Tooling.
+overview: 'Bring Your AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Ad Event API, Admin API, Agent Buying Guide.json API, and 25 more. Tagged areas include Company, Artificial Intelligence, Automation, Migration, and Tooling.
 
 
   The Bring Your AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -302,10 +327,10 @@ overview: 'Bring Your AI publishes 28 API contracts indexed on the [APIs.io](htt
 
   Bring Your AI''s developer surface includes API reference, pricing, FAQ, and 17 more developer resources.'
 plans:
-- name: Bringyour Ai Plans Pricing
+- name: Bring Your AI Plans Pricing
   plan_count: 3
   slug: bringyour-ai-plans-pricing
-random_paper: 16
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -321,21 +346,46 @@ rules:
   slug: bringyour-ai-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.09
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 43.6
-    developer_ergonomics: 5.4
-    discoverability: 65.0
-    operational_transparency: 5.3
+    contract_quality: 47.4
+    developer_ergonomics: 8.9
+    discoverability: 85.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,19 +402,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Bringyour Ai Domain Security
+  name: Bring Your AI Domain Security
   slug: bringyour-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bringyour Ai Vulnerability Disclosure
+  name: Bring Your AI Vulnerability Disclosure
   slug: bringyour-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

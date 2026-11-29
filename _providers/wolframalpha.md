@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wolframalpha Agentic Access
+  name: Wolfram|Alpha Agentic Access
   operation_count: 6
   slug: wolframalpha-agentic-access
   summary_line: 6 operations
@@ -55,11 +59,33 @@ apis:
   baseurl_source: declared
   description: Classify and route natural language queries
   name: Wolfram|Alpha Classification API
+  phrasing_intents:
+  - id: recognizeQuery
+    intent: Classify whether a query is suitable for Wolfram|Alpha
+    question: Can I check whether a question is likely to get a good Wolfram|Alpha answer before running it?
+  phrasing_ops: 1
   slug: wolframalpha-classification-api
 - baseURL: https://www.wolframalpha.com/api/v1/
   baseurl_source: declared
   description: Submit natural language queries for full computational results
   name: Wolfram|Alpha Queries API
+  phrasing_intents:
+  - id: queryFullResults
+    intent: Submit a full Wolfram|Alpha query with all pods
+    question: How do I get every pod, disambiguation and drilldown for a natural language question?
+  - id: queryLlmApi
+    intent: Query Wolfram|Alpha for an LLM to read
+    question: How do I get a structured answer from Wolfram|Alpha for a chatbot?
+  - id: queryShortAnswer
+    intent: Get a single short answer
+    question: What is the one-sentence answer to a question?
+  - id: querySimpleApi
+    intent: Render a full result as an image
+    question: How do I turn a result into a static image?
+  - id: querySpokenResults
+    intent: Get a spoken answer for audio
+    question: How do I get a result that sounds natural when spoken aloud?
+  phrasing_ops: 5
   slug: wolframalpha-queries-api
 arazzos:
 - description: Get a concise text answer and a rendered image of the full result for the same query.
@@ -312,34 +338,34 @@ created: '2026-05-28'
 description: Wolfram|Alpha is a computational knowledge engine that provides answers to natural language queries using a vast curated knowledge base and computational algorithms. The Wolfram|Alpha API suite gives developers programmatic access to computational intelligence for web, mobile, voice, and AI agent applications. APIs range from the full-featured Full Results API to specialized LLM, Short Answers, Simple, Spoken Results, Conversational, Fast Query Recognizer, Summary Boxes, and Instant Calculators APIs.
 examples:
 - key_count: 1
-  name: Wolframalpha Full Results Response Example
+  name: Wolfram|Alpha Full Results Response Example
   slug: wolframalpha-full-results-response-example
 - key_count: 5
-  name: Wolframalpha Llm Api Response Example
+  name: Wolfram|Alpha Llm Api Response Example
   slug: wolframalpha-llm-api-response-example
 - key_count: 6
-  name: Wolframalpha Pod Example
+  name: Wolfram|Alpha Pod Example
   slug: wolframalpha-pod-example
 - key_count: 6
-  name: Wolframalpha Queryfullresults Example
+  name: Wolfram|Alpha Queryfullresults Example
   slug: wolframalpha-queryfullresults-example
 - key_count: 6
-  name: Wolframalpha Queryllmapi Example
+  name: Wolfram|Alpha Queryllmapi Example
   slug: wolframalpha-queryllmapi-example
 - key_count: 6
-  name: Wolframalpha Queryshortanswer Example
+  name: Wolfram|Alpha Queryshortanswer Example
   slug: wolframalpha-queryshortanswer-example
 - key_count: 6
-  name: Wolframalpha Querysimpleapi Example
+  name: Wolfram|Alpha Querysimpleapi Example
   slug: wolframalpha-querysimpleapi-example
 - key_count: 6
-  name: Wolframalpha Queryspokenresults Example
+  name: Wolfram|Alpha Queryspokenresults Example
   slug: wolframalpha-queryspokenresults-example
 - key_count: 2
-  name: Wolframalpha Recognizequery Example
+  name: Wolfram|Alpha Recognizequery Example
   slug: wolframalpha-recognizequery-example
 - key_count: 2
-  name: Wolframalpha Subpod Example
+  name: Wolfram|Alpha Subpod Example
   slug: wolframalpha-subpod-example
 features:
 - description: Access Wolfram's curated knowledge base and computation engine for math, science, geography, finance, and more.
@@ -359,7 +385,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Wolframalpha Finops
+  name: Wolfram|Alpha Finops
   primary_unit: ''
   service_category: AI / Computational Knowledge
   slug: wolframalpha-finops
@@ -391,19 +417,19 @@ json_schemas:
   property_count: 2
   slug: wolframalpha-subpod
 json_structures:
-- name: Wolframalpha Full Results Response Structure
+- name: Wolfram|Alpha Full Results Response Structure
   property_count: 1
   slug: wolframalpha-full-results-response-structure
-- name: Wolframalpha Llm Api Response Structure
+- name: Wolfram|Alpha Llm Api Response Structure
   property_count: 5
   slug: wolframalpha-llm-api-response-structure
-- name: Wolframalpha Pod Structure
+- name: Wolfram|Alpha Pod Structure
   property_count: 6
   slug: wolframalpha-pod-structure
-- name: Wolframalpha Query Recognizer Response Structure
+- name: Wolfram|Alpha Query Recognizer Response Structure
   property_count: 1
   slug: wolframalpha-query-recognizer-response-structure
-- name: Wolframalpha Subpod Structure
+- name: Wolfram|Alpha Subpod Structure
   property_count: 2
   slug: wolframalpha-subpod-structure
 jsonld:
@@ -436,13 +462,13 @@ overview: 'Wolfram|Alpha is listed with 2 APIs on the [APIs.io](https://apis.io/
 
   Wolfram|Alpha''s developer surface includes authentication, engineering blog, developer portal, signup flow, pricing, tooling, and 36 more developer resources.'
 plans:
-- name: Wolframalpha Plans Pricing
+- name: Wolfram|Alpha Plans Pricing
   plan_count: 3
   slug: wolframalpha-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Wolframalpha Rate Limits
+  name: Wolfram|Alpha Rate Limits
   slug: wolframalpha-rate-limits
 rules:
 - authorship: generated
@@ -469,9 +495,20 @@ rules:
   slug: wolframalpha-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 36.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.56
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
@@ -479,13 +516,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 30.4
+    contract_quality: 34.5
     developer_ergonomics: 51.2
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 38.5
+    discoverability: 66.1
+    operational_transparency: 9.5
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     contracts:
@@ -498,9 +535,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -509,11 +546,11 @@ score:
 screenshot: https://apis.io/screenshots/wolframalpha/wolframalpha-2026-06-20T201538.png
 security:
 - kind: authentication
-  name: Wolframalpha Authentication
+  name: Wolfram|Alpha Authentication
   slug: wolframalpha-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Wolframalpha Domain Security
+  name: Wolfram|Alpha Domain Security
   slug: wolframalpha-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: wolframalpha

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Kartra's inbound developer API. One endpoint, POST only, form-encoded, with the operation selected by `actions[].cmd`. Twenty-nine documented commands cover leads, tags, lists, automation sequences, c
@@ -188,6 +192,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kartra-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kartra/terms/kartra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kartra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kartra/privacy/kartra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kartra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kartra/compliance/kartra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kartra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kartra/eligibility/kartra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kartra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kartra/ai-preferences/kartra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kartra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kartra/data-license/kartra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kartra-data-license.yml
 created: '2026-08-12'
 description: 'Kartra is an all-in-one online business platform operated by Kartra, Inc. of Las Vegas, Nevada, that bundles landing pages and funnels, email marketing with automation sequences, checkouts and recurring billing, membership sites and courses, video hosting, calendars and booking, helpdesks, affiliate management and lead scoring into a single subscription. Its developer surface is three distinct things: an inbound API that is a single form-encoded POST endpoint at https://app.kartra.com/api driven by 29 documented `cmd` values and scoped to exactly one lead per call; an outbound API that POSTs 24 JSON lead and commerce events to URLs configured in the account; and an IPN system that POSTs six payment-lifecycle notifications as flat form variables. Kartra publishes no OpenAPI, no SDK in any language, no signed webhooks and no idempotency contract, and it returns HTTP 200 for every outcome including authentication failure — the numeric `type` field in the response body is the real
   error signal.'
@@ -211,7 +245,7 @@ overview: 'Kartra is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Kartra catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Kartra''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  Kartra''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Kartra Plans Pricing
   plan_count: 8
@@ -226,9 +260,20 @@ rate_limits:
   slug: kartra-rate-limits
 score:
   band: strong
-  composite: 61.6
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    base: 58.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.21
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -236,13 +281,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 71.1
-  previous_composite: 61.6
+    operational_transparency: 64.3
+  previous_composite: 60.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -256,9 +301,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.1
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -237,6 +241,26 @@ common:
   title: ''
   type: Contact
   url: mailto:support@deployxa.com
+- group: commercial
+  href: https://artifacts.apis.io/deployxa/terms/deployxa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deployxa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deployxa/privacy/deployxa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deployxa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deployxa/compliance/deployxa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deployxa-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/deployxa/eligibility/deployxa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deployxa-eligibility.yml
 created: '2026-09-05'
 description: AI-first autonomous cloud deployment platform for deploying AI-built and containerized web apps to production, featuring a deployment intelligence engine, global edge deployment, managed databases, VPS clusters, and a CLI. Publishes an OpenAPI 3.0.3 contract at /openapi.json, an llms.txt, an A2A agent card with an AP2 agentic-payments extension, an RFC 9727 api-catalog, OAuth 2.0 discovery metadata, and an OAuth-gated hosted MCP server at mcp.deployxa.com — all verified live 2026-09-05.
 finops:
@@ -257,13 +281,13 @@ modified: '2026-09-05'
 name: Deployxa
 nav: Providers
 network: true
-overview: 'Deployxa publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Deployments API and Projects API. Tagged areas include Platform-as-a-Service, Cloud Deployment, DevOps, CI/CD, and containers-docker.
+overview: 'Deployxa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Deployments API and Projects API. Tagged areas include Platform-as-a-Service, Cloud Deployment, DevOps, CI/CD, and Containers Docker.
 
 
   The Deployxa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deployxa''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, changelog, authentication, and 30 more developer resources.'
+  Deployxa''s developer surface includes getting-started guide, support, engineering blog, pricing, signup flow, changelog, authentication, and 34 more developer resources.'
 plans:
 - name: Deployxa Plans Pricing
   plan_count: 7
@@ -271,7 +295,7 @@ plans:
 - name: Deployxa Price Estimates
   plan_count: 0
   slug: deployxa-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Deployxa Rate Limits
@@ -296,23 +320,40 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.8
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.9
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 44.2
+    contract_quality: 48.1
     developer_ergonomics: 66.1
     discoverability: 66.7
-    operational_transparency: 52.6
-  previous_composite: 62.7
+    operational_transparency: 50.0
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -329,8 +370,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,8 +404,8 @@ tags:
 - Cloud Deployment
 - DevOps
 - CI/CD
-- containers-docker
-- edge-hosting
+- Containers Docker
+- Edge Hosting
 - Managed Database
 - AIOps
 - Developer Tools

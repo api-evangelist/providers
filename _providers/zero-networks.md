@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://portal.zeronetworks.com/api/v1
@@ -207,6 +211,26 @@ common:
   title: ''
   type: X-WellKnownProbe
   url: well-known/zero-networks-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/zero-networks/terms/zero-networks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zero-networks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zero-networks/privacy/zero-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zero-networks-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/zero-networks/ai-preferences/zero-networks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zero-networks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zero-networks/data-license/zero-networks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zero-networks-data-license.yml
 created: '2026-09-05'
 description: Zero Networks is an Israeli-American network security company whose Segment platform delivers automated, agentless microsegmentation and identity segmentation for enterprise networks. It builds a host-based firewall "bubble" around every asset, learns normal east-west traffic for 30 days, then auto-generates least-privilege allow rules and closes privileged ports behind just-in-time multi-factor authentication — extending MFA to protocols such as RDP, SSH, SMB, WinRM and RPC that were never designed for it. The platform also covers identity segmentation for admin and service accounts, Kubernetes segmentation, OT/IoT assets, and a ZTNA-style secure remote access product that replaces VPN. Zero Networks operates a customer-facing REST API at portal.zeronetworks.com/api/v1 secured with an Authorization API token issued from the console, and publishes a first-party OpenAPI 3.0.1 contract plus Speakeasy-generated Python, PowerShell and Terraform clients from its own GitHub organization.
 finops:
@@ -223,18 +247,18 @@ modified: '2026-10-06'
 name: Zero Networks
 nav: Providers
 network: true
-overview: 'Zero Networks publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AE Exclusions API, Assets API, Groups Custom API, and 6 more. Tagged areas include Security, Network Security, Microsegmentation, Zero Trust, and Identity.
+overview: 'Zero Networks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AE Exclusions API, Assets API, Groups Custom API, and 6 more. Tagged areas include Security, Network Security, Microsegmentation, Zero Trust, and Identity.
 
 
   The Zero Networks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zero Networks'' developer surface includes support, engineering blog, signup flow, and 22 more developer resources.'
+  Zero Networks'' developer surface includes support, engineering blog, signup flow, and 26 more developer resources.'
 plans:
 - name: Zero Networks Plans Pricing
   plan_count: 0
   slug: zero-networks-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Zero Networks Rate Limits
@@ -254,9 +278,26 @@ rules:
   slug: zero-networks-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.41
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -264,13 +305,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 60.1
+    contract_quality: 61.8
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 46.9
+    operational_transparency: 26.2
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
@@ -285,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

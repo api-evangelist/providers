@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.dishpatch.co.uk/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/dishpatch/terms/dishpatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dishpatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dishpatch/privacy/dishpatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dishpatch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dishpatch/eligibility/dishpatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dishpatch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dishpatch/ai-preferences/dishpatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dishpatch-ai-preferences.yml
 created: '2026-07-17'
 description: Dishpatch is a UK-based meal delivery service that partners with renowned chefs and restaurants to deliver restaurant-quality, finish-at-home meals nationwide. Operated by Dishpatch Ltd (part of the Waitrose family), the service curates seasonal menus from chefs such as Michel Roux, Rick Stein, Sabrina Ghayour, Jose Pizarro and Paul Ainsworth. Orders are placed a la carte rather than by subscription, delivered on Fridays in insulated, recyclable packaging via DPD, and arrive pre-prepared for simple finishing steps at home. A paid "Supper Club" membership adds free shipping, exclusive menus, early sale access and spending credits. Dishpatch operates a consumer e-commerce storefront and does not currently publish a public developer API or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/dishpatch.png
@@ -72,13 +96,24 @@ network: true
 overview: 'Dishpatch is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, Meal Delivery, Food Delivery, and E-Commerce.
 
 
-  Dishpatch''s developer surface includes support and 4 more developer resources.'
+  Dishpatch''s developer surface includes support and 8 more developer resources.'
 random_paper: 16
 score:
   band: minimal
-  composite: 8.8
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 10.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.69
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,7 +121,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -100,15 +135,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 8.8
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free website scan for UK local businesses, usable by people and agents.
@@ -118,6 +122,21 @@ common:
   title: ''
   type: Pricing
   url: https://buildmydigital.co.uk/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/buildmydigital-co-uk/terms/buildmydigital-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buildmydigital-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buildmydigital-co-uk/privacy/buildmydigital-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buildmydigital-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buildmydigital-co-uk/eligibility/buildmydigital-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buildmydigital-co-uk-eligibility.yml
 created: '2026-11-03'
 description: Build My Digital provides hand‑coded websites for local home‑improvement firms and private clinics, offering a pay‑per‑booking model where they are only paid when bookings come in. They manage Google ads, business profiles, missed‑call handling, quote chasing and review requests, ensuring high‑ticket jobs are booked efficiently.
 image: https://buildmydigital.co.uk/opengraph-image.png?opengraph-image.1_dgzuuqemh84.png
@@ -126,32 +145,45 @@ modified: '2026-11-03'
 name: Build My Digital
 nav: Providers
 network: true
-overview: 'Build My Digital is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Home Improvement, Clinics, PayPerBooking, and Digital Marketing.
+overview: 'Build My Digital is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Home Improvement, Clinics, Pay Per Booking, and Digital Marketing.
 
 
-  Build My Digital''s developer surface includes engineering blog, getting-started guide, API reference, pricing, and 12 more developer resources.'
+  Build My Digital''s developer surface includes engineering blog, getting-started guide, API reference, pricing, and 15 more developer resources.'
 plans:
-- name: Buildmydigital Co Uk Plans Pricing
+- name: Build My Digital Plans Pricing
   plan_count: 10
   slug: buildmydigital-co-uk-plans-pricing
-random_paper: 0
+random_paper: 14
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 26.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.63
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 66.1
+    developer_ergonomics: 28.6
+    discoverability: 83.9
     operational_transparency: 0.0
+  previous_composite: 26.6
   provenance:
     conformance: derived
     mcp: derived
@@ -160,16 +192,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Buildmydigital Co Uk Domain Security
+  name: Build My Digital Domain Security
   slug: buildmydigital-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: buildmydigital-co-uk
@@ -177,7 +210,7 @@ tags:
 - Company
 - Home Improvement
 - Clinics
-- PayPerBooking
+- Pay Per Booking
 - Digital Marketing
 website: https://buildmydigital.co.uk/
 ---

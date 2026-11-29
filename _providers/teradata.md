@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
-  human_in_the_loop: 3
+  human_in_the_loop: 1
   name: Teradata Agentic Access
   operation_count: 170
   slug: teradata-agentic-access
-  summary_line: 170 operations · 93 acting · 3 human-in-the-loop
+  summary_line: 170 operations · 93 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://querygrid.teradata.com/api/v1
@@ -81,13 +85,13 @@ apis:
   description: The Operations API from Teradata — 3 operation(s) for operations.
   name: Teradata Operations API
   slug: teradata-operations-api
-- baseURL: https://querygrid.teradata.com/api/v1
-  baseurl_source: declared
+- baseURL: https://vantage.teradata.com/api/query/v1
+  baseurl_source: contract
   description: The Queries API from Teradata — 2 operation(s) for queries.
   name: Teradata Queries API
   slug: teradata-queries-api
-- baseURL: https://querygrid.teradata.com/api/v1
-  baseurl_source: declared
+- baseURL: https://vantage.teradata.com/api/query/v1
+  baseurl_source: contract
   description: The Sessions API from Teradata — 2 operation(s) for sessions.
   name: Teradata Sessions API
   slug: teradata-sessions-api
@@ -96,8 +100,8 @@ apis:
   description: The Software API from Teradata — 1 operation(s) for software.
   name: Teradata Software API
   slug: teradata-software-api
-- baseURL: https://querygrid.teradata.com/api/v1
-  baseurl_source: declared
+- baseURL: https://vantage.teradata.com/api/query/v1
+  baseurl_source: contract
   description: The Systems API from Teradata — 1 operation(s) for systems.
   name: Teradata Systems API
   slug: teradata-systems-api
@@ -369,6 +373,26 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.teradata.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/teradata/terms/teradata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teradata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teradata/privacy/teradata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teradata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teradata/eligibility/teradata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teradata-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/teradata/data-license/teradata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/teradata-data-license.yml
 created: '2026-04-18'
 description: Teradata provides enterprise analytics and data management solutions. The Teradata VantageCloud platform delivers connected multi-cloud data analytics with capabilities for data warehousing, advanced analytics, and machine learning at scale. Teradata offers REST APIs for managing QueryGrid data fabric connections, running SQL queries, and administering platform resources.
 examples:
@@ -556,13 +580,13 @@ modified: '2026-05-19'
 name: Teradata
 nav: Providers
 network: true
-overview: 'Teradata publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Info API, Configuration API, Issues API, and 8 more. Tagged areas include Analytics, Cloud, Data Management, Data Warehousing, and Database.
+overview: 'Teradata publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including API Info API, Configuration API, Issues API, and 8 more. Tagged areas include Analytics, Cloud, Data Management, Data Warehousing, and Database.
 
 
   The Teradata catalog on APIs.io includes 3 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 35 more developer resources.'
+  Teradata''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, engineering blog, training material, and 39 more developer resources.'
 plans:
 - name: Teradata Plans Pricing
   plan_count: 3
@@ -592,7 +616,7 @@ press:
 - date: ''
   title: Teradata Accelerates AI Innovation with More than 150 Enterprise AI Engagements in 2025
   url: https://www.teradata.com/press-releases/2026/teradata-accelerates-150-enterprise-ai-engage
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Teradata Rate Limits
@@ -635,9 +659,26 @@ rules:
   slug: teradata-spectral-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.5
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -645,13 +686,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 52.2
+    contract_quality: 57.7
     developer_ergonomics: 75.0
-    discoverability: 80.4
-    operational_transparency: 21.1
-  previous_composite: 51.1
+    discoverability: 83.9
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -667,9 +714,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

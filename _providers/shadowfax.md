@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -113,6 +117,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/shadowfax-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/shadowfax/terms/shadowfax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shadowfax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shadowfax/privacy/shadowfax-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shadowfax-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shadowfax/compliance/shadowfax-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/shadowfax-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/shadowfax/eligibility/shadowfax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shadowfax-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shadowfax/ai-preferences/shadowfax-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shadowfax-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shadowfax/data-license/shadowfax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shadowfax-data-license.yml
 coverage:
   checked: '2026-08-27'
   detail: 'Shadowfax AI ships its agentic-analytics platform only as an end-user web application: the 35-page Docusaurus documentation site has no API reference section, the pricing tiers name no API allowance, github.com/shadowfax-ai has zero public repositories, and the only HTTP contract on any host is the SPA backend route app.shadowfax.ai/openapi.json, which is not a product API and answers unauthenticated callers with a Clerk session-token 401.'
@@ -140,21 +174,32 @@ network: true
 overview: 'Shadowfax AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Business Intelligence, Artificial Intelligence, and Data.
 
 
-  Shadowfax AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, and 11 more developer resources.'
+  Shadowfax AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, and 17 more developer resources.'
 plans:
-- name: Shadowfax Plans Pricing
+- name: Shadowfax AI Plans Pricing
   plan_count: 3
   slug: shadowfax-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Shadowfax Rate Limits
+  name: Shadowfax AI Rate Limits
   slug: shadowfax-rate-limits
 score:
   band: thin
-  composite: 32.2
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 31.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.6
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -162,12 +207,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -175,7 +220,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.2
+  previous_composite: 31.6
   provenance:
     conformance: first-party
   regulatory:
@@ -183,9 +228,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,13 +239,13 @@ score:
 screenshot: https://apis.io/screenshots/shadowfax/shadowfax-2026-09-02T155100.png
 security:
 - kind: domain-security
-  name: Shadowfax Domain Security
+  name: Shadowfax AI Domain Security
   slug: shadowfax-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Shadowfax Trust Center
+  name: Shadowfax AI Trust Center
   slug: shadowfax-trust-center
-  summary_line: SOC 2, HIPAA
+  summary_line: SOC 2
 slug: shadowfax
 tags:
 - Company

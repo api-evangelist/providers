@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Fooddata Central Agentic Access
+  name: FoodData Central Agentic Access
   operation_count: 9
   slug: fooddata-central-agentic-access
   summary_line: 9 operations · 3 acting
@@ -189,7 +193,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Fooddata Central Finops
+  name: FoodData Central Finops
   primary_unit: ''
   service_category: ''
   slug: fooddata-central-finops
@@ -215,7 +219,7 @@ modified: '2026-05-28'
 name: FoodData Central
 nav: Providers
 network: true
-overview: 'FoodData Central publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including FDC API, and 1 more. Tagged areas include Health and Public APIs.
+overview: 'FoodData Central publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including FDC API, and 1 more. Tagged areas include Health and Public APIs.
 
 
   The FoodData Central catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -223,13 +227,13 @@ overview: 'FoodData Central publishes 2 API contracts indexed on the [APIs.io](h
 
   FoodData Central''s developer surface includes authentication, documentation, developer portal, signup flow, FAQ, changelog, and 18 more developer resources.'
 plans:
-- name: Fooddata Central Plans Pricing
+- name: FoodData Central Plans Pricing
   plan_count: 3
   slug: fooddata-central-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 6
-  name: Fooddata Central Rate Limits
+  name: FoodData Central Rate Limits
   slug: fooddata-central-rate-limits
 rules:
 - authorship: generated
@@ -245,7 +249,24 @@ rules:
   slug: fooddata-central-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.66
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.3
@@ -255,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 55.2
+    contract_quality: 61.6
     developer_ergonomics: 31.0
-    discoverability: 46.4
-    operational_transparency: 23.7
-  previous_composite: 32.6
+    discoverability: 39.3
+    operational_transparency: 21.4
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -274,9 +295,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -284,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/fooddata-central/fooddata-central-2026-06-20T181402.png
 security:
 - kind: authentication
-  name: Fooddata Central Authentication
+  name: FoodData Central Authentication
   slug: fooddata-central-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fooddata Central Domain Security
+  name: FoodData Central Domain Security
   slug: fooddata-central-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: fooddata-central

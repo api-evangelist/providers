@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Lighthouse Travel Agentic Access
+  name: Lighthouse Agentic Access
   operation_count: 14
   slug: lighthouse-travel-agentic-access
   summary_line: 14 operations
@@ -259,6 +263,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/lighthouse.intel/
+- group: other
+  href: https://artifacts.apis.io/lighthouse-travel/compliance/lighthouse-travel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lighthouse-travel-compliance.yml
 created: '2026-05-25'
 description: Lighthouse (formerly OTA Insight) is the commercial platform for the travel and hospitality industry, transforming data complexity into revenue growth for 80,000+ hotels across 185+ countries. Headquartered in London with offices across Europe, the Americas, and Asia-Pacific, Lighthouse combines market intelligence, business intelligence, and revenue management into a single SaaS suite. Core products include Rate Insight and Market Insight for competitive pricing and forward demand, Pricing Manager for automated revenue optimization, Benchmark Insight for Smart Compset competitive analysis, Business Intelligence for portfolio reporting, Parity Insight for distribution parity, Channel Manager for independent hotels, and newer AI products like KITT (AI receptionist) and Connect AI (ChatGPT direct-booking app). The platform processes 1.7 billion hotel rates per day across 300,000+ profiled competitor hotels. Lighthouse exposes a public, subscription-gated Integration API (api.mylighthouse.com,
   v3.1) for hotel customers and certified technology partners — covering Hotels, Markets, Rates, Demand, Ranking, Reviews, Parity, and Market Insight — and runs a partner program with 20+ named integrations including Mews, Infor, Duetto, Cendyn, Ideas, Atomize, SHR Group, and Cloudbeds. Revenue model is subscription SaaS sold by sales engagement; pricing is not published publicly.
@@ -268,14 +277,14 @@ modified: '2026-05-25'
 name: Lighthouse
 nav: Providers
 network: true
-overview: 'Lighthouse publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Demand API, Hotels API, Market Insight API, and 5 more. Tagged areas include Hospitality, Hotels, Travel, Revenue Management, and Market Intelligence.
+overview: 'Lighthouse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Demand API, Hotels API, Market Insight API, and 5 more. Tagged areas include Hospitality, Hotels, Travel, Revenue Management, and Market Intelligence.
 
 
   The Lighthouse catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lighthouse''s developer surface includes authentication, engineering blog, GitHub presence, YouTube channel, and 31 more developer resources.'
-random_paper: 7
+  Lighthouse''s developer surface includes authentication, engineering blog, GitHub presence, YouTube channel, and 32 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -291,22 +300,33 @@ rules:
   slug: lighthouse-travel-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 33.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.7
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 49.6
+    contract_quality: 56.0
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 15.8
+    discoverability: 73.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -315,7 +335,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 30.7
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     contracts:
@@ -329,8 +349,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -339,15 +359,15 @@ score:
 screenshot: https://apis.io/screenshots/lighthouse-travel/lighthouse-travel-2026-06-20T184520.png
 security:
 - kind: authentication
-  name: Lighthouse Travel Authentication
+  name: Lighthouse Authentication
   slug: lighthouse-travel-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lighthouse Travel Domain Security
+  name: Lighthouse Domain Security
   slug: lighthouse-travel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lighthouse Travel Vulnerability Disclosure
+  name: Lighthouse Vulnerability Disclosure
   slug: lighthouse-travel-vulnerability-disclosure
   summary_line: no policy recorded
 slug: lighthouse-travel

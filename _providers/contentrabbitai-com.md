@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Contentrabbitai Com Agentic Access
+  name: Content Rabbit Agentic Access
   operation_count: 2
   slug: contentrabbitai-com-agentic-access
   summary_line: 2 operations · 2 acting
@@ -52,7 +56,7 @@ apis:
 - description: Public REST API for Content Rabbit enabling content creation, scheduling and analytics.
   name: Content Rabbit API
   slug: content-rabbit-api
-artifact_total: 8
+artifact_total: 9
 common:
 - group: agent
   href: https://artifacts.apis.io/contentrabbitai-com/agentic-access/contentrabbitai-com-agentic-access.yml
@@ -170,6 +174,14 @@ common:
   url: https://contentrabbitai.com/
 created: '2026-11-04'
 description: Content Rabbit is an AI‑powered social media management platform that helps creators, teams and agencies publish across multiple channels. It offers AI‑generated content suggestions, scheduling, analytics and API access for automating workflows. The service supports platforms such as X (Twitter), Instagram, LinkedIn, TikTok, Threads, Bluesky, Pinterest, Facebook and more, enabling users to manage their social presence from a single dashboard.
+finops:
+- has_sources: true
+  method: derived
+  name: Content Rabbit Finops
+  primary_unit: seat
+  service_category: ''
+  slug: contentrabbitai-com-finops
+  template: false
 image: https://contentrabbitai.com/og-image.png
 layout: provider
 mcp_servers:
@@ -188,13 +200,13 @@ overview: 'Content Rabbit is listed with 1 API on the [APIs.io](https://apis.io/
 
   Content Rabbit''s developer surface includes support, pricing, changelog, engineering blog, getting-started guide, API reference, authentication, and 18 more developer resources.'
 plans:
-- name: Contentrabbitai Com Plans Pricing
+- name: Content Rabbit Plans Pricing
   plan_count: 4
   slug: contentrabbitai-com-plans-pricing
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Contentrabbitai Com Rate Limits
+  name: Content Rabbit Rate Limits
   slug: contentrabbitai-com-rate-limits
 rules:
 - authorship: generated
@@ -211,21 +223,40 @@ rules:
   slug: contentrabbitai-com-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 39.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.11
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 61.5
+    artifact_dirs: 22
+    catalog_earned: 64.5
     catalog_earned_first_party: 20.0
-    catalog_gap: 53.5
+    catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 0.0
     developer_ergonomics: 47.6
-    discoverability: 65.0
-    operational_transparency: 36.8
+    discoverability: 85.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -241,20 +272,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Contentrabbitai Com Authentication
+  name: Content Rabbit Authentication
   slug: contentrabbitai-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Contentrabbitai Com Domain Security
+  name: Content Rabbit Domain Security
   slug: contentrabbitai-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: contentrabbitai-com

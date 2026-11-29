@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 81
+- acting_count: 114
   human_in_the_loop: 3
-  name: Silvercar Agentic Access
-  operation_count: 174
+  name: silvercar Agentic Access
+  operation_count: 250
   slug: silvercar-agentic-access
-  summary_line: 174 operations · 81 acting · 3 human-in-the-loop
+  summary_line: 250 operations · 114 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.dealerware.com
@@ -248,12 +252,17 @@ apis:
   description: Dealership webhook actions and resources
   name: silvercar Webhooks API
   slug: silvercar-webhooks-api
-artifact_total: 53
+artifact_total: 113
 asyncapis:
 - description: ''
   name: Silvercar Webhooks
   slug: silvercar-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/silvercar/capabilities/silvercar-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/silvercar-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/silvercar/agentic-access/silvercar-agentic-access.yml
   title: ''
@@ -378,24 +387,204 @@ created: '2026-07-17'
 description: Silvercar began as an Austin, Texas premium car-rental startup (all-silver Audi fleet) and was a Slow Ventures portfolio company. After Audi acquired it, the team pivoted the technology into Dealerware, a dealership fleet-management and courtesy/loaner-mobility SaaS platform. silvercar.com now 301-redirects to dealerware.com, and the company's public developer surface is the Dealerware Partner Integration API — a versioned (v4) REST API on a ReadMe developer hub at developer.dealerware.com covering contracts, reservations, customers, dealerships, fleets, vehicles, drivers, employees, payments, reporting, and webhooks. Authentication is OAuth 2.0 machine-to-machine (client_credentials) via Auth0, returning RS256-signed JWT bearer tokens.
 image: https://files.readme.io/ce942b596bb59005caaba879dd9e42d25b4fd618aa4444310d4148fdb273781c-small-dw_darkmode.png
 json_schemas:
+- name: AdminAgreementsMappableFieldsResponse
+  property_count: 0
+  slug: silvercar-admin-agreements-mappable-fields-response
+- name: AdminAvailabilityGroupIntervalsResponse
+  property_count: 3
+  slug: silvercar-admin-availability-group-intervals-response
+- name: AdminAvailabilityGroupResponse
+  property_count: 11
+  slug: silvercar-admin-availability-group-response
+- name: AdminAvailabilityResponse
+  property_count: 2
+  slug: silvercar-admin-availability-response
+- name: AdminContactlessMessagesRequest
+  property_count: 2
+  slug: silvercar-admin-contactless-messages-request
+- name: AdminContractBillingAdjustmentsResponse
+  property_count: 2
+  slug: silvercar-admin-contract-billing-adjustments-response
+- name: AdminContractCustomerResponse
+  property_count: 6
+  slug: silvercar-admin-contract-customer-response
+- name: AdminContractPaymentResponse
+  property_count: 11
+  slug: silvercar-admin-contract-payment-response
+- name: AdminContractPricingResponse
+  property_count: 14
+  slug: silvercar-admin-contract-pricing-response
+- name: AdminCustomerEmployerRequest
+  property_count: 8
+  slug: silvercar-admin-customer-employer-request
+- name: AdminCustomerEmployerResponse
+  property_count: 9
+  slug: silvercar-admin-customer-employer-response
+- name: AdminCustomerInsuranceResponse
+  property_count: 14
+  slug: silvercar-admin-customer-insurance-response
+- name: AdminCustomerNoteRequest
+  property_count: 2
+  slug: silvercar-admin-customer-note-request
+- name: AdminCustomerNotesResponse
+  property_count: 9
+  slug: silvercar-admin-customer-notes-response
+- name: AdminCustomerPaymentMethodResponse
+  property_count: 6
+  slug: silvercar-admin-customer-payment-method-response
+- name: AdminCustomerRequest
+  property_count: 5
+  slug: silvercar-admin-customer-request
+- name: AdminCustomerResponse
+  property_count: 12
+  slug: silvercar-admin-customer-response
+- name: AdminDealershipAvailabilityIntervalResponse
+  property_count: 5
+  slug: silvercar-admin-dealership-availability-interval-response
 - name: AdminDealershipContractManifestResponse
   property_count: 29
   slug: silvercar-admin-dealership-contract-manifest-response
 - name: AdminDealershipContractResponse
   property_count: 37
   slug: silvercar-admin-dealership-contract-response
+- name: AdminDealershipCustomerProfileMessageRequest
+  property_count: 3
+  slug: silvercar-admin-dealership-customer-profile-message-request
+- name: AdminDealershipFleetSettingsResponse
+  property_count: 14
+  slug: silvercar-admin-dealership-fleet-settings-response
 - name: AdminDealershipSettingsResponse
   property_count: 28
   slug: silvercar-admin-dealership-settings-response
+- name: AdminDealershipTelematicsSettingsRequest
+  property_count: 2
+  slug: silvercar-admin-dealership-telematics-settings-request
+- name: AdminDealershipTelematicsSettingsResponse
+  property_count: 2
+  slug: silvercar-admin-dealership-telematics-settings-response
+- name: AdminDriversRequest
+  property_count: 9
+  slug: silvercar-admin-drivers-request
+- name: AdminDriversResponse
+  property_count: 12
+  slug: silvercar-admin-drivers-response
+- name: AdminEmployeeResponse
+  property_count: 10
+  slug: silvercar-admin-employee-response
+- name: AdminFleetAvailabilityIntervalResponse
+  property_count: 6
+  slug: silvercar-admin-fleet-availability-interval-response
 - name: AdminFleetResponse
   property_count: 22
   slug: silvercar-admin-fleet-response
+- name: AdminFleetSettingsRequest
+  property_count: 11
+  slug: silvercar-admin-fleet-settings-request
+- name: AdminFleetSettingsResponse
+  property_count: 16
+  slug: silvercar-admin-fleet-settings-response
+- name: AdminIssueRequest
+  property_count: 1
+  slug: silvercar-admin-issue-request
+- name: AdminIssueResponse
+  property_count: 9
+  slug: silvercar-admin-issue-response
+- name: AdminLoginRequest
+  property_count: 2
+  slug: silvercar-admin-login-request
+- name: AdminLoginResponse
+  property_count: 1
+  slug: silvercar-admin-login-response
+- name: AdminRemoteProfileQrCodeRequest
+  property_count: 3
+  slug: silvercar-admin-remote-profile-qr-code-request
+- name: AdminRemoteProfileResponse
+  property_count: 4
+  slug: silvercar-admin-remote-profile-response
+- name: AdminRemoteProfileSearchRequest
+  property_count: 3
+  slug: silvercar-admin-remote-profile-search-request
+- name: AdminServiceAdvisorsResponse
+  property_count: 3
+  slug: silvercar-admin-service-advisors-response
+- name: AdminUserDealershipRolesResponse
+  property_count: 2
+  slug: silvercar-admin-user-dealership-roles-response
+- name: AdminUserResponse
+  property_count: 8
+  slug: silvercar-admin-user-response
 - name: AdminVehicleResponse-2
   property_count: 40
   slug: silvercar-admin-vehicle-response-2
 - name: AdminVehicleResponse
   property_count: 39
   slug: silvercar-admin-vehicle-response
+- name: AdminVehicleTelemetryResponse
+  property_count: 3
+  slug: silvercar-admin-vehicle-telemetry-response
+- name: AvailabilityResponse
+  property_count: 2
+  slug: silvercar-availability-response
+- name: ContactlessContractDriverResponse
+  property_count: 10
+  slug: silvercar-contactless-contract-driver-response
+- name: ContactlessContractResponse
+  property_count: 9
+  slug: silvercar-contactless-contract-response
+- name: ContractNoteAddRequest
+  property_count: 1
+  slug: silvercar-contract-note-add-request
+- name: ContractNoteUpdateRequest
+  property_count: 1
+  slug: silvercar-contract-note-update-request
+- name: ContractNotesResponse
+  property_count: 0
+  slug: silvercar-contract-notes-response
+- name: CreateAdminContractBillingAdjustmentRequest
+  property_count: 3
+  slug: silvercar-create-admin-contract-billing-adjustment-request
+- name: CreateAdminEmployeeRequest
+  property_count: 4
+  slug: silvercar-create-admin-employee-request
+- name: FailedCustomerNotification
+  property_count: 16
+  slug: silvercar-failed-customer-notification
+- name: PricingModel
+  property_count: 7
+  slug: silvercar-pricing-model
+- name: ReplayCustomerNotificationRequest
+  property_count: 1
+  slug: silvercar-replay-customer-notification-request
+- name: ReplayCustomerNotificationResponse
+  property_count: 5
+  slug: silvercar-replay-customer-notification-response
+- name: ReportingDataRequest
+  property_count: 7
+  slug: silvercar-reporting-data-request
+- name: ReportingDataResponse
+  property_count: 0
+  slug: silvercar-reporting-data-response
+- name: ReportingMetadataRequest
+  property_count: 3
+  slug: silvercar-reporting-metadata-request
+- name: ReportingMetadataResponse
+  property_count: 1
+  slug: silvercar-reporting-metadata-response
+- name: ReservationCustomerResponse
+  property_count: 6
+  slug: silvercar-reservation-customer-response
+- name: ReservationCustomerUpdateRequest
+  property_count: 5
+  slug: silvercar-reservation-customer-update-request
+- name: UpdateAdminDealershipRequest
+  property_count: 5
+  slug: silvercar-update-admin-dealership-request
+- name: UpdateAdminEmployeeRequest
+  property_count: 3
+  slug: silvercar-update-admin-employee-request
+- name: UpdateAdminEmployeeRolesRequest
+  property_count: 1
+  slug: silvercar-update-admin-employee-roles-request
 jsonld:
 - class_count: 120
   name: Silvercar Context
@@ -406,14 +595,14 @@ modified: '2026-07-21'
 name: silvercar
 nav: Providers
 network: true
-overview: 'silvercar publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agreements API, Availability 2.0 API, and 37 more. Tagged areas include Company, Automotive, Car Rental, Fleet Management, and Mobility.
+overview: 'silvercar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Admin API, Agreements API, Availability 2.0 API, and 37 more. Tagged areas include Company, Automotive, Car Rental, Fleet Management, and Mobility.
 
 
   The silvercar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  silvercar''s developer surface includes documentation, API reference, getting-started guide, authentication, support, and 21 more developer resources.'
-random_paper: 11
+  silvercar''s developer surface includes documentation, API reference, getting-started guide, authentication, support, and 22 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -428,29 +617,46 @@ rules:
     warn: 3
   slug: silvercar-rules
 scopes:
-- name: Silvercar Scopes
+- name: silvercar Scopes
   scope_count: 0
   slug: silvercar-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.0
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.79
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 69.1
+    contract_quality: 71.2
     developer_ergonomics: 52.4
-    discoverability: 67.0
-    operational_transparency: 11.8
-  previous_composite: 40.1
+    discoverability: 67.9
+    operational_transparency: 10.7
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -465,9 +671,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -475,11 +681,11 @@ score:
 screenshot: https://apis.io/screenshots/silvercar/silvercar-2026-09-02T155508.png
 security:
 - kind: authentication
-  name: Silvercar Authentication
+  name: silvercar Authentication
   slug: silvercar-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Silvercar Domain Security
+  name: silvercar Domain Security
   slug: silvercar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: silvercar

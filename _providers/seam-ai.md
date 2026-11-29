@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://enricher.getseam.ai
@@ -164,12 +168,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/seam-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/seam-ai/terms/seam-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seam-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seam-ai/privacy/seam-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seam-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seam-ai/eligibility/seam-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seam-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/seam-ai/ai-preferences/seam-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/seam-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/seam-ai/data-license/seam-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seam-ai-data-license.yml
 created: '2026-07-17'
 description: Seam AI (legal entity Talkmore Inc.) is an AI-native account-based marketing (ABM) platform that uses AI agents to score accounts against an ICP, monitor first- and third-party buying signals, prospect and enrich contacts, and execute multi-channel outbound plays into Salesforce, HubSpot, Outreach, Salesloft, Marketo, LinkedIn Ads and the customer data warehouse. Backed by Bessemer Venture Partners, the company has been acquired and is merging its product into Clarify as "Clarify Signals"; the getseam.ai marketing site now serves an acquisition notice. The developer surface remains live at docs.getseam.ai, which publishes an OpenAPI 3.1.0 contract for the Seam AI Enrichment API, an llms.txt index, an anonymous Model Context Protocol server, an A2A agent card, and a provider-authored Agent Skill. The API host named in that spec (enricher.getseam.ai) no longer resolves in DNS.
 finops:
 - has_sources: true
   method: derived
-  name: Seam Ai Finops
+  name: Seam AI Finops
   primary_unit: subscription
   service_category: ''
   slug: seam-ai-finops
@@ -190,18 +219,18 @@ overview: 'Seam AI publishes 1 API contract indexed on the [APIs.io](https://api
   The Seam AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Seam AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
+  Seam AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, authentication, and 24 more developer resources.'
 plans:
-- name: Seam Ai Plans Pricing
+- name: Seam AI Plans Pricing
   plan_count: 3
   slug: seam-ai-plans-pricing
-- name: Seam Ai Price Estimates
+- name: Seam AI Price Estimates
   plan_count: 0
   slug: seam-ai-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Seam Ai Rate Limits
+  name: Seam AI Rate Limits
   slug: seam-ai-rate-limits
 rules:
 - authorship: generated
@@ -218,23 +247,40 @@ rules:
   slug: seam-ai-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.83
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 55.8
+    contract_quality: 63.0
     developer_ergonomics: 42.9
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 52.0
+  previous_composite: 53.8
   provenance:
     conformance: first-party
     contracts:
@@ -249,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -259,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/seam-ai/seam-ai-2026-08-17T081740.png
 security:
 - kind: authentication
-  name: Seam Ai Authentication
+  name: Seam AI Authentication
   slug: seam-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Seam Ai Domain Security
+  name: Seam AI Domain Security
   slug: seam-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

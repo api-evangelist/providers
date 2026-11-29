@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
-  name: Frp Agentic Access
+  name: frp Agentic Access
   operation_count: 28
   slug: frp-agentic-access
   summary_line: 28 operations · 9 acting · 1 human-in-the-loop
@@ -190,12 +194,22 @@ common:
   title: ''
   type: License
   url: https://github.com/fatedier/frp/blob/master/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/frp/terms/frp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/frp-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/frp/data-license/frp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/frp-data-license.yml
 created: '2026-03-27'
 description: frp is an open-source fast reverse proxy that exposes services running behind a NAT or firewall to the public internet. Both the server (frps) and the client (frpc) include built-in HTTP admin APIs that operators can use to inspect runtime status, manage proxies and visitors, hot-reload configuration, and scrape Prometheus metrics.
 finops:
 - has_sources: false
   method: generated
-  name: Frp Finops
+  name: frp Finops
   primary_unit: request
   service_category: API
   slug: frp-finops
@@ -206,21 +220,21 @@ modified: '2026-05-19'
 name: frp
 nav: Providers
 network: true
-overview: 'frp publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clients API, Configuration API, Health API, and 6 more. Tagged areas include NAT Traversal, Reverse Proxy, Tunneling, and Open Source.
+overview: 'frp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Clients API, Configuration API, Health API, and 6 more. Tagged areas include NAT Traversal, Reverse Proxy, Tunneling, and Open Source.
 
 
   The frp catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  frp''s developer surface includes authentication, documentation, getting-started guide, release notes, and 9 more developer resources.'
+  frp''s developer surface includes authentication, documentation, getting-started guide, release notes, and 11 more developer resources.'
 plans:
-- name: Frp Plans Pricing
+- name: frp Plans Pricing
   plan_count: 3
   slug: frp-plans-pricing
 random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Frp Rate Limits
+  name: frp Rate Limits
   slug: frp-rate-limits
 rules:
 - authorship: generated
@@ -237,9 +251,26 @@ rules:
   slug: frp-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.17
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
@@ -247,13 +278,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 56.7
     developer_ergonomics: 33.3
     discoverability: 48.2
-    operational_transparency: 28.9
-  previous_composite: 29.8
+    operational_transparency: 26.2
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -276,11 +307,11 @@ score:
 screenshot: https://apis.io/screenshots/frp/frp-2026-06-20T181558.png
 security:
 - kind: authentication
-  name: Frp Authentication
+  name: frp Authentication
   slug: frp-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Frp Domain Security
+  name: frp Domain Security
   slug: frp-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: frp

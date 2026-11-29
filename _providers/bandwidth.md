@@ -22,74 +22,193 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 31
+- acting_count: 16
   human_in_the_loop: 1
   name: Bandwidth Agentic Access
-  operation_count: 62
+  operation_count: 33
   slug: bandwidth-agentic-access
-  summary_line: 62 operations · 31 acting · 1 human-in-the-loop
+  summary_line: 33 operations · 16 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://voice.bandwidth.com/api/v2
   baseurl_source: declared
   description: Create, retrieve, and manage phone calls. Supports outbound call creation, call state queries, and in-progress call modifications using BXML or redirect URLs.
   name: Bandwidth Calls API
+  phrasing_intents:
+  - id: createCall
+    intent: Make an outbound phone call
+    question: How do I dial a number from my Bandwidth number?
+  - id: getCall
+    intent: Get a call's status and metadata
+    question: Is a particular call still in progress?
+  - id: updateCall
+    intent: Redirect or hang up an in-progress call
+    question: How do I transfer a live call to another number?
+  phrasing_ops: 3
   slug: bandwidth-calls-api
 - baseURL: https://voice.bandwidth.com/api/v2
   baseurl_source: declared
   description: Create and manage multi-party conference calls. Supports adding and removing members, muting, holding, and playing audio to conferences.
   name: Bandwidth Conferences API
+  phrasing_intents:
+  - id: listConferences
+    intent: List an account's conferences
+    question: Which conferences have been held on my account?
+  - id: getConference
+    intent: Get a conference's details
+    question: What state is a conference in, and who is on it?
+  - id: updateConference
+    intent: End or redirect a conference
+    question: How do I end a conference and disconnect everyone?
+  - id: updateConferenceMember
+    intent: Mute, hold or coach a conference member
+    question: How do I mute a participant in a conference?
+  - id: getConferenceRecordings
+    intent: List a conference's recordings
+    question: Where are the recordings of a conference?
+  phrasing_ops: 5
   slug: bandwidth-conferences-api
-- baseURL: https://voice.bandwidth.com/api/v2
-  baseurl_source: declared
+- baseURL: https://dashboard.bandwidth.com/api
+  baseurl_source: contract
   description: Configure notification recipients who receive alerts when 911 calls are made from your endpoints.
   name: Bandwidth Emergency Notification Recipients API
+  phrasing_intents:
+  - id: listNotificationRecipients
+    intent: List 911 notification recipients
+    question: Who is notified when 911 calls go out from my account?
+  - id: createNotificationRecipient
+    intent: Add a 911 notification recipient
+    question: How do I get an email when someone calls 911 from my account?
+  phrasing_ops: 2
   slug: bandwidth-emergency-notification-recipients-api
-- baseURL: https://voice.bandwidth.com/api/v2
-  baseurl_source: declared
+- baseURL: https://dashboard.bandwidth.com/api
+  baseurl_source: contract
   description: Manage 911 endpoints that represent end users of your service. Endpoints are identified by Alternate End User IDs (AEUIs) and are associated with locations for emergency routing.
   name: Bandwidth Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List 911 emergency endpoints
+    question: Which 911 endpoints are provisioned for my account?
+  - id: createEndpoint
+    intent: Provision a 911 endpoint
+    question: How do I add an end user who can dial 911?
+  - id: getEndpoint
+    intent: Get a 911 endpoint's details
+    question: What location and configuration does a specific 911 endpoint have?
+  - id: updateEndpoint
+    intent: Update a 911 endpoint
+    question: Can I change the location a 911 endpoint is routed to?
+  - id: deleteEndpoint
+    intent: Delete a 911 endpoint
+    question: How do I stop an end user from routing emergency calls?
+  phrasing_ops: 5
   slug: bandwidth-endpoints-api
-- baseURL: https://voice.bandwidth.com/api/v2
-  baseurl_source: declared
+- baseURL: https://dashboard.bandwidth.com/api
+  baseurl_source: contract
   description: Provision and manage physical locations (addresses) for 911 emergency services routing. Locations are validated against the Master Street Address Guide (MSAG) for accuracy.
   name: Bandwidth Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List E911 locations
+    question: Which addresses are provisioned for emergency calling in my account?
+  - id: createLocation
+    intent: Provision an E911 location
+    question: How do I provision a new address for emergency calling?
+  - id: getLocation
+    intent: Get an E911 location's details
+    question: What address and status does a specific E911 location have?
+  - id: updateLocation
+    intent: Update an E911 location
+    question: Can I change the address of an existing E911 location?
+  - id: deleteLocation
+    intent: Delete an E911 location
+    question: How do I remove an E911 location from my account?
+  phrasing_ops: 5
   slug: bandwidth-locations-api
-- baseURL: https://voice.bandwidth.com/api/v2
-  baseurl_source: declared
+- baseURL: https://messaging.bandwidth.com/api/v2
+  baseurl_source: contract
   description: Upload, retrieve, and manage media files for use in MMS messages. Supports files up to 3.75 MB with 48-hour retention.
   name: Bandwidth Media API
+  phrasing_intents:
+  - id: listMedia
+    intent: List uploaded media files
+    question: Which media files have I uploaded to my account?
+  - id: uploadMedia
+    intent: Upload a media file for MMS messages
+    question: How do I upload a photo so I can send it in an MMS?
+  - id: getMedia
+    intent: Download an uploaded media file
+    question: How do I download a photo I uploaded for an MMS?
+  - id: deleteMedia
+    intent: Delete an uploaded media file
+    question: How do I permanently remove a photo I no longer need?
+  phrasing_ops: 4
   slug: bandwidth-media-api
-- baseURL: https://voice.bandwidth.com/api/v2
-  baseurl_source: declared
+- baseURL: https://messaging.bandwidth.com/api/v2
+  baseurl_source: contract
   description: Send and retrieve SMS and MMS messages. Supports single and group messaging, delivery receipts, and message history queries.
   name: Bandwidth Messages API
+  phrasing_intents:
+  - id: createMessage
+    intent: Send an SMS or MMS message
+    question: How do I send an SMS from my Bandwidth number?
+  - id: listMessages
+    intent: List message metadata for an account
+    question: Which messages have I sent or received on my account?
+  phrasing_ops: 2
   slug: bandwidth-messages-api
 - baseURL: https://voice.bandwidth.com/api/v2
   baseurl_source: declared
   description: Manage call recordings including retrieval of recording metadata, audio files, and transcription of recorded audio content.
   name: Bandwidth Recordings API
+  phrasing_intents:
+  - id: getCallRecordings
+    intent: List recordings of one call
+    question: Which recordings were made during a specific call?
+  - id: getCallRecording
+    intent: Get one call recording's metadata
+    question: What is the duration and file format of a single call recording?
+  - id: deleteCallRecording
+    intent: Delete a call recording
+    question: How do I permanently delete a recording from a call?
+  - id: getCallRecordingMedia
+    intent: Download a call recording
+    question: Can I download the audio file of a call recording?
+  - id: createRecordingTranscription
+    intent: Transcribe a call recording
+    question: How do I get a transcription of a call recording?
+  - id: getRecordingTranscription
+    intent: Get a recording's transcription
+    question: Can I read the text of a call recording's transcription?
+  - id: listAccountRecordings
+    intent: List all recordings in an account
+    question: Which recordings exist across all calls in my account?
+  phrasing_ops: 7
   slug: bandwidth-recordings-api
 artifact_total: 272
 asyncapis:
@@ -470,6 +589,16 @@ common:
   title: ''
   type: LlmsText
   url: https://dev.bandwidth.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/bandwidth/privacy/bandwidth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bandwidth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bandwidth/compliance/bandwidth-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bandwidth-compliance.yml
 created: '2024-01-01'
 description: Bandwidth is a leading cloud-based communications platform providing voice, messaging, emergency calling, phone number management, multi-factor authentication, and toll-free verification APIs. Built on Bandwidth's own Tier 1 network, the platform delivers enterprise-grade reliability for CPaaS applications.
 examples:
@@ -1048,13 +1177,13 @@ modified: '2026-05-19'
 name: Bandwidth
 nav: Providers
 network: true
-overview: 'Bandwidth publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Conferences API, Emergency Notification Recipients API, and 5 more. Tagged areas include Communications, CPaaS, Voice, Messaging, and Telephony.
+overview: 'Bandwidth publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Calls API, Conferences API, Emergency Notification Recipients API, and 5 more. Tagged areas include Communications, CPaaS, Voice, Messaging, and Telephony.
 
 
   The Bandwidth catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 4 Spectral governance rulesets.
 
 
-  Bandwidth''s developer surface includes pricing, changelog, getting-started guide, authentication, documentation, signup flow, engineering blog, and 47 more developer resources.'
+  Bandwidth''s developer surface includes pricing, changelog, getting-started guide, authentication, documentation, signup flow, engineering blog, and 49 more developer resources.'
 plans:
 - name: Bandwidth Plans Pricing
   plan_count: 20
@@ -1116,29 +1245,52 @@ rules:
     warn: 13
   slug: bandwidth-spectral-rules
 score:
-  band: strong
-  composite: 60.8
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.93
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 87.0
     catalog_earned_first_party: 12.0
     catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 72.4
-    developer_ergonomics: 39.9
-    discoverability: 80.4
-    operational_transparency: 43.4
+    contract_quality: 74.5
+    developer_ergonomics: 45.8
+    discoverability: 92.9
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 67.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1154,10 +1306,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 27.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

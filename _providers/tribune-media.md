@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -204,6 +208,21 @@ common:
   title: ''
   type: Signup
   url: https://developer.tmsapi.com/member/register
+- group: commercial
+  href: https://artifacts.apis.io/tribune-media/terms/tribune-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tribune-media-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tribune-media/eligibility/tribune-media-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tribune-media-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tribune-media/data-license/tribune-media-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tribune-media-data-license.yml
 created: '2026-05-03'
 description: Tribune Media was a diversified media and entertainment company with broadcasting, digital, and content businesses. Through Tribune Media Services (TMS), it provided comprehensive entertainment data APIs including TV programming, movie showtimes, celebrity information, and sports data. Tribune Media was acquired by Nexstar Media Group in 2019. The TMS OnConnect APIs are now operated by Gracenote (a Nielsen company), providing metadata for TV shows, movies, celebrities, and televised sports to consumer electronics manufacturers, cable operators, entertainment platforms, and application developers.
 examples:
@@ -252,13 +271,13 @@ modified: '2026-05-19'
 name: Tribune Media
 nav: Providers
 network: true
-overview: 'Tribune Media publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Celebrities API, Lineups API, Movies API, and 7 more. Tagged areas include Media, Entertainment, Broadcasting, Television, and Movies.
+overview: 'Tribune Media publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Celebrities API, Lineups API, Movies API, and 7 more. Tagged areas include Media, Entertainment, Broadcasting, Television, and Movies.
 
 
   The Tribune Media catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tribune Media''s developer surface includes authentication, documentation, getting-started guide, signup flow, and 11 more developer resources.'
+  Tribune Media''s developer surface includes authentication, documentation, getting-started guide, signup flow, and 14 more developer resources.'
 plans:
 - name: Tribune Media Plans Pricing
   plan_count: 3
@@ -288,7 +307,7 @@ press:
 - date: ''
   title: KTXL/FOX 40 Sacramento, Stockton, Modesto To Debut New News Set and Redesigned Studio
   url: http://www.tribunemedia.com/ktxl-fox-40-sacramento-stockton-modesto-to-debut-new-news-set-and-redesigned-studio/
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Tribune Media Rate Limits
@@ -319,9 +338,20 @@ rules:
   slug: tribune-media-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 36.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.0
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -329,13 +359,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 44.7
+    contract_quality: 53.2
     developer_ergonomics: 42.9
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 34.4
+    operational_transparency: 7.1
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -348,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

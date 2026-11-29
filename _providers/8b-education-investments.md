@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'An OAuth-protected Model Context Protocol endpoint served from 8B''s own WordPress installation at www.8b.africa. Discovery is standards-conformant: an RFC 8414 authorization-server metadata document a'
@@ -144,6 +148,31 @@ common:
   title: ''
   type: Plans
   url: plans/8b-education-investments-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/8b-education-investments/terms/8b-education-investments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/8b-education-investments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/8b-education-investments/privacy/8b-education-investments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/8b-education-investments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/8b-education-investments/eligibility/8b-education-investments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/8b-education-investments-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/8b-education-investments/ai-preferences/8b-education-investments-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/8b-education-investments-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/8b-education-investments/data-license/8b-education-investments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/8b-education-investments-data-license.yml
 created: '2026-09-05'
 description: 8B Education Investments (legally 8B Finance, Inc., trading as 8B) is a New York headquartered education-finance company founded in 2017 by Lydiah Kemunto Bosire that helps African students pay for degrees at universities outside Africa. It operates a student-loan marketplace and eligibility comparison tool, an income-share and guarantee backed lending program originated with partner banks including Nelnet Bank, a University Reserve admissions product, and a free community platform of prospective and current students offering scholarships, courses, forums, events and job listings. 8B publishes no public developer program or API reference; the only machine-readable surfaces it serves are an llms.txt on its marketing site and an OAuth-protected Model Context Protocol endpoint exposed by its WordPress stack.
 image: https://www.8b.africa/wp-content/uploads/2022/06/cropped-8b-Icon-192x192.png
@@ -159,12 +188,12 @@ network: true
 overview: '8B Education Investments is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Student Loans, Financial Services, and Lending.
 
 
-  8B Education Investments'' developer surface includes engineering blog, support, FAQ, authentication, and 17 more developer resources.'
+  8B Education Investments'' developer surface includes engineering blog, support, FAQ, authentication, and 22 more developer resources.'
 plans:
 - name: 8B Education Investments Plans Pricing
   plan_count: 0
   slug: 8b-education-investments-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: 8B Education Investments Rate Limits
@@ -176,9 +205,20 @@ scopes:
   summary_line: 1 scope · authorization_code
 score:
   band: emerging
-  composite: 21.5
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 22.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.67
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,18 +226,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 75.8
+    discoverability: 76.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 21.5
+  previous_composite: 23.7
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -206,9 +246,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public API providing French real‑estate transaction data (DVF).
@@ -194,13 +197,13 @@ overview: 'immoapi-app is listed with 2 APIs on the [APIs.io](https://apis.io/) 
 
   immoapi-app''s developer surface includes authentication, documentation, pricing, engineering blog, getting-started guide, API reference, and 15 more developer resources.'
 plans:
-- name: Immoapi App Plans Pricing
+- name: immoapi-app Plans Pricing
   plan_count: 2
   slug: immoapi-app-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Immoapi App Rate Limits
+  name: immoapi-app Rate Limits
   slug: immoapi-app-rate-limits
 rules:
 - authorship: generated
@@ -216,28 +219,39 @@ rules:
     warn: 1
   slug: immoapi-app-rules
 scopes:
-- name: Immoapi App Scopes
+- name: immoapi-app Scopes
   scope_count: 0
   slug: immoapi-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.4
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 13.3
+      score: 20.6
+      weight: 0.15
+    base: 34.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.31
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 73.8
     catalog_earned_first_party: 16.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 25.1
-    developer_ergonomics: 27.4
-    discoverability: 57.1
-    operational_transparency: 21.1
+    contract_quality: 27.4
+    developer_ergonomics: 42.9
+    discoverability: 64.3
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -246,7 +260,13 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 36.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     conformance: derived
     contracts:
@@ -260,10 +280,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -271,11 +291,11 @@ score:
 screenshot: https://apis.io/screenshots/immoapi-app/immoapi-app-2026-11-03T133712.png
 security:
 - kind: authentication
-  name: Immoapi App Authentication
+  name: immoapi-app Authentication
   slug: immoapi-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Immoapi App Domain Security
+  name: immoapi-app Domain Security
   slug: immoapi-app-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: immoapi-app

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Air Quality Programmatic Apis Agentic Access
+  name: Air Quality Programmatic APIs Agentic Access
   operation_count: 6
   slug: air-quality-programmatic-apis-agentic-access
   summary_line: 6 operations
@@ -58,6 +62,7 @@ apis:
   slug: air-quality-programmatic-apis-air-quality-programmatic-apis-real-time-air-quality-tile-api-api
 - baseURL: https://api.waqi.info
   baseurl_source: spec
+  conformant_ops: 1
   description: The Stations API from Air Quality Programmatic APIs — 5 operation(s) for stations.
   name: Air Quality Programmatic APIs Stations API
   slug: air-quality-programmatic-apis-stations-api
@@ -157,6 +162,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/aqicn-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/air-quality-programmatic-apis/terms/air-quality-programmatic-apis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/air-quality-programmatic-apis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/air-quality-programmatic-apis/eligibility/air-quality-programmatic-apis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/air-quality-programmatic-apis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/air-quality-programmatic-apis/data-license/air-quality-programmatic-apis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/air-quality-programmatic-apis-data-license.yml
 created: '2024-11-07'
 description: Air Quality Programmatic APIs provide real-time and forecast air quality data from 11,000+ monitoring stations in 1,000+ cities worldwide. APIs deliver Air Quality Index (AQI) measurements for PM2.5, PM10, NO2, CO, SO2, and ozone pollutants. Provided by AQICN (World Air Quality Index project) in partnership with the US EPA and global environmental agencies. Data is available via JSON API and map tile API for visualization.
 examples:
@@ -207,7 +227,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Air Quality Programmatic Apis Finops
+  name: Air Quality Programmatic APIs Finops
   primary_unit: request
   service_category: API
   slug: air-quality-programmatic-apis-finops
@@ -279,21 +299,21 @@ modified: '2026-10-06'
 name: Air Quality Programmatic APIs
 nav: Providers
 network: true
-overview: 'Air Quality Programmatic APIs publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Air Quality Programmatic APIs Real Time Air Quality Tile API and Stations API. Tagged areas include Air Quality, Environment, EPA, Open Data, and Public Health.
+overview: 'Air Quality Programmatic APIs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Air Quality Programmatic APIs Real Time Air Quality Tile API and Stations API. Tagged areas include Air Quality, Environment, EPA, Open Data, and Public Health.
 
 
   The Air Quality Programmatic APIs catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Air Quality Programmatic APIs'' developer surface includes engineering blog, authentication, FAQ, developer portal, and 12 more developer resources.'
+  Air Quality Programmatic APIs'' developer surface includes engineering blog, authentication, FAQ, developer portal, and 15 more developer resources.'
 plans:
-- name: Air Quality Programmatic Apis Plans Pricing
+- name: Air Quality Programmatic APIs Plans Pricing
   plan_count: 3
   slug: air-quality-programmatic-apis-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Air Quality Programmatic Apis Rate Limits
+  name: Air Quality Programmatic APIs Rate Limits
   slug: air-quality-programmatic-apis-rate-limits
 rules:
 - authorship: generated
@@ -333,9 +353,20 @@ rules:
   slug: aqicn-spectral-rules
 score:
   band: thin
-  composite: 31.5
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 32.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -343,13 +374,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 33.0
+    contract_quality: 37.0
     developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 31.5
+    operational_transparency: 11.9
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -362,9 +393,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -373,11 +404,11 @@ score:
 screenshot: https://apis.io/screenshots/air-quality-programmatic-apis/air-quality-programmatic-apis-2026-06-20T171420.png
 security:
 - kind: authentication
-  name: Air Quality Programmatic Apis Authentication
+  name: Air Quality Programmatic APIs Authentication
   slug: air-quality-programmatic-apis-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Air Quality Programmatic Apis Domain Security
+  name: Air Quality Programmatic APIs Domain Security
   slug: air-quality-programmatic-apis-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: air-quality-programmatic-apis

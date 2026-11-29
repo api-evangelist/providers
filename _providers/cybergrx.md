@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Versioned REST API for managing third-party cyber risk — search and create third parties, answer inherent-risk scoping questions, apply tags, read inherent and residual risk profiles, and bulk-export '
@@ -131,10 +135,21 @@ overview: 'CyberGRX is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   CyberGRX''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, authentication, sandbox, and 9 more developer resources.'
-random_paper: 6
+random_paper: 12
 score:
   band: emerging
-  composite: 17.0
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 17.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.44
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -149,8 +164,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 17.0
+    operational_transparency: 4.8
+  previous_composite: 16.4
   provenance:
     mcp: derived
     skills: derived
@@ -159,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +185,11 @@ score:
 screenshot: https://apis.io/screenshots/cybergrx/cybergrx-2026-07-25T211027.png
 security:
 - kind: authentication
-  name: Cybergrx Authentication
+  name: CyberGRX Authentication
   slug: cybergrx-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cybergrx Domain Security
+  name: CyberGRX Domain Security
   slug: cybergrx-domain-security
   summary_line: DMARC
 skill_count: 2

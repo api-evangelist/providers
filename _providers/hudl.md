@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -154,6 +158,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@Hudl
+- group: other
+  href: https://artifacts.apis.io/hudl/compliance/hudl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hudl-compliance.yml
 created: '2026-05-25'
 description: Hudl is a Lincoln, Nebraska sports performance and analytics technology company founded in 2007. The company started as a video sharing and review platform for high school, college, and professional teams and has grown into a global provider of video capture hardware, performance analysis software, and sports data services. Hudl operates across basketball, baseball, football, ice hockey, rugby, soccer, softball, and volleyball, serving customers from youth clubs through professional leagues. The company's product portfolio spans the core Hudl video platform, Hudl Focus AI-powered capture cameras (Indoor, Outdoor, Flex, Point), Hudl Replay and Hudl Studio for live and tactical analysis, Hudl IQ for American football analytics, Volleymetrics, the Hudl TV livestreaming product, and Hudl Tickets digital ticketing. Through acquisitions Hudl has consolidated several leading performance analysis and football data brands under its umbrella, including Sportscode (performance analysis
   software), Wyscout (the largest soccer video and stats database), Statsbomb (advanced football analytics), Instat (video and scouting), WIMU and Titan (athlete tracking and wearables), and Signal and ADI. Hudl exposes commercial developer surfaces primarily through Hudl Wyscout (Wyscout Data API, documented as OpenAPI 3.0 at apidocs.wyscout.com, with Database, Stats, Events, and Physical Data packs) and Hudl Statsbomb (the Statsbomb Aggregated API for player-match, player-season, team-match, and team-season data, accessed via the Data Hub, plus the Raw X&Y Tracking Data API and a Wyscout/Statsbomb ID Mapping API). Core Hudl video and Hudl Focus do not publish a public developer API; B2B integrations are sales-mediated. Hudl maintains a public GitHub organization (github.com/hudl) with infrastructure, resilience, and media tooling open source projects (Mjolnir, Fargo, HudlFfmpeg, react-native components), but these are engineering libraries, not product SDKs. Hudl's revenue model is SaaS
@@ -167,13 +176,24 @@ network: true
 overview: 'Hudl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Sports, Sports Technology, Sports Performance, Sports Analytics, and Video Analysis.
 
 
-  Hudl''s developer surface includes changelog, engineering blog, support, GitHub presence, YouTube channel, and 23 more developer resources.'
-random_paper: 21
+  Hudl''s developer surface includes changelog, engineering blog, support, GitHub presence, YouTube channel, and 24 more developer resources.'
+random_paper: 13
 score:
   band: minimal
-  composite: 7.9
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 8.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.45
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -181,21 +201,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 7.9
+    operational_transparency: 4.8
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
@@ -54,8 +58,8 @@ apis:
   description: The Dataset Upload API API from Diagnostic Robotics — 1 operation(s) for dataset upload api.
   name: Diagnostic Robotics Dataset Upload API
   slug: diagnostic-robotics-dataset-upload-api-api
-- baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
-  baseurl_source: declared
+- baseURL: https://env-name.diagnosticrobotics.com/api/search
+  baseurl_source: contract
   description: Global
   name: Diagnostic Robotics Default API
   slug: diagnostic-robotics-default-api
@@ -64,13 +68,13 @@ apis:
   description: The Patient Profile API from Diagnostic Robotics — 1 operation(s) for patient profile.
   name: Diagnostic Robotics Patient Profile API
   slug: diagnostic-robotics-patient-profile-api
-- baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
-  baseurl_source: declared
+- baseURL: https://env-name.diagnosticrobotics.com/api/pq
+  baseurl_source: contract
   description: Patients resource
   name: Diagnostic Robotics Patients v2 API
   slug: diagnostic-robotics-patients-v2-api
-- baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
-  baseurl_source: declared
+- baseURL: https://env-name.diagnosticrobotics.com/api/pq
+  baseurl_source: contract
   description: Questions resource
   name: Diagnostic Robotics Questions v2 API
   slug: diagnostic-robotics-questions-v2-api
@@ -89,13 +93,13 @@ apis:
   description: The Risk Profile API from Diagnostic Robotics — 3 operation(s) for risk profile.
   name: Diagnostic Robotics Risk Profile API
   slug: diagnostic-robotics-risk-profile-api
-- baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
-  baseurl_source: declared
+- baseURL: https://env-name.diagnosticrobotics.com/api/search
+  baseurl_source: contract
   description: The Visits API from Diagnostic Robotics — 1 operation(s) for visits.
   name: Diagnostic Robotics Visits API
   slug: diagnostic-robotics-visits-api
-- baseURL: https://sandbox.precision-population-health.diagnosticrobotics.com
-  baseurl_source: declared
+- baseURL: https://env-name.diagnosticrobotics.com/api/pq
+  baseurl_source: contract
   description: Patient visits resource
   name: Diagnostic Robotics Visits v2 API
   slug: diagnostic-robotics-visits-v2-api
@@ -267,6 +271,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/diagnostic-robotics/terms/diagnostic-robotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diagnostic-robotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diagnostic-robotics/privacy/diagnostic-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diagnostic-robotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diagnostic-robotics/compliance/diagnostic-robotics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/diagnostic-robotics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/diagnostic-robotics/eligibility/diagnostic-robotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diagnostic-robotics-eligibility.yml
 created: '2026-08-12'
 description: 'Diagnostic Robotics is a Tel Aviv and Boston based clinical AI company whose platform turns medical claims, EHR and FHIR data into predictive risk stratification, actionable next steps and automated care operations for health plans, providers and care organizations. The company publishes two public developer projects on a Stoplight-hosted documentation portal: a Patient Questionnaire / triage API that walks a patient through symptom search, adaptive questioning and a triage outcome, and a Proactive Patient Risk Feed (Precision Population Health) API that ingests FHIR R4 US Core, CCLF and custom claims datasets and returns ranked risk lists, per-patient risk profiles, HCC/RAF risk-adjustment gaps and embeddable widgets. Access is OAuth 2.0 client-credentials or API key and is provisioned per customer on a dedicated per-client subdomain.'
 finops:
@@ -283,18 +307,18 @@ modified: '2026-08-12'
 name: Diagnostic Robotics
 nav: Providers
 network: true
-overview: 'Diagnostic Robotics publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Auth API, Dataset Upload API, Default API, and 9 more. Tagged areas include Health, Healthcare, Clinical AI, Population Health, and Risk Adjustment.
+overview: 'Diagnostic Robotics publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Auth API, Dataset Upload API, Default API, and 9 more. Tagged areas include Health, Healthcare, Clinical AI, Population Health, and Risk Adjustment.
 
 
   The Diagnostic Robotics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Diagnostic Robotics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 26 more developer resources.'
+  Diagnostic Robotics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 30 more developer resources.'
 plans:
 - name: Diagnostic Robotics Plans Pricing
   plan_count: 0
   slug: diagnostic-robotics-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Diagnostic Robotics Rate Limits
@@ -319,9 +343,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.7
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.93
+      facet: regulatory
+      mean: 12.1
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.61
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -329,13 +370,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 43.2
+    contract_quality: 47.2
     developer_ergonomics: 66.1
     discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 48.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.6
   provenance:
     conformance: first-party
     contracts:
@@ -354,9 +401,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 43.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

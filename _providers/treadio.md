@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 400
+- acting_count: 399
   human_in_the_loop: 2
-  name: Treadio Agentic Access
+  name: tread.io Agentic Access
   operation_count: 796
   slug: treadio-agentic-access
-  summary_line: 796 operations · 400 acting · 2 human-in-the-loop
+  summary_line: 796 operations · 399 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.tread-horizon.com
@@ -251,6 +255,7 @@ apis:
   slug: treadio-rates-api
 - baseURL: https://api.tread-horizon.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Reflection API from tread.io — 3 operation(s) for reflection.
   name: tread.io Reflection API
   slug: treadio-reflection-api
@@ -654,12 +659,37 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/treadio-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/treadio/terms/treadio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/treadio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/treadio/privacy/treadio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/treadio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/treadio/eligibility/treadio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/treadio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/treadio/ai-preferences/treadio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/treadio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/treadio/data-license/treadio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/treadio-data-license.yml
 created: '2026-07-17'
 description: Tread (tread.io / tread.ai) is the operating system for bulk materials hauling — a dispatch and logistics TMS for construction-materials producers, contractors, and haulers. The Tread Horizon platform unifies order management, truck dispatching, route and driver tracking, e-ticketing, driver timesheets, settlements, and billing across web and a mobile driver/foreman app. Its public Horizon API V1 is a REST/JSON API (OpenAPI 3.0.3, 562 paths, 732 operations) covering Projects, Orders, Jobs, Loads, Tickets, Sites, Materials, Equipment, Settlements, and Invoices, with HMAC-signed webhooks, bearer-JWT / OAuth2 client-credentials auth, cursor pagination, and integrations to QuickBooks, Sage, Vista, Foundation, Spectrum, HCSS, Samsara/Geotab telematics, and Agave.
 finops:
 - has_sources: true
   method: derived
-  name: Treadio Finops
+  name: tread.io Finops
   primary_unit: subscription
   service_category: ''
   slug: treadio-finops
@@ -670,21 +700,21 @@ modified: '2026-07-21'
 name: tread.io
 nav: Providers
 network: true
-overview: 'tread.io publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccountExternalTruckIdentifier API, Accounts API, AddOnCharges API, and 55 more. Tagged areas include Company, Construction, Logistics, Transportation Management, and Dispatch.
+overview: 'tread.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including AccountExternalTruckIdentifier API, Accounts API, AddOnCharges API, and 55 more. Tagged areas include Company, Construction, Logistics, Transportation Management, and Dispatch.
 
 
   The tread.io catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  tread.io''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 22 more developer resources.'
+  tread.io''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 27 more developer resources.'
 plans:
-- name: Treadio Plans Pricing
+- name: tread.io Plans Pricing
   plan_count: 3
   slug: treadio-plans-pricing
-- name: Treadio Price Estimates
+- name: tread.io Price Estimates
   plan_count: 0
   slug: treadio-price-estimates
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -700,9 +730,26 @@ rules:
   slug: treadio-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 55.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.47
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -710,13 +757,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 62.7
+    contract_quality: 62.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 61.4
+    operational_transparency: 33.3
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -732,9 +779,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -742,11 +789,11 @@ score:
 screenshot: https://apis.io/screenshots/treadio/treadio-2026-08-17T082430.png
 security:
 - kind: authentication
-  name: Treadio Authentication
+  name: tread.io Authentication
   slug: treadio-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Treadio Domain Security
+  name: tread.io Domain Security
   slug: treadio-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

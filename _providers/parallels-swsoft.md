@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for automating Parallels Remote Application Server (RAS) — infrastructure, sites, secure gateways, RD session hosts, cloud providers, publishing, policies and licensing. Served by the self-ho
@@ -147,6 +151,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/parallels-swsoft-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/parallels-swsoft/terms/parallels-swsoft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parallels-swsoft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parallels-swsoft/privacy/parallels-swsoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parallels-swsoft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parallels-swsoft/eligibility/parallels-swsoft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parallels-swsoft-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/parallels-swsoft/data-license/parallels-swsoft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parallels-swsoft-data-license.yml
 created: '2026-07-17'
 description: Parallels is a virtualization and remote-access software company, originally founded as SWSoft in 1999 and renamed Parallels in 2008 (now part of Alludo/Corel). Its flagship enterprise product, Parallels Remote Application Server (RAS), delivers virtual apps and desktops and exposes a public REST API plus a PowerShell SDK (RASAdmin) for automating farm administration — sites, secure gateways, RD session hosts, cloud providers (Azure/AVD, AWS EC2, Hyper-V, VMware, Nutanix), publishing, policies and licensing. The RAS REST API is served by the customer's self-hosted RAS server (default TCP port 20443) and authenticated with a session token obtained via api/session/logon.
 image: https://www.parallels.com/fileadmin/images/logo/parallels-logo.svg
@@ -158,13 +182,24 @@ network: true
 overview: 'Parallels (SWSoft) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Virtualization, Remote Desktop, Application Delivery, and Cloud Infrastructure.
 
 
-  Parallels (SWSoft)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 16 more developer resources.'
-random_paper: 3
+  Parallels (SWSoft)''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 19
 score:
   band: thin
-  composite: 31.4
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 31.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.65
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 31.4
+    operational_transparency: 4.8
+  previous_composite: 31.6
   provenance:
     conformance: derived
     mcp: derived
@@ -187,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,11 +233,11 @@ score:
 screenshot: https://apis.io/screenshots/parallels-swsoft/parallels-swsoft-2026-08-07T191426.png
 security:
 - kind: authentication
-  name: Parallels Swsoft Authentication
+  name: Parallels (SWSoft) Authentication
   slug: parallels-swsoft-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Parallels Swsoft Domain Security
+  name: Parallels (SWSoft) Domain Security
   slug: parallels-swsoft-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: parallels-swsoft

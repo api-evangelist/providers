@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A read-only Model Context Protocol server over the AfterQuery Experts Help Center, served anonymously from AfterQuery's documentation host. Three tools - full-text documentation search, a sandboxed re
@@ -146,6 +150,21 @@ common:
   title: ''
   type: Contact
   url: mailto:sales@afterquery.com
+- group: commercial
+  href: https://artifacts.apis.io/afterquery/terms/afterquery-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/afterquery-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/afterquery/privacy/afterquery-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/afterquery-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/afterquery/data-license/afterquery-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/afterquery-data-license.yml
 created: '2026-09-12'
 description: 'AfterQuery is a San Francisco applied research lab that curates expert reasoning data for frontier foundation models - supervised fine-tuning sets, rubric- and verifier-based reinforcement-learning environments, tool-calling and computer-use environments, RLHF, deep research tasks, multimodal data, and custom evaluation suites - produced with a network of verified professionals in finance, healthcare, law and software engineering through its AfterQuery Experts contributor platform. It publishes the IDE-Bench, App-Bench, Market-Bench, FinanceArena and FinanceQA benchmarks and sells data and evaluation engagements directly to AI labs and enterprises. AfterQuery ships no public product API: its only machine-callable surface is an anonymous documentation MCP server on its help-centre host, alongside an A2A agent card, a published agent skill and two llms.txt files.'
 image: https://www.afterquery.com/og-default.png
@@ -161,21 +180,32 @@ network: true
 overview: 'AfterQuery is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Training Data, and Data.
 
 
-  AfterQuery''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 17 more developer resources.'
+  AfterQuery''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 20 more developer resources.'
 plans:
-- name: Afterquery Plans Pricing
+- name: AfterQuery Plans Pricing
   plan_count: 0
   slug: afterquery-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Afterquery Rate Limits
+  name: AfterQuery Rate Limits
   slug: afterquery-rate-limits
 score:
   band: emerging
-  composite: 23.8
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 24.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.38
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -183,13 +213,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 33.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 23.8
+    operational_transparency: 4.8
+  previous_composite: 24.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,11 +240,11 @@ score:
 screenshot: https://apis.io/screenshots/afterquery/afterquery-2026-10-11T093034.png
 security:
 - kind: authentication
-  name: Afterquery Authentication
+  name: AfterQuery Authentication
   slug: afterquery-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Afterquery Domain Security
+  name: AfterQuery Domain Security
   slug: afterquery-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

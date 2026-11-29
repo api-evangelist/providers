@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public GraphQL subgraph indexing the Perpetual Protocol Curie (v2) perpetual futures protocol on Optimism (positions, markets, trades, liquidations, funding). Served via The Graph hosted service and S
@@ -170,14 +174,30 @@ overview: 'Perp is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   Perp''s developer surface includes documentation, API reference, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Perp Rate Limits
   slug: perp-rate-limits
 score:
   band: thin
-  composite: 29.1
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 20.6
+      score: 5.6
+      weight: 0.15
+    - against: base
+      contribution: -3.38
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 33.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.13
   coverage:
     artifact_dirs: 15
     catalog_earned: 49.0
@@ -192,19 +212,20 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 29.1
+  previous_composite: 28.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

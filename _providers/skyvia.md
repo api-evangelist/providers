@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST management API for the Skyvia platform. Programmatically read and control account users and invitations, workspaces and workspace membership, on-premise agents, data-source connections, data inte
@@ -245,6 +249,31 @@ common:
   title: ''
   type: SDKs
   url: packages/skyvia-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/skyvia/terms/skyvia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skyvia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skyvia/privacy/skyvia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skyvia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skyvia/compliance/skyvia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/skyvia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/skyvia/eligibility/skyvia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skyvia-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skyvia/data-license/skyvia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skyvia-data-license.yml
 created: '2026-08-12'
 description: 'Skyvia is a no-code cloud data platform from Devart covering five products on one account: Data Integration (import, export, replication, synchronization, data flow and control flow across 200+ cloud apps and databases), Automation (trigger-driven business process automation with schedule, polling-connection and HMAC-verified webhook triggers), Backup (cloud-to-cloud snapshot backup and restore), Query (an online SQL client and visual query builder), and Connect (a connectivity-as-a-service layer that publishes any connected data source as an OData endpoint, a SQL endpoint, or an MCP endpoint for AI agents). Skyvia also ships a public REST management API at api.skyvia.com that lets you drive accounts, workspaces, agents, connections, integrations, automations, backups and Connect endpoints programmatically with a scoped, expiring API token.'
 finops:
@@ -265,13 +294,13 @@ modified: '2026-10-06'
 name: Skyvia
 nav: Providers
 network: true
-overview: 'Skyvia publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public API, and 3 more. Tagged areas include Data Integration, iPaaS, ETL, ELT, and Data Replication.
+overview: 'Skyvia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Public API, and 3 more. Tagged areas include Data Integration, iPaaS, ETL, ELT, and Data Replication.
 
 
   The Skyvia catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Skyvia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Skyvia''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Skyvia Plans Pricing
   plan_count: 18
@@ -279,7 +308,7 @@ plans:
 - name: Skyvia Price Estimates
   plan_count: 0
   slug: skyvia-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Skyvia Rate Limits
@@ -304,23 +333,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 58.1
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.86
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 92.6
     contract_governance: 31.8
     contract_quality: 41.6
     developer_ergonomics: 63.7
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 57.4
+    operational_transparency: 14.3
+  previous_composite: 56.9
   provenance:
     conformance: first-party
     contracts:
@@ -335,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

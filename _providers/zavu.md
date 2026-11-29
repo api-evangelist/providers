@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 100
   human_in_the_loop: 3
@@ -384,6 +388,21 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/zavu-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/zavu/terms/zavu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zavu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zavu/privacy/zavu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zavu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zavu/eligibility/zavu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zavu-eligibility.yml
 created: '2026-07-17'
 description: Zavu is a unified multi-channel messaging platform that consolidates SMS, WhatsApp, Telegram, Email, Voice, and Messenger behind a single REST API, so developers integrate once instead of stitching together Twilio, Vonage, MessageBird and others. The Unified Messaging Layer API adds smart ML-powered channel routing with automatic fallback and retry, signed webhooks for delivery and inbound events, WhatsApp templates and 10DLC brand/campaign registration, broadcasts with AI content review, contacts, AI agents with flows and RAG knowledge bases, serverless TypeScript functions (Zavu Cloud), and phone-number provisioning. Auth is API-key bearer tokens with test (zv_test_) and live (zv_live_) modes, idempotency keys, cursor pagination, and per-project rate limiting. Official SDKs ship for TypeScript, Python, Ruby, Go, and PHP, plus an official MCP server. Zavu is a 500 Global portfolio company.
 finops:
@@ -404,13 +423,13 @@ modified: '2026-07-21'
 name: Zavu
 nav: Providers
 network: true
-overview: 'Zavu publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including 10DLC API, Account API, Agent Flows API, and 18 more. Tagged areas include Company, Messaging, SMS, WhatsApp, and Email.
+overview: 'Zavu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including 10DLC API, Account API, Agent Flows API, and 18 more. Tagged areas include Company, Messaging, SMS, WhatsApp, and Email.
 
 
   The Zavu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zavu''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
+  Zavu''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Zavu Plans Pricing
   plan_count: 17
@@ -418,7 +437,7 @@ plans:
 - name: Zavu Price Estimates
   plan_count: 0
   slug: zavu-price-estimates
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Zavu Rate Limits
@@ -438,9 +457,26 @@ rules:
   slug: zavu-rules
 score:
   band: strong
-  composite: 63.3
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.4
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -448,13 +484,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 73.4
     contract_governance: 18.2
-    contract_quality: 59.9
+    contract_quality: 61.5
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 63.3
+    operational_transparency: 52.4
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -470,9 +506,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

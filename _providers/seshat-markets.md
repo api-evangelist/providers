@@ -24,30 +24,35 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from Seshat Markets — 7 operation(s) for agent.
   name: Seshat Markets Agent API
   slug: seshat-markets-agent-api
@@ -58,11 +63,13 @@ apis:
   slug: seshat-markets-agent-intelligence-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Analysis API from Seshat Markets — 8 operation(s) for analysis.
   name: Seshat Markets Analysis API
   slug: seshat-markets-analysis-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discovery API from Seshat Markets — 2 operation(s) for discovery.
   name: Seshat Markets Discovery API
   slug: seshat-markets-discovery-api
@@ -73,6 +80,7 @@ apis:
   slug: seshat-markets-experimental-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Forecast API from Seshat Markets — 4 operation(s) for forecast.
   name: Seshat Markets Forecast API
   slug: seshat-markets-forecast-api
@@ -88,6 +96,7 @@ apis:
   slug: seshat-markets-semantic-similarity-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Signal API from Seshat Markets — 1 operation(s) for signal.
   name: Seshat Markets Signal API
   slug: seshat-markets-signal-api
@@ -238,6 +247,31 @@ common:
   title: ''
   type: Packages
   url: packages/seshat-markets-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/seshat-markets/terms/seshat-markets-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seshat-markets-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seshat-markets/privacy/seshat-markets-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seshat-markets-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seshat-markets/eligibility/seshat-markets-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seshat-markets-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/seshat-markets/ai-preferences/seshat-markets-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/seshat-markets-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/seshat-markets/data-license/seshat-markets-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seshat-markets-data-license.yml
 created: '2026-09-05'
 description: A public, keyless, agent-native quantitative forecasting API by Seshat providing multi-timeframe price-path forecasts, market/risk context, accuracy audits, and agent-intelligence signals for crypto, commodities, and pre-market equities. Authenticated entirely via x402 USDC micropayments on Solana and Base mainnet, with no API keys or subscriptions.
 finops:
@@ -258,13 +292,13 @@ modified: '2026-10-06'
 name: Seshat Markets
 nav: Providers
 network: true
-overview: 'Seshat Markets publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent Intelligence API, Analysis API, and 7 more. Tagged areas include Finance, Fintech, Cryptocurrency, Commodities, and Forecasting.
+overview: 'Seshat Markets publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent API, Agent Intelligence API, Analysis API, and 7 more. Tagged areas include Finance, Fintech, Cryptocurrency, Commodities, and Forecasting.
 
 
   The Seshat Markets catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Seshat Markets'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, sandbox, and 23 more developer resources.'
+  Seshat Markets'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, pricing, sandbox, and 28 more developer resources.'
 plans:
 - name: Seshat Markets Plans Pricing
   plan_count: 10
@@ -272,7 +306,7 @@ plans:
 - name: Seshat Markets Price Estimates
   plan_count: 0
   slug: seshat-markets-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 9
   name: Seshat Markets Rate Limits
@@ -292,23 +326,40 @@ rules:
   slug: seshat-markets-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.76
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 51.2
+    contract_quality: 59.0
     developer_ergonomics: 57.1
     discoverability: 71.7
-    operational_transparency: 57.9
-  previous_composite: 55.4
+    operational_transparency: 57.1
+  previous_composite: 58.8
   provenance:
     conformance: derived
     contracts:
@@ -324,8 +375,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,7 +414,7 @@ tags:
 - MCP
 - A2A
 - x402
-- Llms.txt
+- llms.txt
 - Agent Skills
 website: https://seshat.markets
 ---

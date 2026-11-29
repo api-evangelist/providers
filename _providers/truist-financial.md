@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -299,7 +303,7 @@ modified: '2026-05-19'
 name: Truist Financial
 nav: Providers
 network: true
-overview: 'Truist Financial publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Commercial Accounts API, Commercial Transactions API, and 5 more. Tagged areas include Banking, Financial Services, Open Banking, Commercial Banking, and Consumer Banking.
+overview: 'Truist Financial publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Commercial Accounts API, Commercial Transactions API, and 5 more. Tagged areas include Banking, Financial Services, Open Banking, Commercial Banking, and Consumer Banking.
 
 
   The Truist Financial catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -310,7 +314,7 @@ plans:
 - name: Truist Financial Plans Pricing
   plan_count: 1
   slug: truist-financial-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 1
   name: Truist Financial Rate Limits
@@ -345,10 +349,21 @@ scopes:
   slug: truist-financial-scopes
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
-  band: developing
-  composite: 40.7
+  band: thin
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 20.4
+      score: 34.6
+      weight: 0.15
+    base: 36.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.8
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 59.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -356,12 +371,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 57.7
+    contract_quality: 62.8
     developer_ergonomics: 19.0
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -369,7 +384,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.7
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -383,9 +398,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 39.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -115,6 +119,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lanzajet-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lanzajet/terms/lanzajet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lanzajet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lanzajet/privacy/lanzajet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lanzajet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lanzajet/eligibility/lanzajet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lanzajet-eligibility.yml
 created: '2026-08-04'
 description: 'LanzaJet is a sustainable fuels technology company, headquartered at 520 Lake Cook Road, Deerfield, Illinois, that produces and licenses sustainable aviation fuel (SAF) and renewable diesel. Founded in 2020 as a spin-out of LanzaTech with Suncor and Mitsui, and later backed by Shell, British Airways, Southwest Airlines, Microsoft''s Climate Innovation Fund, Breakthrough Energy, Groupe ADP, MUFG and All Nippon Airways, the company commercializes a patented Alcohol-to-Jet (ATJ) process that converts ethanol into synthetic paraffinic kerosene through a continuous catalytic reaction, reaching roughly 90% hydrocarbon selectivity to jet fuel and converting about 98% of the ethanol carbon into salable product. The ATJ pathway was approved by ASTM International in 2018. LanzaJet Freedom Pines Fuels in Soperton, Georgia — opened in 2024 — is the world''s first commercial ethanol-to-jet SAF plant, producing roughly 10 million gallons of SAF and renewable diesel a year, and the company
   is developing Project Speedbird in the UK alongside a CirculAir joint solution with LanzaTech that widens the feedstock base to municipal solid waste, agricultural residues and industrial off-gases via gas fermentation. LanzaJet sells technology licenses, project development and engineering services and fuel offtake rather than software: as of this profiling pass it publishes no public developer portal, no API reference, no SDKs, and no machine-readable API contract of any kind, and every /.well-known/ discovery probe against its web host returned 404.'
@@ -127,13 +146,24 @@ network: true
 overview: 'LanzaJet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Sustainable Aviation Fuel, Renewable Fuels, and Aviation.
 
 
-  LanzaJet''s developer surface includes product news and 17 more developer resources.'
-random_paper: 17
+  LanzaJet''s developer surface includes product news and 20 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 11.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.26
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -141,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 9.6
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/lanzajet/lanzajet-2026-08-07T171459.png
 security:
 - kind: domain-security
-  name: Lanzajet Domain Security
+  name: LanzaJet Domain Security
   slug: lanzajet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lanzajet

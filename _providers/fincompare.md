@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fincompare.de/datenschutz
+- group: commercial
+  href: https://artifacts.apis.io/fincompare/terms/fincompare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fincompare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fincompare/privacy/fincompare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fincompare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fincompare/eligibility/fincompare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fincompare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fincompare/ai-preferences/fincompare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fincompare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fincompare/data-license/fincompare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fincompare-data-license.yml
 created: '2026-07-17'
 description: Fincompare (now operating under the Fynbiz brand alongside Compeon) is a Berlin-based digital financing marketplace for small and medium-sized enterprises. Founded in 2017, the platform lets businesses request, compare, and close financing offers from 100+ banks and alternative lenders in one place, covering business loans, leasing, factoring, goods and warehouse financing, real-estate financing, and revenue-based financing. Fincompare connects lenders such as ING, VR Smart Finanz, and iwoca directly through bank API integrations to automate credit decisions. The company was acquired by a consortium of DZ Bank, several Volksbanken, and Atruvia in 2021. Fincompare operates a customer-facing SME financing product; it does not publish a public developer API or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/fincompare.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Fincompare is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financing, SME Lending, Fintech, and Loans.
 
 
-  Fincompare''s developer surface includes signup flow, support, and 6 more developer resources.'
-random_paper: 4
+  Fincompare''s developer surface includes signup flow, support, and 11 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 11.2
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 14.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.19
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -112,15 +152,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 11.2
+  previous_composite: 12.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

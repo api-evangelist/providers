@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
+- acting_count: 18
   human_in_the_loop: 1
   name: Quantum Art Agentic Access
-  operation_count: 55
+  operation_count: 57
   slug: quantum-art-agentic-access
-  summary_line: 55 operations · 17 acting · 1 human-in-the-loop
+  summary_line: 57 operations · 18 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://qaas.quantum-art.tech
@@ -347,6 +351,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/quantum-art-tech/
+- group: commercial
+  href: https://artifacts.apis.io/quantum-art/terms/quantum-art-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quantum-art-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quantum-art/eligibility/quantum-art-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quantum-art-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quantum-art/ai-preferences/quantum-art-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quantum-art-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/quantum-art/data-license/quantum-art-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quantum-art-data-license.yml
 created: '2026-07-17'
 description: Quantum Art is a quantum computing company building best-in-class, scalable quantum computers for commercial applications. Its technology combines advanced multi-qubit gates that implement up to 1,000 standard two-qubit operations in a single action with a dynamically reconfigurable multi-core trapped-ion architecture that runs tens of independent cores in parallel with microsecond reconfiguration. Quantum Art targets chemistry and materials science, machine learning, process optimization, and finance. It exposes its systems through a Quantum-as-a-Service (QaaS) platform whose QaaS Backend API offers a Qiskit-provider-compatible interface for listing backends, submitting and managing quantum jobs, retrieving results, plus account, task, artifact, and administration management. Backed by Battery Ventures.
 image: https://qaas.quantum-art.tech/logo-square.png
@@ -355,14 +379,14 @@ modified: '2026-10-06'
 name: Quantum Art
 nav: Providers
 network: true
-overview: 'Quantum Art publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Apple Touch Icon.png API, Artifacts API, and 21 more. Tagged areas include Company, Quantum Computing, Quantum as a Service, Qiskit, and Developer Tools.
+overview: 'Quantum Art publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Admin API, Apple Touch Icon.png API, Artifacts API, and 21 more. Tagged areas include Company, Quantum Computing, Quantum as a Service, Qiskit, and Developer Tools.
 
 
   The Quantum Art catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Quantum Art''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, and 18 more developer resources.'
-random_paper: 23
+  Quantum Art''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, and 22 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -378,9 +402,26 @@ rules:
   slug: quantum-art-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.74
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -388,13 +429,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 41.4
+    contract_quality: 47.0
     developer_ergonomics: 42.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 32.9
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -410,9 +451,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

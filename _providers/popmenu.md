@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Popmenu Developer API gives partners access to restaurant data including menus, guests, and orders for building custom integrations with the Popmenu platform. Popmenu also connects with POS and ma
@@ -152,6 +156,26 @@ common:
   title: ''
   type: Partners
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/popmenu/terms/popmenu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/popmenu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/popmenu/privacy/popmenu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/popmenu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/popmenu/eligibility/popmenu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/popmenu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/popmenu/ai-preferences/popmenu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/popmenu-ai-preferences.yml
 created: '2026-06-02'
 description: 'Popmenu is a restaurant technology platform offering websites, interactive and dynamic menus, online ordering, marketing automation, and menu management designed to turn a restaurant''s web presence into a customer conversion engine. Popmenu promotes a Developer API that gives partners access to data on menus, guests, orders, and more for custom integrations, and it connects to applications such as Square, Toast, Google Analytics, Mailchimp, OpenTable, Resy, DoorDash, and Yelp, plus hundreds of others through partner integrations. That API is GraphQL rather than REST: a live single endpoint was verified at https://api.popmenu.com/graphql on 2026-08-13, mirrored at https://my.popmenu.com/graphql, returning HTTP 200 with vendor popmenu-ratelimit-* headers — but introspection and every query answer "unauthorized" without partner credentials, so the schema cannot be discovered publicly. No OpenAPI, Swagger, AsyncAPI, webhook catalog, MCP server, agent card, llms.txt or /.well-known/
   document exists on any Popmenu host. Authentication, scopes, error codes and rate limits are undocumented, and get.popmenu.com/developer-api is a lead-capture form rather than a reference. Popmenu''s engineering stack is Ruby on Rails with a React front end, and its entire marketing estate returns HTTP 403 to non-browser clients.'
@@ -204,21 +228,32 @@ network: true
 overview: 'Popmenu is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Restaurant, Menus, Online Ordering, Websites, and Marketing.
 
 
-  Popmenu''s developer surface includes support, engineering blog, pricing, and 19 more developer resources.'
+  Popmenu''s developer surface includes support, engineering blog, pricing, and 23 more developer resources.'
 plans:
 - name: Popmenu Plans Pricing
   plan_count: 4
   slug: popmenu-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Popmenu Rate Limits
   slug: popmenu-rate-limits
 score:
   band: thin
-  composite: 29.9
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 30.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
@@ -226,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 29.9
+    operational_transparency: 38.1
+  previous_composite: 29.8
   provenance:
     conformance: derived
     mcp: derived
@@ -241,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

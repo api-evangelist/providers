@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.3
-  scored_at: '2026-11-06'
+  score: 16.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'REST API behind the AI Connect SDK: application users, connector connections, write-only credentials, connection tokens, catalog and marketplace search, plus the execution plane for capabilities. Auth'
@@ -180,12 +184,32 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/vinkius-com-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/vinkius-com/terms/vinkius-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vinkius-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vinkius-com/privacy/vinkius-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vinkius-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vinkius-com/eligibility/vinkius-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vinkius-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vinkius-com/ai-preferences/vinkius-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vinkius-com-ai-preferences.yml
 created: '2026-09-20'
 description: 'Vinkius is an AI connectivity cloud: a managed catalog of thousands of hosted Model Context Protocol (MCP) Connectors that AI agents call through one URL per connector, working in ChatGPT, Claude, Gemini, Cursor and other MCP clients. Connectors run in a sealed sandbox on the Vinkius Edge (edge.vinkius.com) with credential encryption, governance policies, audit trails, spend controls and log streaming. Developers build on it with the AI Connect SDK (@vinkius/connect) over the Vinkius API (api.vinkius.com), and publish their own connectors with the open source MCP Fusion TypeScript framework.'
 finops:
 - has_sources: true
   method: derived
-  name: Vinkius Com Finops
+  name: Vinkius Finops
   primary_unit: subscription
   service_category: ''
   slug: vinkius-com-finops
@@ -203,43 +227,54 @@ network: true
 overview: 'Vinkius is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, AI Agents, Integration, and Connectors.
 
 
-  Vinkius'' developer surface includes engineering blog, documentation, pricing, signup flow, support, CLI, and 23 more developer resources.'
+  Vinkius'' developer surface includes engineering blog, documentation, pricing, signup flow, support, CLI, and 27 more developer resources.'
 plans:
-- name: Vinkius Com Plans Pricing
+- name: Vinkius Plans Pricing
   plan_count: 5
   slug: vinkius-com-plans-pricing
-- name: Vinkius Com Price Estimates
+- name: Vinkius Price Estimates
   plan_count: 0
   slug: vinkius-com-price-estimates
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Vinkius Com Rate Limits
+  name: Vinkius Rate Limits
   slug: vinkius-com-rate-limits
 scopes:
-- name: Vinkius Com Scopes
+- name: Vinkius Scopes
   scope_count: 2
   slug: vinkius-com-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 40.7
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.12
+      facet: regulatory
+      mean: 15.1
+      score: 55.9
+      weight: 0.15
+    base: 43.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.92
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 50.0
+    developer_ergonomics: 71.4
     discoverability: 68.3
-    operational_transparency: 28.9
-  previous_composite: 50.4
+    operational_transparency: 33.3
+  previous_composite: 49.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,10 +283,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 52.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 55.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -259,15 +294,15 @@ score:
 screenshot: https://apis.io/screenshots/vinkius-com/vinkius-com-2026-10-11T133008.png
 security:
 - kind: authentication
-  name: Vinkius Com Authentication
+  name: Vinkius Authentication
   slug: vinkius-com-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Vinkius Com Domain Security
+  name: Vinkius Domain Security
   slug: vinkius-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Vinkius Com Vulnerability Disclosure
+  name: Vinkius Vulnerability Disclosure
   slug: vinkius-com-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: vinkius-com

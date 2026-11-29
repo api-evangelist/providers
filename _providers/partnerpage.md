@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
-    idempotency: na
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API documentation for PartnerPage, covering partner directory operations and webhook integrations.
@@ -158,6 +162,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.partnerpage.io/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/partnerpage/terms/partnerpage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/partnerpage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/partnerpage/privacy/partnerpage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/partnerpage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/partnerpage/eligibility/partnerpage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/partnerpage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/partnerpage/ai-preferences/partnerpage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/partnerpage-ai-preferences.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -189,12 +213,12 @@ overview: 'PartnerPage is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The PartnerPage catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  PartnerPage''s developer surface includes authentication, documentation, support, engineering blog, pricing, and 17 more developer resources.'
+  PartnerPage''s developer surface includes authentication, documentation, support, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Partnerpage Plans Pricing
+- name: PartnerPage Plans Pricing
   plan_count: 3
   slug: partnerpage-plans-pricing
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,24 +233,35 @@ rules:
     warn: 1
   slug: partnerpage-rules
 score:
-  band: thin
-  composite: 32.5
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 25.4
-    developer_ergonomics: 20.2
-    discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 38.3
+    contract_quality: 25.9
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 21.4
+  previous_composite: 39.3
   provenance:
     conformance: derived
     contracts:
@@ -240,22 +275,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/partnerpage/partnerpage-2026-11-03T140951.png
 security:
 - kind: authentication
-  name: Partnerpage Authentication
+  name: PartnerPage Authentication
   slug: partnerpage-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Partnerpage Domain Security
+  name: PartnerPage Domain Security
   slug: partnerpage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: partnerpage

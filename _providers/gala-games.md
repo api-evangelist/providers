@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - baseURL: https://gateway-mainnet.galachain.com/api/asset/token-contract
@@ -48,6 +52,7 @@ apis:
   slug: gala-games-api-galachain-operations-api
 - baseURL: https://gateway-mainnet.galachain.com/api/asset/token-contract
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The API: GalaConnect Operations API from Gala Games — 11 operation(s) for api: galaconnect operations.'
   name: 'Gala Games API: GalaConnect Operations API'
   slug: gala-games-api-galaconnect-operations-api
@@ -361,7 +366,7 @@ modified: '2026-10-06'
 name: Gala Games
 nav: Providers
 network: true
-overview: 'Gala Games publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including API: GalaChain Operations API, API: GalaConnect Operations API, Coin Gecko API, and 21 more. Tagged areas include Company, Blockchain, Web3, Gaming, and NFT.
+overview: 'Gala Games publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including API: GalaChain Operations API, API: GalaConnect Operations API, Coin Gecko API, and 21 more. Tagged areas include Company, Blockchain, Web3, Gaming, and NFT.
 
 
   The Gala Games catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -372,7 +377,7 @@ plans:
 - name: Gala Games Plans Pricing
   plan_count: 0
   slug: gala-games-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Gala Games Rate Limits
@@ -392,9 +397,26 @@ rules:
   slug: gala-games-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 41.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.01
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -404,17 +426,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.3
+    contract_quality: 48.9
     developer_ergonomics: 73.2
-    discoverability: 70.0
-    operational_transparency: 39.5
-  previous_composite: 43.2
+    discoverability: 76.7
+    operational_transparency: 38.1
+  previous_composite: 43.0
   provenance:
     conformance: derived
     contracts:
       callable: 12.0
       derived: 0
-      marker_coverage: 4.0
+      marker_coverage: 0.0
       total: 25
     mcp: first-party
     skills: derived
@@ -423,9 +445,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

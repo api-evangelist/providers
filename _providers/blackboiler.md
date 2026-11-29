@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for BlackBoiler contract review platform
@@ -98,6 +102,31 @@ common:
   title: ''
   type: Website
   url: https://blackboiler.com/
+- group: commercial
+  href: https://artifacts.apis.io/blackboiler/terms/blackboiler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blackboiler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blackboiler/privacy/blackboiler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blackboiler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blackboiler/eligibility/blackboiler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blackboiler-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blackboiler/ai-preferences/blackboiler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blackboiler-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blackboiler/data-license/blackboiler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blackboiler-data-license.yml
 coverage:
   checked: '2026-09-29'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other contract found at common API endpoints.
@@ -117,31 +146,42 @@ network: true
 overview: 'BlackBoiler is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Legal Tech, Artificial Intelligence, Contract Automation, Software-as-a-Service, and Enterprise.
 
 
-  BlackBoiler''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+  BlackBoiler''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Blackboiler Plans Pricing
+- name: BlackBoiler Plans Pricing
   plan_count: 3
   slug: blackboiler-plans-pricing
-random_paper: 18
+random_paper: 2
 score:
   band: emerging
-  composite: 16.3
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 21.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.61
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
+    developer_ergonomics: 2.4
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 21.2
+    operational_transparency: 14.3
+  previous_composite: 21.6
   provenance:
     mcp: derived
   regulatory:
@@ -149,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,7 +200,7 @@ score:
 screenshot: https://apis.io/screenshots/blackboiler/blackboiler-2026-11-03T121828.png
 security:
 - kind: domain-security
-  name: Blackboiler Domain Security
+  name: BlackBoiler Domain Security
   slug: blackboiler-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: blackboiler

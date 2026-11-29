@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
@@ -47,76 +51,77 @@ agentic_access:
   summary_line: 29 operations · 10 acting · 1 human-in-the-loop
 api_count: 14
 apis:
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Profanity filter, friends, chat preferences
   name: Mojang Attributes API
   slug: mojang-attributes-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Exchange Xbox Live tokens for Minecraft access tokens
   name: Mojang Authentication API
   slug: mojang-authentication-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Player privacy blocklist
   name: Mojang Blocklist API
   slug: mojang-blocklist-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Cape selection and visibility
   name: Mojang Capes API
   slug: mojang-capes-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Account ownership and entitlement checks
   name: Mojang Entitlements API
   slug: mojang-entitlements-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Friends graph (list, add, remove)
   name: Mojang Friends API
   slug: mojang-friends-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
-  description: Player UUID and username lookup
-  name: Mojang Identity API
-  slug: mojang-identity-api
-- baseURL: https://api.mojang.com
-  baseurl_source: declared
+  conformant_ops: 1
   description: Signature keypairs and Mojang public keys
   name: Mojang Keys API
   slug: mojang-keys-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Online / playing presence reporting
   name: Mojang Presence API
   slug: mojang-presence-api
-- baseURL: https://api.mojang.com
-  baseurl_source: declared
-  description: Authenticated profile and name management
-  name: Mojang Profile API
-  slug: mojang-profile-api
-- baseURL: https://api.mojang.com
+- baseURL: https://sessionserver.mojang.com
   baseurl_source: declared
   description: Server-policy artifacts (blocked servers)
   name: Mojang Server API
   slug: mojang-server-api
-- baseURL: https://api.mojang.com
+- baseURL: https://sessionserver.mojang.com
   baseurl_source: declared
   description: Login-handshake session verification
   name: Mojang Session API
   slug: mojang-session-api
-- baseURL: https://api.mojang.com
+- baseURL: https://api.minecraftservices.com
   baseurl_source: declared
   description: Skin selection, upload, and reset
   name: Mojang Skins API
   slug: mojang-skins-api
-- baseURL: https://api.mojang.com
+- baseURL: https://sessionserver.mojang.com
   baseurl_source: declared
   description: Player skin and cape texture lookup
   name: Mojang Textures API
   slug: mojang-textures-api
+- baseURL: https://api.minecraftservices.com
+  baseurl_source: declared
+  description: Player UUID and username lookup
+  name: Mojang Identity API
+  slug: mojang-identity-api
+- baseURL: https://api.minecraftservices.com
+  baseurl_source: declared
+  description: Authenticated profile and name management
+  name: Mojang Profile API
+  slug: mojang-profile-api
 artifact_total: 169
 collections:
 - collection_type: open
@@ -171,6 +176,16 @@ collections:
   name: Minecraft Services Attributes Textures API
   slug: open-mojang-textures-api
 common:
+- group: build
+  href: https://artifacts.apis.io/mojang/packages/mojang-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/mojang-packages.yml
+- group: build
+  href: https://artifacts.apis.io/mojang/packages/mojang-packages.yml
+  title: ''
+  type: Packages
+  url: packages/mojang-packages.yml
 - group: design
   href: https://artifacts.apis.io/mojang/rules/mojang-spectral-rules.yml
   title: ''
@@ -774,7 +789,7 @@ overview: 'Mojang is listed with 14 APIs on the [APIs.io](https://apis.io/) netw
   The Mojang catalog on APIs.io includes 5 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Mojang''s developer surface includes getting-started guide, authentication, documentation, and 35 more developer resources.'
+  Mojang''s developer surface includes getting-started guide, authentication, documentation, and 37 more developer resources.'
 random_paper: 12
 rate_limits:
 - limit_count: 6
@@ -818,26 +833,48 @@ rules:
   slug: mojang-spectral-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: -0.63
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.33
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 28.1
-    developer_ergonomics: 33.3
+    contract_quality: 32.5
+    developer_ergonomics: 40.5
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 23.9
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -852,9 +889,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

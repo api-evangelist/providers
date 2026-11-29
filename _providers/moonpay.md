@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Server and client API for on-ramp, off-ramp, swaps, quotes, sessions, customers (KYC), payment methods, transactions, and virtual accounts.
@@ -210,6 +214,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/moonpay-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/moonpay/terms/moonpay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moonpay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moonpay/privacy/moonpay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moonpay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moonpay/compliance/moonpay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moonpay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/moonpay/eligibility/moonpay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moonpay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moonpay/ai-preferences/moonpay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moonpay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moonpay/data-license/moonpay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moonpay-data-license.yml
 created: '2026-07-17'
 description: MoonPay is a crypto payments infrastructure company that lets businesses and their users buy, sell, and swap digital assets. Its developer platform exposes a Platform API and a Widget API over https://api.moonpay.com covering fiat-to-crypto on-ramp, crypto-to-fiat off-ramp, token swaps and cross-chain bridging, virtual bank accounts for programmatic banking, DeFi token data, KYC/customer management, and a rich webhook event surface. MoonPay ships first-party JavaScript SDKs (the moonpay-js widget SDK and login SDK), web and React Native inline components, a CLI (@moonpay/cli), a published MCP server, and an official Agent Skills library ("skills for AI agents to move money"). Surfaced as a portfolio company of Paradigm and Speedinvest and enriched from its public developer surface.
 image: https://github.com/moonpay.png
@@ -228,13 +262,24 @@ overview: 'MoonPay is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The MoonPay catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MoonPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 27 more developer resources.'
-random_paper: 3
+  MoonPay''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 33 more developer resources.'
+random_paper: 17
 score:
-  band: developing
-  composite: 52.7
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    base: 52.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.78
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -242,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 85.7
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 52.7
+    operational_transparency: 35.7
+  previous_composite: 55.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -263,8 +308,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -273,19 +318,19 @@ score:
 screenshot: https://apis.io/screenshots/moonpay/moonpay-2026-08-07T184245.png
 security:
 - kind: authentication
-  name: Moonpay Authentication
+  name: MoonPay Authentication
   slug: moonpay-authentication
   summary_line: apiKey/http-bearer/request-signing · 4 schemes
 - kind: domain-security
-  name: Moonpay Domain Security
+  name: MoonPay Domain Security
   slug: moonpay-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Moonpay Vulnerability Disclosure
+  name: MoonPay Vulnerability Disclosure
   slug: moonpay-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Moonpay Trust Center
+  name: MoonPay Trust Center
   slug: moonpay-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 skill_count: 7

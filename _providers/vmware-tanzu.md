@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 9
   human_in_the_loop: 0
-  name: Vmware Tanzu Agentic Access
-  operation_count: 12
+  name: VMware Tanzu Agentic Access
+  operation_count: 16
   slug: vmware-tanzu-agentic-access
-  summary_line: 12 operations · 7 acting
+  summary_line: 16 operations · 9 acting
 api_count: 2
 apis:
 - baseURL: https://prod-2.nsxservicemesh.vmware.com
@@ -76,7 +80,7 @@ apis:
   description: Create and manage TanzuKubernetesCluster resources
   name: VMware Tanzu Kubernetes Clusters API
   slug: vmware-tanzu-tanzu-kubernetes-clusters-api
-artifact_total: 25
+artifact_total: 32
 collections:
 - collection_type: open
   name: VMware Tanzu Service Mesh Authentication API
@@ -97,6 +101,71 @@ collections:
   name: VMware Tanzu Kubernetes Grid Tanzu Kubernetes Clusters API
   slug: open-vmware-tanzu-tanzu-kubernetes-clusters-api
 common:
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/rules/vmware-tanzu-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vmware-tanzu-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/rules/vmware-tanzu-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/vmware-tanzu-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/json-ld/vmware-tanzu-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/vmware-tanzu-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/vocabulary/vmware-tanzu-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/vmware-tanzu-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/data-model/vmware-tanzu-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/vmware-tanzu-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/vmware-tanzu/cli/vmware-tanzu-cli.yml
+  title: ''
+  type: CLI
+  url: cli/vmware-tanzu-cli.yml
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/errors/vmware-tanzu-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vmware-tanzu-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/vmware-tanzu/conformance/vmware-tanzu-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/vmware-tanzu-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/vmware-tanzu/hosts/vmware-tanzu-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/vmware-tanzu-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/vmware-tanzu/integrations/vmware-tanzu-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vmware-tanzu-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/vmware-tanzu/vendors/vmware-tanzu-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/vmware-tanzu-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/vmware-tanzu/packages/vmware-tanzu-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/vmware-tanzu-packages.yml
+- group: build
+  href: https://artifacts.apis.io/vmware-tanzu/packages/vmware-tanzu-packages.yml
+  title: ''
+  type: Packages
+  url: packages/vmware-tanzu-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/vmware-tanzu/plans/vmware-tanzu-plans-pricing.yml
   title: ''
@@ -143,7 +212,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://tanzu.vmware.com/
+  url: https://www.vmware.com/products/app-platform/tanzu
 - group: docs
   title: ''
   type: Documentation
@@ -155,15 +224,7 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://tanzu.vmware.com/content/blog
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://tanzu.vmware.com/pricing
-- group: start
-  title: ''
-  type: Signup
-  url: https://tanzu.vmware.com/try
+  url: https://blogs.vmware.com/tanzu/
 - group: docs
   title: ''
   type: Broadcom TechDocs
@@ -191,15 +252,15 @@ created: '2026-03-26'
 description: VMware Tanzu (now part of Broadcom) is a portfolio of products for modernizing applications and infrastructure with a common approach to building, running, and managing Kubernetes across multi-cloud environments. Key APIs include the Tanzu Service Mesh REST API for cluster and global namespace management, Kubernetes CRD-based APIs for VM Operator, Projects Operator, and NSX Operator, and the Tanzu CLI plugin runtime.
 examples:
 - key_count: 5
-  name: Vmware Tanzu Kubernetes Grid Create Cluster Example
+  name: VMware Tanzu Kubernetes Grid Create Cluster Example
   slug: vmware-tanzu-kubernetes-grid-create-cluster-example
 - key_count: 5
-  name: Vmware Tanzu Service Mesh List Clusters Example
+  name: VMware Tanzu Service Mesh List Clusters Example
   slug: vmware-tanzu-service-mesh-list-clusters-example
 finops:
 - has_sources: false
   method: generated
-  name: Vmware Tanzu Finops
+  name: VMware Tanzu Finops
   primary_unit: request
   service_category: API
   slug: vmware-tanzu-finops
@@ -209,11 +270,32 @@ json_schemas:
 - name: Tanzu Service Mesh Cluster
   property_count: 8
   slug: vmware-tanzu-cluster
+- name: CreateGlobalNamespaceRequest
+  property_count: 5
+  slug: vmware-tanzu-create-global-namespace-request
+- name: CreateResourceGroupRequest
+  property_count: 4
+  slug: vmware-tanzu-create-resource-group-request
 - name: Tanzu Service Mesh Global Namespace
   property_count: 9
   slug: vmware-tanzu-global-namespace
+- name: OnboardClusterRequest
+  property_count: 3
+  slug: vmware-tanzu-onboard-cluster-request
+- name: ResourceGroup
+  property_count: 5
+  slug: vmware-tanzu-resource-group
+- name: TanzuKubernetesClusterList
+  property_count: 3
+  slug: vmware-tanzu-tanzu-kubernetes-cluster-list
+- name: TanzuKubernetesCluster
+  property_count: 5
+  slug: vmware-tanzu-tanzu-kubernetes-cluster
+- name: TokenResponse
+  property_count: 4
+  slug: vmware-tanzu-token-response
 json_structures:
-- name: Vmware Tanzu Cluster Structure
+- name: VMware Tanzu Cluster Structure
   property_count: 0
   slug: vmware-tanzu-cluster-structure
 jsonld:
@@ -226,21 +308,21 @@ modified: '2026-09-16'
 name: VMware Tanzu
 nav: Providers
 network: true
-overview: 'VMware Tanzu publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Clusters API, Global Namespaces API, and 2 more. Tagged areas include Cloud-Native, Containers, Enterprise, Kubernetes, and Multi-Cloud.
+overview: 'VMware Tanzu publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Clusters API, Global Namespaces API, and 2 more. Tagged areas include Cloud-Native, Containers, Enterprise, Kubernetes, and Multi-Cloud.
 
 
   The VMware Tanzu catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  VMware Tanzu''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, CLI, and 14 more developer resources.'
+  VMware Tanzu''s developer surface includes CLI, authentication, documentation, engineering blog, and 27 more developer resources.'
 plans:
-- name: Vmware Tanzu Plans Pricing
+- name: VMware Tanzu Plans Pricing
   plan_count: 3
   slug: vmware-tanzu-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Vmware Tanzu Rate Limits
+  name: VMware Tanzu Rate Limits
   slug: vmware-tanzu-rate-limits
 rules:
 - authorship: generated
@@ -268,38 +350,57 @@ rules:
   slug: vmware-tanzu-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.87
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 53.5
+    artifact_dirs: 32
+    catalog_earned: 63.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 61.5
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.4
   facets:
-    access_clarity: 21.1
-    contract_governance: 13.6
-    contract_quality: 59.3
-    developer_ergonomics: 31.0
+    access_clarity: 6.4
+    contract_governance: 22.0
+    contract_quality: 73.7
+    developer_ergonomics: 38.1
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 33.5
+    operational_transparency: 11.9
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -307,11 +408,11 @@ score:
 screenshot: https://apis.io/screenshots/vmware-tanzu/vmware-tanzu-2026-06-20T201119.png
 security:
 - kind: authentication
-  name: Vmware Tanzu Authentication
+  name: VMware Tanzu Authentication
   slug: vmware-tanzu-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Vmware Tanzu Domain Security
+  name: VMware Tanzu Domain Security
   slug: vmware-tanzu-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: vmware-tanzu
@@ -323,5 +424,5 @@ tags:
 - Multi-Cloud
 - Service Mesh
 - VMware
-website: https://tanzu.vmware.com/
+website: https://www.vmware.com/products/app-platform/tanzu
 ---

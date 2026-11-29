@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Vezgo API provides access to balances, positions and transaction history across crypto exchanges, blockchains and wallets.
@@ -46,6 +50,7 @@ apis:
   slug: vezgo-api-2
 - baseURL: https://api.vezgo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Vezgo API as documented publicly: 21 operations. Contract generated from the documentation by API Evangelist (2026-10-19); not the provider''s own document.'
   name: Vezgo API
   slug: vezgo-api
@@ -186,6 +191,31 @@ common:
   title: ''
   type: Blog
   url: https://vezgo.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/vezgo/terms/vezgo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vezgo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vezgo/compliance/vezgo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vezgo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vezgo/eligibility/vezgo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vezgo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vezgo/ai-preferences/vezgo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vezgo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vezgo/data-license/vezgo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vezgo-data-license.yml
 coverage:
   checked: '2026-10-19'
   detail: The Vezgo API documentation is publicly available but provides no machine‑readable OpenAPI, GraphQL, AsyncAPI, or other contract.
@@ -232,12 +262,12 @@ overview: 'Vezgo is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Vezgo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Vezgo''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 22 more developer resources.'
+  Vezgo''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 27 more developer resources.'
 plans:
 - name: Vezgo Plans Pricing
   plan_count: 2
   slug: vezgo-plans-pricing
-random_paper: 3
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -252,24 +282,35 @@ rules:
     warn: 1
   slug: vezgo-rules
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 45.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.9
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 8.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 33.7
-    developer_ergonomics: 36.9
-    discoverability: 58.0
-    operational_transparency: 28.9
-  previous_composite: 49.5
+    contract_quality: 32.2
+    developer_ergonomics: 54.8
+    discoverability: 58.9
+    operational_transparency: 45.2
+  previous_composite: 47.9
   provenance:
     conformance: derived
     contracts:
@@ -283,13 +324,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/vezgo/vezgo-2026-11-03T145758.png
 security:
 - kind: authentication

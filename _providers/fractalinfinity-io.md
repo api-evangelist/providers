@@ -1,0 +1,154 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Fractal Infinity provides an intelligence platform API (no public machine‑readable contract discovered).
+  name: Fractal Infinity API
+  slug: fractal-infinity-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/fractalinfinity-io/llms/fractalinfinity-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fractalinfinity-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fractalinfinity-io/hosts/fractalinfinity-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fractalinfinity-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fractalinfinity-io/vendors/fractalinfinity-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fractalinfinity-io-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://fractalinfinity.io/privacy.html
+- group: auth
+  href: https://artifacts.apis.io/fractalinfinity-io/security/fractalinfinity-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fractalinfinity-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://fractalinfinity.io/
+coverage:
+  checked: '2026-11-09'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract discovered despite API reference page.
+  evidence:
+  - status: 404
+    url: https://fractalinfinity.io/api
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-08'
+description: Fractal Infinity maps the emerging ASI economy, tracing capability shifts, dependencies, bottlenecks, second-order effects, and emerging opportunities. It provides an intelligence platform that helps users see what is changing, what is constrained, and where the next advantage is forming in the frontier intelligence space.
+layout: provider
+modified: '2026-11-08'
+name: Fractal Infinity
+nav: Providers
+network: true
+overview: Fractal Infinity is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Intelligence, ASI, Mapping, and Frontier.
+random_paper: 22
+score:
+  band: minimal
+  composite: 6.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 7.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.09
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 60.7
+    operational_transparency: 0.0
+  previous_composite: 6.1
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Fractal Infinity Domain Security
+  slug: fractalinfinity-io-domain-security
+  summary_line: TLSv1.3
+slug: fractalinfinity-io
+tags:
+- Company
+- Intelligence
+- ASI
+- Mapping
+- Frontier
+website: https://fractalinfinity.io/
+---

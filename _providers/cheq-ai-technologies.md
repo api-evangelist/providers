@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -110,6 +114,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/cheq-ai-technologies-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/cheq-ai-technologies/terms/cheq-ai-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cheq-ai-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cheq-ai-technologies/privacy/cheq-ai-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cheq-ai-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cheq-ai-technologies/compliance/cheq-ai-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cheq-ai-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cheq-ai-technologies/eligibility/cheq-ai-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cheq-ai-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cheq-ai-technologies/ai-preferences/cheq-ai-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cheq-ai-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cheq-ai-technologies/data-license/cheq-ai-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cheq-ai-technologies-data-license.yml
 created: '2026-07-17'
 description: CHEQ AI Technologies (CHEQ) is a go-to-market (GTM) security and digital intelligence company headquartered in Tel Aviv, Israel, with offices in New York, London, and Tokyo. CHEQ protects the customer journey by distinguishing legitimate humans from bots, fake users, and malicious AI agents across paid marketing, web forms, analytics, tag management, and consent. Its product suite includes CHEQ Acquisition (paid-media click-fraud and invalid-traffic protection), CHEQ Form Guard (bot form-submission blocking), CHEQ Analytics (human vs. non-human traffic analysis), CHEQ Manage (tag and third-party data governance), CHEQ Enforce (privacy/consent compliance), and CHEQ Agent Intent (real-time visitor intent and identity). CHEQ says it serves 15,000+ brands, processes 6 trillion signals daily across 1 million domains, and runs 2,000+ real-time security tests per visitor. Its developer surface is delivered as server-side and client-side SDKs (Server-Side Tagging, Real-Time Interception
   middlewares, and Enforce consent SDKs across JavaScript/TypeScript, Kotlin, Swift, and Python) published under the npm @cheq.ai scope and the cheq-ai GitHub organization. CHEQ has acquired Deduce (identity intelligence) and ClickCease (click-fraud protection).
@@ -122,26 +156,37 @@ network: true
 overview: 'CHEQ AI Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Go-To-Market Security, Bot Mitigation, Click Fraud Prevention, and Invalid Traffic.
 
 
-  CHEQ AI Technologies'' developer surface includes documentation, support, engineering blog, and 13 more developer resources.'
-random_paper: 1
+  CHEQ AI Technologies'' developer surface includes documentation, support, engineering blog, and 19 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 19.5
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 21.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.3
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -150,15 +195,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 18.5
+  previous_composite: 21.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/cheq-ai-technologies/cheq-ai-technologies-2026-07-25T205201.png
 security:
 - kind: domain-security
-  name: Cheq Ai Technologies Domain Security
+  name: CHEQ AI Technologies Domain Security
   slug: cheq-ai-technologies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Cheq Ai Technologies Trust Center
+  name: CHEQ AI Technologies Trust Center
   slug: cheq-ai-technologies-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, CSA STAR
 slug: cheq-ai-technologies

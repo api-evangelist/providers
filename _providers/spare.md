@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
@@ -351,6 +355,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/spare/terms/spare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spare/privacy/spare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spare/compliance/spare-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spare-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spare/eligibility/spare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spare/ai-preferences/spare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spare/data-license/spare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spare-data-license.yml
 created: '2026-07-17'
 description: Spare is a MENA-region open banking and open finance platform, licensed by the Central Bank of Bahrain as an Account Information Service Provider and Payment Initiation Service Provider (AISP/PISP) and permitted to test under the Saudi Central Bank (SAMA) regulatory sandbox. Spare exposes RESTful Account Information Services (AIS) — account details, balances, transactions, statements, beneficiaries, parties, direct debits, plus risk and affordability reports — and Payment Initiation Services (PIS) for domestic single, future-dated and standing-order payments, across separate Bahrain, KSA and UAE tenants hosted in-region for data-residency compliance. Developers authenticate with OAuth2 client credentials to obtain signed JWT bearer tokens, drive a customer to connection to consent to data flow, verify token and webhook signatures against a published JWKS, and integrate via official TypeScript, Java, .NET and PHP SDKs plus Postman collections.
 image: https://files.readme.io/91c2031-small-Spare-logo-white3x.png
@@ -359,14 +393,14 @@ modified: '2026-10-06'
 name: Spare
 nav: Providers
 network: true
-overview: 'Spare publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AccountInformationReport API, Balance API, and 14 more. Tagged areas include Open Banking, Open Finance, Account Information, Payment Initiation, and AISP.
+overview: 'Spare publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, AccountInformationReport API, Balance API, and 14 more. Tagged areas include Open Banking, Open Finance, Account Information, Payment Initiation, and AISP.
 
 
   The Spare catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spare''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 28 more developer resources.'
-random_paper: 11
+  Spare''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 34 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -387,22 +421,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.6
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.78
+      facet: regulatory
+      mean: 20.4
+      score: 32.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.13
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 53.2
     developer_ergonomics: 78.0
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -413,7 +464,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 52.9
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,9 +480,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

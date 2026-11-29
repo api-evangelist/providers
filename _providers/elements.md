@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Elements Agentic Access
+  name: Stoplight Elements Agentic Access
   operation_count: 6
   slug: elements-agentic-access
   summary_line: 6 operations
@@ -157,7 +161,7 @@ description: Stoplight Elements is an open-source API documentation component li
 finops:
 - has_sources: false
   method: generated
-  name: Elements Finops
+  name: Stoplight Elements Finops
   primary_unit: request
   service_category: API
   slug: elements-finops
@@ -177,7 +181,7 @@ modified: '2026-05-19'
 name: Stoplight Elements
 nav: Providers
 network: true
-overview: 'Stoplight Elements publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Configuration API and Integration API. Tagged areas include API Documentation, Developer Tools, Documentation, Interactive Docs, and OpenAPI.
+overview: 'Stoplight Elements publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Configuration API and Integration API. Tagged areas include API Documentation, Developer Tools, Documentation, Interactive Docs, and OpenAPI.
 
 
   The Stoplight Elements catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -185,13 +189,13 @@ overview: 'Stoplight Elements publishes 2 API contracts indexed on the [APIs.io]
 
   Stoplight Elements'' developer surface includes documentation, GitHub presence, getting-started guide, changelog, and 15 more developer resources.'
 plans:
-- name: Elements Plans Pricing
+- name: Stoplight Elements Plans Pricing
   plan_count: 3
   slug: elements-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Elements Rate Limits
+  name: Stoplight Elements Rate Limits
   slug: elements-rate-limits
 rules:
 - authorship: generated
@@ -207,7 +211,18 @@ rules:
   slug: elements-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 29.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.44
   coverage:
     artifact_dirs: 14
     catalog_earned: 51.7
@@ -217,13 +232,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 51.8
+    contract_quality: 58.4
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 28.3
+    operational_transparency: 26.2
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     contracts:
@@ -236,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -247,7 +262,7 @@ score:
 screenshot: https://apis.io/screenshots/elements/elements-2026-06-20T180557.png
 security:
 - kind: domain-security
-  name: Elements Domain Security
+  name: Stoplight Elements Domain Security
   slug: elements-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: elements

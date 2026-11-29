@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 1
-  name: Blend Mortgage Agentic Access
+  name: Blend Agentic Access
   operation_count: 52
   slug: blend-mortgage-agentic-access
   summary_line: 52 operations · 25 acting · 1 human-in-the-loop
@@ -205,7 +209,7 @@ description: Blend (Blend Labs) is a cloud digital-lending and account-opening p
 finops:
 - has_sources: true
   method: generated
-  name: Blend Mortgage Finops
+  name: Blend Finops
   primary_unit: ''
   service_category: Financial Services and Lending Platform
   slug: blend-mortgage-finops
@@ -216,7 +220,7 @@ modified: '2026-10-06'
 name: Blend
 nav: Providers
 network: true
-overview: 'Blend publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Borrowers & Parties API, Closings & eSignature API, Consumer Lending & Deposit API, and 7 more. Tagged areas include Digital Lending, Mortgage, Consumer Lending, Account Opening, and Fintech.
+overview: 'Blend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Borrowers & Parties API, Closings & eSignature API, Consumer Lending & Deposit API, and 7 more. Tagged areas include Digital Lending, Mortgage, Consumer Lending, Account Opening, and Fintech.
 
 
   The Blend catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -224,13 +228,13 @@ overview: 'Blend publishes 10 API contracts indexed on the [APIs.io](https://api
 
   Blend''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, and 9 more developer resources.'
 plans:
-- name: Blend Mortgage Plans Pricing
+- name: Blend Plans Pricing
   plan_count: 3
   slug: blend-mortgage-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Blend Mortgage Rate Limits
+  name: Blend Rate Limits
   slug: blend-mortgage-rate-limits
 rules:
 - authorship: generated
@@ -247,7 +251,24 @@ rules:
   slug: blend-mortgage-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.36
+      facet: regulatory
+      mean: 20.4
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.92
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -255,15 +276,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 47.7
+    contract_quality: 52.0
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 25.5
+    operational_transparency: 7.1
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +297,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -286,11 +307,11 @@ score:
 screenshot: https://apis.io/screenshots/blend-mortgage/blend-mortgage-2026-07-25T203309.png
 security:
 - kind: authentication
-  name: Blend Mortgage Authentication
+  name: Blend Authentication
   slug: blend-mortgage-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Blend Mortgage Domain Security
+  name: Blend Domain Security
   slug: blend-mortgage-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: blend-mortgage

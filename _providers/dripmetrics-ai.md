@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
-  human_in_the_loop: 1
-  name: Dripmetrics Ai Agentic Access
+  human_in_the_loop: 0
+  name: DripMetrics AI Agentic Access
   operation_count: 77
   slug: dripmetrics-ai-agentic-access
-  summary_line: 77 operations · 2 acting · 1 human-in-the-loop
+  summary_line: 77 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.dripmetrics.ai
@@ -107,7 +111,7 @@ apis:
   description: The Portfolio risk API from DripMetrics AI — 1 operation(s) for portfolio risk.
   name: DripMetrics AI Portfolio risk API
   slug: dripmetrics-ai-portfolio-risk-api
-artifact_total: 23
+artifact_total: 36
 common:
 - group: agent
   href: https://artifacts.apis.io/dripmetrics-ai/agentic-access/dripmetrics-ai-agentic-access.yml
@@ -186,9 +190,48 @@ json_schemas:
 - name: Catalog
   property_count: 10
   slug: dripmetrics-ai-catalog
+- name: HyperliquidBookCoverage
+  property_count: 13
+  slug: dripmetrics-ai-hyperliquid-book-coverage
+- name: HyperliquidBookMetricResult
+  property_count: 14
+  slug: dripmetrics-ai-hyperliquid-book-metric-result
 - name: HyperliquidParticipantConcentrationResult
   property_count: 11
   slug: dripmetrics-ai-hyperliquid-participant-concentration-result
+- name: KrakenMetricResult
+  property_count: 12
+  slug: dripmetrics-ai-kraken-metric-result
+- name: MarketSummaryResult
+  property_count: 14
+  slug: dripmetrics-ai-market-summary-result
+- name: MetricResult
+  property_count: 12
+  slug: dripmetrics-ai-metric-result
+- name: OnchainMetricResult
+  property_count: 10
+  slug: dripmetrics-ai-onchain-metric-result
+- name: OptionsMetricResult
+  property_count: 8
+  slug: dripmetrics-ai-options-metric-result
+- name: OrderbookMetricResult
+  property_count: 7
+  slug: dripmetrics-ai-orderbook-metric-result
+- name: PolymarketMetricResult
+  property_count: 12
+  slug: dripmetrics-ai-polymarket-metric-result
+- name: PortfolioVarRequest
+  property_count: 8
+  slug: dripmetrics-ai-portfolio-var-request
+- name: PortfolioVarResult
+  property_count: 12
+  slug: dripmetrics-ai-portfolio-var-result
+- name: SpreadGreeksRequest
+  property_count: 1
+  slug: dripmetrics-ai-spread-greeks-request
+- name: SpreadGreeksResult
+  property_count: 10
+  slug: dripmetrics-ai-spread-greeks-result
 jsonld:
 - class_count: 24
   name: Dripmetrics Ai Context
@@ -199,14 +242,14 @@ modified: '2026-11-05'
 name: DripMetrics AI
 nav: Providers
 network: true
-overview: 'DripMetrics AI publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aerodrome API, BTC options API, Discovery API, and 9 more. Tagged areas include Company, Market Data, Analytics, Artificial Intelligence, and Cryptocurrency.
+overview: 'DripMetrics AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Aerodrome API, BTC options API, Discovery API, and 9 more. Tagged areas include Company, Market Data, Analytics, Artificial Intelligence, and Cryptocurrency.
 
 
   The DripMetrics AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   DripMetrics AI''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 21
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -222,7 +265,24 @@ rules:
   slug: dripmetrics-ai-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.67
+      facet: regulatory
+      mean: 20.6
+      score: 9.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.32
   coverage:
     artifact_dirs: 18
     catalog_earned: 60.8
@@ -230,13 +290,15 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 64.5
+    contract_quality: 73.7
     developer_ergonomics: 11.9
     discoverability: 62.5
     operational_transparency: 0.0
+  previous_composite: 27.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -251,20 +313,20 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dripmetrics Ai Authentication
+  name: DripMetrics AI Authentication
   slug: dripmetrics-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dripmetrics Ai Domain Security
+  name: DripMetrics AI Domain Security
   slug: dripmetrics-ai-domain-security
   summary_line: TLSv1.3
 slug: dripmetrics-ai

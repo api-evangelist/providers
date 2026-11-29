@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Als Global Agentic Access
+  name: ALS Agentic Access
   operation_count: 6
   slug: als-global-agentic-access
   summary_line: 6 operations · 1 acting
@@ -208,6 +212,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UC9GTzaPtpqJYG7Gzdc7bygw
+- group: commercial
+  href: https://artifacts.apis.io/als-global/terms/als-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/als-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/als-global/privacy/als-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/als-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/als-global/eligibility/als-global-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/als-global-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/als-global/ai-preferences/als-global-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/als-global-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/als-global/data-license/als-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/als-global-data-license.yml
 created: '2026-10-21'
 description: ALS (ALS Limited, alsglobal.com) is a global provider of laboratory testing, inspection, certification and verification solutions, serving environmental, equipment reliability (oil and tribology), food and agrisciences, mining and commodities (geochemistry), beauty and personal care, and pharmaceutical and healthcare clients. It operates client data portals such as ALS Solutions and Webtrieve, and its Global Integration Platform adds a credential-gated API layer to an ALS Solutions account so client registration, LIMS and reporting systems can exchange sample registrations, results and certificates; endpoint documentation is provided by client support on activation.
 image: https://edge.sitecorecloud.io/alsgroupusa347e-alsgroup8904-alsglobalpr1dd3-c9a5/media/alsglobal/header/logo.png
@@ -216,21 +245,21 @@ modified: '2026-10-21'
 name: ALS
 nav: Providers
 network: true
-overview: 'ALS publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Preference API, Sample API, Search API, and 1 more. Tagged areas include Company, Laboratory Testing, Environmental Testing, Inspection, and Certification.
+overview: 'ALS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Preference API, Sample API, Search API, and 1 more. Tagged areas include Company, Laboratory Testing, Environmental Testing, Inspection, and Certification.
 
 
   The ALS catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ALS''s developer surface includes authentication, documentation, signup flow, developer portal, support, engineering blog, YouTube channel, and 24 more developer resources.'
+  ALS''s developer surface includes authentication, documentation, signup flow, developer portal, support, engineering blog, YouTube channel, and 29 more developer resources.'
 plans:
-- name: Als Global Plans Pricing
+- name: ALS Plans Pricing
   plan_count: 0
   slug: als-global-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Als Global Rate Limits
+  name: ALS Rate Limits
   slug: als-global-rate-limits
 rules:
 - authorship: generated
@@ -247,29 +276,46 @@ rules:
   slug: als-global-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.64
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 39.0
-    developer_ergonomics: 32.7
-    discoverability: 65.2
-    operational_transparency: 21.1
+    contract_quality: 42.4
+    developer_ergonomics: 39.9
+    discoverability: 66.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.3
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,21 +331,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/als-global/als-global-2026-11-03T120721.png
 security:
 - kind: authentication
-  name: Als Global Authentication
+  name: ALS Authentication
   slug: als-global-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Als Global Domain Security
+  name: ALS Domain Security
   slug: als-global-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

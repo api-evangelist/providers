@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -125,6 +129,11 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/ambirobotics
+- group: other
+  href: https://artifacts.apis.io/ambi-robotics/privacy/ambi-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ambi-robotics-privacy-policy.yml
 created: '2026-05-24'
 description: Ambi Robotics is a Berkeley, California AI robotics company building parcel-sortation and induction robots for ecommerce, postal, and logistics workflows. Founded in 2018 as Ambidextrous Laboratories — a spin-out of UC Berkeley's Dex-Net Project led by Ken Goldberg — by Jeff Mahler (CTO), Stephen McKinley, David Gealy, and Matt Matl, with Jim Liefer (ex-Walmart, ex-UPS) as CEO. Its flagship products are AmbiSort A-Series (sort-to-sack small parcel sorting), AmbiSort B-Series (sort-to-gaylord parcel induction for middle-mile and reverse logistics), AmbiStack (mixed-case stacking for inbound and outbound), and AmbiVision (3D dimensioning, OCR, defect detection, and visual quality inspection). All robots run AmbiOS, the company's cloud-native "operating system for physical intelligence," comprising the AI Skill Suite (Sort, Stack, Kit, Pack, Induct apps), the PRIME-1 foundation model trained on millions of real-world operations, AmbiVision perception, AmbiAccess fleet management
   dashboard with heat maps and remote support, and a Sim2Real training pipeline that compresses model training by up to 10,000x. Ambi Robotics' primary commercial deployment is a $23 million expansion with Pitney Bowes, with AmbiSort A-Series and B-Series systems deployed across Pitney Bowes ecommerce hubs in the US (including the Stockton, CA hub that nearly doubled local-direct-delivery throughput in the 2021 peak holiday season, and middle-mile B-Series systems that sorted more than 3 million parcels within four months of deployment). Ambi Robotics does not publish a public developer API, SDK, or open-source release for AmbiOS, AmbiSort, AmbiStack, or PRIME-1; integration with customer WMS/WES systems is performed by Ambi's solutions team. The company's public GitHub org primarily contains forks of infrastructure tooling (Ray, trimesh, FCL, EIPScanner, tinygltf, rapier, jszmq, CVXPYgen, mongoose-delete) and internal CI/CD workflow utilities — no published API spec, SDK package, or developer
@@ -146,13 +155,24 @@ overview: 'Ambi Robotics is profiled on the [APIs.io](https://apis.io/) network.
   The Ambi Robotics catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Ambi Robotics'' developer surface includes engineering blog, product news, GitHub presence, YouTube channel, and 17 more developer resources.'
-random_paper: 3
+  Ambi Robotics'' developer surface includes engineering blog, product news, GitHub presence, YouTube channel, and 18 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 17.9
+      score: 13.6
+      weight: 0.15
+    base: 14.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.63
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -160,21 +180,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 15.8
-  previous_composite: 12.6
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 13.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,13 +222,13 @@ tags:
 - E-Commerce Fulfillment
 - Postal Automation
 - Foundation Models
-- Sim2Real
+- Sim2 Real
 - Computer Vision
 - Fleet Management
 - AmbiOS
-- AmbiSort
-- AmbiStack
-- AmbiVision
+- Ambi Sort
+- Ambi Stack
+- Ambi Vision
 - PRIME-1
 - Pitney Bowes
 - Berkeley

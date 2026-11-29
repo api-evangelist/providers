@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
-  name: Navision Agentic Access
+  name: Microsoft Dynamics NAV Agentic Access
   operation_count: 108
   slug: navision-agentic-access
   summary_line: 108 operations · 48 acting
@@ -63,192 +66,586 @@ apis:
   baseurl_source: declared
   description: Manage general ledger accounts
   name: Microsoft Dynamics NAV Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List general ledger accounts
+    question: What general ledger accounts exist in my company?
+  - id: getAccount
+    intent: Get a general ledger account
+    question: How do I look up one general ledger account by ID?
+  - id: listGeneralLedgerEntries
+    intent: List general ledger entries
+    question: Where can I see the journal entries posted to the general ledger?
+  phrasing_ops: 3
   slug: navision-accounts-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Manage installed applications
   name: Microsoft Dynamics NAV App Management API
+  phrasing_intents:
+  - id: listInstalledApps
+    intent: List apps installed in an environment
+    question: Which apps are installed in my sandbox environment?
+  - id: updateApp
+    intent: Update an app to a newer version
+    question: How do I upgrade an app to a newer version?
+  - id: installApp
+    intent: Install an app in an environment
+    question: How do I install a new app into an environment?
+  - id: uninstallApp
+    intent: Uninstall an app from an environment
+    question: How do I remove an app from an environment?
+  phrasing_ops: 4
   slug: navision-app-management-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Query available application versions and countries
   name: Microsoft Dynamics NAV Available Applications API
+  phrasing_intents:
+  - id: listAvailableCountries
+    intent: List countries where environments can be created
+    question: Which countries can I create a Business Central environment in?
+  - id: listAvailableVersions
+    intent: List application versions available for an app family
+    question: Which versions of the Business Central app are available?
+  phrasing_ops: 2
   slug: navision-available-applications-api
-- baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
-  baseurl_source: declared
-  description: Manage automation companies
-  name: Microsoft Dynamics NAV Companies API
-  slug: navision-companies-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage RapidStart configuration packages
   name: Microsoft Dynamics NAV Configuration Packages API
+  phrasing_intents:
+  - id: listConfigurationPackages
+    intent: List RapidStart configuration packages
+    question: Which RapidStart configuration packages are available for my company?
+  - id: createConfigurationPackage
+    intent: Create a RapidStart configuration package
+    question: How do I create a new configuration package for RapidStart?
+  - id: uploadConfigurationPackageFile
+    intent: Upload a RapidStart package file
+    question: How do I upload the file content of a configuration package?
+  - id: importConfigurationPackage
+    intent: Import a RapidStart configuration package
+    question: How do I import a RapidStart package after uploading its file?
+  - id: applyConfigurationPackage
+    intent: Apply a RapidStart configuration package
+    question: How do I apply a RapidStart package to a company?
+  phrasing_ops: 5
   slug: navision-configuration-packages-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage country and region codes
   name: Microsoft Dynamics NAV Countries/Regions API
+  phrasing_intents:
+  - id: listCountriesRegions
+    intent: List countries and regions
+    question: Which countries and regions are set up in my company?
+  phrasing_ops: 1
   slug: navision-countries-regions-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage currencies and exchange rates
   name: Microsoft Dynamics NAV Currency API
+  phrasing_intents:
+  - id: listCurrencies
+    intent: List currencies in a company
+    question: Which currencies are set up in my company?
+  phrasing_ops: 1
   slug: navision-currency-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage customer payment journals
   name: Microsoft Dynamics NAV Customer Payments API
+  phrasing_intents:
+  - id: listCustomerPaymentJournals
+    intent: List customer payment journals
+    question: Which journals have I posted for customer payments?
+  phrasing_ops: 1
   slug: navision-customer-payments-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage customer records
   name: Microsoft Dynamics NAV Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers in a company
+    question: Which customers are set up in a particular company?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to a company in Business Central?
+  - id: getCustomer
+    intent: Get a customer
+    question: What are the details of one customer?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email or blocked status?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from a company?
+  phrasing_ops: 5
   slug: navision-customers-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage dimensions and dimension values
   name: Microsoft Dynamics NAV Dimensions API
+  phrasing_intents:
+  - id: listDimensions
+    intent: List dimensions
+    question: What dimensions are set up in my company?
+  phrasing_ops: 1
   slug: navision-dimensions-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage employee records
   name: Microsoft Dynamics NAV Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Who are the employees in my company?
+  phrasing_ops: 1
   slug: navision-employees-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: View and track environment operations
   name: Microsoft Dynamics NAV Environment Operations API
+  phrasing_intents:
+  - id: listEnvironmentOperations
+    intent: List operations on one environment
+    question: What operations have been run on a specific sandbox environment?
+  - id: listAllEnvironmentOperations
+    intent: List operations across all environments
+    question: Which operations have happened across every environment in an application family?
+  phrasing_ops: 2
   slug: navision-environment-operations-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Manage environment settings and configuration
   name: Microsoft Dynamics NAV Environment Settings API
+  phrasing_intents:
+  - id: getEnvironmentSettings
+    intent: Get an environment's settings
+    question: What settings are configured for my sandbox environment?
+  - id: setAppInsightsKey
+    intent: Set an Application Insights key for an environment
+    question: How do I send an environment's telemetry to Application Insights?
+  phrasing_ops: 2
   slug: navision-environment-settings-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Manage Business Central environments
   name: Microsoft Dynamics NAV Environments API
+  phrasing_intents:
+  - id: listAllEnvironments
+    intent: List all environments in the tenant
+    question: Which production and sandbox environments exist across my whole tenant?
+  - id: listEnvironments
+    intent: List environments for one application family
+    question: What environments exist for the BusinessCentral application family?
+  - id: getEnvironment
+    intent: Get an environment's properties
+    question: What are the properties of a specific environment?
+  - id: createEnvironment
+    intent: Create a new environment
+    question: How do I create a new sandbox environment for testing?
+  - id: deleteEnvironment
+    intent: Delete an environment (soft delete)
+    question: How do I delete an environment I no longer need?
+  - id: copyEnvironment
+    intent: Copy an environment's data to a new environment
+    question: How do I copy an existing environment's data into a new environment?
+  - id: renameEnvironment
+    intent: Rename an environment
+    question: How do I rename an existing environment?
+  - id: restoreEnvironment
+    intent: Restore an environment from a point in time
+    question: How do I restore an environment to a point in time?
+  phrasing_ops: 10
   slug: navision-environments-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Monitor extension installation progress
   name: Microsoft Dynamics NAV Extension Deployment Status API
+  phrasing_intents:
+  - id: listExtensionDeploymentStatuses
+    intent: List extension deployment statuses
+    question: Which extensions are currently being deployed in my company?
+  phrasing_ops: 1
   slug: navision-extension-deployment-status-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Upload and install per-tenant extensions
   name: Microsoft Dynamics NAV Extension Upload API
+  phrasing_intents:
+  - id: createExtensionUpload
+    intent: Start uploading a per-tenant extension
+    question: How do I begin uploading a per-tenant extension to a company?
+  - id: uploadExtensionFile
+    intent: Upload the per-tenant extension file
+    question: How do I upload the actual extension file to an upload record?
+  - id: installUploadedExtension
+    intent: Install a per-tenant extension
+    question: How do I install a per-tenant extension I already uploaded?
+  phrasing_ops: 3
   slug: navision-extension-upload-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage installed extensions
   name: Microsoft Dynamics NAV Extensions API
+  phrasing_intents:
+  - id: listExtensions
+    intent: List extensions published to a tenant
+    question: Which extensions are published to my tenant?
+  - id: installExtension
+    intent: Install a published extension
+    question: How do I install a published extension on a company?
+  - id: uninstallExtension
+    intent: Uninstall an extension from a company
+    question: How do I uninstall an extension from a company without losing its data?
+  - id: uninstallAndDeleteExtensionData
+    intent: Uninstall an extension and delete its data
+    question: Is there a way to remove an extension and all of its data at once?
+  - id: unpublishExtension
+    intent: Unpublish an uninstalled extension
+    question: How do I remove an extension from the tenant after uninstalling it?
+  phrasing_ops: 5
   slug: navision-extensions-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage feature flags
   name: Microsoft Dynamics NAV Features API
+  phrasing_intents:
+  - id: listFeatures
+    intent: List features available in feature management
+    question: Which features can I activate in a company's feature management?
+  - id: activateFeature
+    intent: Activate a feature in feature management
+    question: How do I turn on a feature in feature management?
+  - id: deactivateFeature
+    intent: Deactivate a feature in feature management
+    question: How do I turn off a feature in feature management?
+  phrasing_ops: 3
   slug: navision-features-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage item categories
   name: Microsoft Dynamics NAV Item Categories API
+  phrasing_intents:
+  - id: listItemCategories
+    intent: List item categories
+    question: What item categories exist for my inventory?
+  phrasing_ops: 1
   slug: navision-item-categories-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage inventory items
   name: Microsoft Dynamics NAV Items API
+  phrasing_intents:
+  - id: listItems
+    intent: List items in a company
+    question: What items are set up in my company?
+  - id: createItem
+    intent: Create an item
+    question: How do I add a new item to a company?
+  - id: getItem
+    intent: Get an item
+    question: How do I look up one item by ID?
+  - id: updateItem
+    intent: Update an item
+    question: How do I change an item's price or category?
+  - id: deleteItem
+    intent: Delete an item
+    question: How do I delete an item?
+  phrasing_ops: 5
   slug: navision-items-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage general journals and journal lines
   name: Microsoft Dynamics NAV Journals API
+  phrasing_intents:
+  - id: listJournals
+    intent: List journals in a company
+    question: What journals exist in a company?
+  - id: createJournal
+    intent: Create a journal
+    question: How do I create a new journal in a company?
+  - id: listJournalLines
+    intent: List lines of a journal
+    question: What entries are in a journal?
+  phrasing_ops: 3
   slug: navision-journals-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Manage administrative notifications
   name: Microsoft Dynamics NAV Notifications API
+  phrasing_intents:
+  - id: listNotificationRecipients
+    intent: List an environment's notification recipients
+    question: Who receives notifications for a Business Central environment?
+  - id: addNotificationRecipient
+    intent: Add an email recipient for environment notifications
+    question: How do I add an email address so someone gets notified of environment issues?
+  phrasing_ops: 2
   slug: navision-notifications-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage payment methods
   name: Microsoft Dynamics NAV Payment Methods API
+  phrasing_intents:
+  - id: listPaymentMethods
+    intent: List payment methods
+    question: What payment methods are set up for a customer?
+  phrasing_ops: 1
   slug: navision-payment-methods-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage payment terms
   name: Microsoft Dynamics NAV Payment Terms API
+  phrasing_intents:
+  - id: listPaymentTerms
+    intent: List payment terms
+    question: What payment terms are available for customers?
+  phrasing_ops: 1
   slug: navision-payment-terms-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage permission sets and user permissions
   name: Microsoft Dynamics NAV Permission Sets API
+  phrasing_intents:
+  - id: listUserPermissions
+    intent: List the permission sets assigned to a user
+    question: Which permission sets has a particular user been given?
+  - id: createUserPermission
+    intent: Assign a permission set to a user
+    question: How do I give a user a specific role in Business Central?
+  - id: listPermissionSets
+    intent: List available permission sets
+    question: What permission sets are available to assign to users?
+  phrasing_ops: 3
   slug: navision-permission-sets-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage user profiles
   name: Microsoft Dynamics NAV Profiles API
+  phrasing_intents:
+  - id: listProfiles
+    intent: List user profiles in a company
+    question: Which user profiles exist in a company?
+  phrasing_ops: 1
   slug: navision-profiles-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage purchase invoices and lines
   name: Microsoft Dynamics NAV Purchase Invoices API
+  phrasing_intents:
+  - id: listPurchaseInvoices
+    intent: List purchase invoices
+    question: Which purchase invoices have I raised in Business Central?
+  - id: createPurchaseInvoice
+    intent: Create a purchase invoice
+    question: How do I raise a purchase invoice for a vendor?
+  phrasing_ops: 2
   slug: navision-purchase-invoices-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage purchase orders and lines
   name: Microsoft Dynamics NAV Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have been raised in my company?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I raise a purchase order for a vendor?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What are the details of one purchase order?
+  - id: updatePurchaseOrder
+    intent: Update a purchase order
+    question: How do I change the vendor on an existing purchase order?
+  - id: deletePurchaseOrder
+    intent: Delete a purchase order
+    question: Can I delete a purchase order I no longer need?
+  - id: listPurchaseOrderLines
+    intent: List lines on a purchase order
+    question: Which items are on a purchase order?
+  phrasing_ops: 6
   slug: navision-purchase-orders-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage sales invoices and lines
   name: Microsoft Dynamics NAV Sales Invoices API
+  phrasing_intents:
+  - id: listSalesInvoices
+    intent: List a company's sales invoices
+    question: Which sales invoices have I issued in a company?
+  - id: createSalesInvoice
+    intent: Create a sales invoice
+    question: How do I create a sales invoice for a customer?
+  phrasing_ops: 2
   slug: navision-sales-invoices-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage sales orders and lines
   name: Microsoft Dynamics NAV Sales Orders API
+  phrasing_intents:
+  - id: listSalesOrders
+    intent: List a company's sales orders
+    question: Which sales orders have been created in my company?
+  - id: createSalesOrder
+    intent: Create a sales order
+    question: How do I create a new sales order for a customer?
+  - id: getSalesOrder
+    intent: Get a sales order
+    question: What is the status of a specific sales order?
+  - id: updateSalesOrder
+    intent: Update a sales order
+    question: How do I change the delivery date on an existing sales order?
+  - id: deleteSalesOrder
+    intent: Delete a sales order
+    question: How do I delete a sales order?
+  - id: listSalesOrderLines
+    intent: List the lines of a sales order
+    question: What items are on a particular sales order?
+  phrasing_ops: 6
   slug: navision-sales-orders-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: View scheduled background jobs
   name: Microsoft Dynamics NAV Scheduled Jobs API
+  phrasing_intents:
+  - id: listScheduledJobs
+    intent: List scheduled background jobs
+    question: Which background jobs are scheduled in my company?
+  phrasing_ops: 1
   slug: navision-scheduled-jobs-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage security groups
   name: Microsoft Dynamics NAV Security Groups API
+  phrasing_intents:
+  - id: listSecurityGroups
+    intent: List security groups in a company
+    question: Which security groups exist in a Business Central company?
+  phrasing_ops: 1
   slug: navision-security-groups-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: View storage usage and quotas
   name: Microsoft Dynamics NAV Storage API
+  phrasing_intents:
+  - id: getEnvironmentStorage
+    intent: Get storage used by one environment
+    question: How much storage is my sandbox environment using?
+  - id: getAllEnvironmentsStorage
+    intent: Get storage usage for all environments
+    question: What is the total storage used across every environment?
+  - id: getQuotas
+    intent: Get allowed storage quotas
+    question: What are the maximum storage quotas for my environments?
+  phrasing_ops: 3
   slug: navision-storage-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Manage support settings
   name: Microsoft Dynamics NAV Support Settings API
+  phrasing_intents:
+  - id: getSupportSettings
+    intent: Get an environment's support contact settings
+    question: Who is the support contact for a production environment?
+  phrasing_ops: 1
   slug: navision-support-settings-api
 - baseURL: https://api.businesscentral.dynamics.com/admin/v2.28
   baseurl_source: declared
   description: Manage environment updates
   name: Microsoft Dynamics NAV Update Management API
+  phrasing_intents:
+  - id: setUpdateSettings
+    intent: Set the update window for an environment
+    question: How do I schedule a maintenance window for a sandbox environment?
+  - id: getScheduledUpgrade
+    intent: Check whether an environment has a scheduled upgrade
+    question: Is there a pending upgrade scheduled for my production environment?
+  phrasing_ops: 2
   slug: navision-update-management-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/microsoft/automation/v2.0
   baseurl_source: declared
   description: Manage Business Central users
   name: Microsoft Dynamics NAV Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in a company
+    question: Who are the users set up in a Business Central company?
+  - id: getUser
+    intent: Get a user by security ID
+    question: How do I look up one user's details by their security ID?
+  - id: updateUser
+    intent: Update a user's properties
+    question: How do I change a user's state or expiry date?
+  - id: getNewUsersFromOffice365
+    intent: Sync new Office 365 users (synchronous)
+    question: How do I pull new users from Office 365 into a company right away?
+  - id: getNewUsersFromOffice365Async
+    intent: Schedule Office 365 user sync
+    question: Can I schedule an Office 365 user sync to run in the background?
+  phrasing_ops: 5
   slug: navision-users-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage vendor payment journals
   name: Microsoft Dynamics NAV Vendor Payments API
+  phrasing_intents:
+  - id: listVendorPaymentJournals
+    intent: List vendor payment journals
+    question: Which payment journals have vendors paid?
+  phrasing_ops: 1
   slug: navision-vendor-payments-api
 - baseURL: https://api.businesscentral.dynamics.com/v2.0/{environment}/api/v2.0
   baseurl_source: declared
   description: Manage vendor records
   name: Microsoft Dynamics NAV Vendors API
+  phrasing_intents:
+  - id: listVendors
+    intent: List vendors in a company
+    question: Which vendors are set up in my company?
+  - id: createVendor
+    intent: Create a vendor
+    question: How do I add a new vendor to my company?
+  - id: getVendor
+    intent: Get a vendor
+    question: What are the details of one vendor?
+  - id: updateVendor
+    intent: Update a vendor
+    question: How do I change a vendor's address or email?
+  - id: deleteVendor
+    intent: Delete a vendor
+    question: How do I remove a vendor from my company?
+  phrasing_ops: 5
   slug: navision-vendors-api
+- baseURL: https://{server}:{port}/{instance}/WS/{company}/
+  baseurl_source: declared
+  description: Manage automation companies
+  name: Microsoft Dynamics NAV Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies available for automation
+    question: Which companies can I automate setup for in Business Central?
+  - id: listAutomationCompanies
+    intent: List automation companies
+    question: What automation companies exist in a tenant?
+  - id: createAutomationCompany
+    intent: Create a company in a tenant
+    question: How do I create a new company in a Business Central tenant?
+  - id: getAutomationCompany
+    intent: Get an automation company
+    question: Can I look up one automation company by ID?
+  - id: updateAutomationCompany
+    intent: Rename an automation company
+    question: Can I rename an automation company?
+  - id: deleteAutomationCompany
+    intent: Delete a company from a tenant
+    question: How do I remove a company from my tenant?
+  phrasing_ops: 6
+  slug: navision-companies-api
 arazzos:
 - description: Create a general journal in a company and read back its line collection.
   name: Business Central Create a Journal and Read Its Lines
@@ -790,6 +1187,19 @@ common:
   title: Spectral Rules
   type: Rules
   url: rules/navision-spectral-rules.yml
+- group: operate
+  href: https://artifacts.apis.io/navision/deprecation/navision-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/navision-deprecation-policy.yml
+coverage:
+  checked: '2026-11-12'
+  detail: Dynamics NAV is a retired on-premises product (mainstream support ended 2023-01-11) succeeded by Business Central, whose OData/REST surface is already captured here; no new NAV-specific surface was published since the 2026-11-04 pass.
+  evidence:
+  - status: 200
+    url: https://learn.microsoft.com/en-us/lifecycle/products/dynamics-nav-2018
+  reason: defunct
+  state: none
 created: '2024-01-20'
 description: API collection for Microsoft Dynamics NAV (formerly Navision), an enterprise resource planning (ERP) solution for small and medium-sized businesses. Dynamics NAV has evolved into Dynamics 365 Business Central, which provides modern REST, OData, and SOAP web services for business data integration.
 examples:
@@ -1010,280 +1420,280 @@ examples:
   name: Business Central V2 Vendor Update Example
   slug: business-central-v2-vendor-update-example
 - key_count: 6
-  name: Navision Activatefeature Example
+  name: Microsoft Dynamics NAV Activatefeature Example
   slug: navision-activatefeature-example
 - key_count: 6
-  name: Navision Addnotificationrecipient Example
+  name: Microsoft Dynamics NAV Addnotificationrecipient Example
   slug: navision-addnotificationrecipient-example
 - key_count: 6
-  name: Navision Copyenvironment Example
+  name: Microsoft Dynamics NAV Copyenvironment Example
   slug: navision-copyenvironment-example
 - key_count: 6
-  name: Navision Createautomationcompany Example
+  name: Microsoft Dynamics NAV Createautomationcompany Example
   slug: navision-createautomationcompany-example
 - key_count: 6
-  name: Navision Createconfigurationpackage Example
+  name: Microsoft Dynamics NAV Createconfigurationpackage Example
   slug: navision-createconfigurationpackage-example
 - key_count: 6
-  name: Navision Createcustomer Example
+  name: Microsoft Dynamics NAV Createcustomer Example
   slug: navision-createcustomer-example
 - key_count: 6
-  name: Navision Createenvironment Example
+  name: Microsoft Dynamics NAV Createenvironment Example
   slug: navision-createenvironment-example
 - key_count: 6
-  name: Navision Createextensionupload Example
+  name: Microsoft Dynamics NAV Createextensionupload Example
   slug: navision-createextensionupload-example
 - key_count: 6
-  name: Navision Createitem Example
+  name: Microsoft Dynamics NAV Createitem Example
   slug: navision-createitem-example
 - key_count: 6
-  name: Navision Createjournal Example
+  name: Microsoft Dynamics NAV Createjournal Example
   slug: navision-createjournal-example
 - key_count: 6
-  name: Navision Createpurchaseinvoice Example
+  name: Microsoft Dynamics NAV Createpurchaseinvoice Example
   slug: navision-createpurchaseinvoice-example
 - key_count: 6
-  name: Navision Createpurchaseorder Example
+  name: Microsoft Dynamics NAV Createpurchaseorder Example
   slug: navision-createpurchaseorder-example
 - key_count: 6
-  name: Navision Createsalesinvoice Example
+  name: Microsoft Dynamics NAV Createsalesinvoice Example
   slug: navision-createsalesinvoice-example
 - key_count: 6
-  name: Navision Createsalesorder Example
+  name: Microsoft Dynamics NAV Createsalesorder Example
   slug: navision-createsalesorder-example
 - key_count: 6
-  name: Navision Createuserpermission Example
+  name: Microsoft Dynamics NAV Createuserpermission Example
   slug: navision-createuserpermission-example
 - key_count: 6
-  name: Navision Createvendor Example
+  name: Microsoft Dynamics NAV Createvendor Example
   slug: navision-createvendor-example
 - key_count: 6
-  name: Navision Deleteenvironment Example
+  name: Microsoft Dynamics NAV Deleteenvironment Example
   slug: navision-deleteenvironment-example
 - key_count: 6
-  name: Navision Getaccount Example
+  name: Microsoft Dynamics NAV Getaccount Example
   slug: navision-getaccount-example
 - key_count: 6
-  name: Navision Getallenvironmentsstorage Example
+  name: Microsoft Dynamics NAV Getallenvironmentsstorage Example
   slug: navision-getallenvironmentsstorage-example
 - key_count: 6
-  name: Navision Getautomationcompany Example
+  name: Microsoft Dynamics NAV Getautomationcompany Example
   slug: navision-getautomationcompany-example
 - key_count: 6
-  name: Navision Getavailablerestoreperiods Example
+  name: Microsoft Dynamics NAV Getavailablerestoreperiods Example
   slug: navision-getavailablerestoreperiods-example
 - key_count: 6
-  name: Navision Getcustomer Example
+  name: Microsoft Dynamics NAV Getcustomer Example
   slug: navision-getcustomer-example
 - key_count: 6
-  name: Navision Getenvironment Example
+  name: Microsoft Dynamics NAV Getenvironment Example
   slug: navision-getenvironment-example
 - key_count: 6
-  name: Navision Getenvironmentsettings Example
+  name: Microsoft Dynamics NAV Getenvironmentsettings Example
   slug: navision-getenvironmentsettings-example
 - key_count: 6
-  name: Navision Getenvironmentstorage Example
+  name: Microsoft Dynamics NAV Getenvironmentstorage Example
   slug: navision-getenvironmentstorage-example
 - key_count: 6
-  name: Navision Getitem Example
+  name: Microsoft Dynamics NAV Getitem Example
   slug: navision-getitem-example
 - key_count: 6
-  name: Navision Getpurchaseorder Example
+  name: Microsoft Dynamics NAV Getpurchaseorder Example
   slug: navision-getpurchaseorder-example
 - key_count: 6
-  name: Navision Getquotas Example
+  name: Microsoft Dynamics NAV Getquotas Example
   slug: navision-getquotas-example
 - key_count: 6
-  name: Navision Getsalesorder Example
+  name: Microsoft Dynamics NAV Getsalesorder Example
   slug: navision-getsalesorder-example
 - key_count: 6
-  name: Navision Getscheduledupgrade Example
+  name: Microsoft Dynamics NAV Getscheduledupgrade Example
   slug: navision-getscheduledupgrade-example
 - key_count: 6
-  name: Navision Getsupportsettings Example
+  name: Microsoft Dynamics NAV Getsupportsettings Example
   slug: navision-getsupportsettings-example
 - key_count: 6
-  name: Navision Getuser Example
+  name: Microsoft Dynamics NAV Getuser Example
   slug: navision-getuser-example
 - key_count: 6
-  name: Navision Getvendor Example
+  name: Microsoft Dynamics NAV Getvendor Example
   slug: navision-getvendor-example
 - key_count: 6
-  name: Navision Installapp Example
+  name: Microsoft Dynamics NAV Installapp Example
   slug: navision-installapp-example
 - key_count: 6
-  name: Navision Listaccounts Example
+  name: Microsoft Dynamics NAV Listaccounts Example
   slug: navision-listaccounts-example
 - key_count: 6
-  name: Navision Listallenvironmentoperations Example
+  name: Microsoft Dynamics NAV Listallenvironmentoperations Example
   slug: navision-listallenvironmentoperations-example
 - key_count: 6
-  name: Navision Listallenvironments Example
+  name: Microsoft Dynamics NAV Listallenvironments Example
   slug: navision-listallenvironments-example
 - key_count: 6
-  name: Navision Listautomationcompanies Example
+  name: Microsoft Dynamics NAV Listautomationcompanies Example
   slug: navision-listautomationcompanies-example
 - key_count: 6
-  name: Navision Listavailablecountries Example
+  name: Microsoft Dynamics NAV Listavailablecountries Example
   slug: navision-listavailablecountries-example
 - key_count: 6
-  name: Navision Listavailableversions Example
+  name: Microsoft Dynamics NAV Listavailableversions Example
   slug: navision-listavailableversions-example
 - key_count: 6
-  name: Navision Listcompanies Example
+  name: Microsoft Dynamics NAV Listcompanies Example
   slug: navision-listcompanies-example
 - key_count: 6
-  name: Navision Listconfigurationpackages Example
+  name: Microsoft Dynamics NAV Listconfigurationpackages Example
   slug: navision-listconfigurationpackages-example
 - key_count: 6
-  name: Navision Listcountriesregions Example
+  name: Microsoft Dynamics NAV Listcountriesregions Example
   slug: navision-listcountriesregions-example
 - key_count: 6
-  name: Navision Listcurrencies Example
+  name: Microsoft Dynamics NAV Listcurrencies Example
   slug: navision-listcurrencies-example
 - key_count: 6
-  name: Navision Listcustomerpaymentjournals Example
+  name: Microsoft Dynamics NAV Listcustomerpaymentjournals Example
   slug: navision-listcustomerpaymentjournals-example
 - key_count: 6
-  name: Navision Listcustomers Example
+  name: Microsoft Dynamics NAV Listcustomers Example
   slug: navision-listcustomers-example
 - key_count: 6
-  name: Navision Listdimensions Example
+  name: Microsoft Dynamics NAV Listdimensions Example
   slug: navision-listdimensions-example
 - key_count: 6
-  name: Navision Listemployees Example
+  name: Microsoft Dynamics NAV Listemployees Example
   slug: navision-listemployees-example
 - key_count: 6
-  name: Navision Listenvironmentoperations Example
+  name: Microsoft Dynamics NAV Listenvironmentoperations Example
   slug: navision-listenvironmentoperations-example
 - key_count: 6
-  name: Navision Listenvironments Example
+  name: Microsoft Dynamics NAV Listenvironments Example
   slug: navision-listenvironments-example
 - key_count: 6
-  name: Navision Listextensiondeploymentstatuses Example
+  name: Microsoft Dynamics NAV Listextensiondeploymentstatuses Example
   slug: navision-listextensiondeploymentstatuses-example
 - key_count: 6
-  name: Navision Listextensions Example
+  name: Microsoft Dynamics NAV Listextensions Example
   slug: navision-listextensions-example
 - key_count: 6
-  name: Navision Listfeatures Example
+  name: Microsoft Dynamics NAV Listfeatures Example
   slug: navision-listfeatures-example
 - key_count: 6
-  name: Navision Listgeneralledgerentries Example
+  name: Microsoft Dynamics NAV Listgeneralledgerentries Example
   slug: navision-listgeneralledgerentries-example
 - key_count: 6
-  name: Navision Listinstalledapps Example
+  name: Microsoft Dynamics NAV Listinstalledapps Example
   slug: navision-listinstalledapps-example
 - key_count: 6
-  name: Navision Listitemcategories Example
+  name: Microsoft Dynamics NAV Listitemcategories Example
   slug: navision-listitemcategories-example
 - key_count: 6
-  name: Navision Listitems Example
+  name: Microsoft Dynamics NAV Listitems Example
   slug: navision-listitems-example
 - key_count: 6
-  name: Navision Listjournallines Example
+  name: Microsoft Dynamics NAV Listjournallines Example
   slug: navision-listjournallines-example
 - key_count: 6
-  name: Navision Listjournals Example
+  name: Microsoft Dynamics NAV Listjournals Example
   slug: navision-listjournals-example
 - key_count: 6
-  name: Navision Listnotificationrecipients Example
+  name: Microsoft Dynamics NAV Listnotificationrecipients Example
   slug: navision-listnotificationrecipients-example
 - key_count: 6
-  name: Navision Listpaymentmethods Example
+  name: Microsoft Dynamics NAV Listpaymentmethods Example
   slug: navision-listpaymentmethods-example
 - key_count: 6
-  name: Navision Listpaymentterms Example
+  name: Microsoft Dynamics NAV Listpaymentterms Example
   slug: navision-listpaymentterms-example
 - key_count: 6
-  name: Navision Listpermissionsets Example
+  name: Microsoft Dynamics NAV Listpermissionsets Example
   slug: navision-listpermissionsets-example
 - key_count: 6
-  name: Navision Listprofiles Example
+  name: Microsoft Dynamics NAV Listprofiles Example
   slug: navision-listprofiles-example
 - key_count: 6
-  name: Navision Listpurchaseinvoices Example
+  name: Microsoft Dynamics NAV Listpurchaseinvoices Example
   slug: navision-listpurchaseinvoices-example
 - key_count: 6
-  name: Navision Listpurchaseorderlines Example
+  name: Microsoft Dynamics NAV Listpurchaseorderlines Example
   slug: navision-listpurchaseorderlines-example
 - key_count: 6
-  name: Navision Listpurchaseorders Example
+  name: Microsoft Dynamics NAV Listpurchaseorders Example
   slug: navision-listpurchaseorders-example
 - key_count: 6
-  name: Navision Listsalesinvoices Example
+  name: Microsoft Dynamics NAV Listsalesinvoices Example
   slug: navision-listsalesinvoices-example
 - key_count: 6
-  name: Navision Listsalesorderlines Example
+  name: Microsoft Dynamics NAV Listsalesorderlines Example
   slug: navision-listsalesorderlines-example
 - key_count: 6
-  name: Navision Listsalesorders Example
+  name: Microsoft Dynamics NAV Listsalesorders Example
   slug: navision-listsalesorders-example
 - key_count: 6
-  name: Navision Listscheduledjobs Example
+  name: Microsoft Dynamics NAV Listscheduledjobs Example
   slug: navision-listscheduledjobs-example
 - key_count: 6
-  name: Navision Listsecuritygroups Example
+  name: Microsoft Dynamics NAV Listsecuritygroups Example
   slug: navision-listsecuritygroups-example
 - key_count: 6
-  name: Navision Listuserpermissions Example
+  name: Microsoft Dynamics NAV Listuserpermissions Example
   slug: navision-listuserpermissions-example
 - key_count: 6
-  name: Navision Listusers Example
+  name: Microsoft Dynamics NAV Listusers Example
   slug: navision-listusers-example
 - key_count: 6
-  name: Navision Listvendorpaymentjournals Example
+  name: Microsoft Dynamics NAV Listvendorpaymentjournals Example
   slug: navision-listvendorpaymentjournals-example
 - key_count: 6
-  name: Navision Listvendors Example
+  name: Microsoft Dynamics NAV Listvendors Example
   slug: navision-listvendors-example
 - key_count: 6
-  name: Navision Recoverenvironment Example
+  name: Microsoft Dynamics NAV Recoverenvironment Example
   slug: navision-recoverenvironment-example
 - key_count: 6
-  name: Navision Renameenvironment Example
+  name: Microsoft Dynamics NAV Renameenvironment Example
   slug: navision-renameenvironment-example
 - key_count: 6
-  name: Navision Restoreenvironment Example
+  name: Microsoft Dynamics NAV Restoreenvironment Example
   slug: navision-restoreenvironment-example
 - key_count: 6
-  name: Navision Setappinsightskey Example
+  name: Microsoft Dynamics NAV Setappinsightskey Example
   slug: navision-setappinsightskey-example
 - key_count: 6
-  name: Navision Setupdatesettings Example
+  name: Microsoft Dynamics NAV Setupdatesettings Example
   slug: navision-setupdatesettings-example
 - key_count: 6
-  name: Navision Uninstallapp Example
+  name: Microsoft Dynamics NAV Uninstallapp Example
   slug: navision-uninstallapp-example
 - key_count: 6
-  name: Navision Updateapp Example
+  name: Microsoft Dynamics NAV Updateapp Example
   slug: navision-updateapp-example
 - key_count: 6
-  name: Navision Updateautomationcompany Example
+  name: Microsoft Dynamics NAV Updateautomationcompany Example
   slug: navision-updateautomationcompany-example
 - key_count: 6
-  name: Navision Updatecustomer Example
+  name: Microsoft Dynamics NAV Updatecustomer Example
   slug: navision-updatecustomer-example
 - key_count: 6
-  name: Navision Updateitem Example
+  name: Microsoft Dynamics NAV Updateitem Example
   slug: navision-updateitem-example
 - key_count: 6
-  name: Navision Updatepurchaseorder Example
+  name: Microsoft Dynamics NAV Updatepurchaseorder Example
   slug: navision-updatepurchaseorder-example
 - key_count: 6
-  name: Navision Updatesalesorder Example
+  name: Microsoft Dynamics NAV Updatesalesorder Example
   slug: navision-updatesalesorder-example
 - key_count: 6
-  name: Navision Updateuser Example
+  name: Microsoft Dynamics NAV Updateuser Example
   slug: navision-updateuser-example
 - key_count: 6
-  name: Navision Updatevendor Example
+  name: Microsoft Dynamics NAV Updatevendor Example
   slug: navision-updatevendor-example
 - key_count: 6
-  name: Navision Uploadconfigurationpackagefile Example
+  name: Microsoft Dynamics NAV Uploadconfigurationpackagefile Example
   slug: navision-uploadconfigurationpackagefile-example
 - key_count: 6
-  name: Navision Uploadextensionfile Example
+  name: Microsoft Dynamics NAV Uploadextensionfile Example
   slug: navision-uploadextensionfile-example
 features:
 - description: General ledger, accounts payable/receivable, bank reconciliation, and financial reporting
@@ -1301,7 +1711,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Navision Finops
+  name: Microsoft Dynamics NAV Finops
   primary_unit: user
   service_category: ''
   slug: navision-finops
@@ -2129,7 +2539,7 @@ json_structures:
 - name: Business Central V2 Vendor Update Structure
   property_count: 12
   slug: business-central-v2-vendor-update-structure
-- name: Navision Structure
+- name: Microsoft Dynamics NAV Structure
   property_count: 0
   slug: navision-structure
 jsonld:
@@ -2158,24 +2568,24 @@ modified: '2026-05-19'
 name: Microsoft Dynamics NAV
 nav: Providers
 network: true
-overview: 'Microsoft Dynamics NAV publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, App Management API, Available Applications API, and 37 more. Tagged areas include Business Management, Dynamics NAV, ERP, Finance, and Inventory.
+overview: 'Microsoft Dynamics NAV publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Accounts API, App Management API, Available Applications API, and 37 more. Tagged areas include Business Management, Dynamics NAV, ERP, Finance, and Inventory.
 
 
   The Microsoft Dynamics NAV catalog on APIs.io includes 5 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Dynamics NAV''s developer surface includes changelog, support, authentication, developer portal, documentation, getting-started guide, engineering blog, and 74 more developer resources.'
+  Microsoft Dynamics NAV''s developer surface includes changelog, support, authentication, developer portal, documentation, getting-started guide, engineering blog, and 75 more developer resources.'
 plans:
-- name: Navision Plans Pricing
+- name: Microsoft Dynamics NAV Plans Pricing
   plan_count: 6
   slug: navision-plans-pricing
-- name: Navision Price Estimates
+- name: Microsoft Dynamics NAV Price Estimates
   plan_count: 0
   slug: navision-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Navision Rate Limits
+  name: Microsoft Dynamics NAV Rate Limits
   slug: navision-rate-limits
 rules:
 - authorship: generated
@@ -2214,29 +2624,46 @@ rules:
     warn: 7
   slug: navision-spectral-rules
 scopes:
-- name: Navision Scopes
+- name: Microsoft Dynamics NAV Scopes
   scope_count: 1
   slug: navision-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 73.9
+  composite: 74.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.35
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 41
     catalog_earned: 92.0
     catalog_earned_first_party: 20.0
     catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 70.3
-    developer_ergonomics: 60.7
-    discoverability: 80.4
-    operational_transparency: 65.8
-  previous_composite: 65.7
+    contract_quality: 78.7
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 66.7
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2252,28 +2679,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/navision/navision-2026-06-20T190101.png
 security:
 - kind: authentication
-  name: Navision Authentication
+  name: Microsoft Dynamics NAV Authentication
   slug: navision-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Navision Domain Security
+  name: Microsoft Dynamics NAV Domain Security
   slug: navision-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Navision Vulnerability Disclosure
+  name: Microsoft Dynamics NAV Vulnerability Disclosure
   slug: navision-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Navision Trust Center
+  name: Microsoft Dynamics NAV Trust Center
   slug: navision-trust-center
   summary_line: GDPR
 slug: navision

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Aci Dev Agentic Access
+  name: ACI.dev Agentic Access
   operation_count: 15
   slug: aci-dev-agentic-access
   summary_line: 15 operations · 5 acting
@@ -231,13 +235,13 @@ created: '2026-05-25'
 description: ACI.dev (Aipolabs Agent-Computer Interface) is an open-source tool-calling platform that hooks AI agents into 600+ pre-built tools through direct function calling or a unified Model Context Protocol server. Maintained by Aipotheosis Labs (Aipolabs) under Apache 2.0, ACI provides multi-tenant OAuth2 and API-key authentication, per-project App Configurations, natural-language permission guardrails, OpenAI- and Anthropic-compatible function definitions, Python and TypeScript SDKs, and the unified aci-mcp server with ACI_SEARCH_FUNCTIONS and ACI_EXECUTE_FUNCTION meta-tools. The sister project Gate22 adds an open-source MCP gateway and control plane for governing which tools agents can use, what they can do, and how it is audited.
 examples:
 - key_count: 2
-  name: Aci Dev Execute Function Example
+  name: ACI.dev Execute Function Example
   slug: aci-dev-execute-function-example
 - key_count: 2
-  name: Aci Dev Link Oauth2 Account Example
+  name: ACI.dev Link Oauth2 Account Example
   slug: aci-dev-link-oauth2-account-example
 - key_count: 2
-  name: Aci Dev Search Functions Example
+  name: ACI.dev Search Functions Example
   slug: aci-dev-search-functions-example
 features:
 - 600+ pre-built App integrations (Slack, Gmail, Zendesk, GitHub, Notion, Stripe, and more)
@@ -297,14 +301,14 @@ modified: '2026-05-25'
 name: ACI.dev
 nav: Providers
 network: true
-overview: 'ACI.dev publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Configurations API, Apps API, Functions API, and 1 more. Tagged areas include Agent Infrastructure, Agents, Artificial Intelligence, Function Calling, and MCP.
+overview: 'ACI.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including App Configurations API, Apps API, Functions API, and 1 more. Tagged areas include Agent Infrastructure, Agents, Artificial Intelligence, Function Calling, and MCP.
 
 
   The ACI.dev catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   ACI.dev''s developer surface includes authentication, developer portal, documentation, getting-started guide, and 30 more developer resources.'
-random_paper: 17
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -331,9 +335,26 @@ rules:
   slug: aci-dev-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.36
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -343,11 +364,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 65.1
+    contract_quality: 72.9
     developer_ergonomics: 50.0
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 35.0
+    operational_transparency: 4.8
+  previous_composite: 36.4
   provenance:
     agentic_access: derived
     contracts:
@@ -360,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -370,11 +391,11 @@ score:
 screenshot: https://apis.io/screenshots/aci-dev/aci-dev-2026-06-20T163831.png
 security:
 - kind: authentication
-  name: Aci Dev Authentication
+  name: ACI.dev Authentication
   slug: aci-dev-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aci Dev Domain Security
+  name: ACI.dev Domain Security
   slug: aci-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aci-dev
@@ -387,7 +408,7 @@ tags:
 - OAuth
 - Open Source
 - Tool Calling
-- VibeOps
+- Vibe Ops
 - Authentication
 website: https://www.aci.dev/
 ---

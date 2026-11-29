@@ -1,12 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Partner-only PMS integrations · no public developer API
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - security
+  - review
   trial: false
   try_now: false
 agent_readiness:
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -124,6 +128,31 @@ common:
   title: ''
   type: Security
   url: security/healthengine-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/healthengine/terms/healthengine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/healthengine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/healthengine/privacy/healthengine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/healthengine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/healthengine/eligibility/healthengine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/healthengine-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/healthengine/ai-preferences/healthengine-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/healthengine-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/healthengine/data-license/healthengine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/healthengine-data-license.yml
 created: '2026-07-24'
 description: HealthEngine is Australia's largest consumer healthcare marketplace and patient-engagement platform, founded in 2006 and headquartered in Perth, Western Australia. Its consumer app and website let millions of Australians search a national directory of primary-care providers and book, manage, and attend appointments (including telehealth) across GP, dental, allied-health, and specialist practices. For practices, HealthEngine sells a SaaS suite - GP Complete, Patient Connect, Online Booking, Appointment Reminders and Recalls, Featured Listings, online payments, patient reviews, and Scripts - that plugs into the practice's existing software. It maintains private, real-time integrations into 25+ Australian practice management systems (Best Practice / Bp Premier, MedicalDirector Pracsoft, Zedmed, Cliniko, Genie, Gentu, Medtech, Nookal, PracSuite, Dental4Windows, and others) so appointment availability and bookings sync directly with the front desk. Home market is Australia. HealthEngine
   does NOT publish a public developer portal, REST OpenAPI, or HL7 FHIR endpoint - its API surface is a set of gated, partner-only PMS integrations rather than a self-serve developer program, so this profile is an honest identity stub with no public machine-readable contract to harvest.
@@ -136,34 +165,45 @@ network: true
 overview: 'HealthEngine is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Australia, Patient Engagement, and Appointment Booking.
 
 
-  HealthEngine''s developer surface includes developer portal, engineering blog, support, and 16 more developer resources.'
+  HealthEngine''s developer surface includes developer portal, engineering blog, support, and 21 more developer resources.'
 plans:
-- name: Healthengine Plans Pricing
+- name: HealthEngine Plans Pricing
   plan_count: 0
   slug: healthengine-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Healthengine Rate Limits
+  name: HealthEngine Rate Limits
   slug: healthengine-rate-limits
 score:
   band: emerging
-  composite: 13.9
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 15.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.48
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 49.1
-    operational_transparency: 10.5
+    developer_ergonomics: 16.7
+    discoverability: 50.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -171,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 14.5
+  previous_composite: 16.5
   provenance:
     mcp: derived
   regulatory:
@@ -180,8 +220,8 @@ score:
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -190,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/healthengine/healthengine-2026-07-25T220836.png
 security:
 - kind: domain-security
-  name: Healthengine Domain Security
+  name: HealthEngine Domain Security
   slug: healthengine-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Healthengine Vulnerability Disclosure
+  name: HealthEngine Vulnerability Disclosure
   slug: healthengine-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: healthengine

@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 1
@@ -52,11 +56,54 @@ apis:
   baseurl_source: declared
   description: Originate, control and read call records and recordings.
   name: Dialpad Calls API
+  phrasing_intents:
+  - id: initiateCall
+    intent: Start an outbound call
+    question: How do I dial a number from my app through Dialpad?
+  - id: getCall
+    intent: Get a call's status or details
+    question: Is a particular call still in progress?
+  - id: listCalls
+    intent: List concluded calls
+    question: Which calls have already ended?
+  - id: transferCall
+    intent: Transfer an active call
+    question: How do I transfer a live call to another person?
+  - id: hangupCall
+    intent: End a call
+    question: How do I hang up a call?
+  - id: addCallParticipants
+    intent: Add participants to a call
+    question: How do I add someone to an ongoing call?
+  - id: setCallLabels
+    intent: Label a call
+    question: How do I tag a call with a label?
+  phrasing_ops: 7
   slug: dialpad-calls-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: Provision and manage users, offices and groups.
   name: Dialpad Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List company users
+    question: Which users are in my company?
+  - id: createUser
+    intent: Create a company user
+    question: How do I add a new employee to Dialpad?
+  - id: getUser
+    intent: Get a company user
+    question: What are the details of one user?
+  - id: updateUser
+    intent: Update a company user
+    question: Can I change a user's details?
+  - id: deleteUser
+    intent: Delete a company user
+    question: How do I remove a user from the company?
+  - id: initiateUserCall
+    intent: Call on behalf of a user
+    question: How do I make a call from a user's line?
+  phrasing_ops: 6
   slug: dialpad-users-api
 - description: Manage phone numbers including main lines and assignment.
   name: Dialpad Numbers API
@@ -79,46 +126,178 @@ apis:
   baseurl_source: declared
   description: The Calls API from Dialpad — 7 operation(s) for calls.
   name: Dialpad Calls API
+  phrasing_intents:
+  - id: initiateCall
+    intent: Start an outbound call
+    question: How do I dial a number from my app through Dialpad?
+  - id: getCall
+    intent: Get a call's status or details
+    question: Is a particular call still in progress?
+  - id: listCalls
+    intent: List concluded calls
+    question: Which calls have already ended?
+  - id: transferCall
+    intent: Transfer an active call
+    question: How do I transfer a live call to another person?
+  - id: hangupCall
+    intent: End a call
+    question: How do I hang up a call?
+  - id: addCallParticipants
+    intent: Add participants to a call
+    question: How do I add someone to an ongoing call?
+  - id: setCallLabels
+    intent: Label a call
+    question: How do I tag a call with a label?
+  phrasing_ops: 7
   slug: dialpad-calls-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Contacts API from Dialpad — 2 operation(s) for contacts.
   name: Dialpad Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: Who are the contacts in my Dialpad account?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new contact to Dialpad?
+  - id: getContact
+    intent: Get a contact
+    question: What details are stored for one contact?
+  - id: updateContact
+    intent: Update a contact
+    question: Can I edit an existing contact's details?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from Dialpad?
+  phrasing_ops: 5
   slug: dialpad-contacts-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Offices API from Dialpad — 2 operation(s) for offices.
   name: Dialpad Offices API
+  phrasing_intents:
+  - id: listOffices
+    intent: List offices
+    question: Which offices exist in my Dialpad account?
+  - id: createOffice
+    intent: Create a secondary office
+    question: How do I add a new office location?
+  - id: getOffice
+    intent: Get an office
+    question: What are the details of one office?
+  - id: updateOffice
+    intent: Update an office
+    question: How do I change an office's details?
+  phrasing_ops: 4
   slug: dialpad-offices-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Recordings API from Dialpad — 2 operation(s) for recordings.
   name: Dialpad Recordings API
+  phrasing_intents:
+  - id: createRecordingShareLink
+    intent: Create a share link for a recording
+    question: How do I generate a link so someone can share a call recording?
+  - id: getRecordingShareLink
+    intent: Get a recording share link
+    question: What is the status of a recording share link I created?
+  phrasing_ops: 2
   slug: dialpad-recordings-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Rooms API from Dialpad — 2 operation(s) for rooms.
   name: Dialpad Rooms API
+  phrasing_intents:
+  - id: listRooms
+    intent: List conference rooms
+    question: Which conference rooms exist in my account?
+  - id: createRoom
+    intent: Create a conference room
+    question: How do I add a new conference room?
+  - id: getRoom
+    intent: Get a conference room
+    question: What are the details of one conference room?
+  - id: updateRoom
+    intent: Update a conference room
+    question: How do I rename or change a conference room?
+  phrasing_ops: 4
   slug: dialpad-rooms-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Subscriptions API from Dialpad — 3 operation(s) for subscriptions.
   name: Dialpad Subscriptions API
+  phrasing_intents:
+  - id: subscribeCallEvents
+    intent: Subscribe to call events
+    question: How do I get notified when a call starts or ends?
+  - id: subscribeSmsEvents
+    intent: Subscribe to SMS events
+    question: How do I get notified when an SMS is sent or received?
+  - id: subscribeContactEvents
+    intent: Subscribe to contact events
+    question: How do I get notified when a contact is added or updated?
+  phrasing_ops: 3
   slug: dialpad-subscriptions-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Transcripts API from Dialpad — 2 operation(s) for transcripts.
   name: Dialpad Transcripts API
+  phrasing_intents:
+  - id: getTranscript
+    intent: Get a call's transcript text
+    question: Can I read the full transcript of a call?
+  - id: getTranscriptUrl
+    intent: Get a link to a call's transcript
+    question: Where can I download the transcript of a call?
+  phrasing_ops: 2
   slug: dialpad-transcripts-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Users API from Dialpad — 3 operation(s) for users.
   name: Dialpad Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List company users
+    question: Which users are in my company?
+  - id: createUser
+    intent: Create a company user
+    question: How do I add a new employee to Dialpad?
+  - id: getUser
+    intent: Get a company user
+    question: What are the details of one user?
+  - id: updateUser
+    intent: Update a company user
+    question: Can I change a user's details?
+  - id: deleteUser
+    intent: Delete a company user
+    question: How do I remove a user from the company?
+  - id: initiateUserCall
+    intent: Call on behalf of a user
+    question: How do I make a call from a user's line?
+  phrasing_ops: 6
   slug: dialpad-users-api
 - baseURL: https://dialpad.com/api/v2
   baseurl_source: declared
   description: The Webhooks API from Dialpad — 2 operation(s) for webhooks.
   name: Dialpad Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send event notifications to my own URL?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and events does a specific webhook subscribe to?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop event notifications by removing a webhook?
+  phrasing_ops: 5
   slug: dialpad-webhooks-api
 artifact_total: 36
 collections:
@@ -156,6 +335,11 @@ collections:
   name: Dialpad API
   slug: open-dialpad
 common:
+- group: other
+  href: https://artifacts.apis.io/dialpad/capabilities/dialpad-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dialpad-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -232,18 +416,18 @@ modified: '2026-10-06'
 name: Dialpad
 nav: Providers
 network: true
-overview: 'Dialpad publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Users API, Webhooks API, and 13 more. Tagged areas include Communications, Voice, Artificial Intelligence, Contact Center, and UCaaS.
+overview: 'Dialpad publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Calls API, Users API, Webhooks API, and 13 more. Tagged areas include Communications, Voice, Artificial Intelligence, Contact Center, and UCaaS.
 
 
   The Dialpad catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dialpad''s developer surface includes engineering blog, authentication, and 11 more developer resources.'
+  Dialpad''s developer surface includes engineering blog, authentication, and 12 more developer resources.'
 plans:
 - name: Dialpad Plans Pricing
   plan_count: 1
   slug: dialpad-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Dialpad Rate Limits
@@ -264,22 +448,39 @@ rules:
 score:
   band: thin
   composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.68
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 54.6
+    contract_quality: 56.4
     developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 30.7
+    operational_transparency: 19.0
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -293,8 +494,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

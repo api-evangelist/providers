@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.0
-  scored_at: '2026-11-06'
+  score: 14.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://plg-api.preciser.io/v1
@@ -137,6 +141,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/preciser-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/preciser/privacy/preciser-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/preciser-privacy-policy.yml
 created: '2026-07-17'
 description: Preciser is an AI and computer-vision sports analytics platform that automatically converts basketball and baseball game footage into statistics, trends, and player insights, removing the traditionally manual work of video tagging. Its three-part product covers Capture (InstaStats converts video to stats), Analyze (a Data Management System that generates statistics and insights), and Monetize (APIs that expose live stats feeds and widgets). The Preciser API advertises game chart-data and opponent-team-data endpoints under https://plg-api.preciser.io/v1. The company reports roughly 85% average accuracy, a two-hour average turnaround per game, and 10x faster analysis than manual tagging. Preciser is backed by 500 Global and the NVIDIA Inception Program.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/preciser.png
@@ -145,14 +154,14 @@ modified: '2026-07-20'
 name: Preciser
 nav: Providers
 network: true
-overview: 'Preciser publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Chart Data API and Opp Team Data API. Tagged areas include Company, Sports, Sports Analytics, Computer Vision, and Artificial Intelligence.
+overview: 'Preciser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Chart Data API and Opp Team Data API. Tagged areas include Company, Sports, Sports Analytics, Computer Vision, and Artificial Intelligence.
 
 
   The Preciser catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Preciser''s developer surface includes API reference, engineering blog, signup flow, support, and 14 more developer resources.'
-random_paper: 21
+  Preciser''s developer surface includes API reference, engineering blog, signup flow, support, and 15 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -168,9 +177,20 @@ rules:
   slug: preciser-rules
 score:
   band: emerging
-  composite: 19.9
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 23.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.45
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -178,13 +198,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 50.7
     developer_ergonomics: 0.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 19.9
+  previous_composite: 21.4
   provenance:
     conformance: derived
     contracts:
@@ -198,9 +218,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

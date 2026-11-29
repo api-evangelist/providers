@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Solsten assessment and persona platform. Documented operations cover listing users who completed an assessment (paged, 500 per page, one-hour cache), checking a single user's assessme
@@ -174,7 +178,7 @@ description: Solsten (originally 12traits) is a Berlin- and Minneapolis-based ps
 finops:
 - has_sources: true
   method: derived
-  name: 12Traits Finops
+  name: Solsten Finops
   primary_unit: ''
   service_category: ''
   slug: 12traits-finops
@@ -193,19 +197,30 @@ overview: 'Solsten is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   Solsten''s developer surface includes documentation, API reference, support, engineering blog, authentication, and 21 more developer resources.'
 plans:
-- name: 12Traits Plans Pricing
+- name: Solsten Plans Pricing
   plan_count: 0
   slug: 12traits-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: 12Traits Rate Limits
+  name: Solsten Rate Limits
   slug: 12traits-rate-limits
 score:
   band: developing
-  composite: 40.8
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 37.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.52
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -213,12 +228,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,7 +241,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.8
+  previous_composite: 40.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -240,8 +255,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -250,15 +265,15 @@ score:
 screenshot: https://apis.io/screenshots/12traits/12traits-2026-10-11T092004.png
 security:
 - kind: authentication
-  name: 12Traits Authentication
+  name: Solsten Authentication
   slug: 12traits-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: 12Traits Domain Security
+  name: Solsten Domain Security
   slug: 12traits-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: 12Traits Vulnerability Disclosure
+  name: Solsten Vulnerability Disclosure
   slug: 12traits-vulnerability-disclosure
   summary_line: Hackerone
 slug: 12traits

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -361,14 +365,14 @@ modified: '2026-07-19'
 name: Instance
 nav: Providers
 network: true
-overview: 'Instance publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archive API, Audit API, Batch API, and 25 more. Tagged areas include Company, Robotics, Machine Learning, Verification, and Evaluation.
+overview: 'Instance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Archive API, Audit API, Batch API, and 25 more. Tagged areas include Company, Robotics, Machine Learning, Verification, and Evaluation.
 
 
   The Instance catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Instance''s developer surface includes support and 16 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -384,9 +388,26 @@ rules:
   slug: instance-rules
 score:
   band: emerging
-  composite: 18.9
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.38
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -396,11 +417,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 38.1
+    contract_quality: 43.5
     developer_ergonomics: 6.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 18.9
+  previous_composite: 19.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,9 +437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

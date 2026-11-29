@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.pathmind.com
@@ -154,14 +158,14 @@ modified: '2026-09-15'
 name: Pathmind
 nav: Providers
 network: true
-overview: 'Pathmind publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Model Upload API and Projects API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Reinforcement Learning, and Simulation.
+overview: 'Pathmind publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Model Upload API and Projects API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Reinforcement Learning, and Simulation.
 
 
   The Pathmind catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Pathmind''s developer surface includes documentation, API reference, changelog, and 16 more developer resources.'
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -179,7 +183,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -211,9 +215,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -221,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/skymind/skymind-2026-09-02T155819.png
 security:
 - kind: authentication
-  name: Skymind Authentication
+  name: Pathmind Authentication
   slug: skymind-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Skymind Domain Security
+  name: Pathmind Domain Security
   slug: skymind-domain-security
   summary_line: TLSv1.3
 skill_count: 1

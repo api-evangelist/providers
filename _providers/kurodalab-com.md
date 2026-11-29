@@ -1,0 +1,162 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/kurodalab-com/well-known/kurodalab-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kurodalab-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kurodalab-com/hosts/kurodalab-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kurodalab-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kurodalab-com/vendors/kurodalab-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kurodalab-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/kurodalab-com/security/kurodalab-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kurodalab-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kurodalab.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://kurodalab.com/en/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://kurodalab.com/approval-link/
+created: '2026-11-14'
+description: KurodaLab is a personal product studio based in Japan that creates small, thoughtful tools using web, mobile, and AI technologies to simplify everyday tasks. Their mission focuses on reducing repetitive hassles, emphasizing safety, honesty, and user-friendly design. They offer tools like approval link management and shipping sheet automation, aiming to improve workflow without demanding excessive effort from users.
+layout: provider
+modified: '2026-11-14'
+name: KurodaLab
+nav: Providers
+network: true
+overview: 'KurodaLab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Personal Product Studio, Japan, Artificial Intelligence, Web, and Mobile.
+
+
+  KurodaLab''s developer surface includes documentation, getting-started guide, and 5 more developer resources.'
+random_paper: 13
+score:
+  band: minimal
+  composite: 7.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 8.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.3
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 44.6
+    operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - japan
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - japan-korea
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 7.3
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: KurodaLab Domain Security
+  slug: kurodalab-com-domain-security
+  summary_line: TLSv1.3
+slug: kurodalab-com
+tags:
+- Personal Product Studio
+- Japan
+- Artificial Intelligence
+- Web
+- Mobile
+website: https://kurodalab.com/
+---

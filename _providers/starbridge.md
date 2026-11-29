@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-11-06'
+  score: 61.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://dashboard.starbridge.ai
@@ -268,6 +272,31 @@ common:
   title: ''
   type: Support
   url: mailto:support@starbridge.ai
+- group: commercial
+  href: https://artifacts.apis.io/starbridge/terms/starbridge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/starbridge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/starbridge/privacy/starbridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/starbridge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/starbridge/eligibility/starbridge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/starbridge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/starbridge/ai-preferences/starbridge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/starbridge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/starbridge/data-license/starbridge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/starbridge-data-license.yml
 created: '2026-07-17'
 description: Starbridge is an AI-powered go-to-market and sales-intelligence platform for vendors selling to the public sector and education — government agencies, K-12 school districts, and higher-education institutions. It surfaces early buying signals (RFPs, board meetings, purchases, conferences, contact and job changes), scores and enriches target accounts, and drafts personalized outbound and RFP responses. Starbridge exposes an external REST API (Bearer API keys), Ed25519-signed webhooks, and a hosted OAuth MCP server, plus published Agent Skills, so buyer intelligence can be pulled into CRMs (Salesforce, HubSpot), Slack, Zapier, and AI agents. Backed by Craft Ventures.
 finops:
@@ -288,18 +317,18 @@ modified: '2026-08-14'
 name: Starbridge
 nav: Providers
 network: true
-overview: 'Starbridge publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bridges API, Buyer API, Columns API, and 2 more. Tagged areas include Company, Artificial Intelligence, Sales Intelligence, Go-To-Market, and Public Sector.
+overview: 'Starbridge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Bridges API, Buyer API, Columns API, and 2 more. Tagged areas include Company, Artificial Intelligence, Sales Intelligence, Go-To-Market, and Public Sector.
 
 
   The Starbridge catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Starbridge''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, signup flow, and 31 more developer resources.'
+  Starbridge''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, signup flow, and 36 more developer resources.'
 plans:
 - name: Starbridge Plans Pricing
   plan_count: 0
   slug: starbridge-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Starbridge Rate Limits
@@ -324,23 +353,40 @@ scopes:
   summary_line: 1 scope · authorization_code/device_code
 score:
   band: strong
-  composite: 56.4
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 13.3
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.91
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 63.5
+    contract_quality: 65.5
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 55.0
+    operational_transparency: 40.5
+  previous_composite: 56.9
   provenance:
     conformance: first-party
     contracts:
@@ -355,9 +401,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

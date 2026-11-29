@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'OAI-PMH 2.0 metadata harvesting interface for Research Commons, the university''s open-access institutional repository, on the institution''s own host. Verified live 2026-09-01: verb=Identify returns pr'
@@ -86,6 +90,7 @@ apis:
   slug: university-of-waikato-authentication-api
 - baseURL: https://api.svc.waikato.ac.nz/uowidp/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: OpenID Provider metadata and signing keys.
   name: University of Waikato Discovery API
   slug: university-of-waikato-discovery-api
@@ -218,20 +223,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-waikato/terms/university-of-waikato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-waikato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-waikato/privacy/university-of-waikato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-waikato-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Waikato (Te Whare Wananga o Waikato) is a public research university in Hamilton and Tauranga, Aotearoa New Zealand, founded in 1964. It runs no developer programme, no developer portal and no self-serve public API, and this profile says so plainly. What it does operate itself is narrow but real and unusually well evidenced for this cohort: an OpenID Connect provider of its own on api.svc.waikato.ac.nz/uowidp/v1, publishing a live discovery document and JWKS and used by the university''s own Blazor timetable and its MyWaikato student portal; Research Commons, a DSpace 7.6.5 institutional repository on its own host serving a DSpace REST API and an OAI-PMH 2.0 interface with twelve metadata formats back to 1972; a One-Time Secret API run by IT Services with documented endpoints under HTTP Basic against a Stella account; a Moodle LMS acting as an LTI 1.3 platform with live platform keys; and the UFDL deep-learning framework API from the Computing and Mathematical
   Sciences faculty, alongside four active GitHub organisations (Waikato, waikato-ufdl, waikato-datamining, waikato-llm) that include WEKA. Its identity is federated twice over — a Shibboleth IdP entity registered in Tuakiri since 2012 with REFEDS Research & Scholarship and Sirtfi, exported to eduGAIN, and a Microsoft Entra ID tenant that is the live SAML issuer for eLearn. The university also publishes an llms.txt with explicit attribution and generative-model usage terms, which almost no institution in this cohort does. Everything else that looks like a Waikato API is a tenancy on somebody else''s platform — Symplectic Discovery behind profiles.waikato.ac.nz, Ex Libris Primo VE, Springshare LibGuides behind libraryguides.waikato.ac.nz, and waikato.figshare.com — and is recorded here as a relationship, never as a University of Waikato contract.'
 examples:
 - key_count: 5
-  name: University Of Waikato Protocol Endpoints Example
+  name: University of Waikato Protocol Endpoints Example
   slug: university-of-waikato-protocol-endpoints-example
 - key_count: 3
-  name: University Of Waikato Uowidp Discovery Example
+  name: University of Waikato Uowidp Discovery Example
   slug: university-of-waikato-uowidp-discovery-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Waikato Finops
+  name: University of Waikato Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-waikato-finops
@@ -254,21 +269,21 @@ modified: '2026-09-01'
 name: University of Waikato
 nav: Providers
 network: true
-overview: 'University of Waikato publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Discovery API, Session API, and 13 more. Tagged areas include Education, Higher Education, University, New Zealand, and Research.
+overview: 'University of Waikato publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authentication API, Discovery API, Session API, and 13 more. Tagged areas include Education, Higher Education, University, New Zealand, and Research.
 
 
   The University of Waikato catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Waikato''s developer surface includes GitHub presence, support, engineering blog, authentication, and 24 more developer resources.'
+  University of Waikato''s developer surface includes GitHub presence, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Waikato Plans Pricing
+- name: University of Waikato Plans Pricing
   plan_count: 2
   slug: university-of-waikato-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: University Of Waikato Rate Limits
+  name: University of Waikato Rate Limits
   slug: university-of-waikato-rate-limits
 rules:
 - authorship: generated
@@ -284,28 +299,45 @@ rules:
     warn: 1
   slug: university-of-waikato-rules
 scopes:
-- name: University Of Waikato Scopes
+- name: University of Waikato Scopes
   scope_count: 3
   slug: university-of-waikato-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 27.9
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 18.4
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 17.4
-    contract_quality: 24.1
+    contract_quality: 26.8
     developer_ergonomics: 28.6
     discoverability: 64.3
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +345,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 26.1
+  previous_composite: 28.6
   provenance:
     conformance: first-party
     contracts:
@@ -326,9 +358,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -336,11 +368,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-waikato/university-of-waikato-2026-06-20T200327.png
 security:
 - kind: authentication
-  name: University Of Waikato Authentication
+  name: University of Waikato Authentication
   slug: university-of-waikato-authentication
   summary_line: openIdConnect/http/saml2 · 6 schemes
 - kind: domain-security
-  name: University Of Waikato Domain Security
+  name: University of Waikato Domain Security
   slug: university-of-waikato-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-waikato

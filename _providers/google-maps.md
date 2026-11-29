@@ -22,33 +22,37 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 1
   human_in_the_loop: 0
-  name: Google Maps Agentic Access
-  operation_count: 7
+  name: Google Maps Platform Agentic Access
+  operation_count: 24
   slug: google-maps-agentic-access
-  summary_line: 7 operations
-api_count: 4
+  summary_line: 24 operations · 1 acting
+api_count: 14
 apis:
 - description: Add maps to Android and Wear OS applications with customizable markers, polylines, and user interaction support.
   name: Maps SDK for Android
@@ -155,89 +159,192 @@ apis:
 - description: Google's remote Model Context Protocol server (Maps Experience agent tools) exposing search_places, lookup_weather, compute_routes, resolve_names and resolve_maps_urls to LLM agents, authenticated wit
   name: Grounding Lite MCP Server
   slug: grounding-lite-mcp-server
-- baseURL: https://places.googleapis.com/v1
-  baseurl_source: declared
-  description: Get place predictions based on text input
-  name: Google Maps Platform Autocomplete API
-  slug: google-maps-autocomplete-api
-- baseURL: https://maps.googleapis.com/maps/api
-  baseurl_source: declared
-  description: Route computation between origin and destination
-  name: Google Maps Platform Directions API
-  slug: google-maps-directions-api
-- baseURL: https://maps.googleapis.com/maps/api
-  baseurl_source: declared
-  description: Forward and reverse geocoding operations
-  name: Google Maps Platform Geocoding API
-  slug: google-maps-geocoding-api
-- baseURL: https://places.googleapis.com/v1
-  baseurl_source: declared
-  description: Search for places near a specific location
-  name: Google Maps Platform Nearby Search API
-  slug: google-maps-nearby-search-api
-- baseURL: https://places.googleapis.com/v1
-  baseurl_source: declared
-  description: Access photos associated with places
-  name: Google Maps Platform Photos API
-  slug: google-maps-photos-api
-- baseURL: https://places.googleapis.com/v1
-  baseurl_source: declared
-  description: Get detailed information about a specific place
-  name: Google Maps Platform Place Details API
-  slug: google-maps-place-details-api
-- baseURL: https://places.googleapis.com/v1
-  baseurl_source: declared
-  description: Search for places using a text query
-  name: Google Maps Platform Text Search API
-  slug: google-maps-text-search-api
 - description: Google Maps Platform mobility backend for on-demand trips (TripService, VehicleService) and scheduled last-mile delivery (DeliveryService), published as gRPC/protobuf definitions in googleapis/googlea
   name: Fleet Engine
   slug: fleet-engine
-- baseURL: https://www.googleapis.com
+- baseURL: https://pollen.googleapis.com
   baseurl_source: declared
-  description: The Directions API API from Google Maps Platform — 1 operation(s) for directions api.
-  name: Google Maps Platform Directions API
-  slug: google-maps-directions-api-api
-- baseURL: https://www.googleapis.com
+  description: The Maps Pollen Forecast API from Google Maps Platform — 1 operation(s) for maps pollen forecast.
+  name: Google Maps Platform Maps Pollen Forecast API
+  phrasing_intents:
+  - id: pollen.forecast.lookup
+    intent: Get the pollen forecast for a place
+    question: What will the pollen levels be this week at a location?
+  phrasing_ops: 1
+  slug: google-maps-pollen-forecast-api
+- baseURL: https://addressvalidation.googleapis.com
   baseurl_source: declared
-  description: The Distance Matrix API API from Google Maps Platform — 1 operation(s) for distance matrix api.
-  name: Google Maps Platform Distance Matrix API
-  slug: google-maps-distance-matrix-api-api
-- baseURL: https://www.googleapis.com
+  description: The Address Validation V1 API from Google Maps Platform — 2 operation(s) for address validation v1.
+  name: Google Maps Platform Address Validation V1 API
+  phrasing_intents:
+  - id: addressvalidation.validateAddress
+    intent: Check that a mailing address is real
+    question: How do I check that a customer's mailing address is real and complete?
+  - id: addressvalidation.provideValidationFeedback
+    intent: Report how an address validation turned out
+    question: Can I tell Google which version of the address the customer finally accepted?
+  phrasing_ops: 2
+  slug: google-maps-address-validation-v1-api
+- baseURL: https://airquality.googleapis.com
   baseurl_source: declared
-  description: The Elevation API API from Google Maps Platform — 1 operation(s) for elevation api.
-  name: Google Maps Platform Elevation API
-  slug: google-maps-elevation-api-api
-- baseURL: https://www.googleapis.com
+  description: The Air Quality CurrentConditions API from Google Maps Platform — 1 operation(s) for air quality currentconditions.
+  name: Google Maps Platform Air Quality CurrentConditions API
+  phrasing_intents:
+  - id: airquality.currentConditions.lookup
+    intent: Check the air quality right now at a place
+    question: What is the air quality right now at our office?
+  phrasing_ops: 1
+  slug: google-maps-air-quality-currentconditions-api
+- baseURL: https://airquality.googleapis.com
   baseurl_source: declared
-  description: The Geocoding API API from Google Maps Platform — 1 operation(s) for geocoding api.
-  name: Google Maps Platform Geocoding API
-  slug: google-maps-geocoding-api-api
-- baseURL: https://www.googleapis.com
+  description: The Air Quality Forecast API from Google Maps Platform — 1 operation(s) for air quality forecast.
+  name: Google Maps Platform Air Quality Forecast API
+  phrasing_intents:
+  - id: airquality.forecast.lookup
+    intent: Get the air quality forecast for a place
+    question: Will the air quality be bad at a site over the next few days?
+  phrasing_ops: 1
+  slug: google-maps-air-quality-forecast-api
+- baseURL: https://airquality.googleapis.com
   baseurl_source: declared
-  description: The Geolocation API API from Google Maps Platform — 1 operation(s) for geolocation api.
-  name: Google Maps Platform Geolocation API
-  slug: google-maps-geolocation-api-api
-- baseURL: https://www.googleapis.com
+  description: The Air Quality History API from Google Maps Platform — 1 operation(s) for air quality history.
+  name: Google Maps Platform Air Quality History API
+  phrasing_intents:
+  - id: airquality.history.lookup
+    intent: Get past air quality for a place
+    question: What was the air quality at a location over the last few days?
+  phrasing_ops: 1
+  slug: google-maps-air-quality-history-api
+- baseURL: https://airquality.googleapis.com
   baseurl_source: declared
-  description: The Places API API from Google Maps Platform — 7 operation(s) for places api.
-  name: Google Maps Platform Places API
-  slug: google-maps-places-api-api
-- baseURL: https://www.googleapis.com
+  description: The Air Quality MapTypes API from Google Maps Platform — 1 operation(s) for air quality maptypes.
+  name: Google Maps Platform Air Quality MapTypes API
+  phrasing_intents:
+  - id: airquality.mapTypes.heatmapTiles.lookupHeatmapTile
+    intent: Get an air quality heatmap map tile
+    question: Can I show an air quality heatmap layer on our map?
+  phrasing_ops: 1
+  slug: google-maps-air-quality-maptypes-api
+- baseURL: https://areainsights.googleapis.com
   baseurl_source: declared
-  description: The Roads API API from Google Maps Platform — 2 operation(s) for roads api.
-  name: Google Maps Platform Roads API
-  slug: google-maps-roads-api-api
-- baseURL: https://www.googleapis.com
+  description: The Area Insights V1 API from Google Maps Platform — 1 operation(s) for area insights v1.
+  name: Google Maps Platform Area Insights V1 API
+  phrasing_intents:
+  - id: areainsights.computeInsights
+    intent: Count businesses of a type in an area
+    question: How many coffee shops are there in a neighborhood?
+  phrasing_ops: 1
+  slug: google-maps-area-insights-v1-api
+- baseURL: https://pollen.googleapis.com
   baseurl_source: declared
-  description: The Street View API API from Google Maps Platform — 2 operation(s) for street view api.
-  name: Google Maps Platform Street View API
-  slug: google-maps-street-view-api-api
-- baseURL: https://www.googleapis.com
+  description: The Pollen MapTypes API from Google Maps Platform — 1 operation(s) for pollen maptypes.
+  name: Google Maps Platform Pollen MapTypes API
+  phrasing_intents:
+  - id: pollen.mapTypes.heatmapTiles.lookupHeatmapTile
+    intent: Get a pollen heatmap map tile
+    question: Can I add a pollen heatmap layer to my map?
+  phrasing_ops: 1
+  slug: google-maps-pollen-maptypes-api
+- baseURL: https://solar.googleapis.com
   baseurl_source: declared
-  description: The Time Zone API API from Google Maps Platform — 1 operation(s) for time zone api.
-  name: Google Maps Platform Time Zone API
-  slug: google-maps-time-zone-api-api
+  description: The Solar BuildingInsights API from Google Maps Platform — 1 operation(s) for solar buildinginsights.
+  name: Google Maps Platform Solar BuildingInsights API
+  phrasing_intents:
+  - id: solar.buildingInsights.findClosest
+    intent: Estimate solar potential for a building
+    question: How much solar power could the roof of a building produce?
+  phrasing_ops: 1
+  slug: google-maps-solar-buildinginsights-api
+- baseURL: https://solar.googleapis.com
+  baseurl_source: declared
+  description: The Solar DataLayers API from Google Maps Platform — 1 operation(s) for solar datalayers.
+  name: Google Maps Platform Solar DataLayers API
+  phrasing_intents:
+  - id: solar.dataLayers.get
+    intent: Get solar map layers around a location
+    question: Can I get sunlight and rooftop shading data for an area around an address?
+  phrasing_ops: 1
+  slug: google-maps-solar-datalayers-api
+- baseURL: https://solar.googleapis.com
+  baseurl_source: declared
+  description: The Solar GeoTiff API from Google Maps Platform — 1 operation(s) for solar geotiff.
+  name: Google Maps Platform Solar GeoTiff API
+  phrasing_intents:
+  - id: solar.geoTiff.get
+    intent: Download a solar data image file
+    question: How do I download the GeoTIFF image behind a solar data layer?
+  phrasing_ops: 1
+  slug: google-maps-solar-geotiff-api
+- baseURL: https://streetviewpublish.googleapis.com
+  baseurl_source: declared
+  description: The Street View Publish Photo API from Google Maps Platform — 3 operation(s) for street view publish photo.
+  name: Google Maps Platform Street View Publish Photo API
+  phrasing_intents:
+  - id: streetviewpublish.photo.delete
+    intent: Delete one Street View photo
+    question: How do I take down a single photo I published to Street View?
+  - id: streetviewpublish.photo.get
+    intent: Look up one of my Street View photos
+    question: How do I check the details of a Street View photo I published?
+  - id: streetviewpublish.photo.update
+    intent: Edit one Street View photo's details
+    question: Can I change the place or position tagged on a single Street View photo?
+  - id: streetviewpublish.photo.startUpload
+    intent: Start uploading a single Street View photo
+    question: What's the first step to upload one 360 photo to Street View?
+  - id: streetviewpublish.photo.create
+    intent: Publish an uploaded Street View photo
+    question: How do I publish a 360 photo after it's uploaded?
+  phrasing_ops: 5
+  slug: google-maps-street-view-publish-photo-api
+- baseURL: https://streetviewpublish.googleapis.com
+  baseurl_source: declared
+  description: The Street View Publish Photos API from Google Maps Platform — 4 operation(s) for street view publish photos.
+  name: Google Maps Platform Street View Publish Photos API
+  phrasing_intents:
+  - id: streetviewpublish.photos.batchGet
+    intent: Look up several Street View photos at once
+    question: Can I fetch details for a handful of my Street View photos by ID in one go?
+  - id: streetviewpublish.photos.list
+    intent: List all my Street View photos
+    question: Where can I see every photo I've published to Street View?
+  - id: streetviewpublish.photos.batchUpdate
+    intent: Edit many Street View photos at once
+    question: Can I update the places or positions on many photos in one request?
+  - id: streetviewpublish.photos.batchDelete
+    intent: Delete many Street View photos at once
+    question: Can I take down a whole list of Street View photos in one go?
+  phrasing_ops: 4
+  slug: google-maps-street-view-publish-photos-api
+- baseURL: https://streetviewpublish.googleapis.com
+  baseurl_source: declared
+  description: The Street View Publish PhotoSequence API from Google Maps Platform — 3 operation(s) for street view publish photosequence.
+  name: Google Maps Platform Street View Publish PhotoSequence API
+  phrasing_intents:
+  - id: streetviewpublish.photoSequence.delete
+    intent: Delete a Street View photo sequence
+    question: How do I remove a whole photo sequence I published?
+  - id: streetviewpublish.photoSequence.get
+    intent: Check one Street View photo sequence
+    question: How do I see whether my uploaded video sequence finished processing?
+  - id: streetviewpublish.photoSequence.create
+    intent: Publish an uploaded Street View sequence
+    question: How do I publish a 360 video after uploading it?
+  - id: streetviewpublish.photoSequence.startUpload
+    intent: Start uploading a Street View video sequence
+    question: What's the first step to upload a 360 video sequence?
+  phrasing_ops: 4
+  slug: google-maps-street-view-publish-photosequence-api
+- baseURL: https://streetviewpublish.googleapis.com
+  baseurl_source: declared
+  description: The Street View Publish PhotoSequences API from Google Maps Platform — 1 operation(s) for street view publish photosequences.
+  name: Google Maps Platform Street View Publish PhotoSequences API
+  phrasing_intents:
+  - id: streetviewpublish.photoSequences.list
+    intent: List all my Street View photo sequences
+    question: Where can I see every video sequence I've uploaded?
+  phrasing_ops: 1
+  slug: google-maps-street-view-publish-photosequences-api
 arazzos:
 - description: Geocode an address to a place ID, then use that place ID to pull the full Places record.
   name: Google Maps Enrich a Postal Address into a Full Place Record
@@ -257,7 +364,7 @@ arazzos:
 - description: Turn raw coordinates into a street address, then list the points of interest surrounding that point.
   name: Google Maps Reverse Geocode a Coordinate and Discover What Is Around It
   slug: google-maps-reverse-geocode-to-nearby-workflow
-artifact_total: 337
+artifact_total: 370
 collections:
 - collection_type: postman
   name: Google Maps Directions Autocomplete API
@@ -305,6 +412,11 @@ collections:
   name: Google Maps Directions Autocomplete Text Search API
   slug: open-google-maps-text-search-api
 common:
+- group: other
+  href: https://artifacts.apis.io/google-maps/capabilities/google-maps-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/google-maps-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/google-maps/scopes/google-maps-scopes.yml
   title: ''
@@ -1064,182 +1176,217 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/google-maps-address-to-place-details-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-maps/terms/google-maps-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-maps-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-maps/privacy/google-maps-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-maps-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/google-maps/deprecation/google-maps-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/google-maps-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-maps/compliance/google-maps-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/google-maps-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/google-maps/eligibility/google-maps-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-maps-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-maps/ai-preferences/google-maps-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-maps-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-maps/data-license/google-maps-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-maps-data-license.yml
 created: '2024-01-01'
 description: Google Maps Platform is Google's developer platform for maps, routes, places and environment data, offering REST web service APIs (Places, Routes, Geocoding, Address Validation, Air Quality, Pollen, Solar, Weather), mobile and web SDKs, and a remote MCP server (Grounding Lite) for AI agents, billed pay-as-you-go through Google Cloud.
 examples:
 - key_count: 6
-  name: Google Maps Autocompleteplaces Example
+  name: Google Maps Platform Autocompleteplaces Example
   slug: google-maps-autocompleteplaces-example
 - key_count: 0
-  name: Google Maps Directions Bounds Example
+  name: Google Maps Platform Directions Bounds Example
   slug: google-maps-directions-bounds-example
 - key_count: 4
-  name: Google Maps Directions Directions Response Example
+  name: Google Maps Platform Directions Directions Response Example
   slug: google-maps-directions-directions-response-example
 - key_count: 3
-  name: Google Maps Directions Fare Example
+  name: Google Maps Platform Directions Fare Example
   slug: google-maps-directions-fare-example
 - key_count: 4
-  name: Google Maps Directions Geocoded Waypoint Example
+  name: Google Maps Platform Directions Geocoded Waypoint Example
   slug: google-maps-directions-geocoded-waypoint-example
 - key_count: 2
-  name: Google Maps Directions Lat Lng Example
+  name: Google Maps Platform Directions Lat Lng Example
   slug: google-maps-directions-lat-lng-example
 - key_count: 3
-  name: Google Maps Directions Leg Example
+  name: Google Maps Platform Directions Leg Example
   slug: google-maps-directions-leg-example
 - key_count: 1
-  name: Google Maps Directions Polyline Example
+  name: Google Maps Platform Directions Polyline Example
   slug: google-maps-directions-polyline-example
 - key_count: 5
-  name: Google Maps Directions Route Example
+  name: Google Maps Platform Directions Route Example
   slug: google-maps-directions-route-example
 - key_count: 4
-  name: Google Maps Directions Step Example
+  name: Google Maps Platform Directions Step Example
   slug: google-maps-directions-step-example
 - key_count: 2
-  name: Google Maps Directions Text Value Pair Example
+  name: Google Maps Platform Directions Text Value Pair Example
   slug: google-maps-directions-text-value-pair-example
 - key_count: 3
-  name: Google Maps Directions Time Zone Text Value Example
+  name: Google Maps Platform Directions Time Zone Text Value Example
   slug: google-maps-directions-time-zone-text-value-example
 - key_count: 3
-  name: Google Maps Directions Transit Details Example
+  name: Google Maps Platform Directions Transit Details Example
   slug: google-maps-directions-transit-details-example
 - key_count: 6
-  name: Google Maps Directions Transit Line Example
+  name: Google Maps Platform Directions Transit Line Example
   slug: google-maps-directions-transit-line-example
 - key_count: 1
-  name: Google Maps Directions Transit Stop Example
+  name: Google Maps Platform Directions Transit Stop Example
   slug: google-maps-directions-transit-stop-example
 - key_count: 6
-  name: Google Maps Geocode Example
+  name: Google Maps Platform Geocode Example
   slug: google-maps-geocode-example
 - key_count: 3
-  name: Google Maps Geocoding Address Component Example
+  name: Google Maps Platform Geocoding Address Component Example
   slug: google-maps-geocoding-address-component-example
 - key_count: 0
-  name: Google Maps Geocoding Bounds Example
+  name: Google Maps Platform Geocoding Bounds Example
   slug: google-maps-geocoding-bounds-example
 - key_count: 3
-  name: Google Maps Geocoding Geocoding Response Example
+  name: Google Maps Platform Geocoding Geocoding Response Example
   slug: google-maps-geocoding-geocoding-response-example
 - key_count: 5
-  name: Google Maps Geocoding Geocoding Result Example
+  name: Google Maps Platform Geocoding Geocoding Result Example
   slug: google-maps-geocoding-geocoding-result-example
 - key_count: 1
-  name: Google Maps Geocoding Geometry Example
+  name: Google Maps Platform Geocoding Geometry Example
   slug: google-maps-geocoding-geometry-example
 - key_count: 2
-  name: Google Maps Geocoding Lat Lng Example
+  name: Google Maps Platform Geocoding Lat Lng Example
   slug: google-maps-geocoding-lat-lng-example
 - key_count: 2
-  name: Google Maps Geocoding Plus Code Example
+  name: Google Maps Platform Geocoding Plus Code Example
   slug: google-maps-geocoding-plus-code-example
 - key_count: 6
-  name: Google Maps Getdirections Example
+  name: Google Maps Platform Getdirections Example
   slug: google-maps-getdirections-example
 - key_count: 6
-  name: Google Maps Getplacedetails Example
+  name: Google Maps Platform Getplacedetails Example
   slug: google-maps-getplacedetails-example
 - key_count: 6
-  name: Google Maps Getplacephoto Example
+  name: Google Maps Platform Getplacephoto Example
   slug: google-maps-getplacephoto-example
 - key_count: 4
-  name: Google Maps Places Accessibility Options Example
+  name: Google Maps Platform Places Accessibility Options Example
   slug: google-maps-places-accessibility-options-example
 - key_count: 3
-  name: Google Maps Places Author Attribution Example
+  name: Google Maps Platform Places Author Attribution Example
   slug: google-maps-places-author-attribution-example
 - key_count: 8
-  name: Google Maps Places Autocomplete Request Example
+  name: Google Maps Platform Places Autocomplete Request Example
   slug: google-maps-places-autocomplete-request-example
 - key_count: 1
-  name: Google Maps Places Autocomplete Response Example
+  name: Google Maps Platform Places Autocomplete Response Example
   slug: google-maps-places-autocomplete-response-example
 - key_count: 1
-  name: Google Maps Places Circle Example
+  name: Google Maps Platform Places Circle Example
   slug: google-maps-places-circle-example
 - key_count: 2
-  name: Google Maps Places Formattable Text Example
+  name: Google Maps Platform Places Formattable Text Example
   slug: google-maps-places-formattable-text-example
 - key_count: 2
-  name: Google Maps Places Lat Lng Example
+  name: Google Maps Platform Places Lat Lng Example
   slug: google-maps-places-lat-lng-example
 - key_count: 2
-  name: Google Maps Places Localized Text Example
+  name: Google Maps Platform Places Localized Text Example
   slug: google-maps-places-localized-text-example
 - key_count: 0
-  name: Google Maps Places Location Bias Example
+  name: Google Maps Platform Places Location Bias Example
   slug: google-maps-places-location-bias-example
 - key_count: 0
-  name: Google Maps Places Location Restriction Example
+  name: Google Maps Platform Places Location Restriction Example
   slug: google-maps-places-location-restriction-example
 - key_count: 3
-  name: Google Maps Places Opening Hours Example
+  name: Google Maps Platform Places Opening Hours Example
   slug: google-maps-places-opening-hours-example
 - key_count: 7
-  name: Google Maps Places Parking Options Example
+  name: Google Maps Platform Places Parking Options Example
   slug: google-maps-places-parking-options-example
 - key_count: 4
-  name: Google Maps Places Payment Options Example
+  name: Google Maps Platform Places Payment Options Example
   slug: google-maps-places-payment-options-example
 - key_count: 0
-  name: Google Maps Places Period Example
+  name: Google Maps Platform Places Period Example
   slug: google-maps-places-period-example
 - key_count: 4
-  name: Google Maps Places Photo Example
+  name: Google Maps Platform Places Photo Example
   slug: google-maps-places-photo-example
 - key_count: 2
-  name: Google Maps Places Photo Media Example
+  name: Google Maps Platform Places Photo Media Example
   slug: google-maps-places-photo-media-example
 - key_count: 4
-  name: Google Maps Places Place Address Component Example
+  name: Google Maps Platform Places Place Address Component Example
   slug: google-maps-places-place-address-component-example
 - key_count: 32
-  name: Google Maps Places Place Example
+  name: Google Maps Platform Places Place Example
   slug: google-maps-places-place-example
 - key_count: 4
-  name: Google Maps Places Place Prediction Example
+  name: Google Maps Platform Places Place Prediction Example
   slug: google-maps-places-place-prediction-example
 - key_count: 2
-  name: Google Maps Places Plus Code Example
+  name: Google Maps Platform Places Plus Code Example
   slug: google-maps-places-plus-code-example
 - key_count: 4
-  name: Google Maps Places Point Example
+  name: Google Maps Platform Places Point Example
   slug: google-maps-places-point-example
 - key_count: 0
-  name: Google Maps Places Query Prediction Example
+  name: Google Maps Platform Places Query Prediction Example
   slug: google-maps-places-query-prediction-example
 - key_count: 0
-  name: Google Maps Places Rectangle Example
+  name: Google Maps Platform Places Rectangle Example
   slug: google-maps-places-rectangle-example
 - key_count: 4
-  name: Google Maps Places Review Example
+  name: Google Maps Platform Places Review Example
   slug: google-maps-places-review-example
 - key_count: 8
-  name: Google Maps Places Search Nearby Request Example
+  name: Google Maps Platform Places Search Nearby Request Example
   slug: google-maps-places-search-nearby-request-example
 - key_count: 2
-  name: Google Maps Places Search Places Response Example
+  name: Google Maps Platform Places Search Places Response Example
   slug: google-maps-places-search-places-response-example
 - key_count: 10
-  name: Google Maps Places Search Text Request Example
+  name: Google Maps Platform Places Search Text Request Example
   slug: google-maps-places-search-text-request-example
 - key_count: 0
-  name: Google Maps Places Structured Format Example
+  name: Google Maps Platform Places Structured Format Example
   slug: google-maps-places-structured-format-example
 - key_count: 0
-  name: Google Maps Places Suggestion Example
+  name: Google Maps Platform Places Suggestion Example
   slug: google-maps-places-suggestion-example
 - key_count: 0
-  name: Google Maps Places Viewport Example
+  name: Google Maps Platform Places Viewport Example
   slug: google-maps-places-viewport-example
 - key_count: 6
-  name: Google Maps Searchplacesnearby Example
+  name: Google Maps Platform Searchplacesnearby Example
   slug: google-maps-searchplacesnearby-example
 - key_count: 6
-  name: Google Maps Searchplacestext Example
+  name: Google Maps Platform Searchplacestext Example
   slug: google-maps-searchplacestext-example
 features:
 - 'Google Maps Platform: hundreds of services across Maps and Location'
@@ -1262,11 +1409,11 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Google Maps Finops
-  primary_unit: ''
+  name: Google Maps Platform Finops
+  primary_unit: subscription
   service_category: ''
   slug: google-maps-finops
-  template: true
+  template: false
 image: https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png
 integrations:
 - Google Cloud Platform for authentication and billing management
@@ -1290,12 +1437,39 @@ json_schemas:
 - name: AutocompleteResponse
   property_count: 1
   slug: google-maps-autocompleteresponse
+- name: BatchDeletePhotosRequest
+  property_count: 1
+  slug: google-maps-batch-delete-photos-request
+- name: BatchDeletePhotosResponse
+  property_count: 1
+  slug: google-maps-batch-delete-photos-response
+- name: BatchGetPhotosResponse
+  property_count: 1
+  slug: google-maps-batch-get-photos-response
+- name: BatchUpdatePhotosRequest
+  property_count: 1
+  slug: google-maps-batch-update-photos-request
+- name: BatchUpdatePhotosResponse
+  property_count: 1
+  slug: google-maps-batch-update-photos-response
 - name: Bounds
   property_count: 2
   slug: google-maps-bounds
+- name: BuildingInsights
+  property_count: 12
+  slug: google-maps-building-insights
 - name: Circle
   property_count: 2
   slug: google-maps-circle
+- name: ComputeInsightsRequest
+  property_count: 2
+  slug: google-maps-compute-insights-request
+- name: ComputeInsightsResponse
+  property_count: 2
+  slug: google-maps-compute-insights-response
+- name: DataLayers
+  property_count: 9
+  slug: google-maps-data-layers
 - name: Bounds
   property_count: 0
   slug: google-maps-directions-bounds
@@ -1347,6 +1521,12 @@ json_schemas:
 - name: DistanceMatrixResponse
   property_count: 5
   slug: google-maps-distance-matrix-response
+- name: ElevationStatus
+  property_count: 0
+  slug: google-maps-elevation-status
+- name: Empty
+  property_count: 0
+  slug: google-maps-empty
 - name: Fare
   property_count: 3
   slug: google-maps-fare
@@ -1381,20 +1561,53 @@ json_schemas:
   property_count: 2
   slug: google-maps-geocoding-plus-code
 - name: GeocodingResponse
+  property_count: 4
+  slug: google-maps-geocoding-response
+- name: GeocodingResponse
   property_count: 3
   slug: google-maps-geocodingresponse
 - name: GeocodingResult
   property_count: 7
   slug: google-maps-geocodingresult
+- name: GeolocationRequest
+  property_count: 7
+  slug: google-maps-geolocation-request
+- name: GeolocationResponse
+  property_count: 2
+  slug: google-maps-geolocation-response
 - name: Geometry
   property_count: 4
   slug: google-maps-geometry
+- name: GoogleMapsAddressvalidationV1ProvideValidationFeedbackRequest
+  property_count: 2
+  slug: google-maps-google-maps-addressvalidation-v1-provide-validation-feedback-request
+- name: GoogleMapsAddressvalidationV1ProvideValidationFeedbackResponse
+  property_count: 0
+  slug: google-maps-google-maps-addressvalidation-v1-provide-validation-feedback-response
+- name: GoogleMapsAddressvalidationV1ValidateAddressRequest
+  property_count: 5
+  slug: google-maps-google-maps-addressvalidation-v1-validate-address-request
+- name: GoogleMapsAddressvalidationV1ValidateAddressResponse
+  property_count: 2
+  slug: google-maps-google-maps-addressvalidation-v1-validate-address-response
+- name: HttpBody
+  property_count: 3
+  slug: google-maps-http-body
+- name: LatLngLiteral
+  property_count: 2
+  slug: google-maps-lat-lng-literal
 - name: LatLng
   property_count: 2
   slug: google-maps-latlng
 - name: Leg
   property_count: 10
   slug: google-maps-leg
+- name: ListPhotoSequencesResponse
+  property_count: 2
+  slug: google-maps-list-photo-sequences-response
+- name: ListPhotosResponse
+  property_count: 2
+  slug: google-maps-list-photos-response
 - name: LocalizedText
   property_count: 2
   slug: google-maps-localizedtext
@@ -1404,9 +1617,33 @@ json_schemas:
 - name: LocationRestriction
   property_count: 2
   slug: google-maps-locationrestriction
+- name: LookupCurrentConditionsRequest
+  property_count: 6
+  slug: google-maps-lookup-current-conditions-request
+- name: LookupCurrentConditionsResponse
+  property_count: 5
+  slug: google-maps-lookup-current-conditions-response
+- name: LookupForecastRequest
+  property_count: 10
+  slug: google-maps-lookup-forecast-request
+- name: LookupForecastResponse
+  property_count: 3
+  slug: google-maps-lookup-forecast-response
+- name: LookupHistoryRequest
+  property_count: 11
+  slug: google-maps-lookup-history-request
+- name: LookupHistoryResponse
+  property_count: 3
+  slug: google-maps-lookup-history-response
+- name: NearestRoadsResponse
+  property_count: 1
+  slug: google-maps-nearest-roads-response
 - name: OpeningHours
   property_count: 3
   slug: google-maps-openinghours
+- name: Operation
+  property_count: 5
+  slug: google-maps-operation
 - name: ParkingOptions
   property_count: 7
   slug: google-maps-parkingoptions
@@ -1419,6 +1656,9 @@ json_schemas:
 - name: Photo
   property_count: 4
   slug: google-maps-photo
+- name: PhotoSequence
+  property_count: 15
+  slug: google-maps-photo-sequence
 - name: PhotoMedia
   property_count: 2
   slug: google-maps-photomedia
@@ -1560,9 +1800,15 @@ json_schemas:
 - name: SearchTextRequest
   property_count: 12
   slug: google-maps-searchtextrequest
+- name: SnapToRoadsResponse
+  property_count: 2
+  slug: google-maps-snap-to-roads-response
 - name: Step
   property_count: 10
   slug: google-maps-step
+- name: StreetViewResponse
+  property_count: 5
+  slug: google-maps-street-view-response
 - name: StructuredFormat
   property_count: 2
   slug: google-maps-structuredformat
@@ -1587,164 +1833,167 @@ json_schemas:
 - name: TransitStop
   property_count: 2
   slug: google-maps-transitstop
+- name: UploadRef
+  property_count: 1
+  slug: google-maps-upload-ref
 - name: Viewport
   property_count: 2
   slug: google-maps-viewport
 json_structures:
-- name: Google Maps Directions Bounds Structure
+- name: Google Maps Platform Directions Bounds Structure
   property_count: 0
   slug: google-maps-directions-bounds-structure
-- name: Google Maps Directions Directions Response Structure
+- name: Google Maps Platform Directions Directions Response Structure
   property_count: 4
   slug: google-maps-directions-directions-response-structure
-- name: Google Maps Directions Fare Structure
+- name: Google Maps Platform Directions Fare Structure
   property_count: 3
   slug: google-maps-directions-fare-structure
-- name: Google Maps Directions Geocoded Waypoint Structure
+- name: Google Maps Platform Directions Geocoded Waypoint Structure
   property_count: 4
   slug: google-maps-directions-geocoded-waypoint-structure
-- name: Google Maps Directions Lat Lng Structure
+- name: Google Maps Platform Directions Lat Lng Structure
   property_count: 2
   slug: google-maps-directions-lat-lng-structure
-- name: Google Maps Directions Leg Structure
+- name: Google Maps Platform Directions Leg Structure
   property_count: 3
   slug: google-maps-directions-leg-structure
-- name: Google Maps Directions Polyline Structure
+- name: Google Maps Platform Directions Polyline Structure
   property_count: 1
   slug: google-maps-directions-polyline-structure
-- name: Google Maps Directions Route Structure
+- name: Google Maps Platform Directions Route Structure
   property_count: 5
   slug: google-maps-directions-route-structure
-- name: Google Maps Directions Step Structure
+- name: Google Maps Platform Directions Step Structure
   property_count: 4
   slug: google-maps-directions-step-structure
-- name: Google Maps Directions Text Value Pair Structure
+- name: Google Maps Platform Directions Text Value Pair Structure
   property_count: 2
   slug: google-maps-directions-text-value-pair-structure
-- name: Google Maps Directions Time Zone Text Value Structure
+- name: Google Maps Platform Directions Time Zone Text Value Structure
   property_count: 3
   slug: google-maps-directions-time-zone-text-value-structure
-- name: Google Maps Directions Transit Details Structure
+- name: Google Maps Platform Directions Transit Details Structure
   property_count: 3
   slug: google-maps-directions-transit-details-structure
-- name: Google Maps Directions Transit Line Structure
+- name: Google Maps Platform Directions Transit Line Structure
   property_count: 6
   slug: google-maps-directions-transit-line-structure
-- name: Google Maps Directions Transit Stop Structure
+- name: Google Maps Platform Directions Transit Stop Structure
   property_count: 1
   slug: google-maps-directions-transit-stop-structure
-- name: Google Maps Geocoding Address Component Structure
+- name: Google Maps Platform Geocoding Address Component Structure
   property_count: 3
   slug: google-maps-geocoding-address-component-structure
-- name: Google Maps Geocoding Bounds Structure
+- name: Google Maps Platform Geocoding Bounds Structure
   property_count: 0
   slug: google-maps-geocoding-bounds-structure
-- name: Google Maps Geocoding Geocoding Response Structure
+- name: Google Maps Platform Geocoding Geocoding Response Structure
   property_count: 3
   slug: google-maps-geocoding-geocoding-response-structure
-- name: Google Maps Geocoding Geocoding Result Structure
+- name: Google Maps Platform Geocoding Geocoding Result Structure
   property_count: 5
   slug: google-maps-geocoding-geocoding-result-structure
-- name: Google Maps Geocoding Geometry Structure
+- name: Google Maps Platform Geocoding Geometry Structure
   property_count: 1
   slug: google-maps-geocoding-geometry-structure
-- name: Google Maps Geocoding Lat Lng Structure
+- name: Google Maps Platform Geocoding Lat Lng Structure
   property_count: 2
   slug: google-maps-geocoding-lat-lng-structure
-- name: Google Maps Geocoding Plus Code Structure
+- name: Google Maps Platform Geocoding Plus Code Structure
   property_count: 2
   slug: google-maps-geocoding-plus-code-structure
-- name: Google Maps Places Accessibility Options Structure
+- name: Google Maps Platform Places Accessibility Options Structure
   property_count: 4
   slug: google-maps-places-accessibility-options-structure
-- name: Google Maps Places Author Attribution Structure
+- name: Google Maps Platform Places Author Attribution Structure
   property_count: 3
   slug: google-maps-places-author-attribution-structure
-- name: Google Maps Places Autocomplete Request Structure
+- name: Google Maps Platform Places Autocomplete Request Structure
   property_count: 8
   slug: google-maps-places-autocomplete-request-structure
-- name: Google Maps Places Autocomplete Response Structure
+- name: Google Maps Platform Places Autocomplete Response Structure
   property_count: 1
   slug: google-maps-places-autocomplete-response-structure
-- name: Google Maps Places Circle Structure
+- name: Google Maps Platform Places Circle Structure
   property_count: 1
   slug: google-maps-places-circle-structure
-- name: Google Maps Places Formattable Text Structure
+- name: Google Maps Platform Places Formattable Text Structure
   property_count: 2
   slug: google-maps-places-formattable-text-structure
-- name: Google Maps Places Lat Lng Structure
+- name: Google Maps Platform Places Lat Lng Structure
   property_count: 2
   slug: google-maps-places-lat-lng-structure
-- name: Google Maps Places Localized Text Structure
+- name: Google Maps Platform Places Localized Text Structure
   property_count: 2
   slug: google-maps-places-localized-text-structure
-- name: Google Maps Places Location Bias Structure
+- name: Google Maps Platform Places Location Bias Structure
   property_count: 0
   slug: google-maps-places-location-bias-structure
-- name: Google Maps Places Location Restriction Structure
+- name: Google Maps Platform Places Location Restriction Structure
   property_count: 0
   slug: google-maps-places-location-restriction-structure
-- name: Google Maps Places Opening Hours Structure
+- name: Google Maps Platform Places Opening Hours Structure
   property_count: 3
   slug: google-maps-places-opening-hours-structure
-- name: Google Maps Places Parking Options Structure
+- name: Google Maps Platform Places Parking Options Structure
   property_count: 7
   slug: google-maps-places-parking-options-structure
-- name: Google Maps Places Payment Options Structure
+- name: Google Maps Platform Places Payment Options Structure
   property_count: 4
   slug: google-maps-places-payment-options-structure
-- name: Google Maps Places Period Structure
+- name: Google Maps Platform Places Period Structure
   property_count: 0
   slug: google-maps-places-period-structure
-- name: Google Maps Places Photo Media Structure
+- name: Google Maps Platform Places Photo Media Structure
   property_count: 2
   slug: google-maps-places-photo-media-structure
-- name: Google Maps Places Photo Structure
+- name: Google Maps Platform Places Photo Structure
   property_count: 4
   slug: google-maps-places-photo-structure
-- name: Google Maps Places Place Address Component Structure
+- name: Google Maps Platform Places Place Address Component Structure
   property_count: 4
   slug: google-maps-places-place-address-component-structure
-- name: Google Maps Places Place Prediction Structure
+- name: Google Maps Platform Places Place Prediction Structure
   property_count: 4
   slug: google-maps-places-place-prediction-structure
-- name: Google Maps Places Place Structure
+- name: Google Maps Platform Places Place Structure
   property_count: 32
   slug: google-maps-places-place-structure
-- name: Google Maps Places Plus Code Structure
+- name: Google Maps Platform Places Plus Code Structure
   property_count: 2
   slug: google-maps-places-plus-code-structure
-- name: Google Maps Places Point Structure
+- name: Google Maps Platform Places Point Structure
   property_count: 4
   slug: google-maps-places-point-structure
-- name: Google Maps Places Query Prediction Structure
+- name: Google Maps Platform Places Query Prediction Structure
   property_count: 0
   slug: google-maps-places-query-prediction-structure
-- name: Google Maps Places Rectangle Structure
+- name: Google Maps Platform Places Rectangle Structure
   property_count: 0
   slug: google-maps-places-rectangle-structure
-- name: Google Maps Places Review Structure
+- name: Google Maps Platform Places Review Structure
   property_count: 4
   slug: google-maps-places-review-structure
-- name: Google Maps Places Search Nearby Request Structure
+- name: Google Maps Platform Places Search Nearby Request Structure
   property_count: 8
   slug: google-maps-places-search-nearby-request-structure
-- name: Google Maps Places Search Places Response Structure
+- name: Google Maps Platform Places Search Places Response Structure
   property_count: 2
   slug: google-maps-places-search-places-response-structure
-- name: Google Maps Places Search Text Request Structure
+- name: Google Maps Platform Places Search Text Request Structure
   property_count: 10
   slug: google-maps-places-search-text-request-structure
-- name: Google Maps Places Structured Format Structure
+- name: Google Maps Platform Places Structured Format Structure
   property_count: 0
   slug: google-maps-places-structured-format-structure
-- name: Google Maps Places Suggestion Structure
+- name: Google Maps Platform Places Suggestion Structure
   property_count: 0
   slug: google-maps-places-suggestion-structure
-- name: Google Maps Places Viewport Structure
+- name: Google Maps Platform Places Viewport Structure
   property_count: 0
   slug: google-maps-places-viewport-structure
-- name: Google Maps Structure
+- name: Google Maps Platform Structure
   property_count: 0
   slug: google-maps-structure
 jsonld:
@@ -1773,21 +2022,21 @@ modified: '2026-11-05'
 name: Google Maps Platform
 nav: Providers
 network: true
-overview: 'Google Maps Platform publishes 52 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Directions API, Geocoding API, and 49 more. Tagged areas include Environment, Geocoding, Geolocation, Maps, and Navigation.
+overview: 'Google Maps Platform publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Maps Pollen Forecast API, Address Validation V1 API, Air Quality CurrentConditions API, and 48 more. Tagged areas include Environment, Geocoding, Geolocation, Maps, and Navigation.
 
 
   The Google Maps Platform catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Maps Platform''s developer surface includes signup flow, authentication, YouTube channel, developer console, pricing, engineering blog, support, and 150 more developer resources.'
+  Google Maps Platform''s developer surface includes signup flow, authentication, YouTube channel, developer console, pricing, engineering blog, support, and 158 more developer resources.'
 plans:
-- name: Google Maps Plans Pricing
+- name: Google Maps Platform Plans Pricing
   plan_count: 4
   slug: google-maps-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Google Maps Rate Limits
+  name: Google Maps Platform Rate Limits
   slug: google-maps-rate-limits
 rules:
 - authorship: generated
@@ -1808,10 +2057,10 @@ rules:
   name: Google Maps Platform API Rules
   rule_count: 64
   severity_counts:
-    error: 51
+    error: 57
     hint: 0
-    info: 3
-    warn: 10
+    info: 1
+    warn: 6
   slug: google-maps-rules
 - authorship: generated
   effective_rule_count: 59
@@ -1826,37 +2075,54 @@ rules:
     warn: 9
   slug: google-maps-spectral-rules
 scopes:
-- name: Google Maps Scopes
+- name: Google Maps Platform Scopes
   scope_count: 1
   slug: google-maps-scopes
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 71.4
+  composite: 75.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.92
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 70.0
+    artifact_dirs: 55
+    catalog_earned: 78.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 45.0
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 21.7
+  delta: 1.3
   facets:
-    access_clarity: 92.1
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 60.8
+    contract_quality: 70.8
     developer_ergonomics: 72.6
-    discoverability: 60.7
-    operational_transparency: 73.7
-  previous_composite: 49.7
+    discoverability: 65.0
+    operational_transparency: 73.8
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 16
+      marker_coverage: 68.8
+      total: 64
     mcp: first-party
     skills: first-party
   regulatory:
@@ -1869,28 +2135,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-maps/google-maps-2026-06-20T182214.png
 security:
 - kind: authentication
-  name: Google Maps Authentication
+  name: Google Maps Platform Authentication
   slug: google-maps-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Maps Domain Security
+  name: Google Maps Platform Domain Security
   slug: google-maps-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Maps Vulnerability Disclosure
+  name: Google Maps Platform Vulnerability Disclosure
   slug: google-maps-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Google Maps Trust Center
+  name: Google Maps Platform Trust Center
   slug: google-maps-trust-center
   summary_line: SOC 2, SOC 3, ISO/IEC 27001:2022, ISO/IEC 27017:2015, ISO 22301:2019, ISO 9001:2015, ISO 50001:2018, NIST 800-53, FIPS 140-2, Cloud Security Alliance (CSA), TISAX, GDPR, EU Standard Contractual Clauses, LGPD, Swiss FDPA, U.S. State Data Protection Laws, SIG Questionnaire
 skill_count: 5

@@ -14,35 +14,39 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.4
-  scored_at: '2026-11-06'
+  score: 59.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: Kymaapi Com Agentic Access
+  name: kymaapi-com Agentic Access
   operation_count: 52
   slug: kymaapi-com-agentic-access
   summary_line: 52 operations · 28 acting
@@ -80,6 +84,7 @@ apis:
   slug: kymaapi-com-decisions-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Auto-configuration and capability discovery (no auth required)
   name: kymaapi-com Discovery API
   slug: kymaapi-com-discovery-api
@@ -95,6 +100,7 @@ apis:
   slug: kymaapi-com-images-api
 - baseURL: https://kymaapi.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Model catalog, recommendations, and filtering
   name: kymaapi-com Models API
   slug: kymaapi-com-models-api
@@ -103,7 +109,7 @@ apis:
   description: The Video API from kymaapi-com — 1 operation(s) for video.
   name: kymaapi-com Video API
   slug: kymaapi-com-video-api
-artifact_total: 27
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/kymaapi-com/agentic-access/kymaapi-com-agentic-access.yml
@@ -261,8 +267,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kymaapi.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/kymaapi-com/terms/kymaapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kymaapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kymaapi-com/privacy/kymaapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kymaapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kymaapi-com/eligibility/kymaapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kymaapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kymaapi-com/ai-preferences/kymaapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kymaapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kymaapi-com/data-license/kymaapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kymaapi-com-data-license.yml
 created: '2026-10-30'
 description: Kyma API is an LLM API gateway that provides a single API key to access over 119 AI models across text, image, video, speech, and transcription domains. It offers real-time uptime metrics per model, a developer dashboard, pricing transparency, and extensive documentation. The platform emphasizes ease of integration, scalability, and monitoring for developers building AI-powered applications.
+finops:
+- has_sources: true
+  method: derived
+  name: kymaapi-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: kymaapi-com-finops
+  template: true
 image: https://mintcdn.com/kyma/Ir71WrmY8XrY4SLl/logo/light.svg?fit=max&auto=format&n=Ir71WrmY8XrY4SLl&q=85&s=dcfc23077ffc3b8109d9c3d5d8c4cfc3
 json_schemas:
 - name: AnthropicMessageRequest
@@ -280,6 +319,9 @@ json_schemas:
 - name: ImageJob
   property_count: 11
   slug: kymaapi-com-image-job
+- name: ModelList
+  property_count: 3
+  slug: kymaapi-com-model-list
 - name: VideoJob
   property_count: 11
   slug: kymaapi-com-video-job
@@ -297,21 +339,21 @@ modified: '2026-10-30'
 name: kymaapi-com
 nav: Providers
 network: true
-overview: 'kymaapi-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Auth API, Chat API, and 8 more. Tagged areas include LLM, API Gateway, Artificial Intelligence, Machine Learning, and Developer Tools.
+overview: 'kymaapi-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Audio API, Auth API, Chat API, and 8 more. Tagged areas include LLM, API Gateway, Artificial Intelligence, Machine Learning, and Developer Tools.
 
 
   The kymaapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kymaapi-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  kymaapi-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 32 more developer resources.'
 plans:
-- name: Kymaapi Com Plans Pricing
+- name: kymaapi-com Plans Pricing
   plan_count: 1
   slug: kymaapi-com-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Kymaapi Com Rate Limits
+  name: kymaapi-com Rate Limits
   slug: kymaapi-com-rate-limits
 rules:
 - authorship: generated
@@ -327,29 +369,52 @@ rules:
     warn: 5
   slug: kymaapi-com-rules
 scopes:
-- name: Kymaapi Com Scopes
+- name: kymaapi-com Scopes
   scope_count: 0
   slug: kymaapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.8
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.95
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 65.5
-    developer_ergonomics: 41.0
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 58.7
+    contract_quality: 74.1
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,22 +430,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/kymaapi-com/kymaapi-com-2026-11-03T134617.png
 security:
 - kind: authentication
-  name: Kymaapi Com Authentication
+  name: kymaapi-com Authentication
   slug: kymaapi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Kymaapi Com Domain Security
+  name: kymaapi-com Domain Security
   slug: kymaapi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

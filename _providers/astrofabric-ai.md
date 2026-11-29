@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.5
-  scored_at: '2026-11-06'
+  score: 9.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 14
 common:
@@ -149,13 +153,13 @@ overview: 'astrofabric-ai is profiled on the [APIs.io](https://apis.io/) network
 
   astrofabric-ai''s developer surface includes pricing, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Astrofabric Ai Plans Pricing
+- name: astrofabric-ai Plans Pricing
   plan_count: 3
   slug: astrofabric-ai-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 6
-  name: Astrofabric Ai Rate Limits
+  name: astrofabric-ai Rate Limits
   slug: astrofabric-ai-rate-limits
 rules:
 - authorship: generated
@@ -171,29 +175,40 @@ rules:
     warn: 6
   slug: astrofabric-ai-rules
 scopes:
-- name: Astrofabric Ai Scopes
+- name: astrofabric-ai Scopes
   scope_count: 0
   slug: astrofabric-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.5
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 20.6
+      score: 26.9
+      weight: 0.15
+    base: 31.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.13
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 16.3
-    developer_ergonomics: 6.0
-    discoverability: 49.1
-    operational_transparency: 31.6
-  previous_composite: 34.8
+    contract_quality: 19.4
+    developer_ergonomics: 11.9
+    discoverability: 57.1
+    operational_transparency: 28.6
+  previous_composite: 32.1
   provenance:
     conformance: derived
     contracts:
@@ -208,21 +223,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Astrofabric Ai Authentication
+  name: astrofabric-ai Authentication
   slug: astrofabric-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Astrofabric Ai Domain Security
+  name: astrofabric-ai Domain Security
   slug: astrofabric-ai-domain-security
   summary_line: TLSv1.3
 skill_count: 1

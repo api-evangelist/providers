@@ -16,7 +16,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -56,26 +60,57 @@ apis:
   baseurl_source: declared
   description: The Completions API from Cerebras Systems — 1 operation(s) for completions.
   name: Cerebras Systems Completions API
+  phrasing_intents:
+  - id: completions_v1_completions_post
+    intent: Generate text completions for a prompt
+    question: How do I get a model to finish a partial text prompt?
+  phrasing_ops: 1
   slug: cerebras-systems-completions-api
 - baseURL: https://api.cerebras.ai
   baseurl_source: declared
   description: The Models API from Cerebras Systems — 2 operation(s) for models.
   name: Cerebras Systems Models API
+  phrasing_intents:
+  - id: list_models_v1_models_get
+    intent: List available models
+    question: Which models are available to call?
+  - id: get_model_v1_models__model_id__get
+    intent: Get a model's details
+    question: What are the details of one model?
+  phrasing_ops: 2
   slug: cerebras-systems-models-api
 - baseURL: https://api.cerebras.ai
   baseurl_source: declared
   description: The Public Models API from Cerebras Systems — 2 operation(s) for public models.
   name: Cerebras Systems Public Models API
+  phrasing_intents:
+  - id: list_public_models_endpoint_public_v1_models_get
+    intent: List publicly available models
+    question: Which publicly available models can I call through the public API?
+  - id: get_public_model_public_v1_models__model_id__get
+    intent: Get a publicly available model
+    question: How do I look up one public model by ID?
+  phrasing_ops: 2
   slug: cerebras-systems-public-models-api
 - baseURL: https://api.cerebras.ai
   baseurl_source: declared
   description: The Tcp Warming API from Cerebras Systems — 1 operation(s) for tcp warming.
   name: Cerebras Systems Tcp Warming API
+  phrasing_intents:
+  - id: tcp_warming_v1_tcp_warming_get
+    intent: Check TCP warming status
+    question: Is TCP warming enabled on my Cerebras Cloud instance?
+  phrasing_ops: 1
   slug: cerebras-systems-tcp-warming-api
 - baseURL: https://api.cerebras.ai
   baseurl_source: declared
   description: The Chat Completions API from Cerebras Systems — 1 operation(s) for chat completions.
   name: Cerebras Systems Chat Completions API
+  phrasing_intents:
+  - id: chat_v1_chat_completions_post
+    intent: Send a chat message and get a reply
+    question: How do I send a chat message to a Cerebras model and get a reply?
+  phrasing_ops: 1
   slug: cerebras-systems-chat-completions-api
 artifact_total: 26
 collections:
@@ -313,6 +348,36 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/cerebras-systems-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/cerebras-systems/terms/cerebras-systems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cerebras-systems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cerebras-systems/privacy/cerebras-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cerebras-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cerebras-systems/compliance/cerebras-systems-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cerebras-systems-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cerebras-systems/eligibility/cerebras-systems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cerebras-systems-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cerebras-systems/ai-preferences/cerebras-systems-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cerebras-systems-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cerebras-systems/data-license/cerebras-systems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cerebras-systems-data-license.yml
 created: '2026-07-17'
 description: 'Cerebras Systems builds the Wafer-Scale Engine (WSE) — the largest computer chip ever made — and the CS-3 systems built around it, delivering AI training and inference at speeds far beyond conventional GPUs. Cerebras Inference is the company''s cloud API: an OpenAI-compatible REST interface at api.cerebras.ai that serves open-weight frontier models (OpenAI GPT-OSS, Gemma 4, Z.ai GLM 4.7) at industry-leading tokens-per-second. Developers authenticate with a bearer API key and call chat/completions, completions, and models endpoints, with streaming, tool calling, structured outputs, vision, prompt caching, and batch inference. Custom model weights can be deployed on dedicated endpoints. Official Python and Node.js SDKs, a Cloud Console with a playground, and coding-tool integrations (VS Code, Cline, Kilo Code, OpenCode) round out the developer surface.'
 finops:
@@ -329,18 +394,18 @@ modified: '2026-07-18'
 name: Cerebras Systems
 nav: Providers
 network: true
-overview: 'Cerebras Systems publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Completions API, Models API, Public Models API, and 2 more. Tagged areas include Company, AI Infrastructure, Artificial Intelligence, Machine Learning, and Inference.
+overview: 'Cerebras Systems publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Completions API, Models API, Public Models API, and 2 more. Tagged areas include Company, AI Infrastructure, Artificial Intelligence, Machine Learning, and Inference.
 
 
   The Cerebras Systems catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cerebras Systems'' developer surface includes status page, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
+  Cerebras Systems'' developer surface includes status page, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 45 more developer resources.'
 plans:
 - name: Cerebras Systems Plans
   plan_count: 3
   slug: cerebras-systems-plans
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Cerebras Systems Rate Limits
@@ -360,9 +425,26 @@ rules:
   slug: cerebras-systems-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.75
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -372,16 +454,16 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 42.1
+    contract_quality: 48.9
     developer_ergonomics: 72.0
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,8 +486,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: OneRoster v1.1-compliant REST API for exchanging K-12 roster data—users, orgs, courses, classes, enrollments, academicSessions, demographics, and resources—between ClassLink Roster Server and third-pa
@@ -129,12 +133,17 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/classlink-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/classlink/compliance/classlink-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/classlink-compliance.yml
 created: '2026-06-13'
 description: ClassLink is an EdTech identity and access management platform purpose-built for K-12 school districts, providing single sign-on (SSO) to over 6,000 digital learning resources through its LaunchPad portal. The platform offers a OneRoster-compliant REST API for secure rostering and student data exchange, enabling automated provisioning and synchronization between student information systems and educational applications. ClassLink OneSync handles identity management and account provisioning integrations with any SIS, while Roster Server facilitates standards-based data sharing using OAuth 1.0 and OAuth 2.0. The Analytics and Analytics+ products expose usage telemetry APIs that help district administrators track edtech engagement and license utilization across all devices. ClassLink maintains open developer resources including multi-language request libraries (C#, Java, JavaScript, PHP, Ruby, Python, Go) on GitHub and a partner developer portal.
 finops:
 - has_sources: false
   method: generated
-  name: Classlink Finops
+  name: ClassLink Finops
   primary_unit: ''
   service_category: ''
   slug: classlink-finops
@@ -156,21 +165,32 @@ overview: 'ClassLink is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The ClassLink catalog on APIs.io includes 1 JSON-LD context.
 
 
-  ClassLink''s developer surface includes documentation, engineering blog, pricing, and 14 more developer resources.'
+  ClassLink''s developer surface includes documentation, engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Classlink Plans Pricing
+- name: ClassLink Plans Pricing
   plan_count: 3
   slug: classlink-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Classlink Rate Limits
+  name: ClassLink Rate Limits
   slug: classlink-rate-limits
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 18.4
+      score: 9.8
+      weight: 0.15
+    base: 27.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.77
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -178,21 +198,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 11.9
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 26.5
+    discoverability: 78.6
+    operational_transparency: 23.8
+  previous_composite: 25.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/classlink/classlink-2026-06-20T174447.png
 security:
 - kind: domain-security
-  name: Classlink Domain Security
+  name: ClassLink Domain Security
   slug: classlink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Classlink Trust Center
+  name: ClassLink Trust Center
   slug: classlink-trust-center
   summary_line: SOC 2, ISO 27001, CSA STAR
 slug: classlink

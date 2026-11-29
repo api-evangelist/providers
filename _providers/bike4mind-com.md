@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 56.9
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
-  human_in_the_loop: 6
-  name: Bike4Mind Com Agentic Access
+  human_in_the_loop: 0
+  name: Bike4Mind Agentic Access
   operation_count: 88
   slug: bike4mind-com-agentic-access
-  summary_line: 88 operations · 49 acting · 6 human-in-the-loop
+  summary_line: 88 operations · 49 acting
 api_count: 1
 apis:
 - baseURL: https://app.bike4mind.com/api/v1
@@ -54,7 +58,7 @@ apis:
   description: Programmatic access to the Bike4Mind API
   name: Bike4Mind API
   slug: bike4mind-api
-artifact_total: 21
+artifact_total: 22
 asyncapis:
 - description: ''
   name: Bike4Mind Com Webhooks
@@ -226,8 +230,41 @@ common:
   title: ''
   type: Blog
   url: https://bike4mind.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/bike4mind-com/terms/bike4mind-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bike4mind-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bike4mind-com/privacy/bike4mind-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bike4mind-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bike4mind-com/eligibility/bike4mind-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bike4mind-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bike4mind-com/ai-preferences/bike4mind-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bike4mind-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bike4mind-com/data-license/bike4mind-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bike4mind-com-data-license.yml
 created: '2026-11-02'
 description: Bike4Mind is an open‑core AI workbench that empowers builders, developers, researchers and enterprises to create, deploy and scale AI‑driven agents and applications. The platform offers a suite of models, tools, and integrations, providing a collaborative workspace with generous free credits and self‑hosted options. Its mission is to decentralize AI capabilities, making advanced models accessible without reliance on large hyperscalers, and it operates as a profitable, bootstrapped company with a global distributed team.
+finops:
+- has_sources: true
+  method: derived
+  name: Bike4Mind Finops
+  primary_unit: seat
+  service_category: ''
+  slug: bike4mind-com-finops
+  template: false
 image: https://bike4mind.com/assets/images/SCREENSHOT_LATEST.png
 json_schemas:
 - name: createCompletionRequest
@@ -268,9 +305,9 @@ overview: 'Bike4Mind is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Bike4Mind catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bike4Mind''s developer surface includes getting-started guide, authentication, signup flow, changelog, documentation, API reference, pricing, and 29 more developer resources.'
+  Bike4Mind''s developer surface includes getting-started guide, authentication, signup flow, changelog, documentation, API reference, pricing, and 34 more developer resources.'
 plans:
-- name: Bike4Mind Com Plans Pricing
+- name: Bike4Mind Plans Pricing
   plan_count: 2
   slug: bike4mind-com-plans-pricing
 random_paper: 3
@@ -288,22 +325,41 @@ rules:
     warn: 14
   slug: bike4mind-com-rules
 score:
-  band: developing
-  composite: 47.8
+  band: strong
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 60.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.68
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 70.8
+    artifact_dirs: 36
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 55.3
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 67.5
-    developer_ergonomics: 29.2
-    discoverability: 65.8
-    operational_transparency: 23.7
+    contract_quality: 73.3
+    developer_ergonomics: 44.6
+    discoverability: 86.7
+    operational_transparency: 35.7
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,28 +375,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Bike4Mind Com Authentication
+  name: Bike4Mind Authentication
   slug: bike4mind-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bike4Mind Com Domain Security
+  name: Bike4Mind Domain Security
   slug: bike4mind-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bike4Mind Com Vulnerability Disclosure
+  name: Bike4Mind Vulnerability Disclosure
   slug: bike4mind-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Bike4Mind Com Trust Center
+  name: Bike4Mind Trust Center
   slug: bike4mind-com-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 4

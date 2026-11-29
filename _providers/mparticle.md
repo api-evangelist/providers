@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 12
   human_in_the_loop: 0
-  name: Mparticle Agentic Access
+  name: mParticle Agentic Access
   operation_count: 16
   slug: mparticle-agentic-access
-  summary_line: 16 operations · 13 acting
+  summary_line: 16 operations · 12 acting
 api_count: 3
 apis:
 - description: REST API for retrieving unified user profiles, identities, attributes, and audience memberships at scale to personalize downstream applications.
@@ -61,36 +65,98 @@ apis:
   baseurl_source: declared
   description: Endpoints for managing Data Plans
   name: mParticle Data Plan API
+  phrasing_intents:
+  - id: get-plans
+    intent: List data plans
+    question: Which data plans are available for my data plans?
+  - id: create-plan
+    intent: Create a data plan
+    question: How do I create a new data plan?
+  - id: get-plan
+    intent: Get a data plan
+    question: What does one data plan contain?
+  - id: delete-plan
+    intent: Delete a data plan
+    question: How do I delete a data plan?
+  - id: update-plan
+    intent: Update a data plan
+    question: Can I rename an existing data plan?
+  - id: validate-plan-document
+    intent: Validate an event batch against a data plan
+    question: How do I check an event batch against a data plan?
+  phrasing_ops: 6
   slug: mparticle-data-plan-api
 - baseURL: https://s2s.mparticle.com/v2
   baseurl_source: declared
   description: Endpoints for versioning Data Plans
   name: mParticle Data Plan Version API
+  phrasing_intents:
+  - id: get-plan-version
+    intent: Get a version of a data plan
+    question: What does a particular version of my data plan contain?
+  - id: update-plan-version
+    intent: Update a data plan version
+    question: Can I change the description or quarantine feed of a data plan version?
+  - id: delete-plan-version
+    intent: Delete a data plan version
+    question: How do I remove an old version of a data plan?
+  - id: create-plan-version
+    intent: Create a version of a data plan
+    question: How do I add a new version to an existing data plan?
+  phrasing_ops: 4
   slug: mparticle-data-plan-version-api
 - baseURL: https://s2s.mparticle.com/v2
   baseurl_source: declared
   description: Send your data to the mParticle platform.
   name: mParticle Events API
+  phrasing_intents:
+  - id: uploadEvents
+    intent: Send events to mParticle
+    question: How do I send a batch of events to mParticle?
+  - id: bulkUploadEvents
+    intent: Bulk upload events
+    question: Can I bulk upload events instead of sending them one at a time?
+  phrasing_ops: 2
   slug: mparticle-events-api
-- baseURL: https://s2s.mparticle.com/v2
-  baseurl_source: declared
+- baseURL: https://identity.mparticle.com/v1
+  baseurl_source: contract
   description: The Identify API from mParticle — 1 operation(s) for identify.
   name: mParticle Identify API
+  phrasing_intents:
+  - id: postIdentify
+    intent: Create or update a user identity
+    question: How do I create a new user identity in mParticle?
+  phrasing_ops: 1
   slug: mparticle-identify-api
-- baseURL: https://s2s.mparticle.com/v2
-  baseurl_source: declared
+- baseURL: https://identity.mparticle.com/v1
+  baseurl_source: contract
   description: The Login API from mParticle — 1 operation(s) for login.
   name: mParticle Login API
+  phrasing_intents:
+  - id: postLogin
+    intent: Create or update an identity
+    question: How do I create a new identity in mParticle?
+  phrasing_ops: 1
   slug: mparticle-login-api
-- baseURL: https://s2s.mparticle.com/v2
-  baseurl_source: declared
+- baseURL: https://identity.mparticle.com/v1
+  baseurl_source: contract
   description: The Logout API from mParticle — 1 operation(s) for logout.
   name: mParticle Logout API
+  phrasing_intents:
+  - id: postLogout
+    intent: Log out a user from mParticle
+    question: How do I log a user out of mParticle so their identity is cleared?
+  phrasing_ops: 1
   slug: mparticle-logout-api
-- baseURL: https://s2s.mparticle.com/v2
-  baseurl_source: declared
+- baseURL: https://identity.mparticle.com/v1
+  baseurl_source: contract
   description: The Modify API from mParticle — 1 operation(s) for modify.
   name: mParticle Modify API
+  phrasing_intents:
+  - id: postByMpidModify
+    intent: Modify an existing user's identity
+    question: How do I change an existing user's identity in mParticle?
+  phrasing_ops: 1
   slug: mparticle-modify-api
 artifact_total: 29
 asyncapis:
@@ -321,12 +387,32 @@ common:
   title: ''
   type: Blog
   url: https://www.mparticle.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/mparticle/terms/mparticle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mparticle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mparticle/compliance/mparticle-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mparticle-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mparticle/eligibility/mparticle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mparticle-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mparticle/data-license/mparticle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mparticle-data-license.yml
 created: '2026-05-11'
 description: mParticle is a customer data platform (CDP) that helps brands collect, unify, and activate customer data across mobile, web, OTT, and server sources, then forward it in real time to hundreds of analytics, marketing, and warehouse destinations. The mParticle developer platform exposes server Events, IDSync, Profile, Warehouse Sync, Calculated Attributes, Data Planning and Platform APIs that let teams ingest events, resolve identity, manage configurations, and orchestrate audiences using HTTP Basic, an HMAC request digest, and OAuth 2.0 client-credentials bearer tokens. mParticle was acquired by Rokt.
 finops:
 - has_sources: true
   method: derived
-  name: Mparticle Finops
+  name: mParticle Finops
   primary_unit: ''
   service_category: ''
   slug: mparticle-finops
@@ -347,21 +433,21 @@ modified: '2026-08-13'
 name: mParticle
 nav: Providers
 network: true
-overview: 'mParticle publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Plan API, Data Plan Version API, Events API, and 7 more. Tagged areas include Customer Data Platform, CDP, Analytics, Identity Resolution, and Audiences.
+overview: 'mParticle publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Data Plan API, Data Plan Version API, Events API, and 7 more. Tagged areas include Customer Data Platform, CDP, Analytics, Identity Resolution, and Audiences.
 
 
   The mParticle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  mParticle''s developer surface includes authentication, changelog, sandbox, CLI, documentation, API reference, getting-started guide, and 39 more developer resources.'
+  mParticle''s developer surface includes authentication, changelog, sandbox, CLI, documentation, API reference, getting-started guide, and 43 more developer resources.'
 plans:
-- name: Mparticle Plans Pricing
+- name: mParticle Plans Pricing
   plan_count: 0
   slug: mparticle-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 14
-  name: Mparticle Rate Limits
+  name: mParticle Rate Limits
   slug: mparticle-rate-limits
 rules:
 - authorship: generated
@@ -378,28 +464,51 @@ rules:
   slug: mparticle-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.58
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 61.9
     catalog_earned_first_party: 12.0
     catalog_gap: 53.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 61.0
+    contract_quality: 61.4
     developer_ergonomics: 42.3
-    discoverability: 78.6
-    operational_transparency: 68.4
+    discoverability: 89.3
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -416,8 +525,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -425,19 +534,19 @@ score:
 screenshot: https://apis.io/screenshots/mparticle/mparticle-2026-06-20T185839.png
 security:
 - kind: authentication
-  name: Mparticle Authentication
+  name: mParticle Authentication
   slug: mparticle-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Mparticle Domain Security
+  name: mParticle Domain Security
   slug: mparticle-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mparticle Vulnerability Disclosure
+  name: mParticle Vulnerability Disclosure
   slug: mparticle-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mparticle Trust Center
+  name: mParticle Trust Center
   slug: mparticle-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3

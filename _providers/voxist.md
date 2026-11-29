@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Voxist API provides speech‑to‑text, translation, and voice‑agent capabilities as described in the developer documentation.
@@ -114,6 +118,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.iubenda.com/privacy-policy/63464178
+- group: commercial
+  href: https://artifacts.apis.io/voxist/terms/voxist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voxist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voxist/privacy/voxist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voxist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voxist/eligibility/voxist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voxist-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/voxist/data-license/voxist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voxist-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: The developer documentation page loads content via JavaScript, preventing machine‑readable spec discovery.
@@ -132,30 +156,41 @@ network: true
 overview: 'Voxist is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Speech AI, Voice Technology, European, and Enterprise.
 
 
-  Voxist''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 11 more developer resources.'
+  Voxist''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 15 more developer resources.'
 plans:
 - name: Voxist Plans Pricing
   plan_count: 3
   slug: voxist-plans-pricing
-random_paper: 13
+random_paper: 9
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 28.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.23
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 42.9
     discoverability: 53.6
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -167,7 +202,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.3
+  previous_composite: 29.2
   provenance:
     mcp: unknown
   regulatory:
@@ -175,10 +210,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

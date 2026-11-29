@@ -1,11 +1,8 @@
 ---
 access_model:
   confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Paid · Self-serve signup
-  onboarding: self-serve
+  label: Paid
+  onboarding: unknown
   pricing: paid
   public: false
   source:
@@ -15,48 +12,52 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 27
   human_in_the_loop: 0
   name: Google Cloud Memorystore Agentic Access
-  operation_count: 7
+  operation_count: 51
   slug: google-cloud-memorystore-agentic-access
-  summary_line: 7 operations · 5 acting
-api_count: 1
+  summary_line: 51 operations · 27 acting
+api_count: 2
 apis:
-- baseURL: https://redis.googleapis.com/v1
+- baseURL: https://memcache.googleapis.com
   baseurl_source: declared
-  description: Operations on Memorystore Redis instances
-  name: Google Cloud Memorystore Instances API
-  slug: google-cloud-memorystore-instances-api
-artifact_total: 15
+  description: The Projects API from Google Cloud Memorystore — 38 operation(s) for projects.
+  name: Google Cloud Memorystore Projects API
+  slug: google-cloud-memorystore-projects-api
+artifact_total: 26
 collections:
 - collection_type: postman
   name: Google Cloud Memorystore for Redis Instances API
@@ -68,6 +69,97 @@ collections:
   name: Google Cloud Memorystore for Redis Instances API
   slug: open-google-cloud-memorystore-instances-api
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.cloud.google.com/memorystore/docs/redis/create-instance-console
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/rules/google-cloud-memorystore-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-memorystore-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/rules/google-cloud-memorystore-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-memorystore-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/vocabulary/google-cloud-memorystore-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-memorystore-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/data-model/google-cloud-memorystore-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-memorystore-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-memorystore/cli/google-cloud-memorystore-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-memorystore-cli.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/conventions/google-cloud-memorystore-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-memorystore-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/lifecycle/google-cloud-memorystore-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-memorystore-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/errors/google-cloud-memorystore-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-memorystore-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-memorystore/conformance/google-cloud-memorystore-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-memorystore-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-memorystore/llms/google-cloud-memorystore-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-memorystore-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-memorystore/well-known/google-cloud-memorystore-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-memorystore-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-memorystore/well-known/google-cloud-memorystore-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-memorystore-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-memorystore/hosts/google-cloud-memorystore-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-memorystore-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-memorystore/packages/google-cloud-memorystore-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-memorystore-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-memorystore/packages/google-cloud-memorystore-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-memorystore-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S86639944:1794450188158981
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-memorystore/plans/google-cloud-memorystore-plans-pricing.yml
   title: ''
@@ -129,10 +221,6 @@ common:
   title: ''
   type: Portal
   url: https://cloud.google.com/memorystore
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://cloud.google.com/memorystore/docs/redis/quickstart
 - group: docs
   title: ''
   type: Documentation
@@ -166,6 +254,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/google-cloud-memorystore-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-memorystore/terms/google-cloud-memorystore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-memorystore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-memorystore/eligibility/google-cloud-memorystore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-memorystore-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-memorystore/data-license/google-cloud-memorystore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-memorystore-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Memorystore is a fully managed in-memory data store service for Redis and Memcached. It provides a scalable, secure, and highly available caching layer that helps accelerate application performance. Memorystore automates complex tasks like provisioning, replication, failover, and patching, enabling developers to focus on building applications without managing infrastructure.
 finops:
@@ -178,6 +281,36 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-memorystore.png
 json_schemas:
+- name: AclPolicy
+  property_count: 8
+  slug: google-cloud-memorystore-acl-policy
+- name: BackupCollection
+  property_count: 9
+  slug: google-cloud-memorystore-backup-collection
+- name: Backup
+  property_count: 15
+  slug: google-cloud-memorystore-backup
+- name: Cluster
+  property_count: 46
+  slug: google-cloud-memorystore-cluster
+- name: Instance
+  property_count: 24
+  slug: google-cloud-memorystore-instance
+- name: ListInstancesResponse
+  property_count: 3
+  slug: google-cloud-memorystore-list-instances-response
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-cloud-memorystore-list-operations-response
+- name: Location
+  property_count: 5
+  slug: google-cloud-memorystore-location
+- name: Operation
+  property_count: 5
+  slug: google-cloud-memorystore-operation
+- name: SetTagsRequest
+  property_count: 4
+  slug: google-cloud-memorystore-set-tags-request
 - name: Google Cloud Memorystore for Redis Instance
   property_count: 19
   slug: instance
@@ -191,18 +324,18 @@ modified: '2026-05-19'
 name: Google Cloud Memorystore
 nav: Providers
 network: true
-overview: 'Google Cloud Memorystore publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Instances API. Tagged areas include Cache, Google Cloud, In-Memory, Memcached, and Redis.
+overview: 'Google Cloud Memorystore publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Projects API. Tagged areas include Cache, Google Cloud, In-Memory, Memcached, and Redis.
 
 
-  The Google Cloud Memorystore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Memorystore catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Memorystore''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud Memorystore''s developer surface includes getting-started guide, CLI, sandbox, authentication, developer portal, documentation, pricing, and 36 more developer resources.'
 plans:
 - name: Google Cloud Memorystore Plans Pricing
   plan_count: 13
   slug: google-cloud-memorystore-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Google Cloud Memorystore Rate Limits
@@ -219,45 +352,75 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-memorystore-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Google Cloud Memorystore API Rules
+  rule_count: 63
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 6
+  slug: google-cloud-memorystore-rules
 scopes:
 - name: Google Cloud Memorystore Scopes
-  scope_count: 1
+  scope_count: 3
   slug: google-cloud-memorystore-scopes
-  summary_line: 1 scope · authorizationCode
+  summary_line: 3 scopes · authorizationCode
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.89
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 71.7
+    artifact_dirs: 40
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.4
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 58.1
-    developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 51.8
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 72.7
+    developer_ergonomics: 58.3
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 33.3
+      total: 3
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -267,7 +430,7 @@ security:
 - kind: authentication
   name: Google Cloud Memorystore Authentication
   slug: google-cloud-memorystore-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Cloud Memorystore Domain Security
   slug: google-cloud-memorystore-domain-security

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Api League Agentic Access
+  name: API League Agentic Access
   operation_count: 55
   slug: api-league-agentic-access
   summary_line: 55 operations
@@ -267,6 +271,31 @@ common:
   title: ''
   type: FinOps
   url: finops/api-league-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/api-league/terms/api-league-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api-league-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/api-league/privacy/api-league-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/api-league-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/api-league/eligibility/api-league-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/api-league-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/api-league/ai-preferences/api-league-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/api-league-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/api-league/data-license/api-league-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/api-league-data-license.yml
 created: '2025-03-01'
 description: API League is a single-key hub of 55 read-only HTTP APIs spanning twelve categories — Books, News, Humor, Food, Knowledge, Games, Art, Web, Text, Media, Math and Storage — operated by skycraft GmbH of Dresden, Germany, which has been shipping developer APIs since 2015. Every operation is an HTTP GET against https://api.apileague.com, authenticated with one API key passed as an api-key query parameter or an x-api-key header, and described by a published OpenAPI 3.0 contract (v1.9.0) that carries an operationId, a summary, a tag and a worked response example on all 55 operations. Billing is metered in tokens per day rather than requests per month, and every response returns X-API-Quota-Request, X-API-Quota-Used and X-API-Quota-Left so a consumer can read its remaining budget at runtime. Client libraries are generated for 21 languages from that contract, though only the JavaScript client is published to a package registry. Pricing is fully self-serve across four tiers from a free
   50-token-per-day plan to $199/mo, with a 99.9% uptime target and a public status page.
@@ -286,7 +315,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Api League Finops
+  name: API League Finops
   primary_unit: tokens/day
   service_category: ''
   slug: api-league-finops
@@ -297,24 +326,24 @@ modified: '2026-09-02'
 name: API League
 nav: Providers
 network: true
-overview: 'API League publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Art API, Books API, Food API, and 9 more. Tagged areas include API Marketplace, Books, Developer Tools, Food, and Humor.
+overview: 'API League publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Art API, Books API, Food API, and 9 more. Tagged areas include API Marketplace, Books, Developer Tools, Food, and Humor.
 
 
   The API League catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  API League''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  API League''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
-- name: Api League Plans Pricing
+- name: API League Plans Pricing
   plan_count: 4
   slug: api-league-plans-pricing
-- name: Api League Price Estimates
+- name: API League Price Estimates
   plan_count: 0
   slug: api-league-price-estimates
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 12
-  name: Api League Rate Limits
+  name: API League Rate Limits
   slug: api-league-rate-limits
 rules:
 - authorship: generated
@@ -331,9 +360,20 @@ rules:
   slug: api-league-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 61.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.65
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -341,13 +381,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 48.3
+    contract_quality: 52.7
     developer_ergonomics: 75.6
     discoverability: 78.6
-    operational_transparency: 50.0
-  previous_composite: 62.0
+    operational_transparency: 47.6
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -374,11 +414,11 @@ score:
 screenshot: https://apis.io/screenshots/api-league/api-league-2026-06-20T172214.png
 security:
 - kind: authentication
-  name: Api League Authentication
+  name: API League Authentication
   slug: api-league-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Api League Domain Security
+  name: API League Domain Security
   slug: api-league-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 7

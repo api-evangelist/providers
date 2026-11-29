@@ -4,6 +4,6 @@ layout: provider
 name: mandatory-reserves-requirement
 nav: Providers
 network: true
-random_paper: 1
+random_paper: 25
 slug: mandatory-reserves-requirement
 ---

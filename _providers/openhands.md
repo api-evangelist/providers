@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 2
-  name: Openhands Agentic Access
+  name: OpenHands Agentic Access
   operation_count: 43
   slug: openhands-agentic-access
   summary_line: 43 operations · 15 acting · 2 human-in-the-loop
@@ -70,6 +74,7 @@ apis:
   slug: openhands-add-git-providers-api
 - baseURL: https://app.all-hands.dev
   baseurl_source: spec
+  conformant_ops: 0
   description: The Alive API from OpenHands — 1 operation(s) for alive.
   name: OpenHands Alive API
   slug: openhands-alive-api
@@ -80,6 +85,7 @@ apis:
   slug: openhands-conversations-api
 - baseURL: https://app.all-hands.dev
   baseurl_source: spec
+  conformant_ops: 0
   description: The Health API from OpenHands — 1 operation(s) for health.
   name: OpenHands Health API
   slug: openhands-health-api
@@ -273,6 +279,21 @@ common:
   title: ''
   type: License
   url: https://github.com/OpenHands/OpenHands/blob/main/LICENSE
+- group: commercial
+  href: https://artifacts.apis.io/openhands/terms/openhands-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openhands-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openhands/privacy/openhands-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openhands-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/openhands/data-license/openhands-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openhands-data-license.yml
 created: '2026-05-23'
 description: OpenHands (by All Hands AI, formerly OpenDevin) is an open-source autonomous coding agent platform. Ships as a Python Agent SDK, CLI, local GUI with a REST API, Docker images, and a hosted cloud at app.all-hands.dev plus a self-hosted Kubernetes Enterprise tier. Core code is MIT licensed at github.com/OpenHands/OpenHands with 75K+ stars.
 features:
@@ -294,7 +315,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Openhands Finops
+  name: OpenHands Finops
   primary_unit: ''
   service_category: API
   slug: openhands-finops
@@ -305,21 +326,21 @@ modified: '2026-05-23'
 name: OpenHands
 nav: Providers
 network: true
-overview: 'OpenHands publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Git Providers API, Alive API, Conversations API, and 11 more. Tagged areas include Artificial Intelligence, Agents, Autonomous, Open Source, and Developer Tools.
+overview: 'OpenHands publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Add Git Providers API, Alive API, Conversations API, and 11 more. Tagged areas include Artificial Intelligence, Agents, Autonomous, Open Source, and Developer Tools.
 
 
   The OpenHands catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenHands'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 24 more developer resources.'
+  OpenHands'' developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 27 more developer resources.'
 plans:
-- name: Openhands Plans Pricing
+- name: OpenHands Plans Pricing
   plan_count: 1
   slug: openhands-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Openhands Rate Limits
+  name: OpenHands Rate Limits
   slug: openhands-rate-limits
 rules:
 - authorship: generated
@@ -336,23 +357,40 @@ rules:
   slug: openhands-rules
 score:
   band: developing
-  composite: 40.8
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.36
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 35.5
     catalog_earned_first_party: 0.0
     catalog_gap: 79.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 52.0
+    contract_quality: 58.9
     developer_ergonomics: 57.1
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 39.6
+    operational_transparency: 23.8
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     contracts:
@@ -366,8 +404,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -375,15 +413,15 @@ score:
 screenshot: https://apis.io/screenshots/openhands/openhands-2026-06-20T191005.png
 security:
 - kind: authentication
-  name: Openhands Authentication
+  name: OpenHands Authentication
   slug: openhands-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openhands Domain Security
+  name: OpenHands Domain Security
   slug: openhands-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Openhands Vulnerability Disclosure
+  name: OpenHands Vulnerability Disclosure
   slug: openhands-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: openhands

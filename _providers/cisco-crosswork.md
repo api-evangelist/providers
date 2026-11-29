@@ -6,6 +6,7 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
   - rate-limits
   - security
@@ -17,18 +18,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,10 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 201
+  human_in_the_loop: 4
+  name: Cisco Crosswork Agentic Access
+  operation_count: 483
+  slug: cisco-crosswork-agentic-access
+  summary_line: 483 operations · 201 acting · 4 human-in-the-loop
 api_count: 50
 apis:
 - baseURL: https://{crosswork-host}:{port}/crosswork/inventory/
@@ -337,16 +349,6 @@ apis:
   description: The Map or Unmap Devices to a Data Gateway API from Cisco Crosswork — 1 operation(s) for map or unmap devices to a data gateway.
   name: Cisco Crosswork Map or Unmap Devices to a Data Gateway API
   slug: cisco-crosswork-map-or-unmap-devices-to-a-data-gateway-api
-- baseURL: https://{crosswork-host}:{port}/crosswork/dg-manager
-  baseurl_source: declared
-  description: The Misc API from Cisco Crosswork — 2 operation(s) for misc.
-  name: Cisco Crosswork Misc API
-  slug: cisco-crosswork-misc-api
-- baseURL: https://{crosswork-host}:{port}/crosswork/nbi/optima/v1/restconf
-  baseurl_source: declared
-  description: operations resources
-  name: Cisco Crosswork Operations API
-  slug: cisco-crosswork-operations-api
 - baseURL: https://{crosswork-host}:{port}/crosswork/password
   baseurl_source: declared
   description: The password API from Cisco Crosswork — 1 operation(s) for password.
@@ -524,15 +526,150 @@ apis:
   slug: cisco-crosswork-event-type-api
 - baseURL: https://{crosswork-host}:{port}/crosswork/inventory/
   baseurl_source: declared
+  description: The Misc API from Cisco Crosswork — 2 operation(s) for misc.
+  name: Cisco Crosswork Misc API
+  slug: cisco-crosswork-misc-api
+- baseURL: https://{crosswork-host}:{port}/crosswork/inventory/
+  baseurl_source: declared
+  description: operations resources
+  name: Cisco Crosswork Operations API
+  slug: cisco-crosswork-operations-api
+- baseURL: https://{crosswork-host}:{port}/crosswork/inventory/
+  baseurl_source: declared
   description: The Public Key API from Cisco Crosswork — 2 operation(s) for public key.
   name: Cisco Crosswork Public Key API
   slug: cisco-crosswork-public-key-api
-artifact_total: 111
+artifact_total: 284
 asyncapis:
 - description: ''
   name: Cisco Crosswork Events
   slug: cisco-crosswork-events
 common:
+- group: agent
+  href: https://artifacts.apis.io/cisco-crosswork/agentic-access/cisco-crosswork-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/cisco-crosswork-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-crosswork/finops/cisco-crosswork-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/cisco-crosswork-finops.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-crosswork/rules/cisco-crosswork-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-crosswork-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-crosswork/json-ld/cisco-crosswork-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-crosswork-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-crosswork/vocabulary/cisco-crosswork-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-crosswork-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/cisco-crosswork/lifecycle/cisco-crosswork-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/cisco-crosswork-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-srv6locator.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-srv6locator.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-srpolicy.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-srpolicy.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-otucontrollersinfo.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-otucontrollersinfo.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-opticslane.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-opticslane.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-opticalsfp.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-opticalsfp.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-memory.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-memory.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-envtemp.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-envtemp.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-dvavailability.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-dvavailability.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-custom.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-custom.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cpu.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cpu.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepmsynce.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepmsynce.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepmqos.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepmqos.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepmptp.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepmptp.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepmpower.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepmpower.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepminterface.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepminterface.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepmgnss.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepmgnss.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/grpc/cisco-crosswork-dpm-cepmcrc.proto
+  title: ''
+  type: Protobuf
+  url: grpc/cisco-crosswork-dpm-cepmcrc.proto
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/hosts/cisco-crosswork-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-crosswork-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/vendors/cisco-crosswork-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-crosswork-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -731,6 +868,31 @@ common:
   title: ''
   type: OpenAPI Source
   url: https://developer.cisco.com/docs/crosswork/workflow-manager/
+- group: commercial
+  href: https://artifacts.apis.io/cisco-crosswork/terms/cisco-crosswork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-crosswork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/compliance/cisco-crosswork-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cisco-crosswork-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-crosswork/eligibility/cisco-crosswork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cisco-crosswork-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cisco-crosswork/ai-preferences/cisco-crosswork-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cisco-crosswork-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-crosswork/data-license/cisco-crosswork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cisco-crosswork-data-license.yml
 created: '2026-08-19'
 description: 'Cisco Crosswork is Cisco''s service-provider network automation portfolio — Crosswork Network Controller, Data Gateway, Zero Touch Provisioning, Optimization Engine, Network Change Automation and Crosswork Workflow Manager. Unusually for Cisco, the specifications are published openly: the CiscoDevNet/crosswork-openapi-spec repository carries more than a hundred Swagger documents across the CNC, CDG, ZTP, COE and NCAHI components and multiple product versions, including IETF L2VPN/L3VPN and traffic-engineering service models, and Cisco publishes a further 90-operation Swagger contract for Crosswork Workflow Manager 2.1 behind its DevNet reference renderer. That CWM contract includes a first-party Model Context Protocol endpoint. Crosswork is customer-deployed software: every base URL is a path on a host the operator installs, and there is no Cisco-hosted endpoint, no published price and no rate limit.'
 finops:
@@ -742,6 +904,529 @@ finops:
   slug: cisco-crosswork-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cisco.png
+json_schemas:
+- name: Acknowledge/UnAcknowledge Alarm Request
+  property_count: 4
+  slug: cisco-crosswork-alarms-acknowledge-alarm-req
+- name: Response object for any Alarm Center API
+  property_count: 7
+  slug: cisco-crosswork-alarms-alarm-response
+- name: 'An Event structure, an application/service will post this proto as an input
+
+    for the Alarm Center to create Events and Alarms'
+  property_count: 13
+  slug: cisco-crosswork-alarms-event
+- name: Request Alarms proto, criteria is a criteria for alarms
+  property_count: 2
+  slug: cisco-crosswork-alarms-get-alarms-req
+- name: Rest Destination
+  property_count: 5
+  slug: cisco-crosswork-alarms-rest-destination
+- name: Syslog Destination
+  property_count: 6
+  slug: cisco-crosswork-alarms-syslog-destination
+- name: authconfigEmpty
+  property_count: 0
+  slug: cisco-crosswork-authconfig-empty
+- name: authconfigLdapServers
+  property_count: 1
+  slug: cisco-crosswork-authconfig-ldap-servers
+- name: authconfigTacacsServers
+  property_count: 1
+  slug: cisco-crosswork-authconfig-tacacs-servers
+- name: backupBackUpOpReq
+  property_count: 3
+  slug: cisco-crosswork-backup-back-up-op-req
+- name: backupGetJobResult
+  property_count: 11
+  slug: cisco-crosswork-backup-get-job-result
+- name: backupGetJobsReq
+  property_count: 2
+  slug: cisco-crosswork-backup-get-jobs-req
+- name: backupRequestVMBackupRemoteLocationOp
+  property_count: 5
+  slug: cisco-crosswork-backup-request-vmbackup-remote-location-op
+- name: backupRequestVMBackupRestoreJobNamesOp
+  property_count: 1
+  slug: cisco-crosswork-backup-request-vmbackup-restore-job-names-op
+- name: backupRestoreOpReq
+  property_count: 3
+  slug: cisco-crosswork-backup-restore-op-req
+- name: clusterCollectInfoReq
+  property_count: 3
+  slug: cisco-crosswork-cluster-collect-info-req
+- name: clusterCollectPubPostReq
+  property_count: 3
+  slug: cisco-crosswork-cluster-collect-pub-post-req
+- name: clusterCollectReq
+  property_count: 2
+  slug: cisco-crosswork-cluster-collect-req
+- name: Node Details
+  property_count: 9
+  slug: cisco-crosswork-cluster-node-details
+- name: Summary of Crosswork Node
+  property_count: 10
+  slug: cisco-crosswork-cluster-node-summary
+- name: clusterOpResult
+  property_count: 5
+  slug: cisco-crosswork-cluster-op-result
+- name: collection_serviceGetCollectionControlStatusResponse
+  property_count: 3
+  slug: cisco-crosswork-collection-service-get-collection-control-status-response
+- name: GetCollectionDataMetricsResponse
+  property_count: 3
+  slug: cisco-crosswork-collection-service-get-collection-data-metrics-response
+- name: Will return all collection job configuration (sensor config and device set) for given application context
+  property_count: 3
+  slug: cisco-crosswork-collection-service-get-collection-job-config-request
+- name: Returns a list of Collection Job Config
+  property_count: 3
+  slug: cisco-crosswork-collection-service-get-collection-job-config-response
+- name: 'Return a total count of collect jobs and total collection endpoints and errors in the system if no application context
+
+    is provided.  If application context is provided counts are for that collection job'
+  property_count: 7
+  slug: cisco-crosswork-collection-service-get-collection-job-count-response
+- name: collection_serviceGetCollectionJobLifeCycleStateResponse
+  property_count: 3
+  slug: cisco-crosswork-collection-service-get-collection-job-life-cycle-state-response
+- name: ZTP response for Device and Profile count
+  property_count: 6
+  slug: cisco-crosswork-cwztpsvc-ztp-count-response
+- name: cwztpsvcZtpDevicePolicyRequest
+  property_count: 5
+  slug: cisco-crosswork-cwztpsvc-ztp-device-policy-request
+- name: cwztpsvcZtpDeviceRequest
+  property_count: 5
+  slug: cisco-crosswork-cwztpsvc-ztp-device-request
+- name: cwztpsvcZtpDeviceResponse
+  property_count: 4
+  slug: cisco-crosswork-cwztpsvc-ztp-device-response
+- name: cwztpsvcZtpDevice
+  property_count: 29
+  slug: cisco-crosswork-cwztpsvc-ztp-device
+- name: cwztpsvcZtpImport
+  property_count: 2
+  slug: cisco-crosswork-cwztpsvc-ztp-import
+- name: cwztpsvcZtpProfile
+  property_count: 13
+  slug: cisco-crosswork-cwztpsvc-ztp-profile
+- name: cwztpsvcdynamicConfigRequest
+  property_count: 2
+  slug: cisco-crosswork-cwztpsvcdynamic-config-request
+- name: cwztpsvcdynamicConfigResponse
+  property_count: 5
+  slug: cisco-crosswork-cwztpsvcdynamic-config-response
+- name: data_cisco-flat-L2vpn-fp_flat-L2vpn_flat-L2vpn-name
+  property_count: 1
+  slug: cisco-crosswork-data-cisco-flat-l2vpn-fp-flat-l2vpn-flat-l2vpn-name
+- name: data_cisco-flat-L2vpn-fp_flat-L2vpn-plan
+  property_count: 1
+  slug: cisco-crosswork-data-cisco-flat-l2vpn-fp-flat-l2vpn-plan
+- name: data_cisco-flat-L2vpn-fp_l2vpn-route-policy_l2vpn-route-policy-name
+  property_count: 1
+  slug: cisco-crosswork-data-cisco-flat-l2vpn-fp-l2vpn-route-policy-l2vpn-route-policy-name
+- name: data_ietf-l2vpn-ntw_l2vpn-ntw_vpn-services_vpn-service-plan_vpn-service-plan-vpn-id
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-l2vpn-ntw-l2vpn-ntw-vpn-services-vpn-service-plan-vpn-service-plan-vpn-id
+- name: data_ietf-l2vpn-ntw_l2vpn-ntw_vpn-services_vpn-service_vpn-service-vpn-id
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-l2vpn-ntw-l2vpn-ntw-vpn-services-vpn-service-vpn-service-vpn-id
+- name: data_ietf-network-state_networks_network_network-network-id_ietf-network-topology-state_link
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-network-state-networks-network-network-network-id-ietf-network-topology-state-link
+- name: data_ietf-network-state_networks_network_network-network-id_node_node-node-id
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-network-state-networks-network-network-network-id-node-node-node-id
+- name: data_ietf-network-state_networks_network_network-network-id_node
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-network-state-networks-network-network-network-id-node
+- name: data_ietf-network-state_networks_network_network-network-id
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-network-state-networks-network-network-network-id
+- name: data_ietf-network-state_networks_network
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-network-state-networks-network
+- name: data_ietf-network-state_networks
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-network-state-networks
+- name: data_ietf-te_te_tunnels_tunnel-plan_tunnel-plan-name
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-te-te-tunnels-tunnel-plan-tunnel-plan-name
+- name: data_ietf-te_te_tunnels_tunnel_tunnel-name
+  property_count: 1
+  slug: cisco-crosswork-data-ietf-te-te-tunnels-tunnel-tunnel-name
+- name: deleteFileContent
+  property_count: 1
+  slug: cisco-crosswork-delete-file-content
+- name: flat-L3vpn-plan
+  property_count: 3
+  slug: cisco-crosswork-flat-l3vpn-plan
+- name: flat-L3vpn
+  property_count: 12
+  slug: cisco-crosswork-flat-l3vpn
+- name: GetHealthOfDG
+  property_count: 1
+  slug: cisco-crosswork-get-health-of-dg
+- name: GetOutageHistoryForVDGRequest
+  property_count: 1
+  slug: cisco-crosswork-get-outage-history-for-vdgrequest
+- name: GETFilesRequest
+  property_count: 2
+  slug: cisco-crosswork-getfiles-request
+- name: gin.H
+  property_count: 0
+  slug: cisco-crosswork-gin-h
+- name: history.HistoryEvent
+  property_count: 9
+  slug: cisco-crosswork-history-history-event
+- name: ImageDto
+  property_count: 11
+  slug: cisco-crosswork-image-dto
+- name: install_apiCwVM
+  property_count: 9
+  slug: cisco-crosswork-install-api-cw-vm
+- name: install_apiOpResult
+  property_count: 5
+  slug: cisco-crosswork-install-api-op-result
+- name: install_apiVCentreDC
+  property_count: 8
+  slug: cisco-crosswork-install-api-vcentre-dc
+- name: install_apiVCentreReq
+  property_count: 5
+  slug: cisco-crosswork-install-api-vcentre-req
+- name: install_apiVMMDump
+  property_count: 3
+  slug: cisco-crosswork-install-api-vmmdump
+- name: install_apiVMMTask
+  property_count: 14
+  slug: cisco-crosswork-install-api-vmmtask
+- name: JsonNode
+  property_count: 0
+  slug: cisco-crosswork-json-node
+- name: l3vpn-route-policy
+  property_count: 2
+  slug: cisco-crosswork-l3vpn-route-policy
+- name: mcp.MCPRequest
+  property_count: 4
+  slug: cisco-crosswork-mcp-mcprequest
+- name: mcp.MCPResponse
+  property_count: 4
+  slug: cisco-crosswork-mcp-mcpresponse
+- name: models.CallbackForm
+  property_count: 7
+  slug: cisco-crosswork-models-callback-form
+- name: models.CallbackTask
+  property_count: 11
+  slug: cisco-crosswork-models-callback-task
+- name: models.Resource
+  property_count: 4
+  slug: cisco-crosswork-models-resource
+- name: models.ResourceType
+  property_count: 3
+  slug: cisco-crosswork-models-resource-type
+- name: models.Worker
+  property_count: 11
+  slug: cisco-crosswork-models-worker
+- name: models.Workflow
+  property_count: 11
+  slug: cisco-crosswork-models-workflow
+- name: operations_cisco-crosswork-optimization-engine-operations_sr-policies-on-interface-post-output
+  property_count: 1
+  slug: cisco-crosswork-operations-cisco-crosswork-optimization-engine-operations-sr-policies-on-interface-post-output
+- name: operations_cisco-crosswork-optimization-engine-operations_sr-policies-on-node-post-output
+  property_count: 1
+  slug: cisco-crosswork-operations-cisco-crosswork-optimization-engine-operations-sr-policies-on-node-post-output
+- name: operations_cisco-crosswork-optimization-engine-operations_sr-policy-routes-post-output
+  property_count: 1
+  slug: cisco-crosswork-operations-cisco-crosswork-optimization-engine-operations-sr-policy-routes-post-output
+- name: operations_cisco-crosswork-optimization-engine-sr-policy-operations_sr-policy-create-post-input
+  property_count: 1
+  slug: cisco-crosswork-operations-cisco-crosswork-optimization-engine-sr-policy-operations-sr-policy-create-post-input
+- name: operations_cisco-crosswork-optimization-engine-sr-policy-operations_sr-policy-dryrun-post-output
+  property_count: 1
+  slug: cisco-crosswork-operations-cisco-crosswork-optimization-engine-sr-policy-operations-sr-policy-dryrun-post-output
+- name: operations_cisco-crosswork-optimization-engine-sr-policy-operations_sr-policy-modify-post-input
+  property_count: 1
+  slug: cisco-crosswork-operations-cisco-crosswork-optimization-engine-sr-policy-operations-sr-policy-modify-post-input
+- name: passwordEmpty
+  property_count: 0
+  slug: cisco-crosswork-password-empty
+- name: Change password request
+  property_count: 2
+  slug: cisco-crosswork-password-password-change-req
+- name: Role represents a collection of security options, such as access rights to APIs, which are deployed on the system.
+  property_count: 14
+  slug: cisco-crosswork-rbac-role
+- name: rbacRoles
+  property_count: 0
+  slug: cisco-crosswork-rbac-roles
+- name: rbacSecuredAPIsByFeature
+  property_count: 0
+  slug: cisco-crosswork-rbac-secured-apis-by-feature
+- name: rbacSecuredAPIs
+  property_count: 0
+  slug: cisco-crosswork-rbac-secured-apis
+- name: Update user request
+  property_count: 3
+  slug: cisco-crosswork-rbac-update-user-req
+- name: rbacUsers
+  property_count: 0
+  slug: cisco-crosswork-rbac-users
+- name: repository.NameVersion
+  property_count: 2
+  slug: cisco-crosswork-repository-name-version
+- name: ResponseDtoOfImageDto
+  property_count: 3
+  slug: cisco-crosswork-response-dto-of-image-dto
+- name: ResponseDto
+  property_count: 3
+  slug: cisco-crosswork-response-dto
+- name: robotapiRobotCsvUploadReq
+  property_count: 3
+  slug: cisco-crosswork-robotapi-robot-csv-upload-req
+- name: robotapiRobotDataGatewayGetReq
+  property_count: 5
+  slug: cisco-crosswork-robotapi-robot-data-gateway-get-req
+- name: robotapiRobotDataGatewayGetResp
+  property_count: 3
+  slug: cisco-crosswork-robotapi-robot-data-gateway-get-resp
+- name: List of dataGateway enrollments, used in the api request/response
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-data-gateway-list
+- name: robotapiRobotNodeCredGetResp
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-node-cred-get-resp
+- name: robotapiRobotNodeCredentialsList
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-node-credentials-list
+- name: robotapiRobotNodeDataCount
+  property_count: 1
+  slug: cisco-crosswork-robotapi-robot-node-data-count
+- name: robotapiRobotNodeDataGetResp
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-node-data-get-resp
+- name: robotapiRobotNodeDataList
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-node-data-list
+- name: robotapiRobotNodeGetReq
+  property_count: 5
+  slug: cisco-crosswork-robotapi-robot-node-get-req
+- name: robotapiRobotNodeJobGetReq
+  property_count: 6
+  slug: cisco-crosswork-robotapi-robot-node-job-get-req
+- name: robotapiRobotNodeJobList
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-node-job-list
+- name: robotapiRobotNodeJob
+  property_count: 9
+  slug: cisco-crosswork-robotapi-robot-node-job
+- name: robotapiRobotNodeTagGetReq
+  property_count: 4
+  slug: cisco-crosswork-robotapi-robot-node-tag-get-req
+- name: robotapiRobotNodeTagList
+  property_count: 3
+  slug: cisco-crosswork-robotapi-robot-node-tag-list
+- name: robotapiRobotProviderDataGetResp
+  property_count: 3
+  slug: cisco-crosswork-robotapi-robot-provider-data-get-resp
+- name: robotapiRobotProviderDataList
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-provider-data-list
+- name: robotapiRobotProviderGetReq
+  property_count: 5
+  slug: cisco-crosswork-robotapi-robot-provider-get-req
+- name: robotapiRobotUniquePolicyGetReq
+  property_count: 5
+  slug: cisco-crosswork-robotapi-robot-unique-policy-get-req
+- name: robotapiRobotUniquePolicyGetResp
+  property_count: 3
+  slug: cisco-crosswork-robotapi-robot-unique-policy-get-resp
+- name: List of policies used in the api request/response
+  property_count: 2
+  slug: cisco-crosswork-robotapi-robot-unique-policy-list
+- name: robotctl_apiAlertResponse
+  property_count: 2
+  slug: cisco-crosswork-robotctl-api-alert-response
+- name: robotctl_apiCollectInfoReq
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-collect-info-req
+- name: robotctl_apiCollectOpResult
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-collect-op-result
+- name: robotctl_apiCollectPubPostReq
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-collect-pub-post-req
+- name: robotctl_apiCollectPubResult
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-collect-pub-result
+- name: robotctl_apiCollectReq
+  property_count: 2
+  slug: cisco-crosswork-robotctl-api-collect-req
+- name: Service detail per app
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-health-app-services
+- name: robotctl_apiHealthAppSrvProcesses
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-health-app-srv-processes
+- name: Application Summary
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-health-apps
+- name: robotctl_apiHealthSystem
+  property_count: 3
+  slug: cisco-crosswork-robotctl-api-health-system
+- name: robotctl_apiOpResult
+  property_count: 4
+  slug: cisco-crosswork-robotctl-api-op-result
+- name: root
+  property_count: 1
+  slug: cisco-crosswork-root
+- name: rpc.GenericResponse
+  property_count: 2
+  slug: cisco-crosswork-rpc-generic-response
+- name: rpc.InitResponse
+  property_count: 2
+  slug: cisco-crosswork-rpc-init-response
+- name: server.createPluginsRequest
+  property_count: 2
+  slug: cisco-crosswork-server-create-plugins-request
+- name: server.createSchedule
+  property_count: 16
+  slug: cisco-crosswork-server-create-schedule
+- name: server.DecodedPayloadResponse
+  property_count: 5
+  slug: cisco-crosswork-server-decoded-payload-response
+- name: server.EventDefinition
+  property_count: 10
+  slug: cisco-crosswork-server-event-definition
+- name: server.EventResponse
+  property_count: 12
+  slug: cisco-crosswork-server-event-response
+- name: server.FormExport
+  property_count: 1
+  slug: cisco-crosswork-server-form-export
+- name: server.formSchema
+  property_count: 5
+  slug: cisco-crosswork-server-form-schema
+- name: server.getAdapterResponse
+  property_count: 16
+  slug: cisco-crosswork-server-get-adapter-response
+- name: server.GetSystemDefaultResponse
+  property_count: 2
+  slug: cisco-crosswork-server-get-system-default-response
+- name: server.HTTPError
+  property_count: 2
+  slug: cisco-crosswork-server-httperror
+- name: server.InRequest
+  property_count: 5
+  slug: cisco-crosswork-server-in-request
+- name: server.listAdaptersAdapterResponse
+  property_count: 16
+  slug: cisco-crosswork-server-list-adapters-adapter-response
+- name: server.patchAdapterRequest
+  property_count: 1
+  slug: cisco-crosswork-server-patch-adapter-request
+- name: server.PublicKeyCreateRequest
+  property_count: 4
+  slug: cisco-crosswork-server-public-key-create-request
+- name: server.PublicKeyResponse
+  property_count: 8
+  slug: cisco-crosswork-server-public-key-response
+- name: server.PublicKeyUpdateRequest
+  property_count: 3
+  slug: cisco-crosswork-server-public-key-update-request
+- name: server.requestConfiguration
+  property_count: 13
+  slug: cisco-crosswork-server-request-configuration
+- name: server.ResourceExport
+  property_count: 3
+  slug: cisco-crosswork-server-resource-export
+- name: server.ResourceImportResponse
+  property_count: 5
+  slug: cisco-crosswork-server-resource-import-response
+- name: server.responseConfigurations
+  property_count: 13
+  slug: cisco-crosswork-server-response-configurations
+- name: server.SecretAddRequest
+  property_count: 3
+  slug: cisco-crosswork-server-secret-add-request
+- name: server.SecretGetResponse
+  property_count: 2
+  slug: cisco-crosswork-server-secret-get-response
+- name: server.SecretList
+  property_count: 1
+  slug: cisco-crosswork-server-secret-list
+- name: server.SecretTypeListResponse
+  property_count: 1
+  slug: cisco-crosswork-server-secret-type-list-response
+- name: server.SecretUpdateRequest
+  property_count: 2
+  slug: cisco-crosswork-server-secret-update-request
+- name: server.TriggerData
+  property_count: 5
+  slug: cisco-crosswork-server-trigger-data
+- name: server.updateRequest
+  property_count: 4
+  slug: cisco-crosswork-server-update-request
+- name: server.updateSchedule
+  property_count: 15
+  slug: cisco-crosswork-server-update-schedule
+- name: server.WorkerProfile
+  property_count: 5
+  slug: cisco-crosswork-server-worker-profile
+- name: server.WorkerProfileUpdate
+  property_count: 4
+  slug: cisco-crosswork-server-worker-profile-update
+- name: server.WorkerSimplified
+  property_count: 8
+  slug: cisco-crosswork-server-worker-simplified
+- name: server.WorkflowAttributes
+  property_count: 4
+  slug: cisco-crosswork-server-workflow-attributes
+- name: server.WorkflowDefinition
+  property_count: 1
+  slug: cisco-crosswork-server-workflow-definition
+- name: server.WorkflowGetResponse
+  property_count: 1
+  slug: cisco-crosswork-server-workflow-get-response
+- name: ShowtechStatusRequest
+  property_count: 1
+  slug: cisco-crosswork-showtech-status-request
+- name: Status
+  property_count: 2
+  slug: cisco-crosswork-status
+- name: RebootCommandPayload
+  property_count: 3
+  slug: cisco-crosswork-submit-reboot-command
+- name: ShowtechCommandPayload
+  property_count: 4
+  slug: cisco-crosswork-submit-showtech-command
+- name: tlsCertDetailList
+  property_count: 4
+  slug: cisco-crosswork-tls-cert-detail-list
+- name: tlsCertUpdateReq
+  property_count: 6
+  slug: cisco-crosswork-tls-cert-update-req
+- name: tlsWebRestartMsg
+  property_count: 3
+  slug: cisco-crosswork-tls-web-restart-msg
+- name: validator.Resource
+  property_count: 4
+  slug: cisco-crosswork-validator-resource
+- name: workflowservice.DescribeWorkflowExecutionResponse
+  property_count: 8
+  slug: cisco-crosswork-workflowservice-describe-workflow-execution-response
+- name: workflowservice.ListWorkflowExecutionsResponse
+  property_count: 2
+  slug: cisco-crosswork-workflowservice-list-workflow-executions-response
+- name: yang-library-version
+  property_count: 1
+  slug: cisco-crosswork-yang-library-version
+jsonld:
+- class_count: 120
+  name: Cisco Crosswork Context
+  property_count: 279
+  slug: cisco-crosswork-context
 layout: provider
 mcp_servers:
 - description: Crosswork Workflow Manager 2.1 ships a first-party MCP endpoint as part of its northbound REST API. Cisco documents it in the CWM API reference as POST /mcp on the CWM base path /crosswork/cwm/v2, han
@@ -751,16 +1436,16 @@ modified: '2026-09-16'
 name: Cisco Crosswork
 nav: Providers
 network: true
-overview: 'Cisco Crosswork publishes 97 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Credentials API, Add Data Gateway Enrollments API, Add Destinations API, and 94 more. Tagged areas include Network Automation, Service Providers, Orchestration, Networking, and Assurance.
+overview: 'Cisco Crosswork publishes 50 API contracts, indexed on the [APIs.io](https://apis.io/) network as 97 APIs, including Add Credentials API, Add Data Gateway Enrollments API, Add Destinations API, and 94 more. Tagged areas include Network Automation, Service Providers, Orchestration, Networking, and Assurance.
 
 
-  The Cisco Crosswork catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Cisco Crosswork catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cisco Crosswork''s developer surface includes authentication, developer portal, documentation, API reference, changelog, sandbox, getting-started guide, and 36 more developer resources.'
+  Cisco Crosswork''s developer surface includes authentication, developer portal, documentation, API reference, changelog, sandbox, getting-started guide, and 66 more developer resources.'
 plans:
 - name: Cisco Crosswork Plans Pricing
-  plan_count: 0
+  plan_count: 2
   slug: cisco-crosswork-plans-pricing
 random_paper: 19
 rate_limits:
@@ -781,25 +1466,43 @@ rules:
     warn: 16
   slug: cisco-crosswork-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.62
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 44.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    artifact_dirs: 44
+    catalog_earned: 73.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 8.1
   facets:
-    access_clarity: 36.8
-    contract_governance: 13.6
-    contract_quality: 60.5
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 77.6
     developer_ergonomics: 78.0
-    discoverability: 66.7
-    operational_transparency: 36.8
-  previous_composite: 50.6
+    discoverability: 73.3
+    operational_transparency: 42.9
+  previous_composite: 55.5
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -814,9 +1517,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -833,7 +1536,7 @@ security:
 - kind: vulnerability-disclosure
   name: Cisco Crosswork Vulnerability Disclosure
   slug: cisco-crosswork-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
   name: Cisco Crosswork Trust Center
   slug: cisco-crosswork-trust-center

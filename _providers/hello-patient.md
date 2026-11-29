@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,6 +104,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hello-patient-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hello-patient/privacy/hello-patient-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hello-patient-privacy-policy.yml
 created: '2026-07-17'
 description: Hello Patient builds AI agents (branded "Mia") for patient conversations across voice, text, and web chat, helping healthcare practices automate their front office, back office, and patient-growth workflows. Mia handles 24/7 appointment scheduling, insurance verification, and patient intake on the front office; revenue-cycle (RCM) follow-up and no-show recovery on the back office; and lead conversion, patient recall, and targeted outreach for growth. The platform serves dentistry, dermatology, ENT, mental health, optometry, primary care, urgent care, veterinary, and consumer-health practices, and integrates with EHR and practice systems including ModMed, AdvancedMD, NextGen, eClinicalWorks, Athena Health, Veradigm, Zenoti, and others. Hello Patient is HIPAA compliant and SOC 2 Type 2 certified. It is backed by 8VC and Scale Venture Partners. No public developer API is documented at this time; this profile is maintained by the API Evangelist network.
 image: https://cdn.prod.website-files.com/67363ec98e673c430a5d5eeb/6871773ed05ac7f7b4c6f785_OG%20-%20Home.png
@@ -115,13 +124,24 @@ network: true
 overview: 'Hello Patient is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Conversational AI, and Patient Engagement.
 
 
-  Hello Patient''s developer surface includes engineering blog, signup flow, support, and 11 more developer resources.'
-random_paper: 14
+  Hello Patient''s developer surface includes engineering blog, signup flow, support, and 12 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 16.1
+  composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 12.1
+      score: 10.3
+      weight: 0.15
+    base: 15.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.12
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,13 +149,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 16.1
+  previous_composite: 15.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -152,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

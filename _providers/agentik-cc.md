@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 59.3
-  scored_at: '2026-11-06'
+  score: 57.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
-  name: Agentik Cc Agentic Access
+  name: Agentik Agentic Access
   operation_count: 20
   slug: agentik-cc-agentic-access
   summary_line: 20 operations · 7 acting · 1 human-in-the-loop
@@ -71,7 +75,7 @@ apis:
   description: The wallet API from Agentik — 4 operation(s) for wallet.
   name: Agentik Wallet API
   slug: agentik-cc-wallet-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/agentik-cc/agentic-access/agentik-cc-agentic-access.yml
@@ -243,6 +247,14 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: Agentik connects Claude, ChatGPT, Codex and Cursor to over 3,500 tools through a single MCP connection, allowing agents to invoke each tool at the provider's price. The platform offers step‑by‑step playbooks, pricing details, and comprehensive documentation hosted on a modern Next.js site. It is operated by BURIZA, a French single‑member simplified joint‑stock company (SASU) based in Paris, and provides a public API described in OpenAPI format.
+finops:
+- has_sources: true
+  method: derived
+  name: Agentik Finops
+  primary_unit: ''
+  service_category: ''
+  slug: agentik-cc-finops
+  template: true
 image: https://www.agentik.cc/film/agentik-og.jpg
 json_schemas:
 - name: AgentInfo
@@ -273,7 +285,7 @@ modified: '2026-11-05'
 name: Agentik
 nav: Providers
 network: true
-overview: 'Agentik publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discover API, OAuth API, Run API, and 1 more. Tagged areas include Artificial Intelligence, Automation, Tools, MCP, and Software-as-a-Service.
+overview: 'Agentik publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Discover API, OAuth API, Run API, and 1 more. Tagged areas include Artificial Intelligence, Automation, Tools, MCP, and Software-as-a-Service.
 
 
   The Agentik catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -281,10 +293,10 @@ overview: 'Agentik publishes 4 API contracts indexed on the [APIs.io](https://ap
 
   Agentik''s developer surface includes changelog, authentication, API reference, documentation, pricing, support, getting-started guide, and 26 more developer resources.'
 plans:
-- name: Agentik Cc Plans Pricing
+- name: Agentik Plans Pricing
   plan_count: 1
   slug: agentik-cc-plans-pricing
-random_paper: 22
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -299,27 +311,60 @@ rules:
     warn: 7
   slug: agentik-cc-rules
 scopes:
-- name: Agentik Cc Scopes
+- name: Agentik Scopes
   scope_count: 1
   slug: agentik-cc-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 55.7
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.38
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 59.5
+    contract_quality: 61.6
     developer_ergonomics: 56.5
-    discoverability: 67.9
-    operational_transparency: 34.2
+    discoverability: 85.7
+    operational_transparency: 31.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - france
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - france-iberia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,19 +381,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentik Cc Authentication
+  name: Agentik Authentication
   slug: agentik-cc-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agentik Cc Domain Security
+  name: Agentik Domain Security
   slug: agentik-cc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

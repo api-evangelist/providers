@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 3.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/attuned-intelligence-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/attuned-intelligence/terms/attuned-intelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/attuned-intelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/attuned-intelligence/privacy/attuned-intelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/attuned-intelligence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/attuned-intelligence/compliance/attuned-intelligence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/attuned-intelligence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/attuned-intelligence/eligibility/attuned-intelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/attuned-intelligence-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/attuned-intelligence/data-license/attuned-intelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/attuned-intelligence-data-license.yml
 created: '2026-07-17'
 description: Attuned Intelligence is a healthcare voice AI company that automates hospital and community health center call centers with supervised, EHR-integrated Voice AI Agents. Its agents answer every patient call instantly and in the caller's language, resolve needs end-to-end (appointment booking, medication refills, triage routing), and provide real-time human oversight with transcripts and reporting so automation stays safe and auditable. Founded in 2024 by leaders from DeepMind, Google Health, AssemblyAI, and DocuSign, the company emerged from stealth in October 2025 with $13M in funding backed by Threshold Ventures, and serves customers including Cambridge Health Alliance and Lowell Community Health Center. The platform is SOC 2 and HIPAA compliant. Attuned publishes no first-party developer/product API; its Wix-hosted marketing site exposes a generic hosted Site MCP endpoint for agentic access to public site content and business details.
 image: https://static.wixstatic.com/media/99000f_690ca5256d704e37a71772baed21a4b6~mv2.png
@@ -103,13 +132,24 @@ network: true
 overview: 'Attuned Intelligence is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Healthcare, Voice AI, and Call Center Automation.
 
 
-  Attuned Intelligence''s developer surface includes engineering blog, support, and 9 more developer resources.'
-random_paper: 5
+  Attuned Intelligence''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 16.0
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    base: 17.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.68
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,13 +157,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 16.0
+  previous_composite: 17.7
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -136,9 +176,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Echosaw REST API provides endpoints for media analysis, status polling, result retrieval, and search as documented in the API Reference.
@@ -48,7 +52,7 @@ apis:
   description: 'Echosaw API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: Echosaw API
   slug: echosaw-com-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: commercial
   href: https://artifacts.apis.io/echosaw-com/plans/echosaw-com-plans-pricing.yml
@@ -146,6 +150,14 @@ common:
   url: https://echosaw.com/contact/
 created: '2026-11-06'
 description: Echosaw provides an AI video analyzer that watches video, audio, and documents, enabling users to ask questions, search transcripts, and receive timestamped key moments and study guides. The platform offers features such as video summarization, moderation, surveillance, and customizable rubrics, targeting academic and professional use cases.
+finops:
+- has_sources: true
+  method: derived
+  name: Echosaw Finops
+  primary_unit: seat
+  service_category: ''
+  slug: echosaw-com-finops
+  template: false
 image: https://echosaw.com/og-image.png
 json_schemas:
 - name: GetV1AnalysisResultsMediaidResponse
@@ -184,10 +196,10 @@ overview: 'Echosaw is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   Echosaw''s developer surface includes documentation, API reference, pricing, engineering blog, support, and 16 more developer resources.'
 plans:
-- name: Echosaw Com Plans Pricing
+- name: Echosaw Plans Pricing
   plan_count: 4
   slug: echosaw-com-plans-pricing
-random_paper: 6
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -202,22 +214,41 @@ rules:
     warn: 1
   slug: echosaw-com-rules
 score:
-  band: developing
-  composite: 39.9
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 39.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.73
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 74.8
+    artifact_dirs: 22
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 26.1
+    contract_quality: 28.9
     developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.5
   provenance:
     conformance: first-party
     contracts:
@@ -235,16 +266,17 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Echosaw Com Domain Security
+  name: Echosaw Domain Security
   slug: echosaw-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: echosaw-com

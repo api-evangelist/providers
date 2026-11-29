@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: gRPC/Protobuf API of the Mythical Platform (Saga SDK) for issuing, transferring, and burning game items and currencies, managing item/currency types and minting, creating marketplace listings and offe
@@ -150,6 +154,31 @@ common:
   title: ''
   type: Blockchain
   url: https://mythos.foundation
+- group: commercial
+  href: https://artifacts.apis.io/mythical-games/terms/mythical-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mythical-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mythical-games/privacy/mythical-games-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mythical-games-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mythical-games/eligibility/mythical-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mythical-games-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mythical-games/ai-preferences/mythical-games-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mythical-games-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mythical-games/data-license/mythical-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mythical-games-data-license.yml
 created: '2026-07-17'
 description: 'Mythical Games is a Web3 game-technology studio and platform company (an a16z portfolio company) that builds games with player-owned digital items and a secondary marketplace economy. Its business has two sides: consumer game titles (FIFA Rivals, Pudgy Party, Blankos) and the Mythical Platform, a B2B toolkit that lets any game add a secondary economy of tradeable items and currencies. The platform is exposed to integrating studios primarily through gRPC/Protobuf SDKs — the Saga SDK and the earlier IVI SDK — published for Java, C++, and Python, rather than a public REST/OpenAPI surface. The Saga gRPC API covers items, item types, currencies, currency types, listings, offers, player wallets, reservations, an NFT bridge, and metadata, with cursor-based queries and a server-streaming status channel for confirming asynchronous writes. Assets settle on the Mythos chain, a Polkadot/Substrate gaming parachain (MYTH token) whose node software is open source.'
 image: https://mythicalgames.com/favicon.ico
@@ -161,13 +190,24 @@ network: true
 overview: 'Mythical Games is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Web3, Blockchain, and Digital Assets.
 
 
-  Mythical Games'' developer surface includes authentication, engineering blog, and 21 more developer resources.'
-random_paper: 13
+  Mythical Games'' developer surface includes authentication, engineering blog, and 26 more developer resources.'
+random_paper: 25
 score:
   band: thin
-  composite: 26.7
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 28.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.08
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 32.7
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 26.7
+    operational_transparency: 4.8
+  previous_composite: 29.1
   provenance:
     conformance: derived
     mcp: derived
@@ -191,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

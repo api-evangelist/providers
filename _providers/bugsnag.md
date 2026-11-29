@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.1
-  scored_at: '2026-11-06'
+  score: 52.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 93
+- acting_count: 82
   human_in_the_loop: 2
   name: Bugsnag Agentic Access
-  operation_count: 193
+  operation_count: 168
   slug: bugsnag-agentic-access
-  summary_line: 193 operations · 93 acting · 2 human-in-the-loop
+  summary_line: 168 operations · 82 acting · 2 human-in-the-loop
 api_count: 5
 apis:
 - baseURL: https://build.bugsnag.com
@@ -299,8 +303,8 @@ apis:
     question: How is the overall error rate for my whole project trending?
   phrasing_ops: 2
   slug: bugsnag-trends-api
-- baseURL: https://api.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://virtserver.swaggerhub.com/smartbear-public/bugsnag-data-access-api/2
+  baseurl_source: contract
   description: Access information about the currently authenticated user.
   name: Bugsnag Current User API
   phrasing_intents:
@@ -327,8 +331,8 @@ apis:
     question: Who am I authenticated as with this BugSnag token?
   phrasing_ops: 7
   slug: bugsnag-current-user-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: ProGuard/DexGuard/R8 mappings for obfuscated Java/Kotlin and NDK symbol files for shared object (.so) files
   name: Bugsnag Android API
   phrasing_intents:
@@ -340,8 +344,8 @@ apis:
     question: How do I deobfuscate Java stack traces from a minified Android build?
   phrasing_ops: 2
   slug: bugsnag-android-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: Debug symbol (.dSYM) files for release builds
   name: Bugsnag Apple API
   phrasing_intents:
@@ -350,8 +354,8 @@ apis:
     question: How do I symbolicate iOS crash reports so I see function names and line numbers?
   phrasing_ops: 1
   slug: bugsnag-apple-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: Symbol files for split debug Dart builds
   name: Bugsnag Dart API
   phrasing_intents:
@@ -360,8 +364,9 @@ apis:
     question: How do I see readable Dart stack traces when I build Flutter with --strip-debug-info?
   phrasing_ops: 1
   slug: bugsnag-dart-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://virtserver.swaggerhub.com/smartbear-public/bugsnag-data-access-api/2
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Integrations API from Bugsnag — 8 operation(s) for integrations.
   name: Bugsnag Integrations API
   phrasing_intents:
@@ -391,8 +396,8 @@ apis:
     question: How do I connect an issue tracker to my project?
   phrasing_ops: 10
   slug: bugsnag-integrations-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: Source maps for minified JavaScript
   name: Bugsnag JavaScript API
   phrasing_intents:
@@ -404,8 +409,8 @@ apis:
     question: How do I de-minify browser JavaScript errors on my BugSnag dashboard?
   phrasing_ops: 2
   slug: bugsnag-javascript-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: Symbol files for shared object (.so) files
   name: Bugsnag Linux API
   phrasing_intents:
@@ -414,8 +419,8 @@ apis:
     question: How do I get human-readable stack traces for a Linux native app?
   phrasing_ops: 1
   slug: bugsnag-linux-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://virtserver.swaggerhub.com/smartbear-public/bugsnag-error-reporting-api/1
+  baseurl_source: contract
   description: Upload minidump files and optional associated event data. The minidump file must be included in the request as the `upload_file_minidump` request part. Include the `event` part to associate additional
   name: Bugsnag Minidump API
   phrasing_intents:
@@ -424,8 +429,8 @@ apis:
     question: How do I send a Breakpad or Crashpad minidump to BugSnag as a crash report?
   phrasing_ops: 1
   slug: bugsnag-minidump-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: Breakpad symbol files for Minidumps
   name: Bugsnag Minidumps API
   phrasing_intents:
@@ -434,8 +439,8 @@ apis:
     question: How do I symbolicate minidumps from Electron or Crashpad crashes?
   phrasing_ops: 1
   slug: bugsnag-minidumps-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: Symbol files for Nintendo Switch
   name: Bugsnag Nintendo API
   phrasing_intents:
@@ -444,8 +449,8 @@ apis:
     question: How do I see file names and line numbers in crashes from my Nintendo Switch game?
   phrasing_ops: 1
   slug: bugsnag-nintendo-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://virtserver.swaggerhub.com/smartbear-public/bugsnag-data-access-api/2
+  baseurl_source: contract
   description: The SCIM API from Bugsnag — 4 operation(s) for scim.
   name: Bugsnag SCIM API
   phrasing_intents:
@@ -475,8 +480,8 @@ apis:
     question: How do I push a new group from my identity provider into BugSnag?
   phrasing_ops: 11
   slug: bugsnag-scim-api
-- baseURL: https://build.bugsnag.com
-  baseurl_source: declared
+- baseURL: https://upload.bugsnag.com
+  baseurl_source: contract
   description: IL2CPP mapping files for Unity
   name: Bugsnag Unity API
   phrasing_intents:
@@ -788,6 +793,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/bugsnag-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/bugsnag/terms/bugsnag-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bugsnag-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/bugsnag/deprecation/bugsnag-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bugsnag-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bugsnag/eligibility/bugsnag-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bugsnag-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bugsnag/data-license/bugsnag-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bugsnag-data-license.yml
 created: 2024/04/14
 description: 'BugSnag is an application stability monitoring platform from SmartBear that helps software teams detect, diagnose and fix errors in web, mobile, desktop and back-end applications. It combines error monitoring, real user monitoring and end-to-end distributed tracing behind a stability score that tells a team whether a release is safe to ship. BugSnag publishes six OpenAPI 3.0 definitions on SwaggerHub under the smartbear-public organization: a 141-operation Data Access API on api.bugsnag.com (errors, events, projects, releases, span groups, traces, feature flags and a full SCIM 2.0 provisioning surface), plus ingest and build-time APIs for error reporting (notify.bugsnag.com), session tracking (sessions.bugsnag.com), OTLP trace ingest (otlp.bugsnag.com), build notification (build.bugsnag.com) and symbol/source-map upload (upload.bugsnag.com). Agent access is first class: SmartBear runs a hosted MCP server at bugsnag.mcp.smartbear.com behind OAuth 2.1, and ships the same 19 BugSnag
   tools in the local @smartbear/mcp npm package.'
@@ -971,18 +996,18 @@ modified: '2026-09-17'
 name: Bugsnag
 nav: Providers
 network: true
-overview: 'Bugsnag publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builds API, Collaborators API, Comments API, and 23 more. Tagged areas include Monitoring, Observability, Error Monitoring, Application Performance Monitoring, and Distributed Tracing.
+overview: 'Bugsnag publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Builds API, Collaborators API, Comments API, and 23 more. Tagged areas include Monitoring, Observability, Error Monitoring, Application Performance Monitoring, and Distributed Tracing.
 
 
   The Bugsnag catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Bugsnag''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, support, and 43 more developer resources.'
+  Bugsnag''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, support, and 47 more developer resources.'
 plans:
 - name: Bugsnag Plans Pricing
   plan_count: 4
   slug: bugsnag-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Bugsnag Rate Limits
@@ -1018,9 +1043,26 @@ scopes:
   summary_line: 3 scopes · authorization_code/refresh_token
 score:
   band: exemplar
-  composite: 78.5
+  composite: 76.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 71.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.74
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 43
     catalog_earned: 77.0
     catalog_earned_first_party: 20.0
     catalog_gap: 38.0
@@ -1028,13 +1070,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 45.5
-    contract_quality: 62.1
+    contract_quality: 64.0
     developer_ergonomics: 73.2
     discoverability: 73.3
-    operational_transparency: 81.6
-  previous_composite: 78.5
+    operational_transparency: 81.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1051,8 +1099,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

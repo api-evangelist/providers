@@ -4,6 +4,6 @@ layout: provider
 name: wcag
 nav: Providers
 network: true
-random_paper: 10
+random_paper: 2
 slug: wcag
 ---

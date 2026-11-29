@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL_template: http://{{api url}}
@@ -124,6 +128,16 @@ common:
   title: ''
   type: Trust
   url: https://trust.salad.com/
+- group: other
+  href: https://artifacts.apis.io/salad-transcription-api/privacy/salad-transcription-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/salad-transcription-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/salad-transcription-api/compliance/salad-transcription-api-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/salad-transcription-api-compliance.yml
 created: '2024-11-17'
 description: Salad Transcription API provides speech-to-text conversion powered by Salad's distributed GPU cloud network. Designed for high-volume audio and video transcription workloads with support for 97 languages, speaker diarization, and caption generation.
 examples:
@@ -136,7 +150,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Salad Transcription Api Finops
+  name: Salad Transcription API Finops
   primary_unit: request
   service_category: API
   slug: salad-transcription-api-finops
@@ -147,7 +161,7 @@ json_schemas:
   property_count: 8
   slug: salad-transcription-job
 json_structures:
-- name: Salad Transcription Api Structure
+- name: Salad Transcription API Structure
   property_count: 0
   slug: salad-transcription-api-structure
 jsonld:
@@ -166,15 +180,15 @@ overview: 'Salad Transcription API publishes 1 API contract indexed on the [APIs
   The Salad Transcription API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Salad Transcription API''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
+  Salad Transcription API''s developer surface includes pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Salad Transcription Api Plans Pricing
+- name: Salad Transcription API Plans Pricing
   plan_count: 3
   slug: salad-transcription-api-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Salad Transcription Api Rate Limits
+  name: Salad Transcription API Rate Limits
   slug: salad-transcription-api-rate-limits
 rules:
 - authorship: generated
@@ -202,9 +216,26 @@ rules:
   slug: salad-transcription-api-rules
 score:
   band: thin
-  composite: 38.2
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.23
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 63.4
     catalog_earned_first_party: 0.0
     catalog_gap: 51.6
@@ -212,13 +243,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 51.6
+    contract_quality: 56.1
     developer_ergonomics: 16.7
     discoverability: 58.9
-    operational_transparency: 21.1
-  previous_composite: 38.2
+    operational_transparency: 21.4
+  previous_composite: 39.2
   provenance:
     contracts:
       callable: 0.0
@@ -231,8 +262,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -240,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/salad-transcription-api/salad-transcription-api-2026-06-20T193339.png
 security:
 - kind: domain-security
-  name: Salad Transcription Api Domain Security
+  name: Salad Transcription API Domain Security
   slug: salad-transcription-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Salad Transcription Api Trust Center
+  name: Salad Transcription API Trust Center
   slug: salad-transcription-api-trust-center
   summary_line: SOC 2
 slug: salad-transcription-api

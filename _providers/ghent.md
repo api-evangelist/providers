@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Ghent University's own SAML 2.0 identity provider, operated by the university's ICT directorate. The signed metadata document is publicly readable and carries entityID https://identity.ugent.be/simple
@@ -114,8 +118,9 @@ apis:
   description: RSS 1.0 feeds for any CQL search.
   name: Ghent University Feeds API
   slug: ghent-feeds-api
-- baseURL: https://biblio.ugent.be
-  baseurl_source: declared
+- baseURL: https://hydra.ugent.be/api/2.0/resto
+  baseurl_source: contract
+  conformant_ops: 3
   description: The Food API from Ghent University — 6 operation(s) for food.
   name: Ghent University Food API
   slug: ghent-food-api
@@ -164,13 +169,14 @@ apis:
   description: The Get Project API from Ghent University — 1 operation(s) for get project.
   name: Ghent University Get Project API
   slug: ghent-get-project-api
-- baseURL: https://biblio.ugent.be
-  baseurl_source: declared
+- baseURL: https://hydra.ugent.be/api/2.0/resto
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Locations API from Ghent University — 1 operation(s) for locations.
   name: Ghent University Locations API
   slug: ghent-locations-api
-- baseURL: https://biblio.ugent.be
-  baseurl_source: declared
+- baseURL: https://hydra.ugent.be/api/2.0/resto
+  baseurl_source: contract
   description: The Menu API from Ghent University — 2 operation(s) for menu.
   name: Ghent University Menu API
   slug: ghent-menu-api
@@ -181,6 +187,7 @@ apis:
   slug: ghent-oai-pmh-api
 - baseURL: https://biblio.ugent.be
   baseurl_source: declared
+  conformant_ops: 0
   description: REST search over publications and datasets.
   name: Ghent University Search API
   slug: ghent-search-api
@@ -231,6 +238,11 @@ apis:
   slug: ghent-unapi-api
 artifact_total: 52
 common:
+- group: other
+  href: https://artifacts.apis.io/ghent/capabilities/ghent-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ghent-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -338,23 +350,38 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ghent/terms/ghent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ghent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ghent/privacy/ghent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ghent-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ghent/data-license/ghent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ghent-data-license.yml
 created: '2026-06-03'
 description: 'Ghent University (Universiteit Gent, UGent) is a public research university in Ghent, Belgium, founded in 1817 and ranked around #169 in the QS World University Rankings. Like almost every institution, it is a federation of buyers rather than an API producer, and its profile is written on that basis: it operates no central developer portal, no gateway and no institution-wide API programme, and most of what looks like a Ghent API on first inspection belongs to a supplier. The real programmable footprint is concentrated in one place - Ghent University Library. The Academic Bibliography at biblio.ugent.be is genuinely the university''s own: a documented JSON/JSONP REST search API, fourteen export formats, a live OAI-PMH 2.0 endpoint identifying itself as the Ghent University Institutional Archive, an SRU 1.1 service over CQL with 78 documented indexes, unAPI discovery, RSS feeds and daily full-dataset dumps, all under the Open Database License. The library also authors and open-sources
   the software behind it, and three of those services carry first-party OpenAPI 3.1 contracts. Beyond the library the university runs its own SAML 2.0 identity provider and eight entities in the Belgian Belnet R&E Federation, and hosts the student-built Hydra Resto API on a university domain. Everything else is somebody else''s: the library catalogue is now an Ex Libris Alma/Primo VE tenancy, and Dodona, which began at Ghent, has moved to its own domain and its own pricing. There is no DataCite membership. Ghent is a Crossref member in its own name.'
 examples:
 - key_count: 34
-  name: Ghent Biblio Publication
+  name: Ghent University Biblio Publication
   slug: ghent-biblio-publication
 - key_count: 5
-  name: Ghent Hydra Resto Menu Day
+  name: Ghent University Hydra Resto Menu Day
   slug: ghent-hydra-resto-menu-day
 - key_count: 1
-  name: Ghent Hydra Resto Meta
+  name: Ghent University Hydra Resto Meta
   slug: ghent-hydra-resto-meta
 finops:
 - has_sources: true
   method: generated
-  name: Ghent Finops
+  name: Ghent University Finops
   primary_unit: ''
   service_category: Education
   slug: ghent-finops
@@ -377,21 +404,21 @@ modified: '2026-09-01'
 name: Ghent University
 nav: Providers
 network: true
-overview: 'Ghent University publishes 40 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Item API, Add Metadata Format API, Add Organization API, and 37 more. Tagged areas include University, Higher Education, Education, Research, and Research Data.
+overview: 'Ghent University publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Add Item API, Add Metadata Format API, Add Organization API, and 37 more. Tagged areas include University, Higher Education, Education, Research, and Research Data.
 
 
   The Ghent University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ghent University''s developer surface includes documentation, API reference, GitHub presence, authentication, code examples, and 19 more developer resources.'
+  Ghent University''s developer surface includes documentation, API reference, GitHub presence, authentication, code examples, and 23 more developer resources.'
 plans:
-- name: Ghent Plans Pricing
+- name: Ghent University Plans Pricing
   plan_count: 2
   slug: ghent-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Ghent Rate Limits
+  name: Ghent University Rate Limits
   slug: ghent-rate-limits
 rules:
 - authorship: generated
@@ -408,9 +435,26 @@ rules:
   slug: ghent-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
@@ -418,12 +462,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 17.4
-    contract_quality: 56.7
+    contract_quality: 63.5
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -432,7 +476,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 34.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.9
   provenance:
     conformance: first-party
     contracts:
@@ -445,9 +495,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -455,11 +505,11 @@ score:
 screenshot: https://apis.io/screenshots/ghent/ghent-2026-06-20T181815.png
 security:
 - kind: authentication
-  name: Ghent Authentication
+  name: Ghent University Authentication
   slug: ghent-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ghent Domain Security
+  name: Ghent University Domain Security
   slug: ghent-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ghent

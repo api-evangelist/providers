@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -84,6 +88,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://3ammiya.com/en/learn
+- group: commercial
+  href: https://artifacts.apis.io/3ammiya-com/terms/3ammiya-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/3ammiya-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/3ammiya-com/privacy/3ammiya-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3ammiya-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/3ammiya-com/eligibility/3ammiya-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/3ammiya-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/3ammiya-com/data-license/3ammiya-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/3ammiya-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract found at standard endpoints on api.3ammiya.com or 3ammiya.com.
@@ -103,37 +127,48 @@ network: true
 overview: '3ammiya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Dictionaries, Language, Arabic, Slang, and Community.
 
 
-  3ammiya''s developer surface includes signup flow, documentation, support, getting-started guide, and 6 more developer resources.'
+  3ammiya''s developer surface includes signup flow, documentation, support, getting-started guide, and 10 more developer resources.'
 plans:
-- name: 3Ammiya Com Plans Pricing
+- name: 3ammiya Plans Pricing
   plan_count: 0
   slug: 3ammiya-com-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: 3Ammiya Com Rate Limits
+  name: 3ammiya Rate Limits
   slug: 3ammiya-com-rate-limits
 scopes:
-- name: 3Ammiya Com Scopes
+- name: 3ammiya Scopes
   scope_count: 0
   slug: 3ammiya-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 11.0
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 18.4
+      score: 17.6
+      weight: 0.15
+    base: 18.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 26.2
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -141,7 +176,13 @@ score:
     countries:
     - egypt
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 17.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -150,21 +191,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: 3Ammiya Com Authentication
+  name: 3ammiya Authentication
   slug: 3ammiya-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 3Ammiya Com Domain Security
+  name: 3ammiya Domain Security
   slug: 3ammiya-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: 3ammiya-com

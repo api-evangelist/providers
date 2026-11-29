@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Programmatic API for Squaredup observability platform.
@@ -50,8 +55,13 @@ apis:
 - description: 'squaredup-com API as documented publicly: 20 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: squaredup-com API
   slug: squaredup-com-api
-artifact_total: 13
+artifact_total: 14
 common:
+- group: agent
+  href: https://artifacts.apis.io/squaredup-com/mcp/squaredup-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/squaredup-com-hosted-mcp.yml
 - group: auth
   href: https://artifacts.apis.io/squaredup-com/well-known/squaredup-com-vercel-security.txt
   title: ''
@@ -303,8 +313,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://squaredup.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/squaredup-com/terms/squaredup-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/squaredup-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/squaredup-com/privacy/squaredup-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/squaredup-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/squaredup-com/ai-preferences/squaredup-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/squaredup-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/squaredup-com/data-license/squaredup-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/squaredup-com-data-license.yml
 created: '2026-10-30'
 description: SquaredUp provides a total observability platform delivering unified dashboards, monitoring and analytics across 100+ tools without data migration. It helps modern enterprises build, run, and optimize complex digital services by surfacing data for faster, better decisions. Features include AI‑driven SmartViz assistant, extensive plugins, API & automation capabilities, and a SaaS offering for IT, DevOps, SRE, MSPs and platform engineering teams.
+finops:
+- has_sources: true
+  method: derived
+  name: squaredup-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: squaredup-com-finops
+  template: true
 image: https://cdn.sanity.io/images/z7wg6mcy/production-2025/980cd69f4384ee1351c7f7697441df40bac9943f-389x415.png
 json_schemas:
 - name: PostV1BillingBuyRequest
@@ -335,15 +373,15 @@ overview: 'squaredup-com is listed with 2 APIs on the [APIs.io](https://apis.io/
   The squaredup-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  squaredup-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 46 more developer resources.'
+  squaredup-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 51 more developer resources.'
 plans:
-- name: Squaredup Com Plans Pricing
+- name: squaredup-com Plans Pricing
   plan_count: 4
   slug: squaredup-com-plans-pricing
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Squaredup Com Rate Limits
+  name: squaredup-com Rate Limits
   slug: squaredup-com-rate-limits
 rules:
 - authorship: generated
@@ -359,35 +397,46 @@ rules:
     warn: 1
   slug: squaredup-com-rules
 scopes:
-- name: Squaredup Com Scopes
+- name: squaredup-com Scopes
   scope_count: 0
   slug: squaredup-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.9
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 49.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.74
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 41.7
-    discoverability: 64.3
-    operational_transparency: 39.5
+    contract_quality: 22.4
+    developer_ergonomics: 64.3
+    discoverability: 76.7
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.0
+  previous_composite: 52.7
   provenance:
     conformance: derived
     contracts:
@@ -395,27 +444,28 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/squaredup-com/squaredup-com-2026-11-03T143701.png
 security:
 - kind: authentication
-  name: Squaredup Com Authentication
+  name: squaredup-com Authentication
   slug: squaredup-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Squaredup Com Domain Security
+  name: squaredup-com Domain Security
   slug: squaredup-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: squaredup-com

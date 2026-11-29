@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.dome9.com/v2
@@ -1191,7 +1195,7 @@ modified: '2026-09-07'
 name: Dome9
 nav: Providers
 network: true
-overview: 'Dome9 publishes 197 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Limitation API, Account Polling Interval API, and 194 more. Tagged areas include Cloud Security, Compliance, Infrastructure Security, Multi-Cloud, and Security Posture Management.
+overview: 'Dome9 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 197 APIs, including Account API, Account Limitation API, Account Polling Interval API, and 194 more. Tagged areas include Cloud Security, Compliance, Infrastructure Security, Multi-Cloud, and Security Posture Management.
 
 
   The Dome9 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -1202,7 +1206,7 @@ plans:
 - name: Dome9 Plans Pricing
   plan_count: 0
   slug: dome9-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Dome9 Rate Limits
@@ -1223,8 +1227,25 @@ rules:
 score:
   band: developing
   composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 40.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.69
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -1234,10 +1255,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.4
+    contract_quality: 48.8
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   previous_composite: 43.7
   provenance:
     conformance: derived
@@ -1254,8 +1275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

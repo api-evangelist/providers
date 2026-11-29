@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://merchant-api.accruesavings.com
@@ -292,6 +296,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/accrue-savings-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/accrue-savings/compliance/accrue-savings-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accrue-savings-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/accrue-savings/terms/accrue-savings-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accrue-savings-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accrue-savings/privacy/accrue-savings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accrue-savings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accrue-savings/eligibility/accrue-savings-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accrue-savings-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accrue-savings/ai-preferences/accrue-savings-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accrue-savings-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accrue-savings/data-license/accrue-savings-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accrue-savings-data-license.yml
 created: '2026-09-06'
 description: Accrue Savings (legally Accrue Money, Inc., now trading as Accrue at byaccrue.com) is a New York fintech that powers customer loyalty at the payment layer with a branded stored-value wallet merchants embed in their own checkout. Its platform lets brands hold customer funds in a wallet, accept payments over wallet and bank rails, run a rules-driven reward engine, return refunds as closed-loop credit, and let shoppers pre-fund or crowdfund a future purchase. The Accrue Merchant API is a public, JSON:API-shaped OpenAPI 3.1 contract covering wallets, payment intents, payments, users, KYC and identity verification, counterparties and payouts, linked accounts, rewards, gifts, sweepstakes, external transactions and webhooks, with a sandbox environment, mobile SDKs for iOS/Android/React Native/Expo, and embeddable web wallet widgets. Banking services are provided by Cross River Bank, Member FDIC.
 finops:
@@ -308,18 +342,18 @@ modified: '2026-09-06'
 name: Accrue Savings
 nav: Providers
 network: true
-overview: 'Accrue Savings publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking API, Counterparties API, Counterparty Transfers API, and 15 more. Tagged areas include Company, Payments, Loyalty, Wallets, and Stored Value.
+overview: 'Accrue Savings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Banking API, Counterparties API, Counterparty Transfers API, and 15 more. Tagged areas include Company, Payments, Loyalty, Wallets, and Stored Value.
 
 
   The Accrue Savings catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Accrue Savings'' developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, changelog, and 26 more developer resources.'
+  Accrue Savings'' developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, changelog, and 32 more developer resources.'
 plans:
 - name: Accrue Savings Plans Pricing
   plan_count: 0
   slug: accrue-savings-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Accrue Savings Rate Limits
@@ -339,9 +373,26 @@ rules:
   slug: accrue-savings-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.39
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -349,13 +400,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 53.2
+    contract_quality: 57.0
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 55.3
-  previous_composite: 55.3
+    operational_transparency: 57.1
+  previous_composite: 58.4
   provenance:
     conformance: first-party
     contracts:
@@ -370,9 +421,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

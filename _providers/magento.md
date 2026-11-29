@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -74,56 +78,192 @@ apis:
   baseurl_source: declared
   description: Endpoints for obtaining integration tokens for admin and customer users. Token-based authentication issues a Bearer token that must be included in the Authorization header of subsequent requests.
   name: magento Authentication API
+  phrasing_intents:
+  - id: createAdminToken
+    intent: Get an admin bearer token
+    question: How do I get a bearer token for an admin user?
+  - id: createCustomerToken
+    intent: Get a customer bearer token
+    question: How do I get a bearer token for a logged-in customer?
+  phrasing_ops: 2
   slug: magento-authentication-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Shopping cart and quote management for admin, customer, and guest users, including item management, coupon codes, shipping estimation, and payment information collection.
   name: magento Carts API
+  phrasing_intents:
+  - id: createCustomerCart
+    intent: Create a cart for the logged-in customer
+    question: How do I start a new shopping cart as a logged-in shopper?
+  - id: addItemToCart
+    intent: Add a product to the logged-in customer's cart
+    question: How do I add a product to my shopping cart as a logged-in shopper?
+  - id: createGuestCart
+    intent: Create a cart for a guest shopper
+    question: How do I create a shopping cart for a guest shopper who isn't logged in?
+  phrasing_ops: 3
   slug: magento-carts-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Category tree management including creation, retrieval, update, and deletion of catalog categories and their product assignments.
   name: magento Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List the category tree
+    question: How do I get the full category tree starting from a root category?
+  - id: createCategory
+    intent: Create a product category
+    question: How do I add a new category to the catalog?
+  - id: getCategory
+    intent: Get a category
+    question: What is the name and parent of a category?
+  - id: updateCategory
+    intent: Update a category
+    question: How do I rename an existing category?
+  - id: deleteCategory
+    intent: Delete a category
+    question: How do I permanently remove a category?
+  phrasing_ops: 5
   slug: magento-categories-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Customer account management including registration, profile updates, address management, authentication, and customer group assignment.
   name: magento Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer account
+    question: How do I create a new customer account with an email and password?
+  - id: searchCustomers
+    intent: Search customers by attributes
+    question: How do I find a customer by email address in Magento?
+  - id: getCustomer
+    intent: Get a customer account
+    question: How do I look up a customer's account by ID?
+  - id: updateCustomer
+    intent: Update a customer account
+    question: How do I change a customer's email or name?
+  - id: deleteCustomer
+    intent: Delete a customer account
+    question: How do I permanently delete a customer and all their data?
+  phrasing_ops: 5
   slug: magento-customers-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Multi-source inventory management including sources, stocks, stock-source links, and source item quantity management.
   name: magento Inventory API
+  phrasing_intents:
+  - id: listInventorySources
+    intent: List configured inventory sources
+    question: Which inventory sources are set up in my multi-source inventory?
+  - id: createInventorySource
+    intent: Create an inventory source
+    question: How do I add a new fulfillment location as an inventory source?
+  - id: getInventorySource
+    intent: Get an inventory source
+    question: What are the address and enabled status of one inventory source?
+  - id: updateInventorySource
+    intent: Update an inventory source
+    question: How do I change the address or carrier links on an existing inventory source?
+  - id: listSourceItems
+    intent: List product quantities at inventory sources
+    question: What stock levels does each inventory source hold for my products?
+  - id: updateSourceItems
+    intent: Synchronize stock levels across inventory sources
+    question: How do I sync stock levels from my warehouse system into Magento?
+  phrasing_ops: 6
   slug: magento-inventory-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Invoice management for orders including invoice creation, retrieval, and payment capture operations.
   name: magento Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List order invoices
+    question: Which invoices have been issued for a given order?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the totals and line items on a specific invoice?
+  - id: createInvoice
+    intent: Invoice an order
+    question: How do I invoice an order for only some of its items?
+  phrasing_ops: 3
   slug: magento-invoices-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Sales order management including order retrieval, status updates, comment posting, cancellation, and order item management.
   name: magento Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List sales orders
+    question: Which orders have been placed on my Magento store?
+  - id: createOrder
+    intent: Create a sales order
+    question: How do I create an order without going through checkout?
+  - id: getOrder
+    intent: Get a sales order
+    question: What are the line items and totals of a specific order?
+  - id: cancelOrder
+    intent: Cancel a sales order
+    question: Can I cancel an order that has already been invoiced?
+  - id: addOrderComment
+    intent: Add a comment to an order
+    question: Can I add a comment to an order that the customer can see?
+  phrasing_ops: 5
   slug: magento-orders-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Catalog product management including creation, retrieval, update, and deletion of simple, configurable, virtual, bundled, and grouped products. Supports product attributes, media, pricing rules, and c
   name: magento Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: How do I find simple products in my catalog?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new simple product to the catalog?
+  - id: getProduct
+    intent: Get a product by SKU
+    question: How do I look up one product's full details from its SKU?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change the price of an existing product?
+  - id: deleteProduct
+    intent: Delete a product
+    question: How do I permanently remove a product from the catalog?
+  phrasing_ops: 5
   slug: magento-products-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Shipment management for orders including shipment creation, retrieval, tracking number management, and shipment comments.
   name: magento Shipments API
+  phrasing_intents:
+  - id: createShipment
+    intent: Create a shipment for an order
+    question: How do I record that an order has been dispatched?
+  - id: getShipment
+    intent: Get a shipment
+    question: What tracking details are on a shipment?
+  phrasing_ops: 2
   slug: magento-shipments-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Store configuration retrieval including store groups, store views, websites, and configuration settings.
   name: magento Stores API
+  phrasing_intents:
+  - id: listStoreConfigs
+    intent: List store configuration settings
+    question: What base URL, locale and timezone are set for each store view?
+  phrasing_ops: 1
   slug: magento-stores-api
 - baseURL: https://your-store.example.com/rest
   baseurl_source: declared
   description: Tax configuration management including tax rates, tax rules, and tax classes used for order tax calculation.
   name: magento Tax API
+  phrasing_intents:
+  - id: listTaxRates
+    intent: List tax rates
+    question: What tax rates are configured in the store?
+  phrasing_ops: 1
   slug: magento-tax-api
 artifact_total: 93
 asyncapis:
@@ -389,7 +529,7 @@ modified: '2026-09-16'
 name: Magento
 nav: Providers
 network: true
-overview: 'Magento publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adobe Commerce Webhooks, Adobe Commerce Eventing, Authentication API, and 13 more. Tagged areas include E-Commerce, Catalog, Headless Commerce, and Magento.
+overview: 'Magento publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Adobe Commerce Webhooks, Adobe Commerce Eventing, Authentication API, and 13 more. Tagged areas include E-Commerce, Catalog, Headless Commerce, and Magento.
 
 
   The Magento catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -400,7 +540,7 @@ plans:
 - name: Magento Plans Pricing
   plan_count: 3
   slug: magento-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Magento Rate Limits
@@ -431,9 +571,26 @@ rules:
   slug: magento-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.74
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -441,13 +598,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 62.7
+    contract_quality: 64.3
     developer_ergonomics: 21.4
     discoverability: 42.9
-    operational_transparency: 21.1
-  previous_composite: 30.6
+    operational_transparency: 21.4
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -461,8 +618,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

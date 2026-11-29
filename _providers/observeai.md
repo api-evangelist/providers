@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://kong.observe.ai/
@@ -222,13 +226,38 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/observeai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/observeai/terms/observeai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/observeai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/observeai/privacy/observeai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/observeai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/observeai/compliance/observeai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/observeai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/observeai/eligibility/observeai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/observeai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/observeai/data-license/observeai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/observeai-data-license.yml
 created: '2026-07-17'
 description: Observe.AI is an agentic AI platform for the contact center, providing purpose-built AI agents that handle customer support end-to-end across voice and chat, real-time AI Copilot guidance that assists frontline agents during live interactions, and Conversation Intelligence that evaluates every interaction for quality assurance, compliance, and business insight. Its AI agents connect to CRM, CCaaS, knowledge base, and backend systems to read and write data and trigger workflows, backed by 250+ prebuilt integrations and API/integration toolkits. Observe.AI serves regulated industries including banking and financial services, healthcare, insurance, and travel and hospitality, and maintains SOC 2, ISO 27001, and HIPAA compliance. Its public developer surface is the Reporting APIs at api-docs.observe.ai — an OpenAPI 3.0.1 contract covering asynchronous export of interactions, GenAI summaries, Auto QA and manual evaluations, coachings and ack/dispute state, plus a Data Subject Request
   deletion API and a scheduled bulk export to Snowflake or S3 described by sixteen JSON Schemas. The company was added to the API Evangelist network as a portfolio company of Scale Venture Partners and the SoftBank Vision Fund.
 finops:
 - has_sources: true
   method: derived
-  name: Observeai Finops
+  name: Observe.AI Finops
   primary_unit: agent (cost/12 months)
   service_category: ''
   slug: observeai-finops
@@ -288,24 +317,24 @@ modified: '2026-08-14'
 name: Observe.AI
 nav: Providers
 network: true
-overview: 'Observe.AI publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ack Dispute Flow API, Authentication API, Coachings API, and 4 more. Tagged areas include Company, Ai Apps, Contact Center, Conversation Intelligence, and Customer Service.
+overview: 'Observe.AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Ack Dispute Flow API, Authentication API, Coachings API, and 4 more. Tagged areas include Company, Ai Apps, Contact Center, Conversation Intelligence, and Customer Service.
 
 
   The Observe.AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Observe.AI''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, authentication, and 25 more developer resources.'
+  Observe.AI''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, authentication, and 30 more developer resources.'
 plans:
-- name: Observeai Plans Pricing
+- name: Observe.AI Plans Pricing
   plan_count: 1
   slug: observeai-plans-pricing
-- name: Observeai Price Estimates
+- name: Observe.AI Price Estimates
   plan_count: 0
   slug: observeai-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Observeai Rate Limits
+  name: Observe.AI Rate Limits
   slug: observeai-rate-limits
 rules:
 - authorship: generated
@@ -322,23 +351,40 @@ rules:
   slug: observeai-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.31
+      facet: regulatory
+      mean: 17.9
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.12
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 73.5
     catalog_earned_first_party: 20.0
     catalog_gap: 41.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 54.1
+    contract_quality: 58.9
     developer_ergonomics: 48.2
     discoverability: 73.2
-    operational_transparency: 80.3
-  previous_composite: 57.7
+    operational_transparency: 75.0
+  previous_composite: 60.1
   provenance:
     conformance: derived
     contracts:
@@ -354,8 +400,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,19 +409,19 @@ score:
 screenshot: https://apis.io/screenshots/observeai/observeai-2026-08-07T185911.png
 security:
 - kind: authentication
-  name: Observeai Authentication
+  name: Observe.AI Authentication
   slug: observeai-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Observeai Domain Security
+  name: Observe.AI Domain Security
   slug: observeai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Observeai Vulnerability Disclosure
+  name: Observe.AI Vulnerability Disclosure
   slug: observeai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Observeai Trust Center
+  name: Observe.AI Trust Center
   slug: observeai-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA
 skill_count: 4

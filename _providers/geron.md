@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -93,6 +97,21 @@ common:
   title: ''
   type: Website
   url: https://www.geron.com/
+- group: commercial
+  href: https://artifacts.apis.io/geron/terms/geron-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geron-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geron/privacy/geron-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geron-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/geron/data-license/geron-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geron-data-license.yml
 created: '2026-10-26'
 description: Geron is a hematology biopharmaceutical company focused on creating more meaningful moments for people living with blood cancer. It develops innovative therapies targeting cancer stem cells, aiming to improve outcomes for patients with acute myeloid leukemia and other blood disorders. Geron engages in research, clinical trials, and collaborations to advance its pipeline and bring novel treatments to market, striving to make a lasting impact on patients' lives.
 image: https://www.geron.com/wp-content/uploads/geron-masthead-about-responsibility-desktop-e1788180569949.jpg
@@ -104,25 +123,36 @@ network: true
 overview: 'Geron is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biopharma, Hematology, Oncology, and Therapeutics.
 
 
-  Geron''s developer surface includes support, documentation, and 10 more developer resources.'
-random_paper: 11
+  Geron''s developer surface includes support, documentation, and 13 more developer resources.'
+random_paper: 19
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 14.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.08
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 57.1
+    developer_ergonomics: 14.3
+    discoverability: 58.9
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -130,15 +160,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 13.6
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

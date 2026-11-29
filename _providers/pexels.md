@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,16 +59,49 @@ apis:
   baseurl_source: declared
   description: Browse featured and user-owned collections.
   name: Pexels Collections API
+  phrasing_intents:
+  - id: getFeaturedCollections
+    intent: List curated public collections
+    question: What are the most popular curated collections on Pexels?
+  - id: getMyCollections
+    intent: List my collections
+    question: Which collections have I saved?
+  - id: getCollectionMedia
+    intent: List photos and videos in a collection
+    question: What photos and videos are in a particular collection?
+  phrasing_ops: 3
   slug: pexels-collections-api
 - baseURL: https://api.pexels.com/v1
   baseurl_source: declared
   description: Search, browse, and retrieve photos.
   name: Pexels Photos API
+  phrasing_intents:
+  - id: searchPhotos
+    intent: Search the Pexels photo library
+    question: How do I find photos of a given keyword?
+  - id: getCuratedPhotos
+    intent: Get Pexels curated photos
+    question: What photos are curated by Pexels right now?
+  - id: getPhoto
+    intent: Get a single photo
+    question: How do I fetch one photo by its ID?
+  phrasing_ops: 3
   slug: pexels-photos-api
 - baseURL: https://api.pexels.com/v1
   baseurl_source: declared
   description: Search, browse, and retrieve videos.
   name: Pexels Videos API
+  phrasing_intents:
+  - id: searchVideos
+    intent: Search the video library
+    question: How do I find trending videos on Pexels?
+  - id: getPopularVideos
+    intent: List trending videos
+    question: What videos are trending today?
+  - id: getVideo
+    intent: Get a video by ID
+    question: How do I fetch one video by its ID?
+  phrasing_ops: 3
   slug: pexels-videos-api
 artifact_total: 14
 collections:
@@ -81,6 +118,11 @@ collections:
   name: Pexels API
   slug: open-pexels
 common:
+- group: other
+  href: https://artifacts.apis.io/pexels/capabilities/pexels-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pexels-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/pexels/plans/pexels-plans-pricing.yml
   title: ''
@@ -143,6 +185,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.pexels.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/pexels/terms/pexels-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pexels-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pexels/privacy/pexels-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pexels-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pexels/eligibility/pexels-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pexels-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pexels/ai-preferences/pexels-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pexels-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pexels/data-license/pexels-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pexels-data-license.yml
 created: '2026-03-16'
 description: Give your users access to the entire Pexels photo and video library without leaving your app or website. The Pexels API is free and seamlessly integrates with just a few lines of code.
 finops:
@@ -159,18 +226,18 @@ modified: '2026-05-19'
 name: Pexels
 nav: Providers
 network: true
-overview: 'Pexels publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Collections API, Photos API, and Videos API. Tagged areas include Photos, Stock Media, and Video.
+overview: 'Pexels publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Collections API, Photos API, and Videos API. Tagged areas include Photos, Stock Media, and Video.
 
 
   The Pexels catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pexels'' developer surface includes authentication, developer portal, documentation, signup flow, and 10 more developer resources.'
+  Pexels'' developer surface includes authentication, developer portal, documentation, signup flow, and 16 more developer resources.'
 plans:
 - name: Pexels Plans Pricing
   plan_count: 3
   slug: pexels-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Pexels Rate Limits
@@ -189,10 +256,21 @@ rules:
     warn: 1
   slug: pexels-rules
 score:
-  band: thin
-  composite: 37.7
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 40.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.97
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
@@ -200,13 +278,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 13.6
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 42.9
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 37.7
+    operational_transparency: 11.9
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -219,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

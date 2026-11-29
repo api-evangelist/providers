@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Clearmarket Fyi Agentic Access
+  name: ClearMarket Agentic Access
   operation_count: 12
   slug: clearmarket-fyi-agentic-access
   summary_line: 12 operations · 1 acting
@@ -48,16 +52,19 @@ api_count: 1
 apis:
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalysts API from ClearMarket — 1 operation(s) for catalysts.
   name: ClearMarket Catalysts API
   slug: clearmarket-fyi-catalysts-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The ClearMarket API API from ClearMarket — 1 operation(s) for clearmarket api.
   name: ClearMarket ClearMarket API
   slug: clearmarket-fyi-clearmarket-api-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Events API from ClearMarket — 2 operation(s) for events.
   name: ClearMarket Events API
   slug: clearmarket-fyi-events-api
@@ -68,26 +75,31 @@ apis:
   slug: clearmarket-fyi-keys-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Markets API from ClearMarket — 2 operation(s) for markets.
   name: ClearMarket Markets API
   slug: clearmarket-fyi-markets-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Marks API from ClearMarket — 1 operation(s) for marks.
   name: ClearMarket Marks API
   slug: clearmarket-fyi-marks-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Signals API from ClearMarket — 2 operation(s) for signals.
   name: ClearMarket Signals API
   slug: clearmarket-fyi-signals-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Spot API from ClearMarket — 1 operation(s) for spot.
   name: ClearMarket Spot API
   slug: clearmarket-fyi-spot-api
 - baseURL: https://api.clearmarket.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from ClearMarket — 1 operation(s) for status.
   name: ClearMarket Status API
   slug: clearmarket-fyi-status-api
@@ -185,11 +197,11 @@ modified: '2026-11-03'
 name: ClearMarket
 nav: Providers
 network: true
-overview: 'ClearMarket publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalysts API, ClearMarket API, Events API, and 6 more. Tagged areas include Prediction Markets, Market Data API, Signal Feed, Daily Wire, and Market Intelligence.
+overview: 'ClearMarket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Catalysts API, ClearMarket API, Events API, and 6 more. Tagged areas include Prediction Markets, Market Data API, Signal Feed, Daily Wire, and Market Intelligence.
 
 
   The ClearMarket catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 0
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -205,21 +217,40 @@ rules:
   slug: clearmarket-fyi-rules
 score:
   band: emerging
-  composite: 22.4
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.2
+    contract_quality: 62.1
     developer_ergonomics: 0.0
-    discoverability: 66.1
+    discoverability: 83.9
     operational_transparency: 0.0
+  previous_composite: 24.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -234,16 +265,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Clearmarket Fyi Domain Security
+  name: ClearMarket Domain Security
   slug: clearmarket-fyi-domain-security
   summary_line: TLSv1.3
 slug: clearmarket-fyi

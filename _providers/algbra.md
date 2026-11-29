@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
-  human_in_the_loop: 0
+- acting_count: 29
+  human_in_the_loop: 1
   name: Algbra Agentic Access
-  operation_count: 8
+  operation_count: 61
   slug: algbra-agentic-access
-  summary_line: 8 operations · 2 acting
+  summary_line: 61 operations · 29 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: Algbra's UK Open Banking Payment Initiation (PIS) dedicated interface under the OBIE Read/Write Standard v3.1.8, allowing authorised PISP Third Party Providers to initiate payments on a customer's beh
@@ -140,6 +144,11 @@ collections:
   name: Account and Transaction API Specification
   slug: open-algbra-account-transaction-api
 common:
+- group: other
+  href: https://artifacts.apis.io/algbra/capabilities/algbra-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/algbra-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/algbra/agentic-access/algbra-agentic-access.yml
   title: ''
@@ -210,11 +219,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: design
-  href: https://artifacts.apis.io/algbra/arazzo/algbra-account-access-flow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/algbra-account-access-flow.yml
 - group: auth
   title: ''
   type: Security
@@ -267,6 +271,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://algbra.com/socials/linkedin
+- group: commercial
+  href: https://artifacts.apis.io/algbra/terms/algbra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/algbra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/algbra/eligibility/algbra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/algbra-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/algbra/data-license/algbra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/algbra-data-license.yml
 created: '2026-07-23'
 description: Algbra is a UK values-based, sustainability-focused fintech operated by Algbra FS UK Limited (company number 12629086), an electronic money institution authorised by the Financial Conduct Authority under the Electronic Money Regulations 2011 (FRN 952360); its parent, Algbra Group Limited, is a certified B Corporation. Rather than a licensed clearing bank or building society, Algbra is a challenger provider of ethical multi-currency accounts, cards, savings and Banking-as-a-Service infrastructure. Through the Algbra Labs developer platform it exposes two API surfaces - a first-party Partner Banking (BaaS) API for onboarding, accounts, cards, payments and transactions, and a UK Open Banking dedicated interface conformant to the Open Banking Implementation Entity (OBIE) Read/Write Standard v3.1.8 covering Account & Transaction Information (AIS), Payment Initiation (PIS) and Confirmation of Funds (CBPII), delivered via the Tell Money (Tell Connect) platform. As a non-CMA9 ASPSP
   it meets PSD2 access-to-account obligations, securing the interface with FAPI-grade OAuth2/OIDC, mutual-TLS using OBIE OBWAC/OBSEAL eIDAS certificates, PS256 request-object signing, Dynamic Client Registration (DCR v3.2) and PSD2 strong customer authentication.
@@ -276,14 +295,14 @@ modified: '2026-07-23'
 name: Algbra
 nav: Providers
 network: true
-overview: 'Algbra publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Transactions API, Automated Payments API, and 13 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Algbra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Transactions API, Automated Payments API, and 13 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Algbra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Algbra''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 17
+  Algbra''s developer surface includes authentication, sandbox, getting-started guide, documentation, signup flow, engineering blog, pricing, and 24 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -304,22 +323,39 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 51.1
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.21
+      facet: regulatory
+      mean: 20.4
+      score: 55.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.26
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 50.2
+    contract_quality: 51.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -328,7 +364,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 50.4
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,8 +384,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 55.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -16,21 +16,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'BankBridge API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
@@ -49,6 +54,11 @@ apis:
   slug: bankbridge-money-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/bankbridge-money/mcp/bankbridge-money-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/bankbridge-money-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/bankbridge-money/plans/bankbridge-money-plans-pricing.yml
   title: ''
@@ -146,6 +156,16 @@ common:
   title: ''
   type: Website
   url: https://bankbridge.money
+- group: commercial
+  href: https://artifacts.apis.io/bankbridge-money/terms/bankbridge-money-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankbridge-money-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankbridge-money/privacy/bankbridge-money-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankbridge-money-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: The provider's documentation pages are public markdown but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract is published.
@@ -180,12 +200,12 @@ overview: 'BankBridge is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The BankBridge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BankBridge''s developer surface includes CLI, authentication, documentation, changelog, and 17 more developer resources.'
+  BankBridge''s developer surface includes CLI, authentication, documentation, changelog, and 20 more developer resources.'
 plans:
-- name: Bankbridge Money Plans Pricing
+- name: BankBridge Plans Pricing
   plan_count: 2
   slug: bankbridge-money-plans-pricing
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -201,23 +221,34 @@ rules:
   slug: bankbridge-money-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 20.4
+      score: 23.0
+      weight: 0.15
+    base: 35.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.91
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 59.8
     catalog_earned_first_party: 8.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 20.1
-    developer_ergonomics: 23.8
-    discoverability: 65.2
-    operational_transparency: 13.2
-  previous_composite: 34.2
+    contract_quality: 22.4
+    developer_ergonomics: 28.6
+    discoverability: 78.3
+    operational_transparency: 23.8
+  previous_composite: 35.9
   provenance:
     conformance: derived
     contracts:
@@ -225,31 +256,32 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/bankbridge-money/bankbridge-money-2026-11-03T121530.png
 security:
 - kind: authentication
-  name: Bankbridge Money Authentication
+  name: BankBridge Authentication
   slug: bankbridge-money-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bankbridge Money Domain Security
+  name: BankBridge Domain Security
   slug: bankbridge-money-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bankbridge Money Vulnerability Disclosure
+  name: BankBridge Vulnerability Disclosure
   slug: bankbridge-money-vulnerability-disclosure
   summary_line: no policy recorded
 slug: bankbridge-money

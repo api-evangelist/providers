@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Vpn Agentic Access
+  name: VPN Agentic Access
   operation_count: 8
   slug: vpn-agentic-access
   summary_line: 8 operations
@@ -58,11 +62,13 @@ apis:
   slug: azure-vpn
 - baseURL: https://api.nordvpn.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from VPN — 3 operation(s) for catalog.
   name: VPN Catalog API
   slug: vpn-catalog-api
 - baseURL: https://api.nordvpn.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Servers API from VPN — 3 operation(s) for servers.
   name: VPN Servers API
   slug: vpn-servers-api
@@ -157,12 +163,17 @@ common:
   title: ''
   type: OpenSource
   url: https://github.com/qdm12/gluetun
+- group: other
+  href: https://artifacts.apis.io/vpn/compliance/vpn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vpn-compliance.yml
 created: '2025'
 description: A VPN (Virtual Private Network) creates an encrypted tunnel between a user's device and a remote network, protecting data from interception and masking the user's IP address. VPN technology is widely used for secure remote access to corporate networks, protecting privacy on public Wi-Fi, and bypassing geographic content restrictions. This index documents VPN providers, protocols, and APIs relevant to the VPN technology landscape including NordVPN, OpenVPN, WireGuard, Tailscale, and cloud provider VPN services.
 finops:
 - has_sources: false
   method: generated
-  name: Vpn Finops
+  name: VPN Finops
   primary_unit: request
   service_category: API
   slug: vpn-finops
@@ -188,15 +199,15 @@ overview: 'VPN is listed with 6 APIs on the [APIs.io](https://apis.io/) network,
   The VPN catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  VPN''s developer surface includes engineering blog, developer portal, and 14 more developer resources.'
+  VPN''s developer surface includes engineering blog, developer portal, and 15 more developer resources.'
 plans:
-- name: Vpn Plans Pricing
+- name: VPN Plans Pricing
   plan_count: 3
   slug: vpn-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Vpn Rate Limits
+  name: VPN Rate Limits
   slug: vpn-rate-limits
 rules:
 - authorship: generated
@@ -212,9 +223,20 @@ rules:
   slug: vpn-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    base: 33.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.05
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -222,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 42.0
+    contract_quality: 51.0
     developer_ergonomics: 28.6
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 31.8
+    operational_transparency: 16.7
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -242,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -252,15 +274,15 @@ score:
 screenshot: https://apis.io/screenshots/vpn/vpn-2026-06-20T201144.png
 security:
 - kind: domain-security
-  name: Vpn Domain Security
+  name: VPN Domain Security
   slug: vpn-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Vpn Vulnerability Disclosure
+  name: VPN Vulnerability Disclosure
   slug: vpn-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Vpn Trust Center
+  name: VPN Trust Center
   slug: vpn-trust-center
   summary_line: SOC 2, PCI DSS, HIPAA
 slug: vpn

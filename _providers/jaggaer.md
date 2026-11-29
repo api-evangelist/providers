@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Jaggaer Agentic Access
+  name: JAGGAER Agentic Access
   operation_count: 50
   slug: jaggaer-agentic-access
   summary_line: 50 operations · 20 acting
@@ -53,23 +57,23 @@ apis:
   description: Asynchronous process status operations
   name: JAGGAER Async API
   slug: jaggaer-async-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Event attribute management
   name: JAGGAER Attributes API
   slug: jaggaer-attributes-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Award scenario retrieval
   name: JAGGAER Awards API
   slug: jaggaer-awards-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Bid submission retrieval
   name: JAGGAER Bids API
   slug: jaggaer-bids-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Event contact management
   name: JAGGAER Contacts API
   slug: jaggaer-contacts-api
@@ -83,13 +87,13 @@ apis:
   description: Sourcing event operations
   name: JAGGAER Events API
   slug: jaggaer-events-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Event item management
   name: JAGGAER Items API
   slug: jaggaer-items-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://quay.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Optimization job management operations
   name: JAGGAER Jobs API
   slug: jaggaer-jobs-api
@@ -98,18 +102,18 @@ apis:
   description: Location and rate structure operations
   name: JAGGAER Locations API
   slug: jaggaer-locations-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Event rate retrieval
   name: JAGGAER Rates API
   slug: jaggaer-rates-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Event scenario retrieval
   name: JAGGAER Scenarios API
   slug: jaggaer-scenarios-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Event supplier management
   name: JAGGAER Suppliers API
   slug: jaggaer-suppliers-api
@@ -118,8 +122,8 @@ apis:
   description: Template management operations
   name: JAGGAER Templates API
   slug: jaggaer-templates-api
-- baseURL: https://ches.aso-api.jaggaer.com/
-  baseurl_source: declared
+- baseURL: https://ees.aso-api.jaggaer.com
+  baseurl_source: contract
   description: Entity upload URL generation
   name: JAGGAER Uploads API
   slug: jaggaer-uploads-api
@@ -253,24 +257,24 @@ created: '2026-06-13'
 description: JAGGAER is an AI-powered procurement and supplier management platform serving 1,400+ enterprises worldwide, managing $2.9 trillion in annual spend and connecting 13 million suppliers globally. The platform provides REST APIs for sourcing optimization, contract management, supplier information management, purchasing, and spend analytics. JAGGAER's Advanced Sourcing Optimizer (ASO) APIs enable system-to-system integration using OAuth 2.0 bearer tokens and API keys to automate procurement workflows across source-to-pay and procure-to-pay use cases. The platform integrates with 40+ ERP systems including SAP, Oracle, Workday, and Microsoft Dynamics, supporting bidirectional communications for enterprise procurement automation.
 examples:
 - key_count: 2
-  name: Jaggaer Async Status Response
+  name: JAGGAER Async Status Response
   slug: jaggaer-async-status-response
 - key_count: 2
-  name: Jaggaer Create Event Request
+  name: JAGGAER Create Event Request
   slug: jaggaer-create-event-request
 - key_count: 16
-  name: Jaggaer Job Response
+  name: JAGGAER Job Response
   slug: jaggaer-job-response
 - key_count: 5
-  name: Jaggaer Submit Job Request
+  name: JAGGAER Submit Job Request
   slug: jaggaer-submit-job-request
 - key_count: 1
-  name: Jaggaer Submit Job Response
+  name: JAGGAER Submit Job Response
   slug: jaggaer-submit-job-response
 finops:
 - has_sources: false
   method: generated
-  name: Jaggaer Finops
+  name: JAGGAER Finops
   primary_unit: ''
   service_category: ''
   slug: jaggaer-finops
@@ -293,7 +297,7 @@ modified: '2026-06-13'
 name: JAGGAER
 nav: Providers
 network: true
-overview: 'JAGGAER publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async API, Attributes API, Awards API, and 14 more. Tagged areas include Procurement, Sourcing, Supplier Management, Contracts, and Spend Analytics.
+overview: 'JAGGAER publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Async API, Attributes API, Awards API, and 14 more. Tagged areas include Procurement, Sourcing, Supplier Management, Contracts, and Spend Analytics.
 
 
   The JAGGAER catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -301,13 +305,13 @@ overview: 'JAGGAER publishes 17 API contracts indexed on the [APIs.io](https://a
 
   JAGGAER''s developer surface includes authentication, documentation, engineering blog, support, and 10 more developer resources.'
 plans:
-- name: Jaggaer Plans Pricing
+- name: JAGGAER Plans Pricing
   plan_count: 4
   slug: jaggaer-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Jaggaer Rate Limits
+  name: JAGGAER Rate Limits
   slug: jaggaer-rate-limits
 rules:
 - authorship: generated
@@ -323,7 +327,24 @@ rules:
   slug: jaggaer-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.0
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.37
   coverage:
     artifact_dirs: 23
     catalog_earned: 54.3
@@ -333,13 +354,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 28.0
-    contract_quality: 63.7
+    contract_quality: 63.8
     developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 35.0
+    discoverability: 78.6
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -353,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -363,7 +390,7 @@ score:
 screenshot: https://apis.io/screenshots/jaggaer/jaggaer-2026-06-20T183653.png
 security:
 - kind: authentication
-  name: Jaggaer Authentication
+  name: JAGGAER Authentication
   slug: jaggaer-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: authentication
@@ -371,7 +398,7 @@ security:
   slug: sciquest-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Jaggaer Domain Security
+  name: JAGGAER Domain Security
   slug: jaggaer-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: jaggaer

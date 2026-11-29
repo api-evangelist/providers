@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Astryke API provides programmatic access to its tools and data.
@@ -122,6 +126,31 @@ common:
   title: ''
   type: SignUp
   url: https://app.astryke.com/register.php
+- group: commercial
+  href: https://artifacts.apis.io/astryke-com/terms/astryke-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astryke-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astryke-com/privacy/astryke-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astryke-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astryke-com/eligibility/astryke-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astryke-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/astryke-com/ai-preferences/astryke-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/astryke-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/astryke-com/data-license/astryke-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astryke-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: OpenAPI spec URLs on api.astryke.com and app.astryke.com redirect to a login page, requiring authentication.
@@ -145,40 +174,57 @@ network: true
 overview: 'Astryke is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Game Development, Indie Tools, Pixel Art, Audio Generation, and Free Widgets.
 
 
-  Astryke''s developer surface includes CLI, authentication, documentation, pricing, getting-started guide, signup flow, and 10 more developer resources.'
+  Astryke''s developer surface includes CLI, authentication, documentation, pricing, getting-started guide, signup flow, and 15 more developer resources.'
 plans:
-- name: Astryke Com Plans Pricing
+- name: Astryke Plans Pricing
   plan_count: 2
   slug: astryke-com-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Astryke Com Rate Limits
+  name: Astryke Rate Limits
   slug: astryke-com-rate-limits
 scopes:
-- name: Astryke Com Scopes
+- name: Astryke Scopes
   scope_count: 0
   slug: astryke-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 29.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 56.7
+    developer_ergonomics: 40.5
+    discoverability: 60.0
     operational_transparency: 0.0
-  previous_composite: 32.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -187,21 +233,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Astryke Com Authentication
+  name: Astryke Authentication
   slug: astryke-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Astryke Com Domain Security
+  name: Astryke Domain Security
   slug: astryke-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: astryke-com

@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Dispel API as documented publicly: 19 operations. Contract generated from the documentation by API Evangelist (2026-10-23); not the provider''s own document.'
@@ -139,6 +143,11 @@ common:
   title: ''
   type: Blog
   url: https://dispel.com/blog
+- group: other
+  href: https://artifacts.apis.io/dispel/privacy/dispel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dispel-privacy-policy.yml
 coverage:
   checked: '2026-10-23'
   detail: Main website renders content via JavaScript, preventing machine‑readable discovery of API specs.
@@ -161,7 +170,7 @@ overview: 'Dispel is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Dispel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dispel''s developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, and 16 more developer resources.'
+  Dispel''s developer surface includes changelog, API reference, getting-started guide, documentation, engineering blog, and 17 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -177,24 +186,35 @@ rules:
     warn: 4
   slug: dispel-rules
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 28.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.82
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 62.3
-    catalog_max: 100.0
+    catalog_gap: 77.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 9.7
-    developer_ergonomics: 15.5
-    discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 31.1
+    contract_quality: 11.1
+    developer_ergonomics: 31.0
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 28.8
   provenance:
     conformance: first-party
     contracts:
@@ -208,14 +228,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/dispel/dispel-2026-11-03T130913.png
 security:
 - kind: domain-security

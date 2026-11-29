@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 56.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 58
+- acting_count: 57
   human_in_the_loop: 8
-  name: Anpheros Com Agentic Access
-  operation_count: 140
+  name: anpheros-com Agentic Access
+  operation_count: 148
   slug: anpheros-com-agentic-access
-  summary_line: 140 operations · 58 acting · 8 human-in-the-loop
+  summary_line: 148 operations · 57 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://platform.anpheros.com
@@ -60,16 +64,19 @@ apis:
   slug: anpheros-com-access-requests-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Admin API from anpheros-com — 28 operation(s) for admin.
   name: anpheros-com Admin API
   slug: anpheros-com-admin-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Anpheros Search API from anpheros-com — 8 operation(s) for anpheros search.
   name: anpheros-com Anpheros Search API
   slug: anpheros-com-anpheros-search-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The FHIR R4 API from anpheros-com — 18 operation(s) for fhir r4.
   name: anpheros-com FHIR R4 API
   slug: anpheros-com-fhir-r4-api
@@ -90,6 +97,7 @@ apis:
   slug: anpheros-com-patient-me-api
 - baseURL: https://platform.anpheros.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The REST v1 API from anpheros-com — 36 operation(s) for rest v1.
   name: anpheros-com REST v1 API
   slug: anpheros-com-rest-v1-api
@@ -103,8 +111,13 @@ apis:
   description: The Webhooks API from anpheros-com — 8 operation(s) for webhooks.
   name: anpheros-com Webhooks API
   slug: anpheros-com-webhooks-api
-artifact_total: 27
+artifact_total: 38
 common:
+- group: other
+  href: https://artifacts.apis.io/anpheros-com/capabilities/anpheros-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/anpheros-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/anpheros-com/agentic-access/anpheros-com-agentic-access.yml
   title: ''
@@ -264,6 +277,31 @@ common:
   title: ''
   type: APIReference
   url: https://api.anpheros.com/
+- group: commercial
+  href: https://artifacts.apis.io/anpheros-com/terms/anpheros-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anpheros-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anpheros-com/privacy/anpheros-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anpheros-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anpheros-com/eligibility/anpheros-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anpheros-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anpheros-com/ai-preferences/anpheros-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anpheros-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anpheros-com/data-license/anpheros-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anpheros-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -281,23 +319,61 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Anpheros provides a free medical records and daily health tracker app for families, allowing symptom logging, medication tracking, and lab result storage. The platform offers a patient‑controlled record system called Anpheros Daily and a HL7 FHIR R4 API for developers to integrate health data. Emphasizing consent‑based sharing, open standards, and secure cloud storage, Anpheros aims to empower individuals to manage and share their health information safely.
+finops:
+- has_sources: true
+  method: derived
+  name: anpheros-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: anpheros-com-finops
+  template: false
 image: https://anpheros.com/assets/logo-icon.png
 json_schemas:
 - name: ApplicationOut
   property_count: 15
   slug: anpheros-com-application-out
+- name: Body_bc_authorize_oauth_bc_authorize_post
+  property_count: 8
+  slug: anpheros-com-body-bc-authorize-oauth-bc-authorize-post
+- name: Body_revoke_oauth_revoke_post
+  property_count: 3
+  slug: anpheros-com-body-revoke-oauth-revoke-post
+- name: Body_token_oauth_token_post
+  property_count: 11
+  slug: anpheros-com-body-token-oauth-token-post
+- name: DecisionIn
+  property_count: 1
+  slug: anpheros-com-decision-in
 - name: DocumentOut
   property_count: 15
   slug: anpheros-com-document-out
+- name: EndpointIn
+  property_count: 3
+  slug: anpheros-com-endpoint-in
+- name: EndpointPatch
+  property_count: 4
+  slug: anpheros-com-endpoint-patch
 - name: HealthTermOut
   property_count: 22
   slug: anpheros-com-health-term-out
+- name: ManifestIn
+  property_count: 3
+  slug: anpheros-com-manifest-in
 - name: ObservationOut
   property_count: 17
   slug: anpheros-com-observation-out
 - name: PatternFinding
   property_count: 24
   slug: anpheros-com-pattern-finding
+- name: ReleasePrefIn
+  property_count: 2
+  slug: anpheros-com-release-pref-in
+- name: RevokeIn
+  property_count: 1
+  slug: anpheros-com-revoke-in
+- name: ShlIn
+  property_count: 6
+  slug: anpheros-com-shl-in
 - name: SymptomConceptOut
   property_count: 15
   slug: anpheros-com-symptom-concept-out
@@ -315,21 +391,21 @@ modified: '2026-10-30'
 name: anpheros-com
 nav: Providers
 network: true
-overview: 'anpheros-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access requests API, Admin API, Anpheros Search API, and 7 more. Tagged areas include Health, Digital Health, FHIR, and Medical Records.
+overview: 'anpheros-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Access requests API, Admin API, Anpheros Search API, and 7 more. Tagged areas include Health, Digital Health, FHIR, and Medical Records.
 
 
   The anpheros-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  anpheros-com''s developer surface includes sandbox, pricing, getting-started guide, documentation, authentication, support, API reference, and 27 more developer resources.'
+  anpheros-com''s developer surface includes sandbox, pricing, getting-started guide, documentation, authentication, support, API reference, and 33 more developer resources.'
 plans:
-- name: Anpheros Com Plans Pricing
+- name: anpheros-com Plans Pricing
   plan_count: 4
   slug: anpheros-com-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Anpheros Com Rate Limits
+  name: anpheros-com Rate Limits
   slug: anpheros-com-rate-limits
 rules:
 - authorship: generated
@@ -345,29 +421,52 @@ rules:
     warn: 3
   slug: anpheros-com-rules
 scopes:
-- name: Anpheros Com Scopes
+- name: anpheros-com Scopes
   scope_count: 11
   slug: anpheros-com-scopes
   summary_line: 11 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 50.5
+  band: strong
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.14
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 81.8
+    artifact_dirs: 44
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 54.0
-    discoverability: 56.7
-    operational_transparency: 34.2
-  previous_composite: 59.6
+    contract_quality: 69.0
+    developer_ergonomics: 75.5
+    discoverability: 66.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,22 +482,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/anpheros-com/anpheros-com-2026-11-03T120847.png
 security:
 - kind: authentication
-  name: Anpheros Com Authentication
+  name: anpheros-com Authentication
   slug: anpheros-com-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Anpheros Com Domain Security
+  name: anpheros-com Domain Security
   slug: anpheros-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

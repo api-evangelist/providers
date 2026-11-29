@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 99
   human_in_the_loop: 0
@@ -277,7 +281,7 @@ apis:
   description: Visit tracking and session management for LPR events at site-level.
   name: Eagle Eye Networks VSP Visits API
   slug: eagle-eye-networks-vsp-visits-api
-artifact_total: 116
+artifact_total: 156
 asyncapis:
 - description: ''
   name: Eagle Eye Networks Events Webhooks
@@ -464,6 +468,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/eagle-eye-networks/privacy/eagle-eye-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eagle-eye-networks-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/eagle-eye-networks/deprecation/eagle-eye-networks-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/eagle-eye-networks-deprecation-policy.yml
 created: '2026-07-17'
 description: Eagle Eye Networks is a cloud video surveillance and video management system (VMS) provider whose Video API Platform (v3) exposes REST APIs for managing bridges, cameras, speakers, switches and multi-cameras; streaming live and recorded video (HLS, RTSP, MP4, WebRTC two-way audio); archiving, exporting and downloading media; locations, floors, floor plans and layouts; events, alerts, notifications and automations; video analytics deep search, license plate recognition (LPR) and vehicle surveillance; and account, user, role, application and OAuth client management. Authentication is OAuth 2.0 (authorization code, client credentials, refresh token, device code) issued from auth.eagleeyenetworks.com, and the platform ships first-party SDKs (Android/iOS/Web video, two-way audio), an een CLI, webhook event subscriptions and an llms.txt for agent consumption.
 image: https://www.een.com/wp-content/uploads/2017/08/Eagle-Eye-Devices-4.png
@@ -489,6 +503,9 @@ json_schemas:
 - name: ApiAddCamera
   property_count: 1
   slug: eagle-eye-networks-api-add-camera
+- name: ApiAddMultiCamera
+  property_count: 6
+  slug: eagle-eye-networks-api-add-multi-camera
 - name: ApiAddUser
   property_count: 11
   slug: eagle-eye-networks-api-add-user
@@ -504,6 +521,18 @@ json_schemas:
 - name: ApiAuthSettingsUpdate
   property_count: 0
   slug: eagle-eye-networks-api-auth-settings-update
+- name: ApiBridgeCreate
+  property_count: 4
+  slug: eagle-eye-networks-api-bridge-create
+- name: ApiBridgeMain
+  property_count: 5
+  slug: eagle-eye-networks-api-bridge-main
+- name: ApiBridgePostAction
+  property_count: 1
+  slug: eagle-eye-networks-api-bridge-post-action
+- name: ApiBridgeUpdate
+  property_count: 6
+  slug: eagle-eye-networks-api-bridge-update
 - name: ApiCameraUpdate
   property_count: 8
   slug: eagle-eye-networks-api-camera-update
@@ -537,24 +566,78 @@ json_schemas:
 - name: ApiLayoutUpdate
   property_count: 3
   slug: eagle-eye-networks-api-layout-update
+- name: ApiMediaSessionURL
+  property_count: 1
+  slug: eagle-eye-networks-api-media-session-url
+- name: ApiMultiCameraMain
+  property_count: 5
+  slug: eagle-eye-networks-api-multi-camera-main
+- name: ApiMultiCameraUpdate
+  property_count: 4
+  slug: eagle-eye-networks-api-multi-camera-update
+- name: ApiMultiCameraWithIncludes
+  property_count: 18
+  slug: eagle-eye-networks-api-multi-camera-with-includes
+- name: ApiPaginatedAvailableDeviceResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-available-device-response
+- name: ApiPaginatedEndUserAccountResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-end-user-account-response
+- name: ApiPaginatedEventTypesResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-event-types-response
+- name: ApiPaginatedFeedResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-feed-response
 - name: ApiPaginatedFileResponse
   property_count: 4
   slug: eagle-eye-networks-api-paginated-file-response
+- name: ApiPaginatedMediaResponse
+  property_count: 3
+  slug: eagle-eye-networks-api-paginated-media-response
+- name: ApiPaginatedMultiCameraChannelResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-multi-camera-channel-response
+- name: ApiPaginatedMultiCameraResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-multi-camera-response
 - name: ApiPaginatedOauthClientResponse
   property_count: 4
   slug: eagle-eye-networks-api-paginated-oauth-client-response
+- name: ApiPaginatedResourceGrantResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-resource-grant-response
+- name: ApiPaginatedSwitchResponse
+  property_count: 4
+  slug: eagle-eye-networks-api-paginated-switch-response
 - name: ApiPtzPosition
   property_count: 3
   slug: eagle-eye-networks-api-ptz-position
 - name: ApiRole
   property_count: 7
   slug: eagle-eye-networks-api-role
+- name: ApiSwitchActionUpdate
+  property_count: 1
+  slug: eagle-eye-networks-api-switch-action-update
+- name: ApiSwitchPortUpdate
+  property_count: 1
+  slug: eagle-eye-networks-api-switch-port-update
+- name: ApiSwitchUpdate
+  property_count: 1
+  slug: eagle-eye-networks-api-switch-update
+- name: ApiSwitchWithIncludes
+  property_count: 12
+  slug: eagle-eye-networks-api-switch-with-includes
 - name: ApiTokenResponse
   property_count: 5
   slug: eagle-eye-networks-api-token-response
 - name: ApiTunnelResponse
   property_count: 2
   slug: eagle-eye-networks-api-tunnel-response
+- name: ApiUpdateBulkBridge
+  property_count: 2
+  slug: eagle-eye-networks-api-update-bulk-bridge
 - name: ApiUpdateBulkCamera
   property_count: 2
   slug: eagle-eye-networks-api-update-bulk-camera
@@ -576,6 +659,15 @@ json_schemas:
 - name: ApplicationOauthClientUpdate
   property_count: 4
   slug: eagle-eye-networks-application-oauth-client-update
+- name: AuditEvents
+  property_count: 3
+  slug: eagle-eye-networks-audit-events
+- name: BasicFloorResponse
+  property_count: 5
+  slug: eagle-eye-networks-basic-floor-response
+- name: BulkResponse
+  property_count: 0
+  slug: eagle-eye-networks-bulk-response
 - name: ContractList
   property_count: 3
   slug: eagle-eye-networks-contract-list
@@ -591,9 +683,18 @@ json_schemas:
 - name: Event
   property_count: 0
   slug: eagle-eye-networks-event
+- name: ExtendedFloor
+  property_count: 6
+  slug: eagle-eye-networks-extended-floor
 - name: FilterCreate
   property_count: 3
   slug: eagle-eye-networks-filter-create
+- name: FloorCreatePayload
+  property_count: 6
+  slug: eagle-eye-networks-floor-create-payload
+- name: FloorGetResponse
+  property_count: 6
+  slug: eagle-eye-networks-floor-get-response
 - name: Job
   property_count: 0
   slug: eagle-eye-networks-job
@@ -618,9 +719,15 @@ json_schemas:
 - name: LprVehicleListUntaggedRecordUpdate
   property_count: 10
   slug: eagle-eye-networks-lpr-vehicle-list-untagged-record-update
+- name: MetricQueryResponse2
+  property_count: 0
+  slug: eagle-eye-networks-metric-query-response2
 - name: Notification
   property_count: 19
   slug: eagle-eye-networks-notification
+- name: PaginatedExtendedFloorResponse
+  property_count: 4
+  slug: eagle-eye-networks-paginated-extended-floor-response
 - name: PaginatedFloorPlansResponse
   property_count: 4
   slug: eagle-eye-networks-paginated-floor-plans-response
@@ -630,21 +737,48 @@ json_schemas:
 - name: PaginatedLocationResponse
   property_count: 4
   slug: eagle-eye-networks-paginated-location-response
+- name: PaginatedPortRecordingActionResponse
+  property_count: 4
+  slug: eagle-eye-networks-paginated-port-recording-action-response
+- name: PaginatedPortResponse
+  property_count: 4
+  slug: eagle-eye-networks-paginated-port-response
 - name: PaginatedResponse
   property_count: 4
   slug: eagle-eye-networks-paginated-response
 - name: PersonAttributeList
   property_count: 3
   slug: eagle-eye-networks-person-attribute-list
+- name: PortGet
+  property_count: 7
+  slug: eagle-eye-networks-port-get
+- name: PortPatch
+  property_count: 0
+  slug: eagle-eye-networks-port-patch
+- name: PortRecordingActionGet
+  property_count: 2
+  slug: eagle-eye-networks-port-recording-action-get
+- name: PortRecordingActionPatch
+  property_count: 1
+  slug: eagle-eye-networks-port-recording-action-patch
 - name: PtzSettings
   property_count: 4
   slug: eagle-eye-networks-ptz-settings
 - name: RegionInfo
   property_count: 3
   slug: eagle-eye-networks-region-info
+- name: ResourceGrantsBulkCreate
+  property_count: 0
+  slug: eagle-eye-networks-resource-grants-bulk-create
+- name: ResourceGrantsBulkDelete
+  property_count: 1
+  slug: eagle-eye-networks-resource-grants-bulk-delete
 - name: SearchEvent.v1
   property_count: 13
   slug: eagle-eye-networks-search-event-v1
+- name: TagsList
+  property_count: 4
+  slug: eagle-eye-networks-tags-list
 - name: VideoSummaryExportDetails
   property_count: 9
   slug: eagle-eye-networks-video-summary-export-details
@@ -658,14 +792,14 @@ modified: '2026-10-06'
 name: Eagle Eye Networks
 nav: Providers
 network: true
-overview: 'Eagle Eye Networks publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contract Vault API, Accounts API, Action Rules API, and 43 more. Tagged areas include Company, Security, Video Surveillance, Video Management, and Cloud Video.
+overview: 'Eagle Eye Networks publishes 23 API contracts, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Contract Vault API, Accounts API, Action Rules API, and 43 more. Tagged areas include Company, Security, Video Surveillance, Video Management, and Cloud Video.
 
 
   The Eagle Eye Networks catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Eagle Eye Networks'' developer surface includes support, documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 32 more developer resources.'
-random_paper: 16
+  Eagle Eye Networks'' developer surface includes support, documentation, API reference, getting-started guide, engineering blog, changelog, authentication, and 34 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -685,24 +819,41 @@ scopes:
   slug: eagle-eye-networks-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.62
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 35.6
-    contract_quality: 79.7
-    developer_ergonomics: 51.8
+    contract_quality: 81.8
+    developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 55.3
-  previous_composite: 51.5
+    operational_transparency: 61.9
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -719,8 +870,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -756,6 +907,7 @@ tags:
 - License Plate Recognition
 - Streaming
 - Webhook
+- OAuth
 - Authentication
 website: https://www.een.com/
 ---

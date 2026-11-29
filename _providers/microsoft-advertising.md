@@ -27,25 +27,29 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
-api_count: 6
+  score: 24.3
+  scored_at: '2026-11-28'
+api_count: 7
 apis:
 - description: The Microsoft Advertising Campaign Management API enables programmatic management of advertising campaigns, ad groups, ads, keywords, and targeting. Developers can create and modify campaign structure
   name: Microsoft Advertising Campaign Management API
@@ -65,7 +69,10 @@ apis:
 - description: Retrieve invoices, account balances and insertion orders via the CustomerBillingService SOAP endpoint.
   name: Microsoft Advertising Customer Billing API
   slug: customer-billing-api
-artifact_total: 14
+- description: Hosted remote Model Context Protocol server that connects AI clients (Copilot Studio, GitHub Copilot, ChatGPT, Claude) to Microsoft Advertising data, authorized with Microsoft Entra ID OAuth and the m
+  name: Microsoft Advertising MCP Server
+  slug: mcp-server
+artifact_total: 16
 common:
 - group: operate
   href: https://artifacts.apis.io/microsoft-advertising/changelog/microsoft-advertising-changelog.yml
@@ -173,6 +180,10 @@ common:
   title: ''
   type: FinOps
   url: finops/microsoft-advertising-finops.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://ads.microsoft.com/signup
 - group: company
   title: ''
   type: Website
@@ -239,6 +250,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/BingAds
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-advertising/terms/microsoft-advertising-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-advertising-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-advertising/deprecation/microsoft-advertising-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-advertising-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-advertising/compliance/microsoft-advertising-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-advertising-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-advertising/eligibility/microsoft-advertising-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-advertising-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-advertising/ai-preferences/microsoft-advertising-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-advertising-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-advertising/data-license/microsoft-advertising-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-advertising-data-license.yml
 created: '2024-01-15'
 description: Microsoft Advertising provides APIs for managing ad campaigns, reporting on performance, and bulk operations across the Microsoft Advertising network including Bing, MSN, and partner sites. The platform offers programmatic access to campaign management, reporting, and bulk operations services for advertisers and developers.
 finops:
@@ -251,19 +292,23 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-advertising.png
 layout: provider
+mcp_servers:
+- description: Microsoft's hosted remote Model Context Protocol server for Microsoft Advertising, which connects AI clients (Copilot Studio, GitHub Copilot in VS Code, ChatGPT, Claude) to Microsoft Advertising custo
+  name: Microsoft Advertising MCP Server
+  slug: microsoft-advertising-mcp-server
 modified: '2026-11-04'
 name: Microsoft Advertising
 nav: Providers
 network: true
-overview: 'Microsoft Advertising is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Analytics, Bing Ads, Bulk Operations, and Campaigns.
+overview: 'Microsoft Advertising is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Analytics, Bing Ads, Bulk Operations, and Campaigns.
 
 
-  Microsoft Advertising''s developer surface includes changelog, sandbox, authentication, developer portal, support, engineering blog, documentation, and 31 more developer resources.'
+  Microsoft Advertising''s developer surface includes changelog, sandbox, authentication, signup flow, developer portal, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: Microsoft Advertising Plans Pricing
   plan_count: 3
   slug: microsoft-advertising-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Microsoft Advertising Rate Limits
@@ -274,33 +319,46 @@ scopes:
   slug: microsoft-advertising-scopes
   summary_line: 2 scopes
 score:
-  band: developing
-  composite: 42.5
+  band: strong
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 50.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.26
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 15.5
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 61.7
     contract_governance: 0.0
-    contract_quality: 0.0
+    contract_quality: 28.6
     developer_ergonomics: 64.3
-    discoverability: 80.4
-    operational_transparency: 68.4
-  previous_composite: 27.0
+    discoverability: 91.7
+    operational_transparency: 69.0
+  previous_composite: 54.3
+  provenance:
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

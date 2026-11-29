@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -246,6 +250,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/larridin-scout-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/larridin/terms/larridin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/larridin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/larridin/privacy/larridin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/larridin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/larridin/eligibility/larridin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/larridin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/larridin/ai-preferences/larridin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/larridin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/larridin/data-license/larridin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/larridin-data-license.yml
 created: '2026-07-17'
 description: Larridin is an enterprise AI intelligence platform that measures whether an organization's investment in AI is actually paying off across both its human and agent workforce. Its Scout product instruments AI usage through a managed browser extension and desktop agent, then joins that telemetry with source control, coding-assistant, incident, and work-tracking systems to report on AI adoption, AI fluency (proficiency), AI governance and shadow-tool risk, token spend, workflow intelligence, and Developer Intelligence — covering AI code share, velocity, quality, CI/CD delivery, reliability, agent effectiveness, agent readiness, and developer sentiment. Larridin exposes this data through the read-only Scout API v1 and a beta Model Context Protocol server for agents.
 finops:
@@ -266,18 +295,18 @@ modified: '2026-07-19'
 name: Larridin
 nav: Providers
 network: true
-overview: 'Larridin publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adoption API, Proficiency API, Surveys API, and 2 more. Tagged areas include Company, Artificial Intelligence, AI Adoption, AI Governance, and Analytics.
+overview: 'Larridin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Adoption API, Proficiency API, Surveys API, and 2 more. Tagged areas include Company, Artificial Intelligence, AI Adoption, AI Governance, and Analytics.
 
 
   The Larridin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Larridin''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 27 more developer resources.'
+  Larridin''s developer surface includes pricing, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 32 more developer resources.'
 plans:
 - name: Larridin Plans Pricing
   plan_count: 1
   slug: larridin-plans-pricing
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -298,23 +327,34 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: strong
-  composite: 55.3
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 55.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.24
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 50.0
+    contract_quality: 56.4
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 56.3
+    operational_transparency: 14.3
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -331,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

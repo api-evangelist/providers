@@ -19,33 +19,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 5
   human_in_the_loop: 0
-  name: At T Developer Hub Agentic Access
+  name: AT&T Developer Hub Agentic Access
   operation_count: 12
   slug: at-t-developer-hub-agentic-access
-  summary_line: 12 operations · 10 acting
+  summary_line: 12 operations · 5 acting
 api_count: 6
 apis:
 - description: Delivers performance metrics and device-level network data, providing developers with insights into network conditions, signal quality, and performance indicators for connected devices on the AT&T net
@@ -68,6 +72,11 @@ apis:
   slug: att-number-verification-api
 artifact_total: 135
 common:
+- group: other
+  href: https://artifacts.apis.io/at-t-developer-hub/capabilities/at-t-developer-hub-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/at-t-developer-hub-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/at-t-developer-hub/agentic-access/at-t-developer-hub-agentic-access.yml
   title: ''
@@ -134,41 +143,61 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/at-t-developer-hub-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/at-t-developer-hub/terms/at-t-developer-hub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/at-t-developer-hub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/at-t-developer-hub/eligibility/at-t-developer-hub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/at-t-developer-hub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/at-t-developer-hub/ai-preferences/at-t-developer-hub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/at-t-developer-hub-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/at-t-developer-hub/data-license/at-t-developer-hub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/at-t-developer-hub-data-license.yml
 created: '2025-05-02'
 description: The AT&T Developer Hub provides access to cutting-edge network APIs including 5G, edge computing, and CAMARA industry-standard APIs. The Network API Accelerator Program offers early adopters pre-release, invite-only access to network capabilities spanning device status, SIM swap detection, number verification, quality of service on demand, network insights, and mobility threat detection. AT&T's network APIs enable developers to build advanced applications leveraging the U.S. mobile network for authentication, fraud prevention, performance optimization, and security.
 examples:
 - key_count: 6
-  name: At T Developer Hub Checksimswap Example
+  name: AT&T Developer Hub Checksimswap Example
   slug: at-t-developer-hub-checksimswap-example
 - key_count: 6
-  name: At T Developer Hub Createqodsession Example
+  name: AT&T Developer Hub Createqodsession Example
   slug: at-t-developer-hub-createqodsession-example
 - key_count: 6
-  name: At T Developer Hub Getdeviceconnectivitystatus Example
+  name: AT&T Developer Hub Getdeviceconnectivitystatus Example
   slug: at-t-developer-hub-getdeviceconnectivitystatus-example
 - key_count: 6
-  name: At T Developer Hub Getdeviceroamingstatus Example
+  name: AT&T Developer Hub Getdeviceroamingstatus Example
   slug: at-t-developer-hub-getdeviceroamingstatus-example
 - key_count: 6
-  name: At T Developer Hub Getdevicethreats Example
+  name: AT&T Developer Hub Getdevicethreats Example
   slug: at-t-developer-hub-getdevicethreats-example
 - key_count: 6
-  name: At T Developer Hub Getnetworkmetrics Example
+  name: AT&T Developer Hub Getnetworkmetrics Example
   slug: at-t-developer-hub-getnetworkmetrics-example
 - key_count: 6
-  name: At T Developer Hub Getqodsession Example
+  name: AT&T Developer Hub Getqodsession Example
   slug: at-t-developer-hub-getqodsession-example
 - key_count: 6
-  name: At T Developer Hub Listqodsessions Example
+  name: AT&T Developer Hub Listqodsessions Example
   slug: at-t-developer-hub-listqodsessions-example
 - key_count: 6
-  name: At T Developer Hub Retrievesimswapdate Example
+  name: AT&T Developer Hub Retrievesimswapdate Example
   slug: at-t-developer-hub-retrievesimswapdate-example
 - key_count: 6
-  name: At T Developer Hub Subscribetothreatalerts Example
+  name: AT&T Developer Hub Subscribetothreatalerts Example
   slug: at-t-developer-hub-subscribetothreatalerts-example
 - key_count: 6
-  name: At T Developer Hub Verifyphonenumber Example
+  name: AT&T Developer Hub Verifyphonenumber Example
   slug: at-t-developer-hub-verifyphonenumber-example
 - key_count: 1
   name: Device Status Api Device Connectivity Request Example
@@ -251,7 +280,7 @@ features:
 finops:
 - has_sources: true
   method: unmarked
-  name: At T Developer Hub Finops
+  name: AT&T Developer Hub Finops
   primary_unit: ''
   service_category: Telecommunications / Network APIs
   slug: at-t-developer-hub-finops
@@ -398,7 +427,7 @@ json_schemas:
   property_count: 1
   slug: sim-swap-api-sim-swap-date-response
 json_structures:
-- name: At T Developer Hub Structure
+- name: AT&T Developer Hub Structure
   property_count: 0
   slug: at-t-developer-hub-structure
 - name: Device Status Api Device Connectivity Request Structure
@@ -500,21 +529,21 @@ modified: '2026-05-19'
 name: AT&T Developer Hub
 nav: Providers
 network: true
-overview: 'AT&T Developer Hub is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including AT&T Network Insights API, AT&T Mobility Threat and Anomaly Detection API, AT&T SIM Swap API, and 3 more. Tagged areas include Fortune 100, 5G, Network APIs, CAMARA, and Connectivity.
+overview: 'AT&T Developer Hub is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 100, 5G, Network APIs, CAMARA, and Connectivity.
 
 
   The AT&T Developer Hub catalog on APIs.io includes 6 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  AT&T Developer Hub''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, and 10 more developer resources.'
+  AT&T Developer Hub''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, and 15 more developer resources.'
 plans:
-- name: At T Developer Hub Plans Pricing
+- name: AT&T Developer Hub Plans Pricing
   plan_count: 1
   slug: at-t-developer-hub-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: At T Developer Hub Rate Limits
+  name: AT&T Developer Hub Rate Limits
   slug: at-t-developer-hub-rate-limits
 rules:
 - authorship: unmarked
@@ -541,35 +570,52 @@ rules:
     warn: 14
   slug: at-t-developer-hub-spectral-rules
 scopes:
-- name: At T Developer Hub Scopes
+- name: AT&T Developer Hub Scopes
   scope_count: 0
   slug: at-t-developer-hub-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 39.7
+  band: thin
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.87
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 23
     catalog_earned: 74.4
     catalog_earned_first_party: 0.0
     catalog_gap: 40.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 53.2
+    access_clarity: 53.6
     contract_governance: 27.3
-    contract_quality: 23.0
+    contract_quality: 19.4
     developer_ergonomics: 42.9
-    discoverability: 71.4
-    operational_transparency: 21.6
+    discoverability: 78.6
+    operational_transparency: 21.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.0
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     contracts:
@@ -582,20 +628,20 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: At T Developer Hub Authentication
+  name: AT&T Developer Hub Authentication
   slug: at-t-developer-hub-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: At T Developer Hub Domain Security
+  name: AT&T Developer Hub Domain Security
   slug: at-t-developer-hub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: at-t-developer-hub

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-06'
+  score: 9.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Moderne Platform GraphQL API for programmatically executing OpenRewrite recipes across organizations of repositories, polling recipe-run state, retrieving results and recipe data tables, and commi
@@ -172,6 +176,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/moderne-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/moderne/terms/moderne-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moderne-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moderne/privacy/moderne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moderne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moderne/eligibility/moderne-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moderne-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moderne/ai-preferences/moderne-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moderne-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moderne/data-license/moderne-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moderne-data-license.yml
 created: '2026-07-17'
 description: Moderne is a deterministic, large-scale code transformation and mass-remediation platform built on the open-source OpenRewrite framework and its Lossless Semantic Trees (LST) — compiler-accurate, format-preserving models of source code. Moderne sequences codebases (from one repository to 100,000) into type-attributed LSTs and runs 10,000+ deterministic recipes across 40+ domains and 10+ languages to drive automated refactoring, framework and dependency migrations, security patching, and code governance with verifiable, regression-free results. The platform exposes a GraphQL API for recipe execution and commits, a first-party CLI (mod), local and hosted Model Context Protocol (MCP) servers plus bundled Agent Skills for AI coding agents, and Moddy, a multi-repo AI agent. Delivered as the Moderne Platform (SaaS) and Moderne DX (air-gapped, on-premises). Backed by True Ventures.
 image: https://moderne.io/favicon.ico
@@ -187,13 +216,24 @@ network: true
 overview: 'Moderne is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Code Transformation, Automated Refactoring, and Code Migration.
 
 
-  Moderne''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 21 more developer resources.'
-random_paper: 2
+  Moderne''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, support, signup flow, and 26 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 36.7
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 36.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.73
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -201,13 +241,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 36.7
+    operational_transparency: 26.2
+  previous_composite: 37.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -217,9 +257,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -253,7 +293,7 @@ tags:
 - Automated Refactoring
 - Code Migration
 - Security Patching
-- OpenRewrite
+- Open Rewrite
 - Static Analysis
 - Code Governance
 - DevOps

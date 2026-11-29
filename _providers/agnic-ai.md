@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.agnic.ai
@@ -248,13 +251,13 @@ overview: 'Agnic is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
 
   Agnic''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, and 18 more developer resources.'
 plans:
-- name: Agnic Ai Plans Pricing
+- name: Agnic Plans Pricing
   plan_count: 1
   slug: agnic-ai-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Agnic Ai Rate Limits
+  name: Agnic Rate Limits
   slug: agnic-ai-rate-limits
 rules:
 - authorship: generated
@@ -270,24 +273,41 @@ rules:
     warn: 2
   slug: agnic-ai-rules
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 19.5
+      score: 15.2
+      weight: 0.15
+    base: 40.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.54
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 35.6
-    contract_quality: 26.1
-    developer_ergonomics: 39.3
-    discoverability: 71.4
-    operational_transparency: 44.7
-  previous_composite: 39.6
+    contract_quality: 28.7
+    developer_ergonomics: 59.5
+    discoverability: 78.6
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     contracts:
@@ -306,8 +326,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -315,11 +335,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Agnic Ai Authentication
+  name: Agnic Authentication
   slug: agnic-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agnic Ai Domain Security
+  name: Agnic Domain Security
   slug: agnic-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agnic-ai

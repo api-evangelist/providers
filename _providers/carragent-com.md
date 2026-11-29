@@ -15,38 +15,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: documented
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 61.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Carragent Com Agentic Access
+  name: carragent-com Agentic Access
   operation_count: 1
   slug: carragent-com-agentic-access
   summary_line: 1 operation
@@ -54,10 +57,11 @@ api_count: 1
 apis:
 - baseURL: https://carragent.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The AI agents Carragent runs for a business.
   name: carragent-com Agents API
   slug: carragent-com-agents-api
-artifact_total: 9
+artifact_total: 10
 common:
 - group: design
   href: https://artifacts.apis.io/carragent-com/data-model/carragent-com-data-model.yml
@@ -189,8 +193,36 @@ common:
   title: ''
   type: Website
   url: https://carragent.com/
+- group: commercial
+  href: https://artifacts.apis.io/carragent-com/terms/carragent-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carragent-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carragent-com/privacy/carragent-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carragent-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carragent-com/eligibility/carragent-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carragent-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carragent-com/ai-preferences/carragent-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carragent-com-ai-preferences.yml
 created: '2026-11-03'
 description: Carragent provides AI agents that automate post‑closing administrative tasks for small businesses such as cafés, clinics, salons, shops and trades. The agents connect to existing tools like Stripe, Google Sheets, Outlook and HubSpot to handle supplier bills, stock orders, bookings, reviews and invoice follow‑ups, requiring user approval only for actions that exceed set limits.
+finops:
+- has_sources: true
+  method: derived
+  name: carragent-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: carragent-com-finops
+  template: false
 image: https://carragent.com/en/opengraph-image-1yhjss/card?597f21948a7ae9d9
 json_schemas:
 - name: AgentList
@@ -211,12 +243,12 @@ overview: 'carragent-com publishes 1 API contract indexed on the [APIs.io](https
   The carragent-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  carragent-com''s developer surface includes authentication, pricing, API reference, and 24 more developer resources.'
+  carragent-com''s developer surface includes authentication, pricing, API reference, and 28 more developer resources.'
 plans:
-- name: Carragent Com Plans Pricing
+- name: carragent-com Plans Pricing
   plan_count: 3
   slug: carragent-com-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -232,21 +264,34 @@ rules:
   slug: carragent-com-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 47.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.58
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 55.2
+    artifact_dirs: 31
+    catalog_earned: 58.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.9
+    catalog_gap: 56.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 52.7
-    developer_ergonomics: 22.6
-    discoverability: 56.7
-    operational_transparency: 10.5
+    contract_quality: 59.3
+    developer_ergonomics: 26.2
+    discoverability: 76.7
+    operational_transparency: 9.5
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -265,24 +310,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Carragent Com Authentication
+  name: carragent-com Authentication
   slug: carragent-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Carragent Com Domain Security
+  name: carragent-com Domain Security
   slug: carragent-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Carragent Com Vulnerability Disclosure
+  name: carragent-com Vulnerability Disclosure
   slug: carragent-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: carragent-com

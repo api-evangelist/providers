@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The university's own single sign-on service, running on UAEU's registrable domain under a certificate issued to *.uaeu.ac.ae. It is the login point for UAEU applications — Banner Self-Service at ssb.u
@@ -155,6 +159,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/united-arab-emirates-university/terms/united-arab-emirates-university-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/united-arab-emirates-university-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/united-arab-emirates-university/privacy/united-arab-emirates-university-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/united-arab-emirates-university-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/united-arab-emirates-university/eligibility/united-arab-emirates-university-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/united-arab-emirates-university-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/united-arab-emirates-university/data-license/united-arab-emirates-university-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/united-arab-emirates-university-data-license.yml
 coverage:
   detail: 'UAEU operates no public API program — no developer portal, no API key self-service, no UAEU-authored OpenAPI, and no agent surface. What machine readability exists falls into two buckets, neither of which is an API product. First, three standards-mandated discovery documents on the university''s own identity service (eisprod.uaeu.ac.ae): OIDC discovery, SAML 2.0 IdP metadata and a SCIM 2.0 ServiceProviderConfig, all 200 unauthenticated. These are saved as artifacts and are the only institution-operated machine-readable surface found. Second, a stack of vendor tenancies — bepress Digital Commons, Elsevier Pure, Blackboard, OCLC WorldCat, Springshare LibGuides, Ellucian Banner, and an organization account on the UAE federal open data portal. The Pure deployment publishes a complete Elsevier OpenAPI without authentication; it was found, read and deliberately not saved, because the contract is Elsevier''s. Every agent and API well-known path on www.uaeu.ac.ae (llms.txt, ai.txt, apis.json,
     openapi.json, .well-known/agent.json, .well-known/mcp.json, .well-known/ai-plugin.json, .well-known/security.txt) returns HTTP 200 with the site''s ~112KB HTML 404 page — soft-404s, credited to nothing.'
@@ -209,12 +233,12 @@ overview: 'United Arab Emirates University is listed with 4 APIs on the [APIs.io
   The United Arab Emirates University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  United Arab Emirates University''s developer surface includes engineering blog, authentication, and 20 more developer resources.'
+  United Arab Emirates University''s developer surface includes engineering blog, authentication, and 24 more developer resources.'
 plans:
 - name: United Arab Emirates University Plans Pricing
   plan_count: 2
   slug: united-arab-emirates-university-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: United Arab Emirates University Rate Limits
@@ -225,10 +249,21 @@ scopes:
   slug: united-arab-emirates-university-scopes
   summary_line: 10 scopes
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 25.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.08
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -236,12 +271,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -250,7 +285,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 25.6
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -258,9 +293,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

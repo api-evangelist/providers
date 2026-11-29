@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 44.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Power Platform Agentic Access
+  name: Microsoft Power Platform APIs Agentic Access
   operation_count: 40
   slug: power-platform-agentic-access
   summary_line: 40 operations · 16 acting
@@ -588,65 +592,80 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/microsoft/power-platform-skills
+- group: commercial
+  href: https://artifacts.apis.io/power-platform/terms/power-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/power-platform-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/power-platform/deprecation/power-platform-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/power-platform-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/power-platform/data-license/power-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/power-platform-data-license.yml
 created: '2024-01-15'
 description: Collection of APIs for Microsoft Power Platform services including Power Apps, Power Automate, Power BI, Copilot Studio, Power Pages, and Dataverse.
 examples:
 - key_count: 3
-  name: Power Platform Addon Info Example
+  name: Microsoft Power Platform APIs Addon Info Example
   slug: power-platform-addon-info-example
 - key_count: 8
-  name: Power Platform Application Package Example
+  name: Microsoft Power Platform APIs Application Package Example
   slug: power-platform-application-package-example
 - key_count: 2
-  name: Power Platform Application Package List Response Example
+  name: Microsoft Power Platform APIs Application Package List Response Example
   slug: power-platform-application-package-list-response-example
 - key_count: 3
-  name: Power Platform Billing Instrument Example
+  name: Microsoft Power Platform APIs Billing Instrument Example
   slug: power-platform-billing-instrument-example
 - key_count: 3
-  name: Power Platform Billing Policy Create Request Example
+  name: Microsoft Power Platform APIs Billing Policy Create Request Example
   slug: power-platform-billing-policy-create-request-example
 - key_count: 6
-  name: Power Platform Billing Policy Example
+  name: Microsoft Power Platform APIs Billing Policy Example
   slug: power-platform-billing-policy-example
 - key_count: 2
-  name: Power Platform Billing Policy List Response Example
+  name: Microsoft Power Platform APIs Billing Policy List Response Example
   slug: power-platform-billing-policy-list-response-example
 - key_count: 2
-  name: Power Platform Billing Policy Update Request Example
+  name: Microsoft Power Platform APIs Billing Policy Update Request Example
   slug: power-platform-billing-policy-update-request-example
 - key_count: 5
-  name: Power Platform Capacity Info Example
+  name: Microsoft Power Platform APIs Capacity Info Example
   slug: power-platform-capacity-info-example
 - key_count: 4
-  name: Power Platform Environment Example
+  name: Microsoft Power Platform APIs Environment Example
   slug: power-platform-environment-example
 - key_count: 1
-  name: Power Platform Environment List Response Example
+  name: Microsoft Power Platform APIs Environment List Response Example
   slug: power-platform-environment-list-response-example
 - key_count: 18
-  name: Power Platform Environment Properties Example
+  name: Microsoft Power Platform APIs Environment Properties Example
   slug: power-platform-environment-properties-example
 - key_count: 1
-  name: Power Platform Error Response Example
+  name: Microsoft Power Platform APIs Error Response Example
   slug: power-platform-error-response-example
 - key_count: 3
-  name: Power Platform Flow Run Example
+  name: Microsoft Power Platform APIs Flow Run Example
   slug: power-platform-flow-run-example
 - key_count: 2
-  name: Power Platform Flow Run List Response Example
+  name: Microsoft Power Platform APIs Flow Run List Response Example
   slug: power-platform-flow-run-list-response-example
 - key_count: 5
-  name: Power Platform Flow Run Properties Example
+  name: Microsoft Power Platform APIs Flow Run Properties Example
   slug: power-platform-flow-run-properties-example
 - key_count: 13
-  name: Power Platform Linked Environment Metadata Example
+  name: Microsoft Power Platform APIs Linked Environment Metadata Example
   slug: power-platform-linked-environment-metadata-example
 - key_count: 5
-  name: Power Platform Operation Status Example
+  name: Microsoft Power Platform APIs Operation Status Example
   slug: power-platform-operation-status-example
 - key_count: 4
-  name: Power Platform Principal Example
+  name: Microsoft Power Platform APIs Principal Example
   slug: power-platform-principal-example
 features:
 - description: Build custom business applications with drag-and-drop canvas and model-driven app builders without writing code.
@@ -668,7 +687,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Power Platform Finops
+  name: Microsoft Power Platform APIs Finops
   primary_unit: ''
   service_category: ''
   slug: power-platform-finops
@@ -830,64 +849,64 @@ json_schemas:
   property_count: 3
   slug: power-platform-record-collection
 json_structures:
-- name: Power Platform Addon Info Structure
+- name: Microsoft Power Platform APIs Addon Info Structure
   property_count: 3
   slug: power-platform-addon-info-structure
-- name: Power Platform Application Package List Response Structure
+- name: Microsoft Power Platform APIs Application Package List Response Structure
   property_count: 2
   slug: power-platform-application-package-list-response-structure
-- name: Power Platform Application Package Structure
+- name: Microsoft Power Platform APIs Application Package Structure
   property_count: 8
   slug: power-platform-application-package-structure
-- name: Power Platform Billing Instrument Structure
+- name: Microsoft Power Platform APIs Billing Instrument Structure
   property_count: 3
   slug: power-platform-billing-instrument-structure
-- name: Power Platform Billing Policy Create Request Structure
+- name: Microsoft Power Platform APIs Billing Policy Create Request Structure
   property_count: 3
   slug: power-platform-billing-policy-create-request-structure
-- name: Power Platform Billing Policy List Response Structure
+- name: Microsoft Power Platform APIs Billing Policy List Response Structure
   property_count: 2
   slug: power-platform-billing-policy-list-response-structure
-- name: Power Platform Billing Policy Structure
+- name: Microsoft Power Platform APIs Billing Policy Structure
   property_count: 6
   slug: power-platform-billing-policy-structure
-- name: Power Platform Billing Policy Update Request Structure
+- name: Microsoft Power Platform APIs Billing Policy Update Request Structure
   property_count: 2
   slug: power-platform-billing-policy-update-request-structure
-- name: Power Platform Capacity Info Structure
+- name: Microsoft Power Platform APIs Capacity Info Structure
   property_count: 5
   slug: power-platform-capacity-info-structure
-- name: Power Platform Environment List Response Structure
+- name: Microsoft Power Platform APIs Environment List Response Structure
   property_count: 1
   slug: power-platform-environment-list-response-structure
-- name: Power Platform Environment Properties Structure
+- name: Microsoft Power Platform APIs Environment Properties Structure
   property_count: 18
   slug: power-platform-environment-properties-structure
-- name: Power Platform Environment Structure
+- name: Microsoft Power Platform APIs Environment Structure
   property_count: 4
   slug: power-platform-environment-structure
-- name: Power Platform Error Response Structure
+- name: Microsoft Power Platform APIs Error Response Structure
   property_count: 1
   slug: power-platform-error-response-structure
-- name: Power Platform Flow Run List Response Structure
+- name: Microsoft Power Platform APIs Flow Run List Response Structure
   property_count: 2
   slug: power-platform-flow-run-list-response-structure
-- name: Power Platform Flow Run Properties Structure
+- name: Microsoft Power Platform APIs Flow Run Properties Structure
   property_count: 5
   slug: power-platform-flow-run-properties-structure
-- name: Power Platform Flow Run Structure
+- name: Microsoft Power Platform APIs Flow Run Structure
   property_count: 3
   slug: power-platform-flow-run-structure
-- name: Power Platform Linked Environment Metadata Structure
+- name: Microsoft Power Platform APIs Linked Environment Metadata Structure
   property_count: 13
   slug: power-platform-linked-environment-metadata-structure
-- name: Power Platform Operation Status Structure
+- name: Microsoft Power Platform APIs Operation Status Structure
   property_count: 5
   slug: power-platform-operation-status-structure
-- name: Power Platform Principal Structure
+- name: Microsoft Power Platform APIs Principal Structure
   property_count: 4
   slug: power-platform-principal-structure
-- name: Power Platform Structure
+- name: Microsoft Power Platform APIs Structure
   property_count: 0
   slug: power-platform-structure
 jsonld:
@@ -904,21 +923,21 @@ modified: '2026-05-19'
 name: Microsoft Power Platform APIs
 nav: Providers
 network: true
-overview: 'Microsoft Power Platform APIs publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Environments API, Flow Runs API, and 16 more. Tagged areas include Business Applications, Copilot Studio, Dataverse, Low-Code, and Microsoft.
+overview: 'Microsoft Power Platform APIs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Applications API, Environments API, Flow Runs API, and 16 more. Tagged areas include Business Applications, Copilot Studio, Dataverse, Low-Code, and Microsoft.
 
 
   The Microsoft Power Platform APIs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Microsoft Power Platform APIs'' developer surface includes developer portal, pricing, getting-started guide, signup flow, CLI, changelog, sandbox, and 55 more developer resources.'
+  Microsoft Power Platform APIs'' developer surface includes developer portal, pricing, getting-started guide, signup flow, CLI, changelog, sandbox, and 58 more developer resources.'
 plans:
-- name: Power Platform Plans Pricing
+- name: Microsoft Power Platform APIs Plans Pricing
   plan_count: 2
   slug: power-platform-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 10
-  name: Power Platform Rate Limits
+  name: Microsoft Power Platform APIs Rate Limits
   slug: power-platform-rate-limits
 rules:
 - authorship: generated
@@ -957,32 +976,54 @@ rules:
     warn: 8
   slug: power-platform-spectral-rules
 scopes:
-- name: Power Platform Scopes
+- name: Microsoft Power Platform APIs Scopes
   scope_count: 1
   slug: power-platform-scopes
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 75.1
+  composite: 74.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.53
+      facet: regulatory
+      mean: 13.2
+      score: 43.4
+      weight: 0.15
+    - against: base
+      contribution: -2.02
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 70.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.18
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 47
     catalog_earned: 66.0
     catalog_earned_first_party: 8.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 72.3
     contract_governance: 45.5
-    contract_quality: 70.1
+    contract_quality: 72.7
     developer_ergonomics: 83.9
-    discoverability: 65.0
-    operational_transparency: 65.8
+    discoverability: 66.1
+    operational_transparency: 66.7
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 72.1
+  previous_composite: 74.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -999,8 +1040,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1008,19 +1049,19 @@ score:
 screenshot: https://apis.io/screenshots/power-platform/power-platform-2026-06-20T192023.png
 security:
 - kind: authentication
-  name: Power Platform Authentication
+  name: Microsoft Power Platform APIs Authentication
   slug: power-platform-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Power Platform Domain Security
+  name: Microsoft Power Platform APIs Domain Security
   slug: power-platform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Power Platform Vulnerability Disclosure
+  name: Microsoft Power Platform APIs Vulnerability Disclosure
   slug: power-platform-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Power Platform Trust Center
+  name: Microsoft Power Platform APIs Trust Center
   slug: power-platform-trust-center
   summary_line: trust center published
 skill_count: 52

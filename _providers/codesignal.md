@@ -15,34 +15,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.0
-  scored_at: '2026-11-06'
+  score: 56.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Primary GraphQL API for companies, tests, test sessions, live interviews, and interview templates. Authenticated with an API key.
@@ -220,6 +223,31 @@ common:
   title: ''
   type: Website
   url: https://codesignal.com
+- group: commercial
+  href: https://artifacts.apis.io/codesignal/terms/codesignal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codesignal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codesignal/privacy/codesignal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codesignal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/codesignal/compliance/codesignal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/codesignal-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/codesignal/eligibility/codesignal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/codesignal-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/codesignal/data-license/codesignal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codesignal-data-license.yml
 created: '2026-07-17'
 description: CodeSignal is a technical interview and skills-assessment platform used by companies to screen, interview, and upskill software engineers. Its developer surface includes a GraphQL API (companies, tests, test sessions, interviews, and interview templates), a versioned Learn REST API (OpenAPI 3.1) for organization members, skill sets, and learning progress, a webhook event API covering assessment, candidate, auditor, and live-interview workflows with HMAC-SHA256 signed deliveries, and an official remote MCP server that lets AI agents work with assessments, candidate sessions, and interviews. CodeSignal is backed by Menlo Ventures.
 finops:
@@ -240,13 +268,13 @@ modified: '2026-10-06'
 name: Codesignal
 nav: Providers
 network: true
-overview: 'Codesignal publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organization API, and 2 more. Tagged areas include Company, Technical Interview, Skills Assessment, Hiring, and Recruiting.
+overview: 'Codesignal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Organization API, and 2 more. Tagged areas include Company, Technical Interview, Skills Assessment, Hiring, and Recruiting.
 
 
   The Codesignal catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Codesignal''s developer surface includes engineering blog, authentication, documentation, API reference, support, pricing, signup flow, and 27 more developer resources.'
+  Codesignal''s developer surface includes engineering blog, authentication, documentation, API reference, support, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Codesignal Plans Pricing
   plan_count: 11
@@ -254,7 +282,7 @@ plans:
 - name: Codesignal Price Estimates
   plan_count: 0
   slug: codesignal-price-estimates
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -275,9 +303,20 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 56.5
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    base: 53.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.26
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -285,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 51.5
+    contract_quality: 53.4
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 56.5
+    operational_transparency: 35.7
+  previous_composite: 57.3
   provenance:
     conformance: derived
     contracts:
@@ -307,8 +346,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

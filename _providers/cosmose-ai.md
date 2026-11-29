@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.sg.cosmose.co/deal-hunter-registration-api
@@ -93,6 +97,7 @@ apis:
   slug: cosmose-ai-registration-admin-controller-api
 - baseURL: https://api.sg.cosmose.co/deal-hunter-registration-api
   baseurl_source: declared
+  conformant_ops: 0
   description: The registration-controller API from Cosmose AI — 4 operation(s) for registration-controller.
   name: Cosmose AI Registration Controller API
   slug: cosmose-ai-registration-controller-api
@@ -194,6 +199,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/cosmose-ai/privacy/cosmose-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cosmose-ai-privacy-policy.yml
 created: '2026-08-11'
 description: 'Cosmose AI (Cosmose Inc.) is a Singapore-headquartered, Polish-founded retail intelligence company that measures, predicts and influences offline shopping behaviour at scale, claiming reach across roughly one billion consumers through an SDK embedded in partner mobile applications. Founded in 2014 by Miron Mironiuk with offices in Singapore, Warsaw, Paris, Hong Kong, Shanghai and Tokyo, it sells offline footfall and purchase-intent analytics plus online-to-offline ad targeting to brands including LVMH, Richemont, L''Oreal and Estee Lauder, and operates two consumer-facing products — Cosmose Media (the advertising side) and KaiKai / KaiKaiNow, a gamified "shoppertainment" and lock-screen app built with the NEAR Foundation. Cosmose does not run a public developer program: there is no developer portal, no published API reference, no pricing page and no self-serve signup. Its API surface is nonetheless partly public — an unauthenticated springdoc OpenAPI 3.0.1 document for the
   KaiKai Deal Hunter registration service is served from the Singapore gateway, and its iOS SDKs are distributed through a first-party CocoaPods spec repository on GitHub.'
@@ -203,21 +213,21 @@ modified: '2026-08-11'
 name: Cosmose AI
 nav: Providers
 network: true
-overview: 'Cosmose AI publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact Form Controller API, Crucible Token Controller API, Forget Me Controller API, and 10 more. Tagged areas include Retail Intelligence, offline-analytics, Location Intelligence, AdTech, and consumer-behavior.
+overview: 'Cosmose AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Contact Form Controller API, Crucible Token Controller API, Forget Me Controller API, and 10 more. Tagged areas include Retail Intelligence, Offline Analytics, Location Intelligence, AdTech, and Consumer Behavior.
 
 
   The Cosmose AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cosmose AI''s developer surface includes engineering blog, support, and 16 more developer resources.'
+  Cosmose AI''s developer surface includes engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Cosmose Ai Plans Pricing
+- name: Cosmose AI Plans Pricing
   plan_count: 0
   slug: cosmose-ai-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Cosmose Ai Rate Limits
+  name: Cosmose AI Rate Limits
   slug: cosmose-ai-rate-limits
 rules:
 - authorship: generated
@@ -234,22 +244,39 @@ rules:
   slug: cosmose-ai-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.9
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 4.3
     contract_governance: 18.2
-    contract_quality: 49.8
+    contract_quality: 54.2
     developer_ergonomics: 32.7
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -257,7 +284,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 26.2
+  previous_composite: 28.9
   provenance:
     conformance: derived
     contracts:
@@ -272,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -282,11 +309,11 @@ score:
 screenshot: https://apis.io/screenshots/cosmose-ai/cosmose-ai-2026-09-02T145151.png
 security:
 - kind: authentication
-  name: Cosmose Ai Authentication
+  name: Cosmose AI Authentication
   slug: cosmose-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cosmose Ai Domain Security
+  name: Cosmose AI Domain Security
   slug: cosmose-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
@@ -298,10 +325,10 @@ skills:
 slug: cosmose-ai
 tags:
 - Retail Intelligence
-- offline-analytics
+- Offline Analytics
 - Location Intelligence
 - AdTech
-- consumer-behavior
+- Consumer Behavior
 - Shopper Analytics
 - Mobile SDK
 - Advertising

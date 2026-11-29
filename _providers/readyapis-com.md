@@ -1,0 +1,218 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.7
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: ReadyAPI platform API documentation
+  name: ReadyAPI
+  slug: readyapi
+artifact_total: 3
+common:
+- group: agent
+  href: https://artifacts.apis.io/readyapis-com/well-known/readyapis-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/readyapis-com-well-known.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://trust.smartbear.com/
+- group: design
+  href: https://artifacts.apis.io/readyapis-com/conformance/readyapis-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/readyapis-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/readyapis-com/llms/readyapis-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/readyapis-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/readyapis-com/hosts/readyapis-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/readyapis-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/readyapis-com/vendors/readyapis-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/readyapis-com-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/readyapis-com/packages/readyapis-com-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/readyapis-com-packages.yml
+- group: build
+  href: https://artifacts.apis.io/readyapis-com/packages/readyapis-com-packages.yml
+  title: ''
+  type: Packages
+  url: packages/readyapis-com-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://smartbear.com/terms-of-use/
+- group: auth
+  title: ''
+  type: Security
+  url: https://smartbear.com/security/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://smartbear.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://smartbear.com/company/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://smartbear.com/company/leadership/
+- group: company
+  title: ''
+  type: Blog
+  url: https://smartbear.com/blog/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.smartbear.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/SmartBear
+- group: auth
+  href: https://artifacts.apis.io/readyapis-com/security/readyapis-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/readyapis-com-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/readyapis-com/security/readyapis-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/readyapis-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://smartbear.com/
+created: '2026-11-22'
+description: SmartBear is a software company that provides tools for API development, testing, and monitoring. Its ReadyAPI platform offers functional testing, performance testing, virtualization, and API monitoring, supporting a wide range of protocols and integration with CI/CD pipelines. SmartBear serves enterprises worldwide, delivering solutions that help ensure API quality and reliability across the software development lifecycle.
+image: https://imagedelivery.net/PVooPtpJE-25QaNkbEuXvw/317eba13-2287-432f-6235-c50f50536000/public
+layout: provider
+modified: '2026-11-22'
+name: SmartBear
+nav: Providers
+network: true
+overview: 'SmartBear is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Testing, Monitoring, Software, and Enterprise.
+
+
+  SmartBear''s developer surface includes engineering blog, documentation, and 17 more developer resources.'
+random_paper: 0
+score:
+  band: emerging
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 19.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.95
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 29.8
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 19.0
+    discoverability: 58.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: first-party
+    mcp: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: SmartBear Domain Security
+  slug: readyapis-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: trust-center
+  name: SmartBear Trust Center
+  slug: readyapis-com-trust-center
+  summary_line: SOC 2, ISO 27001, GDPR
+slug: readyapis-com
+tags:
+- Testing
+- Monitoring
+- Software
+- Enterprise
+website: https://smartbear.com/
+---

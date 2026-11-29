@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 31
+- acting_count: 38
   human_in_the_loop: 1
   name: Kalshi Agentic Access
-  operation_count: 98
+  operation_count: 118
   slug: kalshi-agentic-access
-  summary_line: 98 operations · 31 acting · 1 human-in-the-loop
+  summary_line: 118 operations · 38 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: Demo / sandbox environment for the Kalshi Trade API - mirrors production semantics with simulated balances and markets for safe development and automated testing.
@@ -65,6 +69,7 @@ apis:
   slug: python-starter
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The account API from Kalshi — 2 operation(s) for account.
   name: Kalshi Account API
   slug: kalshi-account-api
@@ -80,11 +85,13 @@ apis:
   slug: kalshi-communications-api
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Event endpoints
   name: Kalshi Events API
   slug: kalshi-events-api
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: Exchange status and information endpoints
   name: Kalshi Exchange API
   slug: kalshi-exchange-api
@@ -95,11 +102,13 @@ apis:
   slug: kalshi-fcm-api
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: The historical API from Kalshi — 7 operation(s) for historical.
   name: Kalshi Historical API
   slug: kalshi-historical-api
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Incentive program endpoints
   name: Kalshi Incentive Programs API
   slug: kalshi-incentive-programs-api
@@ -110,6 +119,7 @@ apis:
   slug: kalshi-live-data-api
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The market API from Kalshi — 9 operation(s) for market.
   name: Kalshi Market API
   slug: kalshi-market-api
@@ -120,6 +130,7 @@ apis:
   slug: kalshi-milestone-api
 - baseURL: https://api.elections.kalshi.com/trade-api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Multivariate event collection endpoints
   name: Kalshi Multivariate API
   slug: kalshi-multivariate-api
@@ -292,7 +303,7 @@ modified: '2026-05-29'
 name: Kalshi
 nav: Providers
 network: true
-overview: 'Kalshi publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket Streaming API, AsyncAPI Specification, Account API, and 18 more. Tagged areas include Prediction Markets, Event Contracts, Exchange, CFTC, and Trading.
+overview: 'Kalshi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including WebSocket Streaming API, AsyncAPI Specification, Account API, and 18 more. Tagged areas include Prediction Markets, Event Contracts, Exchange, CFTC, and Trading.
 
 
   The Kalshi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -323,7 +334,24 @@ rules:
   slug: kalshi-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.43
+      facet: regulatory
+      mean: 20.6
+      score: 11.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.0
   coverage:
     artifact_dirs: 17
     catalog_earned: 44.8
@@ -331,15 +359,15 @@ score:
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 11.4
-    contract_quality: 58.0
+    contract_quality: 58.5
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 29.4
+    operational_transparency: 9.5
+  previous_composite: 29.0
   provenance:
     agentic_access: derived
     contracts:
@@ -352,9 +380,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://peanut-app.io/download
+- group: commercial
+  href: https://artifacts.apis.io/peanut-app/terms/peanut-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/peanut-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/peanut-app/privacy/peanut-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/peanut-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/peanut-app/eligibility/peanut-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/peanut-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/peanut-app/ai-preferences/peanut-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/peanut-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/peanut-app/data-license/peanut-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/peanut-app-data-license.yml
 created: '2026-07-17'
 description: Peanut is a social networking app connecting women through all stages of womanhood — from fertility and pregnancy to motherhood and menopause. Founded in 2017 by Michelle Kennedy, the platform provides a safe, moderated space where more than five million women find friends, join life-stage communities and groups, ask questions, and access expert content. Peanut is a consumer mobile-first product (iOS and Android) and does not publish a public developer API; this profile was surfaced as a portfolio company of partech and enriched with the artifacts the company genuinely publishes (llms.txt and domain-security posture).
 image: https://www.peanut-app.io/images/social-share.png
@@ -89,13 +118,24 @@ network: true
 overview: 'Peanut App is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Social Network, Community, and Women.
 
 
-  Peanut App''s developer surface includes engineering blog, signup flow, support, getting-started guide, and 5 more developer resources.'
-random_paper: 11
+  Peanut App''s developer surface includes engineering blog, signup flow, support, getting-started guide, and 10 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 16.0
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 17.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.99
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 16.0
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

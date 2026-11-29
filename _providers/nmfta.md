@@ -18,24 +18,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Standards for Carrier APIs
@@ -202,14 +206,14 @@ modified: '2026-10-06'
 name: NMFTA
 nav: Providers
 network: true
-overview: 'NMFTA publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carrier API Standards API, Document Management API, Events API, and 6 more. Tagged areas include API Standards, DSDC, Digital FTL Council, Digital LTL Council, and Freight.
+overview: 'NMFTA publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Carrier API Standards API, Document Management API, Events API, and 6 more. Tagged areas include API Standards, DSDC, Digital FTL Council, Digital LTL Council, and Freight.
 
 
   The NMFTA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   NMFTA''s developer surface includes engineering blog, developer portal, product news, and 19 more developer resources.'
-random_paper: 6
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -225,9 +229,26 @@ rules:
   slug: nmfta-rules
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.47
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -237,11 +258,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 45.5
+    contract_quality: 45.9
     developer_ergonomics: 21.4
-    discoverability: 63.4
-    operational_transparency: 2.6
-  previous_composite: 21.0
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 21.5
   provenance:
     contracts:
       callable: 0.0
@@ -254,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

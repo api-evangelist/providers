@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: 99Designs Agentic Access
+  name: 99designs Agentic Access
   operation_count: 8
   slug: 99designs-agentic-access
   summary_line: 8 operations · 3 acting
@@ -53,26 +57,60 @@ apis:
   baseurl_source: declared
   description: Collect design briefs.
   name: 99designs Briefs API
+  phrasing_intents:
+  - id: createBrief
+    intent: Submit a design brief
+    question: How do I describe a customer's design project to get matched with designers?
+  phrasing_ops: 1
   slug: 99designs-briefs-api
 - baseURL: https://api.99designs.com/resources/v1
   baseurl_source: declared
   description: Generate partner coupon tokens.
   name: 99designs Coupons API
+  phrasing_intents:
+  - id: createCoupon
+    intent: Generate a partner coupon
+    question: How do I create a coupon for a partner campaign?
+  phrasing_ops: 1
   slug: 99designs-coupons-api
 - baseURL: https://api.99designs.com/resources/v1
   baseurl_source: declared
   description: Search and retrieve designers, reviews, and portfolios.
   name: 99designs Designers API
+  phrasing_intents:
+  - id: searchDesigners
+    intent: Search the designer network
+    question: How do I find designers with a particular skill or industry?
+  - id: getDesigner
+    intent: Get a designer's profile
+    question: What are the details of one designer's profile?
+  - id: getDesignerReviews
+    intent: Get a designer's customer reviews
+    question: What have customers said about a designer?
+  - id: getDesignerDesigns
+    intent: Get a designer's portfolio
+    question: Which designs are in a designer's portfolio?
+  phrasing_ops: 4
   slug: 99designs-designers-api
 - baseURL: https://api.99designs.com/resources/v1
   baseurl_source: declared
   description: List the 99designs products a partner has available for sale, with prices and the brief schema each product version requires.
   name: 99designs Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List the products I can sell
+    question: Which products do I have access to sell through my API credentials?
+  phrasing_ops: 1
   slug: 99designs-products-api
 - baseURL: https://api.99designs.com/resources/v1
   baseurl_source: declared
   description: Place orders against 99designs products.
   name: 99designs Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place an order against a product
+    question: How do I order a logo design against a product version?
+  phrasing_ops: 1
   slug: 99designs-orders-api
 artifact_total: 21
 collections:
@@ -252,12 +290,32 @@ common:
   title: ''
   type: Website
   url: https://www.99designs.com
+- group: commercial
+  href: https://artifacts.apis.io/99designs/terms/99designs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/99designs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/99designs/eligibility/99designs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/99designs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/99designs/ai-preferences/99designs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/99designs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/99designs/data-license/99designs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/99designs-data-license.yml
 created: '2026-07-17'
 description: '99designs by Vista is a global creative marketplace connecting clients with a worldwide network of freelance designers for logos, brand identity, web and packaging design, illustration, and more, using both a design-contest model and one-to-one projects. Its partner API (base https://api.99designs.com/resources/v1) lets platforms embed a fully-managed creative marketplace: search and match designers, retrieve designer profiles, reviews and portfolios, collect design briefs, list the products a partner has available for sale, place orders against those product versions, and generate partner coupons. Authentication uses a pair of API key headers (Api-Key-Id and Api-Key-Secret) issued to partners on request — access is sales-gated rather than self-serve, and no API plans or pricing are published. Founded in 2008 as a SitePoint spin-off and acquired by Cimpress/Vista in 2020.'
 finops:
 - has_sources: true
   method: derived
-  name: 99Designs Finops
+  name: 99designs Finops
   primary_unit: contest package
   service_category: ''
   slug: 99designs-finops
@@ -268,21 +326,21 @@ modified: '2026-10-06'
 name: 99designs
 nav: Providers
 network: true
-overview: '99designs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Briefs API, Coupons API, Designers API, and 2 more. Tagged areas include Company, Media, Design, Marketplace, and Creative.
+overview: '99designs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Briefs API, Coupons API, Designers API, and 2 more. Tagged areas include Company, Media, Design, Marketplace, and Creative.
 
 
   The 99designs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  99designs'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 28 more developer resources.'
+  99designs'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 32 more developer resources.'
 plans:
-- name: 99Designs Plans Pricing
+- name: 99designs Plans Pricing
   plan_count: 5
   slug: 99designs-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: 99Designs Rate Limits
+  name: 99designs Rate Limits
   slug: 99designs-rate-limits
 rules:
 - authorship: generated
@@ -299,23 +357,40 @@ rules:
   slug: 99designs-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.63
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 56.2
+    contract_quality: 61.2
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 56.1
+    operational_transparency: 28.6
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,8 +407,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -341,15 +416,15 @@ score:
 screenshot: https://apis.io/screenshots/99designs/99designs-2026-07-25T181252.png
 security:
 - kind: authentication
-  name: 99Designs Authentication
+  name: 99designs Authentication
   slug: 99designs-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: 99Designs Domain Security
+  name: 99designs Domain Security
   slug: 99designs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 99Designs Vulnerability Disclosure
+  name: 99designs Vulnerability Disclosure
   slug: 99designs-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

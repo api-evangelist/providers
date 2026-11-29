@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://fieldstone.bungalow.com/api/v1/
@@ -52,6 +56,7 @@ apis:
   slug: bungalow-listings-api
 - baseURL: https://fieldstone.bungalow.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: A market is a generalized geographical area that often represents a city (e.g. Seattle, Boston), but can also represent a broader metropolitan area (e.g. Bay Area).
   name: Bungalow Markets API
   slug: bungalow-markets-api
@@ -201,6 +206,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bungalow-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bungalow/terms/bungalow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bungalow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bungalow/privacy/bungalow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bungalow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bungalow/eligibility/bungalow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bungalow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bungalow/data-license/bungalow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bungalow-data-license.yml
 created: '2026-08-01'
 description: Bungalow is a US residential rental platform for single-family homes, operating both a co-living ("Coliving Home") product where individual rooms in a house are leased to separately screened housemates and a whole-home ("Group Home") product leased to a single group. Founded in 2017 by Andrew Collins and Justin McCarty and headquartered in Miami, FL, the company pairs a renter-facing marketplace and mobile app with a homeowner property-management portal and an SFR investment service ("Radar Powered by Bungalow") covering sourcing, underwriting, renovation and management. Bungalow publishes a small, anonymous, read-mostly public REST API — the Bungalow API at fieldstone.bungalow.com — so that third-party listing sites, rental search portals and partner platforms can syndicate its markets and property listings, retrieve showing availability, book a showing, and submit an application source. Authenticated Hotpads and Facebook Catalog XML feeds are offered to approved integration
   partners as a richer alternative, and partners are asked to post lead-capture webhooks back to Bungalow. Active in roughly 23 markets across the United States.
@@ -210,14 +235,14 @@ modified: '2026-09-16'
 name: Bungalow
 nav: Providers
 network: true
-overview: 'Bungalow publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Listings API, Markets API, and 1 more. Tagged areas include Company, Real Estate, Residential Real Estate, Rental Listings, and Property Management.
+overview: 'Bungalow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Applications API, Listings API, Markets API, and 1 more. Tagged areas include Company, Real Estate, Residential Real Estate, Rental Listings, and Property Management.
 
 
   The Bungalow catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bungalow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 23 more developer resources.'
-random_paper: 23
+  Bungalow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -233,9 +258,26 @@ rules:
   slug: bungalow-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.52
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -243,18 +285,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 49.4
     developer_ergonomics: 58.9
-    discoverability: 74.1
-    operational_transparency: 7.9
+    discoverability: 75.0
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.0
+  previous_composite: 40.5
   provenance:
     conformance: derived
     contracts:
@@ -269,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

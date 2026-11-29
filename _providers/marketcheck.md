@@ -1,68 +1,73 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: na
-    dynamic_client_registration: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
-    idempotency: na
+    event_surface_described: verified
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 6
   human_in_the_loop: 0
-  name: Marketcheck Agentic Access
-  operation_count: 27
+  name: MarketCheck Agentic Access
+  operation_count: 102
   slug: marketcheck-agentic-access
-  summary_line: 27 operations
-api_count: 1
+  summary_line: 102 operations · 6 acting
+api_count: 2
 apis:
-- baseURL: https://mc-api.marketcheck.com
-  baseurl_source: declared
-  description: Decode 17-digit VINs to extract year, make, model, trim, installed equipment, and full vehicle specifications. Available in Basic and NeoVIN Enhanced tiers for comprehensive build-level data.
+- description: Decode 17-digit VINs to extract year, make, model, trim, installed equipment, and full vehicle specifications. Available in Basic and NeoVIN Enhanced tiers for comprehensive build-level data.
   name: MarketCheck VIN Decoder API
-  slug: marketcheck-vin-decoder-api
+  slug: marketcheck-vin-decoder-api-2
 - description: Access complete price history, odometer readings, and full listing details for vehicles up to six years back by VIN, enabling market analysis and vehicle valuation insights.
   name: MarketCheck Vehicle History API
   slug: marketcheck-vehicle-history-api
 - description: 'Predict market prices and retrieve MSRP for used vehicles. Three tiers available: Base (predicted price + MSRP), Premium (adds comparable vehicles), and Premium Plus (adds full NeoVIN decode).'
   name: MarketCheck Price API
   slug: marketcheck-price-api
-- baseURL: https://mc-api.marketcheck.com
-  baseurl_source: declared
-  description: Search individual dealerships or locate multiple dealerships in a geographic area by radius. Access dealer profiles, inventory counts, and dealership group information.
+- description: Search individual dealerships or locate multiple dealerships in a geographic area by radius. Access dealer profiles, inventory counts, and dealership group information.
   name: MarketCheck Dealer API
-  slug: marketcheck-dealer-api
+  slug: marketcheck-dealer-api-2
 - description: Obtain Market Days Supply (MDS) values, sales statistics, and popular vehicle data to understand supply and demand dynamics across the automotive market.
   name: MarketCheck Market Insights API
   slug: marketcheck-market-insights-api
@@ -112,7 +117,136 @@ apis:
   description: VIN decoding and vehicle specifications
   name: MarketCheck VIN Decoder API
   slug: marketcheck-vin-decoder-api
-artifact_total: 34
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Dealership Syndication API from MarketCheck — 2 operation(s) for cars / dealership syndication.
+  name: MarketCheck Cars / Dealership Syndication API
+  slug: marketcheck-cars-dealership-syndication-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Dealerships API from MarketCheck — 3 operation(s) for cars / dealerships.
+  name: MarketCheck Cars / Dealerships API
+  slug: marketcheck-cars-dealerships-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Incentives API from MarketCheck — 2 operation(s) for cars / incentives.
+  name: MarketCheck Cars / Incentives API
+  slug: marketcheck-cars-incentives-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Inventory API from MarketCheck — 5 operation(s) for cars / inventory.
+  name: MarketCheck Cars / Inventory API
+  slug: marketcheck-cars-inventory-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Market Insights API from MarketCheck — 14 operation(s) for cars / market insights.
+  name: MarketCheck Cars / Market Insights API
+  slug: marketcheck-cars-market-insights-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Third Party API from MarketCheck — 5 operation(s) for cars / third party.
+  name: MarketCheck Cars / Third Party API
+  slug: marketcheck-cars-third-party-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Vehicle History API from MarketCheck — 1 operation(s) for cars / vehicle history.
+  name: MarketCheck Cars / Vehicle History API
+  slug: marketcheck-cars-vehicle-history-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Vehicle Listing API from MarketCheck — 3 operation(s) for cars / vehicle listing.
+  name: MarketCheck Cars / Vehicle Listing API
+  slug: marketcheck-cars-vehicle-listing-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Cars / Vehicle Specs API from MarketCheck — 8 operation(s) for cars / vehicle specs.
+  name: MarketCheck Cars / Vehicle Specs API
+  slug: marketcheck-cars-vehicle-specs-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Heavy Equipments / Dealerships API from MarketCheck — 2 operation(s) for heavy equipments / dealerships.
+  name: MarketCheck Heavy Equipments / Dealerships API
+  slug: marketcheck-heavy-equipments-dealerships-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Heavy Equipments / Inventory API from MarketCheck — 2 operation(s) for heavy equipments / inventory.
+  name: MarketCheck Heavy Equipments / Inventory API
+  slug: marketcheck-heavy-equipments-inventory-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Heavy Equipments / Vehicle Listing API from MarketCheck — 1 operation(s) for heavy equipments / vehicle listing.
+  name: MarketCheck Heavy Equipments / Vehicle Listing API
+  slug: marketcheck-heavy-equipments-vehicle-listing-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Motorcycles / Dealerships API from MarketCheck — 2 operation(s) for motorcycles / dealerships.
+  name: MarketCheck Motorcycles / Dealerships API
+  slug: marketcheck-motorcycles-dealerships-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Motorcycles / Inventory API from MarketCheck — 2 operation(s) for motorcycles / inventory.
+  name: MarketCheck Motorcycles / Inventory API
+  slug: marketcheck-motorcycles-inventory-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Motorcycles / Vehicle Listing API from MarketCheck — 1 operation(s) for motorcycles / vehicle listing.
+  name: MarketCheck Motorcycles / Vehicle Listing API
+  slug: marketcheck-motorcycles-vehicle-listing-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Recreational Vehicles / Dealerships API from MarketCheck — 2 operation(s) for recreational vehicles / dealerships.
+  name: MarketCheck Recreational Vehicles / Dealerships API
+  slug: marketcheck-recreational-vehicles-dealerships-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Recreational Vehicles / Inventory API from MarketCheck — 2 operation(s) for recreational vehicles / inventory.
+  name: MarketCheck Recreational Vehicles / Inventory API
+  slug: marketcheck-recreational-vehicles-inventory-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The Recreational Vehicles / Vehicle Listing API from MarketCheck — 1 operation(s) for recreational vehicles / vehicle listing.
+  name: MarketCheck Recreational Vehicles / Vehicle Listing API
+  slug: marketcheck-recreational-vehicles-vehicle-listing-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Cars / Dealerships API from MarketCheck — 3 operation(s) for uk cars / dealerships.
+  name: MarketCheck UK Cars / Dealerships API
+  slug: marketcheck-uk-cars-dealerships-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Cars / Inventory API from MarketCheck — 3 operation(s) for uk cars / inventory.
+  name: MarketCheck UK Cars / Inventory API
+  slug: marketcheck-uk-cars-inventory-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Cars / Market Insights API from MarketCheck — 2 operation(s) for uk cars / market insights.
+  name: MarketCheck UK Cars / Market Insights API
+  slug: marketcheck-uk-cars-market-insights-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Cars / Vehicle History API from MarketCheck — 1 operation(s) for uk cars / vehicle history.
+  name: MarketCheck UK Cars / Vehicle History API
+  slug: marketcheck-uk-cars-vehicle-history-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Cars / Vehicle Listing API from MarketCheck — 2 operation(s) for uk cars / vehicle listing.
+  name: MarketCheck UK Cars / Vehicle Listing API
+  slug: marketcheck-uk-cars-vehicle-listing-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Recreational Vehicles / Inventory API from MarketCheck — 1 operation(s) for uk recreational vehicles / inventory.
+  name: MarketCheck UK Recreational Vehicles / Inventory API
+  slug: marketcheck-uk-recreational-vehicles-inventory-api
+- baseURL: https://api.marketcheck.com/v2
+  baseurl_source: declared
+  description: The UK Recreational Vehicles / Vehicle Listing API from MarketCheck — 1 operation(s) for uk recreational vehicles / vehicle listing.
+  name: MarketCheck UK Recreational Vehicles / Vehicle Listing API
+  slug: marketcheck-uk-recreational-vehicles-vehicle-listing-api
+artifact_total: 89
+asyncapis:
+- description: ''
+  name: Marketcheck Webhooks
+  slug: marketcheck-webhooks
 collections:
 - collection_type: open
   name: MarketCheck Cars Dealer API
@@ -139,6 +273,138 @@ collections:
   name: MarketCheck Cars Dealer VIN Decoder API
   slug: open-marketcheck-vin-decoder-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/marketcheck/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/rules/marketcheck-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marketcheck-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/rules/marketcheck-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/marketcheck-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/json-ld/marketcheck-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/marketcheck-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/marketcheck/vocabulary/marketcheck-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/marketcheck-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/asyncapi/marketcheck-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/marketcheck-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/data-model/marketcheck-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/marketcheck-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/marketcheck/changelog/marketcheck-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/marketcheck-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/marketcheck/authentication/marketcheck-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/marketcheck-authentication.yml
+- group: operate
+  href: https://artifacts.apis.io/marketcheck/lifecycle/marketcheck-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/marketcheck-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/lifecycle/marketcheck-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/marketcheck-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/errors/marketcheck-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/marketcheck-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/marketcheck/conformance/marketcheck-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/marketcheck-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/marketcheck/llms/marketcheck-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/marketcheck-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/marketcheck/well-known/marketcheck-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/marketcheck-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/marketcheck/hosts/marketcheck-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/marketcheck-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/marketcheck/integrations/marketcheck-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/marketcheck-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/marketcheck/vendors/marketcheck-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/marketcheck-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/marketcheck/packages/marketcheck-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/marketcheck-packages.yml
+- group: build
+  href: https://artifacts.apis.io/marketcheck/packages/marketcheck-packages.yml
+  title: ''
+  type: Packages
+  url: packages/marketcheck-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developers.marketcheck.com/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.marketcheck.com/support/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.marketcheck.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://developers.marketcheck.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.marketcheck.com/resources/press
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.marketcheck.com/releases/api
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.marketcheck.com/docs/get-started/api/mcp/getting-started
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.marketcheck.com
 - group: company
   title: ''
   type: Blog
@@ -205,6 +471,14 @@ common:
   title: ''
   type: FinOps
   url: finops/marketcheck-finops.yml
+coverage:
+  checked: '2026-11-09'
+  detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
+  evidence:
+  - status: 200
+    url: https://docs.marketcheck.com/docs/api/cars
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-06-13'
 description: MarketCheck is an automotive market data platform providing REST APIs for accessing new and used vehicle listings, VIN decoding, market valuations, dealer inventory, and vehicle history data. The platform aggregates billions of data points from over 44,000 US and 3,500 Canadian dealerships, offering daily-updated inventory search, price prediction, market days supply, OEM incentives, auction listings, and third-party integrations for recalls, title checks, and plate-to-VIN lookups.
 examples:
@@ -217,19 +491,94 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Marketcheck Finops
+  name: MarketCheck Finops
   primary_unit: ''
   service_category: ''
   slug: marketcheck-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/marketcheck.png
 json_schemas:
+- name: Averages
+  property_count: 4
+  slug: marketcheck-averages
+- name: BaseListing
+  property_count: 22
+  slug: marketcheck-base-listing
+- name: Build
+  property_count: 16
+  slug: marketcheck-build
+- name: ComparisonPoint
+  property_count: 5
+  slug: marketcheck-comparison-point
+- name: DealerLandingPage
+  property_count: 2
+  slug: marketcheck-dealer-landing-page
+- name: DealerRating
+  property_count: 3
+  slug: marketcheck-dealer-rating
+- name: DealerReview
+  property_count: 2
+  slug: marketcheck-dealer-review
+- name: Dealer
+  property_count: 11
+  slug: marketcheck-dealer
+- name: DealersResponse
+  property_count: 2
+  slug: marketcheck-dealers-response
+- name: DepreciationPoint
+  property_count: 3
+  slug: marketcheck-depreciation-point
+- name: Economy
+  property_count: 5
+  slug: marketcheck-economy
+- name: FacetItem
+  property_count: 2
+  slug: marketcheck-facet-item
+- name: FuelEfficiency
+  property_count: 5
+  slug: marketcheck-fuel-efficiency
+- name: HistoricalListing
+  property_count: 10
+  slug: marketcheck-historical-listing
+- name: ListingExtraAttributes
+  property_count: 4
+  slug: marketcheck-listing-extra-attributes
+- name: ListingMedia
+  property_count: 3
+  slug: marketcheck-listing-media
+- name: Listing
+  property_count: 25
+  slug: marketcheck-listing
+- name: ListingVDP
+  property_count: 2
+  slug: marketcheck-listing-vdp
 - name: MarketCheck Listing
   property_count: 25
   slug: marketcheck-listing
+- name: Mds
+  property_count: 4
+  slug: marketcheck-mds
+- name: PlotPoint
+  property_count: 6
+  slug: marketcheck-plot-point
+- name: PopularityItem
+  property_count: 6
+  slug: marketcheck-popularity-item
+- name: SafetyRating
+  property_count: 5
+  slug: marketcheck-safety-rating
+- name: SearchResponse
+  property_count: 4
+  slug: marketcheck-search-response
 - name: MarketCheck Search Response
   property_count: 4
   slug: marketcheck-search-response
+- name: TrendPoint
+  property_count: 5
+  slug: marketcheck-trend-point
+- name: VinReport
+  property_count: 8
+  slug: marketcheck-vin-report
 jsonld:
 - class_count: 9
   name: Marketcheck Context
@@ -240,21 +589,21 @@ modified: '2026-10-06'
 name: MarketCheck
 nav: Providers
 network: true
-overview: 'MarketCheck publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including VIN Decoder API, Dealer API, and 13 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Car Inventory, and Market Data.
+overview: 'MarketCheck publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 40 APIs, including Dealer API, Facets API, Graphs API, and 37 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Car Inventory, and Market Data.
 
 
-  The MarketCheck catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The MarketCheck catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  MarketCheck''s developer surface includes engineering blog, documentation, pricing, and 12 more developer resources.'
+  MarketCheck''s developer surface includes changelog, authentication, support, getting-started guide, API reference, engineering blog, documentation, and 36 more developer resources.'
 plans:
-- name: Marketcheck Plans Pricing
+- name: MarketCheck Plans Pricing
   plan_count: 4
   slug: marketcheck-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
-- limit_count: 0
-  name: Marketcheck Rate Limits
+- limit_count: 4
+  name: MarketCheck Rate Limits
   slug: marketcheck-rate-limits
 rules:
 - authorship: generated
@@ -268,51 +617,96 @@ rules:
     info: 1
     warn: 4
   slug: marketcheck-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: MarketCheck API Rules
+  rule_count: 64
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 3
+    warn: 6
+  slug: marketcheck-rules
 score:
-  band: thin
-  composite: 26.8
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.98
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 54.3
+    artifact_dirs: 36
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 51.9
-    developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 24.9
+    access_clarity: 31.9
+    contract_governance: 45.5
+    contract_quality: 70.2
+    developer_ergonomics: 56.5
+    discoverability: 75.0
+    operational_transparency: 54.8
+  previous_composite: 55.0
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 8
+      total: 33
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/marketcheck/marketcheck-2026-06-20T184954.png
 security:
+- kind: authentication
+  name: MarketCheck Authentication
+  slug: marketcheck-authentication
+  summary_line: 2 schemes
 - kind: domain-security
-  name: Marketcheck Domain Security
+  name: MarketCheck Domain Security
   slug: marketcheck-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: marketcheck-batch-marketmatch-rank-download
+  slug: marketcheck-batch-marketmatch-rank-download
+- name: marketcheck-decode-vin-specs
+  slug: marketcheck-decode-vin-specs
 slug: marketcheck
 tags:
 - Automotive

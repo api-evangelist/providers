@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 50
   human_in_the_loop: 0
-  name: Amazon Well Architected Tool Agentic Access
-  operation_count: 56
+  name: Amazon Well-Architected Tool Agentic Access
+  operation_count: 95
   slug: amazon-well-architected-tool-agentic-access
-  summary_line: 56 operations · 29 acting
-api_count: 1
+  summary_line: 95 operations · 50 acting
+api_count: 22
 apis:
 - baseURL: https://wellarchitected.amazonaws.com
   baseurl_source: declared
@@ -198,7 +202,7 @@ arazzos:
 - description: Read a workload and update its descriptive metadata and pillar priorities.
   name: Amazon Well-Architected Tool Update Workload Metadata
   slug: amazon-well-architected-tool-update-workload-metadata-workflow
-artifact_total: 835
+artifact_total: 920
 collections:
 - collection_type: postman
   name: AWS Well-Architected Tool ConsolidatedReport#Format API
@@ -282,6 +286,103 @@ collections:
   name: AWS Well-Architected Tool ConsolidatedReport#Format WorkloadsSummaries API
   slug: open-amazon-well-architected-tool-workloadssummaries-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/conventions/amazon-well-architected-tool-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-well-architected-tool-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/conventions/amazon-well-architected-tool-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-well-architected-tool-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/rules/amazon-well-architected-tool-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-well-architected-tool-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/rules/amazon-well-architected-tool-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-well-architected-tool-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/rules/amazon-well-architected-tool-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-well-architected-tool-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/vocabulary/amazon-well-architected-tool-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-well-architected-tool-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/data-model/amazon-well-architected-tool-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-well-architected-tool-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/errors/amazon-well-architected-tool-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-well-architected-tool-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-well-architected-tool/conformance/amazon-well-architected-tool-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-well-architected-tool-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-well-architected-tool/llms/amazon-well-architected-tool-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-well-architected-tool-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-well-architected-tool/mcp/amazon-well-architected-tool-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-well-architected-tool-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-well-architected-tool/well-known/amazon-well-architected-tool-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-well-architected-tool-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-well-architected-tool/well-known/amazon-well-architected-tool-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-well-architected-tool-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-well-architected-tool/hosts/amazon-well-architected-tool-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-well-architected-tool-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-well-architected-tool/vendors/amazon-well-architected-tool-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-well-architected-tool-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-well-architected-tool/packages/amazon-well-architected-tool-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-well-architected-tool-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-well-architected-tool/packages/amazon-well-architected-tool-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-well-architected-tool-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent-getting-started.html
 - group: commercial
   href: https://artifacts.apis.io/amazon-well-architected-tool/plans/amazon-well-architected-tool-plans-pricing.yml
   title: ''
@@ -474,6 +575,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-well-architected-tool-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-well-architected-tool/terms/amazon-well-architected-tool-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-well-architected-tool-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-well-architected-tool/eligibility/amazon-well-architected-tool-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-well-architected-tool-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-well-architected-tool/ai-preferences/amazon-well-architected-tool-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-well-architected-tool-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-well-architected-tool/data-license/amazon-well-architected-tool-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-well-architected-tool-data-license.yml
 created: '2026-03-16'
 description: 'The AWS Well-Architected Tool helps you review your workloads and compare them to the latest AWS architectural best practices. It provides a consistent process for evaluating architectures and implementing designs that scale over time across five pillars: operational excellence, security, reliability, performance efficiency, and cost optimization. The tool offers lens catalogs, custom lenses, profiles, review templates, and API-driven extensibility for integration into governance workflows.'
 examples:
@@ -852,13 +973,262 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Well Architected Tool Finops
+  name: Amazon Well-Architected Tool Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-well-architected-tool-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-well-architected-tool.png
 json_schemas:
+- name: CreateAgentContextRequest
+  property_count: 5
+  slug: amazon-well-architected-tool-create-agent-context-request
+- name: CreateAgentGoalRequest
+  property_count: 5
+  slug: amazon-well-architected-tool-create-agent-goal-request
+- name: CreateAgentProfileRequest
+  property_count: 10
+  slug: amazon-well-architected-tool-create-agent-profile-request
+- name: CreateAgentProfileResponse
+  property_count: 17
+  slug: amazon-well-architected-tool-create-agent-profile-response
+- name: CreateLensVersionInput
+  property_count: 4
+  slug: amazon-well-architected-tool-create-lens-version-input
+- name: CreateProfileInput
+  property_count: 5
+  slug: amazon-well-architected-tool-create-profile-input
+- name: CreateProfileShareInput
+  property_count: 3
+  slug: amazon-well-architected-tool-create-profile-share-input
+- name: CreateReviewTemplateInput
+  property_count: 6
+  slug: amazon-well-architected-tool-create-review-template-input
+- name: CreateReviewTemplateOutput
+  property_count: 1
+  slug: amazon-well-architected-tool-create-review-template-output
+- name: CreateTemplateShareInput
+  property_count: 3
+  slug: amazon-well-architected-tool-create-template-share-input
+- name: CreateTemplateShareOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-create-template-share-output
+- name: DeleteAgentContextRequest
+  property_count: 2
+  slug: amazon-well-architected-tool-delete-agent-context-request
+- name: DeleteAgentGoalRequest
+  property_count: 2
+  slug: amazon-well-architected-tool-delete-agent-goal-request
+- name: DeleteLensInput
+  property_count: 3
+  slug: amazon-well-architected-tool-delete-lens-input
+- name: DeleteProfileShareInput
+  property_count: 3
+  slug: amazon-well-architected-tool-delete-profile-share-input
+- name: DeleteReviewTemplateInput
+  property_count: 2
+  slug: amazon-well-architected-tool-delete-review-template-input
+- name: DeleteTemplateShareInput
+  property_count: 3
+  slug: amazon-well-architected-tool-delete-template-share-input
+- name: GetAgentContextRequest
+  property_count: 2
+  slug: amazon-well-architected-tool-get-agent-context-request
+- name: GetAgentGoalRequest
+  property_count: 2
+  slug: amazon-well-architected-tool-get-agent-goal-request
+- name: GetAgentProfileResponse
+  property_count: 17
+  slug: amazon-well-architected-tool-get-agent-profile-response
+- name: GetAgentRecommendationGenerationResponse
+  property_count: 15
+  slug: amazon-well-architected-tool-get-agent-recommendation-generation-response
+- name: GetAgentRecommendationResponse
+  property_count: 32
+  slug: amazon-well-architected-tool-get-agent-recommendation-response
+- name: GetConsolidatedReportInput
+  property_count: 4
+  slug: amazon-well-architected-tool-get-consolidated-report-input
+- name: GetConsolidatedReportOutput
+  property_count: 3
+  slug: amazon-well-architected-tool-get-consolidated-report-output
+- name: GetGlobalSettingsOutput
+  property_count: 3
+  slug: amazon-well-architected-tool-get-global-settings-output
+- name: GetLensVersionDifferenceInput
+  property_count: 3
+  slug: amazon-well-architected-tool-get-lens-version-difference-input
+- name: GetLensVersionDifferenceOutput
+  property_count: 6
+  slug: amazon-well-architected-tool-get-lens-version-difference-output
+- name: GetProfileTemplateInput
+  property_count: 0
+  slug: amazon-well-architected-tool-get-profile-template-input
+- name: GetProfileTemplateOutput
+  property_count: 1
+  slug: amazon-well-architected-tool-get-profile-template-output
+- name: GetReviewTemplateAnswerInput
+  property_count: 3
+  slug: amazon-well-architected-tool-get-review-template-answer-input
+- name: GetReviewTemplateAnswerOutput
+  property_count: 3
+  slug: amazon-well-architected-tool-get-review-template-answer-output
+- name: GetReviewTemplateInput
+  property_count: 1
+  slug: amazon-well-architected-tool-get-review-template-input
+- name: ImportLensInput
+  property_count: 4
+  slug: amazon-well-architected-tool-import-lens-input
+- name: ImportLensOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-import-lens-output
+- name: ListAgentContextsRequest
+  property_count: 3
+  slug: amazon-well-architected-tool-list-agent-contexts-request
+- name: ListAgentContextsResponse
+  property_count: 2
+  slug: amazon-well-architected-tool-list-agent-contexts-response
+- name: ListAgentGoalsRequest
+  property_count: 3
+  slug: amazon-well-architected-tool-list-agent-goals-request
+- name: ListAgentGoalsResponse
+  property_count: 2
+  slug: amazon-well-architected-tool-list-agent-goals-response
+- name: ListAgentRecommendationGenerationsRequest
+  property_count: 4
+  slug: amazon-well-architected-tool-list-agent-recommendation-generations-request
+- name: ListAgentRecommendationItemsRequest
+  property_count: 4
+  slug: amazon-well-architected-tool-list-agent-recommendation-items-request
+- name: ListAgentRecommendationItemsResponse
+  property_count: 2
+  slug: amazon-well-architected-tool-list-agent-recommendation-items-response
+- name: ListAgentRecommendationsRequest
+  property_count: 5
+  slug: amazon-well-architected-tool-list-agent-recommendations-request
+- name: ListAgentRecommendationsResponse
+  property_count: 2
+  slug: amazon-well-architected-tool-list-agent-recommendations-response
+- name: ListLensSharesInput
+  property_count: 5
+  slug: amazon-well-architected-tool-list-lens-shares-input
+- name: ListLensesInput
+  property_count: 5
+  slug: amazon-well-architected-tool-list-lenses-input
+- name: ListNotificationsInput
+  property_count: 4
+  slug: amazon-well-architected-tool-list-notifications-input
+- name: ListNotificationsOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-notifications-output
+- name: ListProfileNotificationsInput
+  property_count: 3
+  slug: amazon-well-architected-tool-list-profile-notifications-input
+- name: ListProfileNotificationsOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-profile-notifications-output
+- name: ListProfileSharesInput
+  property_count: 5
+  slug: amazon-well-architected-tool-list-profile-shares-input
+- name: ListProfileSharesOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-profile-shares-output
+- name: ListProfilesInput
+  property_count: 4
+  slug: amazon-well-architected-tool-list-profiles-input
+- name: ListProfilesOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-profiles-output
+- name: ListReviewTemplateAnswersInput
+  property_count: 5
+  slug: amazon-well-architected-tool-list-review-template-answers-input
+- name: ListReviewTemplateAnswersOutput
+  property_count: 4
+  slug: amazon-well-architected-tool-list-review-template-answers-output
+- name: ListReviewTemplatesOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-review-templates-output
+- name: ListShareInvitationsInput
+  property_count: 7
+  slug: amazon-well-architected-tool-list-share-invitations-input
+- name: ListShareInvitationsOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-share-invitations-output
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-well-architected-tool-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-well-architected-tool-list-tags-for-resource-output
+- name: ListTemplateSharesInput
+  property_count: 5
+  slug: amazon-well-architected-tool-list-template-shares-input
+- name: ListTemplateSharesOutput
+  property_count: 3
+  slug: amazon-well-architected-tool-list-template-shares-output
+- name: ListWorkloadsInput
+  property_count: 3
+  slug: amazon-well-architected-tool-list-workloads-input
+- name: ListWorkloadsOutput
+  property_count: 2
+  slug: amazon-well-architected-tool-list-workloads-output
+- name: PutAgentRecommendationFeedbackRequest
+  property_count: 4
+  slug: amazon-well-architected-tool-put-agent-recommendation-feedback-request
+- name: StartAgentRecommendationGenerationRequest
+  property_count: 5
+  slug: amazon-well-architected-tool-start-agent-recommendation-generation-request
+- name: StartAgentRecommendationGenerationResponse
+  property_count: 9
+  slug: amazon-well-architected-tool-start-agent-recommendation-generation-response
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-well-architected-tool-tag-resource-input
+- name: TagResourceOutput
+  property_count: 0
+  slug: amazon-well-architected-tool-tag-resource-output
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-well-architected-tool-untag-resource-input
+- name: UntagResourceOutput
+  property_count: 0
+  slug: amazon-well-architected-tool-untag-resource-output
+- name: UpdateAgentContextRequest
+  property_count: 5
+  slug: amazon-well-architected-tool-update-agent-context-request
+- name: UpdateAgentGoalRequest
+  property_count: 6
+  slug: amazon-well-architected-tool-update-agent-goal-request
+- name: UpdateAgentProfileRequest
+  property_count: 9
+  slug: amazon-well-architected-tool-update-agent-profile-request
+- name: UpdateAgentProfileResponse
+  property_count: 17
+  slug: amazon-well-architected-tool-update-agent-profile-response
+- name: UpdateAgentRecommendationStatusRequest
+  property_count: 3
+  slug: amazon-well-architected-tool-update-agent-recommendation-status-request
+- name: UpdateGlobalSettingsInput
+  property_count: 3
+  slug: amazon-well-architected-tool-update-global-settings-input
+- name: UpdateProfileInput
+  property_count: 3
+  slug: amazon-well-architected-tool-update-profile-input
+- name: UpdateReviewTemplateAnswerInput
+  property_count: 8
+  slug: amazon-well-architected-tool-update-review-template-answer-input
+- name: UpdateReviewTemplateAnswerOutput
+  property_count: 3
+  slug: amazon-well-architected-tool-update-review-template-answer-output
+- name: UpdateReviewTemplateInput
+  property_count: 6
+  slug: amazon-well-architected-tool-update-review-template-input
+- name: UpdateShareInvitationInput
+  property_count: 2
+  slug: amazon-well-architected-tool-update-share-invitation-input
+- name: UpdateShareInvitationOutput
+  property_count: 1
+  slug: amazon-well-architected-tool-update-share-invitation-output
 - name: AccessDeniedException
   property_count: 0
   slug: well-architected-tool-access-denied-exception
@@ -2750,25 +3120,29 @@ jsonld:
   property_count: 139
   slug: amazon-well-architected-tool-context
 layout: provider
+mcp_servers:
+- description: AWS publishes no Well-Architected Tool-specific MCP server. The first-party AWS API MCP Server (awslabs) runs AWS CLI commands, including the wellarchitected service, as a local stdio server. The sepa
+  name: Amazon Well-Architected Tool MCP
+  slug: amazon-well-architected-tool-mcp
 modified: '2026-05-19'
 name: Amazon Well-Architected Tool
 nav: Providers
 network: true
-overview: 'Amazon Well-Architected Tool publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Global Settings API, Lenses API, Notifications API, and 19 more. Tagged areas include Architecture, Amazon Web Services, Best Practices, Cloud Governance, and Well-Architected.
+overview: 'Amazon Well-Architected Tool is listed with 22 APIs on the [APIs.io](https://apis.io/) network, including Global Settings API, Lenses API, Notifications API, and 19 more. Tagged areas include Architecture, Amazon Web Services, Best Practices, Cloud Governance, and Well-Architected.
 
 
-  The Amazon Well-Architected Tool catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Well-Architected Tool catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Well-Architected Tool''s developer surface includes authentication, developer portal, documentation, developer console, support, signup flow, and 36 more developer resources.'
+  Amazon Well-Architected Tool''s developer surface includes getting-started guide, authentication, developer portal, documentation, developer console, support, signup flow, and 59 more developer resources.'
 plans:
-- name: Amazon Well Architected Tool Plans Pricing
+- name: Amazon Well-Architected Tool Plans Pricing
   plan_count: 1
   slug: amazon-well-architected-tool-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Amazon Well Architected Tool Rate Limits
+  name: Amazon Well-Architected Tool Rate Limits
   slug: amazon-well-architected-tool-rate-limits
 rules:
 - authorship: generated
@@ -2783,6 +3157,18 @@ rules:
     warn: 4
   slug: amazon-well-architected-tool-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Well-Architected Tool API Rules
+  rule_count: 60
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 5
+  slug: amazon-well-architected-tool-rules
+- authorship: generated
   effective_rule_count: 70
   extends:
   - spectral:oas
@@ -2795,44 +3181,63 @@ rules:
     warn: 15
   slug: amazon-well-architected-tool-spectral-rules
 score:
-  band: strong
-  composite: 61.7
+  band: exemplar
+  composite: 70.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.2
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 73.4
+    artifact_dirs: 43
+    catalog_earned: 80.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 41.6
+    catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 68.4
-    developer_ergonomics: 63.1
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 76.6
+    contract_governance: 31.8
+    contract_quality: 84.9
+    developer_ergonomics: 70.2
+    discoverability: 88.3
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.3
+  previous_composite: 70.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 45.5
-      total: 22
+      marker_coverage: 95.7
+      total: 23
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2840,19 +3245,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-well-architected-tool/amazon-well-architected-tool-2026-07-25T200017.png
 security:
 - kind: authentication
-  name: Amazon Well Architected Tool Authentication
+  name: Amazon Well-Architected Tool Authentication
   slug: amazon-well-architected-tool-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Well Architected Tool Domain Security
+  name: Amazon Well-Architected Tool Domain Security
   slug: amazon-well-architected-tool-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Well Architected Tool Vulnerability Disclosure
+  name: Amazon Well-Architected Tool Vulnerability Disclosure
   slug: amazon-well-architected-tool-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Well Architected Tool Trust Center
+  name: Amazon Well-Architected Tool Trust Center
   slug: amazon-well-architected-tool-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-well-architected-tool

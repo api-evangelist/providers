@@ -15,122 +15,324 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Ipgeolocation Agentic Access
+  name: IPGeolocation.io Agentic Access
   operation_count: 13
   slug: ipgeolocation-agentic-access
   summary_line: 13 operations · 4 acting
-api_count: 7
+api_count: 8
 apis:
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: API endpoint for retrieving Autonomous System Number (ASN) information associated with IPv4 addresses, IPv6 addresses, or specific ASN numbers. The response includes ASN metadata such as the ASN numbe
   name: IPGeolocation.io ASN Lookup API
+  phrasing_intents:
+  - id: lookupASN
+    intent: Look up an Autonomous System Number
+    question: Which organization owns a given IP address?
+  phrasing_ops: 1
   slug: ipgeolocation-asn-lookup-api
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: API endpoints for retrieving astronomical information for a given location, including sunrise and sunset times, moonrise and moonset times, twilight phases, golden hour and blue hour windows, solar no
   name: IPGeolocation.io Astronomy API
+  phrasing_intents:
+  - id: lookupAstronomy
+    intent: Get sunrise, sunset and moon times for a location
+    question: When does the sun rise and set in Paris today?
+  - id: lookupAstronomyTimeSeries
+    intent: Get daily sunrise and sunset over a date range
+    question: What were the sunrise and sunset times for London each day last month?
+  phrasing_ops: 2
   slug: ipgeolocation-astronomy-api
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: 'API endpoint for retrieving abuse contact information associated with IPv4 and IPv6 addresses. The response contains registry-based contact details for reporting malicious or abusive network activity '
   name: IPGeolocation.io IP Abuse Contact API
+  phrasing_intents:
+  - id: lookupIpAbuseContact
+    intent: Look up abuse contact for an IP
+    question: Who is the abuse contact for a given IP address?
+  phrasing_ops: 1
   slug: ipgeolocation-ip-abuse-contact-api
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: IP geolocation API endpoints for looking up geographic location, network routing, ASN ownership, company attribution, timezone, currency, security threat intelligence, abuse contact, and User-Agent da
   name: IPGeolocation.io IP Geolocation API
+  phrasing_intents:
+  - id: lookupIpGeolocation
+    intent: Look up geolocation for one IP or domain
+    question: How do I find the country and timezone of a single IP address?
+  - id: bulkLookupIpGeolocation
+    intent: Bulk look up geolocation for many IPs or domains
+    question: How do I get location and network details for a whole list of IP addresses in one request?
+  phrasing_ops: 2
   slug: ipgeolocation-ip-geolocation-api
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: IP security intelligence endpoints used to detect VPNs, proxies, Tor exit nodes, relay networks, bot activity, spam activity, cloud providers, and other anonymization technologies associated with IP a
   name: IPGeolocation.io IP Security API
+  phrasing_intents:
+  - id: lookupIpSecurity
+    intent: Check a single IP for VPN, proxy and bot signals
+    question: Is this IP address a VPN, proxy or Tor exit node?
+  - id: bulkLookupIpSecurity
+    intent: Check up to 50,000 IPs for threats
+    question: Can I check a whole list of IP addresses for bot activity in one request?
+  phrasing_ops: 2
   slug: ipgeolocation-ip-security-api
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: API endpoints for retrieving current date, time, and timezone information for a given input such as an IANA timezone identifier, geographic coordinates, location address, IPv4 or IPv6 address, airport
   name: IPGeolocation.io Timezone API
+  phrasing_intents:
+  - id: lookupTimezone
+    intent: Look up the current time and timezone for a location
+    question: What time is it right now in Tokyo?
+  - id: convertTimezone
+    intent: Convert a time between two timezones
+    question: What time is it in London when it's 3 PM in Sydney?
+  phrasing_ops: 2
   slug: ipgeolocation-timezone-api
 - baseURL: https://api.ipgeolocation.io
   baseurl_source: declared
   description: API endpoints for parsing user agent strings into browser, device, layout engine, and operating system details. Supports single lookups via request header, custom string lookups via JSON body, and bul
   name: IPGeolocation.io User Agent API
+  phrasing_intents:
+  - id: parseUserAgent
+    intent: Parse a user agent string
+    question: How do I get the browser, OS and device details from a user agent string?
+  - id: parseCustomUserAgent
+    intent: Parse a custom user agent string
+    question: Can I parse a user agent string that isn't my own?
+  - id: parseUserAgentBulk
+    intent: Parse many user agent strings at once
+    question: Can I parse up to 50,000 user agent strings in one request?
+  phrasing_ops: 3
   slug: ipgeolocation-user-agent-api
-artifact_total: 177
+artifact_total: 192
 collections:
 - collection_type: open
   name: 'IPGeolocation.io: Abuse Contact API'
   slug: open-ipgeolocation-abuse
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup API'
+  name: 'IPGeolocation.io: API'
   slug: open-ipgeolocation-asn-lookup-api
 - collection_type: open
   name: 'IPGeolocation.io: ASN Lookup API'
   slug: open-ipgeolocation-asn
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup Astronomy API'
+  name: 'IPGeolocation.io: Astronomy API'
   slug: open-ipgeolocation-astronomy-api
 - collection_type: open
   name: 'IPGeolocation.io: Astronomy API'
   slug: open-ipgeolocation-astronomy
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup IP Abuse Contact API'
+  name: 'IPGeolocation.io: IP Abuse Contact API'
   slug: open-ipgeolocation-ip-abuse-contact-api
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup IP Geolocation API'
+  name: 'IPGeolocation.io: IP Geolocation API'
   slug: open-ipgeolocation-ip-geolocation-api
 - collection_type: open
   name: 'IPGeolocation.io: IPGeolocation API'
   slug: open-ipgeolocation-ip-location
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup IP Security API'
+  name: 'IPGeolocation.io: IP Security API'
   slug: open-ipgeolocation-ip-security-api
 - collection_type: open
   name: 'IPGeolocation.io: IP Security API'
   slug: open-ipgeolocation-security
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup Timezone API'
+  name: 'IPGeolocation.io: Timezone API'
   slug: open-ipgeolocation-timezone-api
 - collection_type: open
   name: 'IPGeolocation.io: Date, Time & Timezone API'
   slug: open-ipgeolocation-timezone
 - collection_type: open
-  name: 'IPGeolocation.io: Abuse Contact ASN Lookup User Agent API'
+  name: 'IPGeolocation.io: User Agent API'
   slug: open-ipgeolocation-user-agent-api
 - collection_type: open
   name: 'IPGeolocation.io: User Agent API'
   slug: open-ipgeolocation-user-agent
 common:
+- group: agent
+  href: https://artifacts.apis.io/ipgeolocation/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/ipgeolocation/cli/ipgeolocation-cli.yml
+  title: ''
+  type: CLI
+  url: cli/ipgeolocation-cli.yml
+- group: other
+  href: https://artifacts.apis.io/ipgeolocation/overlays/ipgeolocation-asn-lookup-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/ipgeolocation-asn-lookup-api-phrasing-overlay.yaml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://api.ipgeolocation.io</code
+- group: other
+  href: https://artifacts.apis.io/ipgeolocation/capabilities/ipgeolocation-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ipgeolocation-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/rules/ipgeolocation-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ipgeolocation-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/rules/ipgeolocation-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/ipgeolocation-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-user-agent-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-user-agent-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-timezone-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-timezone-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-security-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-security-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-ip-location-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-ip-location-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-astronomy-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-astronomy-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-asn-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-asn-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/json-ld/ipgeolocation-abuse-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/ipgeolocation-abuse-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/data-model/ipgeolocation-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/ipgeolocation-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/errors/ipgeolocation-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/ipgeolocation-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/ipgeolocation/conformance/ipgeolocation-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/ipgeolocation-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/ipgeolocation/llms/ipgeolocation-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ipgeolocation-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/ipgeolocation/well-known/ipgeolocation-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ipgeolocation-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ipgeolocation/hosts/ipgeolocation-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ipgeolocation-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ipgeolocation/integrations/ipgeolocation-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ipgeolocation-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/ipgeolocation/packages/ipgeolocation-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ipgeolocation-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://ipgeolocation.io/tos.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://ipgeolocation.io/help/key-facts
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://ipgeolocation.io/privacy.html
+- group: start
+  title: ''
+  type: Login
+  url: https://app.ipgeolocation.io/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://ipgeolocation.io/tutorials/getting-started-with-ip-geolocation-api
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.ipgeolocation.io/
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://ipgeolocation.io/.well-known/api-catalog
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://ipgeolocation.io/llms.txt
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://ipgeolocation.io/llms-full.txt
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -253,7 +455,7 @@ common:
   type: JSONLD
   url: json-ld/ipgeolocation-context.jsonld
 created: '2026-05-28'
-description: IPGeolocation.io is a multi-product IP intelligence platform offering IP geolocation, IP security/threat intelligence, ASN lookup, abuse contact, timezone, astronomy (sunrise, sunset, moon phase, celestial position), and user-agent parsing APIs. All endpoints are served under https://api.ipgeolocation.io with API-key authentication. The free plan offers 1,000 credits/day; paid plans (Starter through Premium) scale from 150K to 5M requests/month, with custom Enterprise pricing on top.
+description: IPGeolocation.io is a multi-product IP intelligence platform offering IP geolocation, IP security/threat intelligence, ASN lookup, abuse contact, timezone, astronomy (sunrise, sunset, moon phase, celestial position), and user-agent parsing APIs. All endpoints are served under https://api.ipgeolocation.io with API-key authentication. The free plan offers 1,000 credits/day; paid plans (Starter through Premium) scale from 150K to 5M credits/month (a request can cost more than one credit), with custom Enterprise pricing on top.
 examples:
 - key_count: 8
   name: Abuse Abuse Example
@@ -393,7 +595,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Ipgeolocation Finops
+  name: IPGeolocation.io Finops
   primary_unit: credits
   service_category: ''
   slug: ipgeolocation-finops
@@ -490,6 +692,45 @@ json_schemas:
 - name: UserAgent
   property_count: 8
   slug: ip-location-user-agent
+- name: AbuseLookupResponse
+  property_count: 2
+  slug: ipgeolocation-abuse-lookup-response
+- name: ASNLookupResponse
+  property_count: 2
+  slug: ipgeolocation-asnlookup-response
+- name: AstronomyLookupResponse
+  property_count: 3
+  slug: ipgeolocation-astronomy-lookup-response
+- name: AstronomyTimeSeriesResponse
+  property_count: 3
+  slug: ipgeolocation-astronomy-time-series-response
+- name: BulkGeolocationRequest
+  property_count: 1
+  slug: ipgeolocation-bulk-geolocation-request
+- name: BulkGeolocationResponseItem
+  property_count: 0
+  slug: ipgeolocation-bulk-geolocation-response-item
+- name: BulkSecurityRequest
+  property_count: 1
+  slug: ipgeolocation-bulk-security-request
+- name: BulkSecurityResponseItem
+  property_count: 0
+  slug: ipgeolocation-bulk-security-response-item
+- name: IpGeolocationResponse
+  property_count: 13
+  slug: ipgeolocation-ip-geolocation-response
+- name: IpSecurityResponse
+  property_count: 2
+  slug: ipgeolocation-ip-security-response
+- name: TimeConversionResponse
+  property_count: 4
+  slug: ipgeolocation-time-conversion-response
+- name: TimezoneLookupResponse
+  property_count: 5
+  slug: ipgeolocation-timezone-lookup-response
+- name: UserAgentResponse
+  property_count: 8
+  slug: ipgeolocation-user-agent-response
 - name: BulkSecurityErrorItem
   property_count: 1
   slug: security-bulk-security-error-item
@@ -721,24 +962,24 @@ modified: '2026-05-29'
 name: IPGeolocation.io
 nav: Providers
 network: true
-overview: 'IPGeolocation.io publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including ASN Lookup API, Astronomy API, IP Abuse Contact API, and 4 more. Tagged areas include Geocoding, IP Geolocation, IP Intelligence, IP Security, and ASN Lookup.
+overview: 'IPGeolocation.io publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including ASN Lookup API, Astronomy API, IP Abuse Contact API, and 4 more. Tagged areas include IP Geolocation, IP Intelligence, IP Security, ASN Lookup, and Abuse Contact.
 
 
   The IPGeolocation.io catalog on APIs.io includes 8 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  IPGeolocation.io''s developer surface includes authentication, engineering blog, documentation, pricing, signup flow, CLI, tooling, and 21 more developer resources.'
+  IPGeolocation.io''s developer surface includes CLI, support, getting-started guide, authentication, engineering blog, documentation, pricing, and 52 more developer resources.'
 plans:
-- name: Ipgeolocation Plans Pricing
+- name: IPGeolocation.io Plans Pricing
   plan_count: 12
   slug: ipgeolocation-plans-pricing
-- name: Ipgeolocation Price Estimates
+- name: IPGeolocation.io Price Estimates
   plan_count: 0
   slug: ipgeolocation-price-estimates
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 4
-  name: Ipgeolocation Rate Limits
+  name: IPGeolocation.io Rate Limits
   slug: ipgeolocation-rate-limits
 rules:
 - authorship: generated
@@ -764,56 +1005,80 @@ rules:
     warn: 17
   slug: ipgeolocation-rules
 score:
-  band: developing
-  composite: 50.8
+  band: strong
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 64.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.68
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 78.0
+    artifact_dirs: 39
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 37.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 2.3
   facets:
-    access_clarity: 63.2
-    contract_governance: 27.3
-    contract_quality: 65.4
-    developer_ergonomics: 48.8
-    discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 49.3
+    access_clarity: 68.1
+    contract_governance: 45.5
+    contract_quality: 69.5
+    developer_ergonomics: 76.8
+    discoverability: 89.3
+    operational_transparency: 26.2
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/ipgeolocation/ipgeolocation-2026-06-20T183555.png
 security:
 - kind: authentication
-  name: Ipgeolocation Authentication
+  name: IPGeolocation.io Authentication
   slug: ipgeolocation-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ipgeolocation Domain Security
+  name: IPGeolocation.io Domain Security
   slug: ipgeolocation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: ipgeolocation-ip-abuse-contact
+  slug: ipgeolocation-ip-abuse-contact
+- name: ipgeolocation-parse-user-agent
+  slug: ipgeolocation-parse-user-agent
 slug: ipgeolocation
 tags:
-- Geocoding
 - IP Geolocation
 - IP Intelligence
 - IP Security

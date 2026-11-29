@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Versioned REST API for the CodeNOW platform covering applications, components, containers, libraries, builds, releases, triggers, deployments, environments, clusters, managed services, labels, teams a
@@ -152,6 +156,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.codenow.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/codenow/terms/codenow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codenow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codenow/privacy/codenow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codenow-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/codenow/data-license/codenow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codenow-data-license.yml
 created: '2026-07-17'
 description: CodeNOW is a Prague-based governance and execution platform for AI-scale software delivery — a control plane that determines how software moves through the SDLC regardless of whether a human or an AI agent wrote it. Founded by an ex-IBM team, CodeNOW provides a governed execution layer that enforces organizational policies and standards across human and non-human actors, making every action auditable, stoppable, and structurally controlled. The platform manages applications, components, containers, libraries, builds, releases, deployments, environments and Kubernetes clusters, and is available in cloud, on-premises, and air-gapped deployments. It exposes a versioned REST API (media-type versioning) authenticated with an API key, plus an official Model Context Protocol (MCP) server that wraps the API so AI assistants and agents can operate the platform directly.
 image: https://www.codenow.com/img/CN-icon-40x42px-dark-forwhite-bg.png
@@ -167,17 +186,28 @@ network: true
 overview: 'CodeNOW is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, DevOps, Software Delivery, Platform Engineering, and Governance.
 
 
-  CodeNOW''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 17 more developer resources.'
-random_paper: 7
+  CodeNOW''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 20 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Codenow Rate Limits
+  name: CodeNOW Rate Limits
   slug: codenow-rate-limits
 score:
   band: thin
-  composite: 30.0
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -185,12 +215,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 57.9
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +229,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 30.0
+  previous_composite: 29.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -208,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -219,11 +249,11 @@ score:
 screenshot: https://apis.io/screenshots/codenow/codenow-2026-07-25T205923.png
 security:
 - kind: authentication
-  name: Codenow Authentication
+  name: CodeNOW Authentication
   slug: codenow-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Codenow Domain Security
+  name: CodeNOW Domain Security
   slug: codenow-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: codenow

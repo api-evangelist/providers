@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live, anonymous Model Context Protocol endpoint served from the Scripta Insights marketing host and advertised in the company's own /llms.txt. It is the stock Wix Site MCP server (platform-authored,
@@ -119,6 +123,31 @@ common:
   title: ''
   type: TrustCenter
   url: security/scripta-insights-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/scripta-insights/terms/scripta-insights-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scripta-insights-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scripta-insights/privacy/scripta-insights-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scripta-insights-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scripta-insights/eligibility/scripta-insights-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scripta-insights-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scripta-insights/ai-preferences/scripta-insights-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scripta-insights-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scripta-insights/data-license/scripta-insights-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scripta-insights-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: Scripta's own Technology page lists "API-only" as one of five customer integration options and the api.scriptainsights.com host resolves and answers (Apache Tomcat), but every documentation path on it 404s and there is no developer portal, reference or machine-readable contract anywhere on the site — API access is obtained through the enterprise contact-sales form, not a published spec.
@@ -149,21 +178,32 @@ network: true
 overview: 'Scripta Insights is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Pharmacy Benefits, Prescriptions, and Health Plans.
 
 
-  Scripta Insights'' developer surface includes engineering blog, support, and 14 more developer resources.'
+  Scripta Insights'' developer surface includes engineering blog, support, and 19 more developer resources.'
 plans:
 - name: Scripta Insights Plans Pricing
   plan_count: 0
   slug: scripta-insights-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Scripta Insights Rate Limits
   slug: scripta-insights-rate-limits
 score:
   band: emerging
-  composite: 22.8
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 23.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -171,13 +211,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 22.8
+    operational_transparency: 9.5
+  previous_composite: 25.1
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -193,8 +233,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

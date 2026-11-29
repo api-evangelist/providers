@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -253,6 +257,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/unito/terms/unito-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unito-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unito/privacy/unito-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unito-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unito/compliance/unito-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unito-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unito/eligibility/unito-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unito-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unito/data-license/unito-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unito-data-license.yml
 created: '2026-07-17'
 description: Unito is a two-way sync and integration platform that keeps work items in sync across 60+ SaaS tools such as Asana, Jira, Trello, GitHub, Azure DevOps, ServiceNow, Salesforce, and Smartsheet, with no-code field mappings and rules. For developers Unito offers a Connector Developer Platform (TypeScript SDK + CLI for building two-way sync connectors), an embeddable Sync Embed iframe, and the Unito Embed API - a REST API for embedding partners to manage workspaces and pull flow and workspace usage reports. Unito is SOC 2 Type 2 certified and based in Montreal, Canada.
 finops:
@@ -269,18 +298,18 @@ modified: '2026-10-06'
 name: Unito
 nav: Providers
 network: true
-overview: 'Unito publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Reports API, Server API, and Workspaces API. Tagged areas include Integration, Two-Way Sync, Workflow Automation, Project Management, and Collaboration.
+overview: 'Unito publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Reports API, Server API, and Workspaces API. Tagged areas include Integration, Two-Way Sync, Workflow Automation, Project Management, and Collaboration.
 
 
   The Unito catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unito''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  Unito''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
 - name: Unito Plans Pricing
   plan_count: 2
   slug: unito-plans-pricing
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -296,9 +325,26 @@ rules:
   slug: unito-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 54.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.87
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -306,12 +352,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 77.7
     contract_governance: 31.8
-    contract_quality: 51.9
+    contract_quality: 52.5
     developer_ergonomics: 58.9
-    discoverability: 66.1
-    operational_transparency: 26.3
+    discoverability: 73.2
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -319,7 +365,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.4
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

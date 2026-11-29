@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Anthonyhunts Com Agentic Access
+  name: anthonyhunts-com Agentic Access
   operation_count: 7
   slug: anthonyhunts-com-agentic-access
   summary_line: 7 operations · 2 acting
@@ -54,16 +58,19 @@ apis:
   slug: anthonyhunts-com-batch-api
 - baseURL: https://www.anthonyhunts.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The contact API from anthonyhunts-com — 1 operation(s) for contact.
   name: anthonyhunts-com Contact API
   slug: anthonyhunts-com-contact-api
 - baseURL: https://www.anthonyhunts.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The content API from anthonyhunts-com — 2 operation(s) for content.
   name: anthonyhunts-com Content API
   slug: anthonyhunts-com-content-api
 - baseURL: https://www.anthonyhunts.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The pricing API from anthonyhunts-com — 1 operation(s) for pricing.
   name: anthonyhunts-com Pricing API
   slug: anthonyhunts-com-pricing-api
@@ -74,10 +81,11 @@ apis:
   slug: anthonyhunts-com-search-api
 - baseURL: https://www.anthonyhunts.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The services API from anthonyhunts-com — 1 operation(s) for services.
   name: anthonyhunts-com Services API
   slug: anthonyhunts-com-services-api
-artifact_total: 18
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/anthonyhunts-com/agentic-access/anthonyhunts-com-agentic-access.yml
@@ -179,6 +187,11 @@ common:
   title: ''
   type: Website
   url: https://anthonyhunts.com/
+- group: other
+  href: https://artifacts.apis.io/anthonyhunts-com/privacy/anthonyhunts-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anthonyhunts-com-privacy-policy.yml
 created: '2026-10-29'
 description: Anthony Hunt runs SHAART Agency, offering marketing and AI automation services in Puerto Rico and Texas. The company provides AI-driven sales pipelines, chatbot agents, automated workflows, and digital advertising solutions for Latin American businesses in the US. It maintains a blog with case studies, guides, and industry insights, and offers consulting, CRM integration, and custom AI agent development to improve lead generation and customer engagement.
 image: https://www.anthonyhunts.com/anthony.png
@@ -195,9 +208,15 @@ json_schemas:
 - name: BatchResponse
   property_count: 1
   slug: anthonyhunts-com-batch-response
+- name: CapabilityList
+  property_count: 1
+  slug: anthonyhunts-com-capability-list
 - name: Contact
   property_count: 10
   slug: anthonyhunts-com-contact
+- name: PostPage
+  property_count: 3
+  slug: anthonyhunts-com-post-page
 - name: PricingResponse
   property_count: 4
   slug: anthonyhunts-com-pricing-response
@@ -215,18 +234,18 @@ modified: '2026-10-29'
 name: anthonyhunts-com
 nav: Providers
 network: true
-overview: 'anthonyhunts-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Contact API, Content API, and 3 more. Tagged areas include Company, Marketing, Artificial Intelligence, Automation, and Latin America.
+overview: 'anthonyhunts-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Batch API, Contact API, Content API, and 3 more. Tagged areas include Company, Marketing, Artificial Intelligence, Automation, and Latin America.
 
 
   The anthonyhunts-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  anthonyhunts-com''s developer surface includes pricing, engineering blog, API reference, and 18 more developer resources.'
+  anthonyhunts-com''s developer surface includes pricing, engineering blog, API reference, and 19 more developer resources.'
 plans:
-- name: Anthonyhunts Com Plans Pricing
+- name: anthonyhunts-com Plans Pricing
   plan_count: 7
   slug: anthonyhunts-com-plans-pricing
-random_paper: 15
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -242,26 +261,44 @@ rules:
   slug: anthonyhunts-com-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.68
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 60.7
-    developer_ergonomics: 4.8
-    discoverability: 75.0
+    contract_quality: 68.1
+    developer_ergonomics: 9.5
+    discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
+    - latin-america
     - north-america
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -269,7 +306,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.8
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -284,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -294,7 +331,7 @@ score:
 screenshot: https://apis.io/screenshots/anthonyhunts-com/anthonyhunts-com-2026-11-03T120855.png
 security:
 - kind: domain-security
-  name: Anthonyhunts Com Domain Security
+  name: anthonyhunts-com Domain Security
   slug: anthonyhunts-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: anthonyhunts-com

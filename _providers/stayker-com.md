@@ -1,0 +1,167 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.7
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Developer guides for Stayker MCP and REST integration, covering building, booking, connecting, and service APIs.
+  name: Stayker Guides API
+  slug: stayker-guides-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/stayker-com/llms/stayker-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/stayker-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/stayker-com/hosts/stayker-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/stayker-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/stayker-com/vendors/stayker-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/stayker-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://stayker.com/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://stayker.com/legal/privacy
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://stayker.com/guides
+- group: auth
+  href: https://artifacts.apis.io/stayker-com/security/stayker-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/stayker-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://stayker.com/
+coverage:
+  detail: Provider docs are rendered via JavaScript, preventing machine‑readable spec discovery.
+  evidence:
+  - status: 200
+    url: https://stayker.com/guides/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-25'
+description: Stayker provides a hotel booking infrastructure for AI agents, enabling them to search hotels, retrieve live rates, and securely book rooms through its MCP server and branded portals. The platform connects travel platforms and AI services to hotel data, offering APIs for search, availability, pricing, and reservation management, aimed at automating travel workflows for intelligent agents.
+layout: provider
+modified: '2026-11-25'
+name: Stayker
+nav: Providers
+network: true
+overview: 'Stayker is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Hotel Booking, AI Agents, Travel Platform, Event Booking, and Hotel Distribution.
+
+
+  Stayker''s developer surface includes documentation and 7 more developer resources.'
+random_paper: 17
+score:
+  band: minimal
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.28
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 60.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Stayker Domain Security
+  slug: stayker-com-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: stayker-com
+tags:
+- Hotel Booking
+- AI Agents
+- Travel Platform
+- Event Booking
+- Hotel Distribution
+website: https://stayker.com/
+---

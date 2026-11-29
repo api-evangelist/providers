@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: conformant
     agent_skills: true
@@ -20,30 +20,42 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
-    event_surface_described: derived
+    error_semantics: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://app.sendoso.com/api/v3
   baseurl_source: declared
   description: Browse the Sendoso marketplace catalog, get AI-selected gift recommendations for a recipient, and send either. Four operations on /api/v3, scoped to `marketplace` and `smartsend`.
   name: Sendoso Marketplace and SmartSend API
+  phrasing_intents:
+  - id: getMarketplaceProducts
+    intent: Browse the marketplace catalog
+    question: What products are in the marketplace catalog?
+  - id: sendMarketplaceProduct
+    intent: Send a marketplace product to a recipient
+    question: How do I send a product from the marketplace catalog to a customer?
+  phrasing_ops: 2
   slug: sendoso-marketplace-api
 - baseURL: https://developer.sendoso.com/webhooks/introduction
   baseurl_source: declared
@@ -57,26 +69,81 @@ apis:
   baseurl_source: declared
   description: Campaigns, called "touches" in the API.
   name: Sendoso Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List active campaigns
+    question: Which active campaigns are set up in my organization?
+  - id: getCampaign
+    intent: Get a campaign
+    question: What are the details of a specific campaign?
+  phrasing_ops: 2
   slug: sendoso-campaigns-api
 - baseURL: https://app.sendoso.com/api/v3
   baseurl_source: declared
   description: Create and retrieve gift, direct mail and eGift sends.
   name: Sendoso Sends API
+  phrasing_intents:
+  - id: getSends
+    intent: List all sends in the org
+    question: Who has sent gifts across the whole company?
+  - id: createSend
+    intent: Send a gift or eGift
+    question: How do I send a physical gift to a contact's address?
+  - id: generateEgiftLinks
+    intent: Generate eGift links for my forms
+    question: How do I get a unique eGift link for each recipient to embed in my own email?
+  phrasing_ops: 3
   slug: sendoso-sends-api
 - baseURL: https://app.sendoso.com/api/v3
   baseurl_source: declared
   description: AI-selected gift recommendations and sending them.
   name: Sendoso Smart Send API
+  phrasing_intents:
+  - id: getGiftRecommendations
+    intent: Get gift recommendations for a recipient
+    question: What gifts would be a good fit for a recipient I'm emailing?
+  - id: sendRecommendation
+    intent: Send a recommended gift to a recipient
+    question: Can I automatically pick and ship a gift to a recipient?
+  phrasing_ops: 2
   slug: sendoso-smartsend-api
 - baseURL: https://app.sendoso.com/api/v3
   baseurl_source: declared
   description: Team groups and their members.
   name: Sendoso Teams API
+  phrasing_intents:
+  - id: getTeamGroups
+    intent: List team groups
+    question: Which team groups exist in my organization?
+  - id: getTeamGroupUsers
+    intent: List users in a team group
+    question: Who are the members of a particular team group?
+  phrasing_ops: 2
   slug: sendoso-teams-api
 - baseURL: https://app.sendoso.com/api/v3
   baseurl_source: declared
   description: Read the authorized user, list organization users, invite new users.
   name: Sendoso Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Who am I logged in as?
+  - id: getUsers
+    intent: List active users in the org
+    question: Which users are active in my organization?
+  - id: inviteUser
+    intent: Invite a new user to a team
+    question: How do I invite a new person to a team?
+  - id: scimGetUsers
+    intent: List users via SCIM
+    question: Can I list all users using SCIM?
+  - id: scimCreateUser
+    intent: Create a user via SCIM
+    question: How do I create a user through SCIM?
+  - id: scimUpdateUser
+    intent: Update a SCIM user
+    question: Can I change a user's role or team through SCIM?
+  phrasing_ops: 6
   slug: sendoso-users-api
 artifact_total: 21
 asyncapis:
@@ -84,6 +151,11 @@ asyncapis:
   name: Sendoso Webhooks
   slug: sendoso-webhooks-asyncapi
 common:
+- group: other
+  href: https://artifacts.apis.io/sendoso/capabilities/sendoso-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sendoso-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/sendoso/overlays/sendoso-core-overlay.yaml
   title: ''
@@ -292,6 +364,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/sendoso
+- group: commercial
+  href: https://artifacts.apis.io/sendoso/terms/sendoso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sendoso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sendoso/compliance/sendoso-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sendoso-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sendoso/eligibility/sendoso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sendoso-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sendoso/ai-preferences/sendoso-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sendoso-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sendoso/data-license/sendoso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sendoso-data-license.yml
 created: '2026-05-02'
 description: Sendoso is a corporate gifting and direct mail platform that lets sales, marketing, customer success and people teams send physical gifts, branded swag, eGifts, direct mail and charitable donations at scale. The Sendoso Core API (v3) automates sending against pre-configured campaigns — physical gifts to a known address, physical gifts with recipient address collection, and eGifts delivered by email or as embeddable links — while the Marketplace and SmartSend APIs send from an open catalog and let Sendoso pick the gift from the recipient's interests. A SCIM 2.0 surface handles user provisioning, an embeddable iFrame puts the whole send flow inside a partner application, and Svix-signed webhooks report twenty-eight send lifecycle events. Sendoso also ships an OAuth-protected MCP server, an agent skill and an A2A agent card, and integrates with Salesforce, HubSpot, Outreach, SalesLoft, Marketo and other CRM and sales engagement tools.
 finops:
@@ -318,12 +415,12 @@ overview: 'Sendoso is listed with 8 APIs on the [APIs.io](https://apis.io/) netw
   The Sendoso catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Sendoso''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, sandbox, support, and 38 more developer resources.'
+  Sendoso''s developer surface includes developer portal, documentation, API reference, getting-started guide, authentication, sandbox, support, and 44 more developer resources.'
 plans:
 - name: Sendoso Plans Pricing
   plan_count: 5
   slug: sendoso-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Sendoso Rate Limits
@@ -359,9 +456,26 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.1
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.31
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 69.0
     catalog_earned_first_party: 20.0
     catalog_gap: 46.0
@@ -369,13 +483,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 28.8
+    contract_quality: 33.0
     developer_ergonomics: 71.4
     discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 58.1
+    operational_transparency: 40.5
+  previous_composite: 58.3
   provenance:
     conformance: derived
     contracts:
@@ -391,8 +505,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -426,7 +540,7 @@ tags:
 - Sales Engagement
 - Marketing Automation
 - CRM Integration
-- eGifts
+- E Gifts
 - Swag and Merchandise
 - Fulfillment
 - Employee Recognition

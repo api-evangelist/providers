@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,13 +38,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/roraima-io/mcp/roraima-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/roraima-io-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/roraima-io/plans/roraima-io-plans-pricing.yml
   title: ''
@@ -92,6 +101,11 @@ common:
   title: ''
   type: Support
   url: https://roraima.io/contacts/
+- group: other
+  href: https://artifacts.apis.io/roraima-io/privacy/roraima-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roraima-io-privacy-policy.yml
 coverage:
   checked: '2026-10-30'
   detail: The site provides booking services but offers no public developer program or API documentation.
@@ -108,54 +122,65 @@ modified: '2026-10-30'
 name: roraima-io
 nav: Providers
 network: true
-overview: 'roraima-io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Booking, Hospitality, SelfCheckIn, and Software-as-a-Service.
+overview: 'roraima-io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Booking, Hospitality, Self Check in, and Software-as-a-Service.
 
 
-  roraima-io''s developer surface includes engineering blog, pricing, support, and 8 more developer resources.'
+  roraima-io''s developer surface includes engineering blog, pricing, support, and 10 more developer resources.'
 plans:
-- name: Roraima Io Plans Pricing
+- name: roraima-io Plans Pricing
   plan_count: 3
   slug: roraima-io-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Roraima Io Rate Limits
+  name: roraima-io Rate Limits
   slug: roraima-io-rate-limits
 scopes:
-- name: Roraima Io Scopes
+- name: roraima-io Scopes
   scope_count: 0
   slug: roraima-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.29
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 55.4
+    developer_ergonomics: 7.1
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 19.0
+  previous_composite: 17.3
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +188,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Roraima Io Authentication
+  name: roraima-io Authentication
   slug: roraima-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Roraima Io Domain Security
+  name: roraima-io Domain Security
   slug: roraima-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: roraima-io
@@ -175,8 +200,8 @@ tags:
 - Company
 - Booking
 - Hospitality
-- SelfCheckIn
+- Self Check in
 - Software-as-a-Service
-- DirectBookings
+- Direct Bookings
 website: https://roraima.io/
 ---

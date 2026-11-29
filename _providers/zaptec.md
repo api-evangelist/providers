@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -53,39 +56,116 @@ apis:
   baseurl_source: declared
   description: The ChargeHistory API from Zaptec — 2 operation(s) for chargehistory.
   name: Zaptec Charge History API
+  phrasing_intents:
+  - id: api_chargehistory_get
+    intent: List completed charge sessions (deprecated)
+    question: How do I list charge sessions from the older charge history endpoint?
+  - id: api_chargehistory_installationreport_get
+    intent: Get a usage report via GET (deprecated)
+    question: Can I still fetch a usage report with a GET request to the old endpoint?
+  - id: api_chargehistory_installationreport_post
+    intent: Get a usage report
+    question: How do I generate a usage report for chargers and users?
+  phrasing_ops: 3
   slug: zaptec-chargehistory-api
 - baseURL: https://api.zaptec.com
   baseurl_source: declared
   description: The Charger API from Zaptec — 5 operation(s) for charger.
   name: Zaptec Charger API
+  phrasing_intents:
+  - id: api_chargers_get
+    intent: List chargers
+    question: Which EV chargers do I have access to?
+  - id: api_chargers_{id}_get
+    intent: Get a charger's details
+    question: What are the details of one EV charger?
+  - id: api_chargers_{id}_update_post
+    intent: Update a charger's settings
+    question: How do I change a charger's max charge current?
+  - id: api_chargers_{id}_state_get
+    intent: Get a charger's state
+    question: What is a charger's current state?
+  - id: api_chargers_{id}_sendcommand_{commandid}_post
+    intent: Send a command to a charger
+    question: How do I restart a charger?
+  phrasing_ops: 5
   slug: zaptec-charger-api
 - baseURL: https://api.zaptec.com
   baseurl_source: declared
   description: The ChargerFirmware API from Zaptec — 1 operation(s) for chargerfirmware.
   name: Zaptec Charger Firmware API
+  phrasing_intents:
+  - id: api_chargerfirmware_installation_{installationid}_get
+    intent: Get charger firmware details for an installation
+    question: Which firmware version is running on all chargers in an installation?
+  phrasing_ops: 1
   slug: zaptec-chargerfirmware-api
 - baseURL: https://api.zaptec.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Constants API from Zaptec — 1 operation(s) for constants.
   name: Zaptec Constants API
+  phrasing_intents:
+  - id: api_constants_get
+    intent: Get Zaptec system constants
+    question: What enumerations and settings does Zaptec use system-wide?
+  phrasing_ops: 1
   slug: zaptec-constants-api
 - baseURL: https://api.zaptec.com
   baseurl_source: declared
   description: The Installation API from Zaptec — 5 operation(s) for installation.
   name: Zaptec Installation API
+  phrasing_intents:
+  - id: api_installation_get
+    intent: List installations
+    question: Which charging installations can I see?
+  - id: api_installation_{id}_get
+    intent: Get an installation's details
+    question: What are the details of one installation?
+  - id: api_installation_{id}_messagingconnectiondetails_get
+    intent: Get AMQP connection details (deprecated)
+    question: How do I subscribe to live charger events for an installation?
+  - id: api_installation_{id}_update_post
+    intent: Change an installation's available current
+    question: How do I change the available current on an installation?
+  - id: api_installation_{id}_hierarchy_get
+    intent: Get an installation's circuit and charger hierarchy
+    question: What circuits and chargers make up an installation?
+  phrasing_ops: 5
   slug: zaptec-installation-api
 - baseURL: https://api.zaptec.com
   baseurl_source: declared
   description: The Session API from Zaptec — 3 operation(s) for session.
   name: Zaptec Session API
+  phrasing_intents:
+  - id: api_sessions_archived_get
+    intent: List completed charging sessions
+    question: Which charging sessions did my chargers complete last month?
+  - id: api_session_{id}_get
+    intent: Get a charging session's details
+    question: What happened during one specific charging session?
+  - id: api_session_{id}_priority_post
+    intent: Set priority on a charging session
+    question: How do I make a charging session get power before others?
+  phrasing_ops: 3
   slug: zaptec-session-api
 - baseURL: https://api.zaptec.com
   baseurl_source: declared
   description: The User Group API from Zaptec — 1 operation(s) for user group.
   name: Zaptec User Group API
+  phrasing_intents:
+  - id: api_usergroups_{id}_messagingconnectiondetails_get
+    intent: Get AMQP connection details for a user group
+    question: How do I subscribe to live charger events for installations in a user group?
+  phrasing_ops: 1
   slug: zaptec-user-group-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/zaptec/capabilities/zaptec-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zaptec-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/zaptec/agentic-access/zaptec-agentic-access.yml
   title: ''
@@ -211,6 +291,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.zaptec.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/zaptec/terms/zaptec-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zaptec-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zaptec/privacy/zaptec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zaptec-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zaptec/eligibility/zaptec-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zaptec-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zaptec/ai-preferences/zaptec-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zaptec-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zaptec/data-license/zaptec-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zaptec-data-license.yml
 created: '2026-10-28'
 description: Zaptec provides smart electric vehicle (EV) charging solutions for homes, businesses, and public spaces. Their platform offers scalable hardware and cloud‑based management, enabling partners and installers to deliver reliable, efficient charging experiences. Zaptec’s products include the Zaptec Go home charger, Zaptec Go 2, and the enterprise‑grade Zaptec Pro, all featuring patented technology for power efficiency and user‑friendly operation. The company also offers an information hub, partner programs, and sustainability initiatives, positioning itself as a leader in the transition to clean mobility.
 image: https://zaptec.objects.frb.io/assets/New-brand-imagery-2025/New-imagery-Zaptec-Go-2/_1200x630_crop_center-center_82_none/Zaptec_Go2_Home_Charging_2367.jpg?mtime=1760424885
@@ -228,13 +333,13 @@ modified: '2026-10-28'
 name: Zaptec
 nav: Providers
 network: true
-overview: 'Zaptec publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charge History API, Charger API, Charger Firmware API, and 4 more. Tagged areas include Company, EV Charging, Smart Charging, Energy, and Sustainability.
+overview: 'Zaptec publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Charge History API, Charger API, Charger Firmware API, and 4 more. Tagged areas include Company, EV Charging, Smart Charging, Energy, and Sustainability.
 
 
   The Zaptec catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zaptec''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, support, engineering blog, and 20 more developer resources.'
+  Zaptec''s developer surface includes authentication, changelog, getting-started guide, documentation, API reference, support, engineering blog, and 26 more developer resources.'
 random_paper: 23
 rate_limits:
 - limit_count: 2
@@ -259,30 +364,47 @@ scopes:
   slug: zaptec-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.01
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 56.8
     catalog_earned_first_party: 8.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 51.0
-    developer_ergonomics: 34.5
+    contract_quality: 55.6
+    developer_ergonomics: 57.1
     discoverability: 66.7
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,10 +419,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

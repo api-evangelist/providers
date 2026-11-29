@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Gated partner API library for integrating the Woebot Health Platform into a partner's digital front door, EMR, or care pathway. Supports transmission of aggregated data including patient-reported outc
@@ -139,12 +143,42 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/woebothealth
+- group: commercial
+  href: https://artifacts.apis.io/woebot/terms/woebot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/woebot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/woebot/privacy/woebot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/woebot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/woebot/compliance/woebot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/woebot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/woebot/eligibility/woebot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/woebot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/woebot/ai-preferences/woebot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/woebot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/woebot/data-license/woebot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/woebot-data-license.yml
 created: '2026-05-23'
 description: Woebot Health is a clinical mental health company founded in 2017 by Dr. Alison Darcy that delivers an AI-powered, CBT-based conversational agent ("Woebot") for evidence-based mental health support. The company operates an enterprise (B2B) model, partnering with health systems, payers, employers, and providers to embed Woebot into existing care pathways and digital front doors. The Woebot Health Platform offers a partner API library for transmitting aggregated, validated patient-reported outcomes (PHQ-8/PHQ-9, engagement, satisfaction, topic modeling) into EMRs and value-based care workflows. The partner API is gated to enterprise customers — there is no public REST API, OpenAPI specification, or self-serve developer portal.
 finops:
 - has_sources: false
   method: generated
-  name: Woebot Finops
+  name: Woebot Health Finops
   primary_unit: ''
   service_category: API
   slug: woebot-finops
@@ -158,21 +192,32 @@ network: true
 overview: 'Woebot Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Mental Health, Digital Therapeutics, CBT, Chatbots, and Clinical.
 
 
-  Woebot Health''s developer surface includes engineering blog and 21 more developer resources.'
+  Woebot Health''s developer surface includes engineering blog and 27 more developer resources.'
 plans:
-- name: Woebot Plans Pricing
+- name: Woebot Health Plans Pricing
   plan_count: 1
   slug: woebot-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Woebot Rate Limits
+  name: Woebot Health Rate Limits
   slug: woebot-rate-limits
 score:
   band: emerging
-  composite: 16.9
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 19.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.63
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -180,21 +225,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 67.0
-    operational_transparency: 15.8
-  previous_composite: 16.9
+    discoverability: 67.9
+    operational_transparency: 14.3
+  previous_composite: 19.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,15 +249,15 @@ score:
 screenshot: https://apis.io/screenshots/woebot/woebot-2026-06-20T201534.png
 security:
 - kind: domain-security
-  name: Woebot Domain Security
+  name: Woebot Health Domain Security
   slug: woebot-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Woebot Vulnerability Disclosure
+  name: Woebot Health Vulnerability Disclosure
   slug: woebot-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Woebot Trust Center
+  name: Woebot Health Trust Center
   slug: woebot-trust-center
   summary_line: HIPAA, GDPR
 slug: woebot

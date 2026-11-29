@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -176,6 +180,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/runautomat-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/runautomat/terms/runautomat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/runautomat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/runautomat/privacy/runautomat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/runautomat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/runautomat/eligibility/runautomat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/runautomat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/runautomat/ai-preferences/runautomat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/runautomat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/runautomat/data-license/runautomat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/runautomat-data-license.yml
 created: '2026-07-17'
 description: Runautomat (dba Automat) builds AI agents that operate computers the way people do, replacing legacy RPA tools like UiPath, Automation Anywhere, and Blue Prism with self-healing managed automations. Founded in 2022 by ex-Google engineers Lucas Ochoa and Gautam Bose and backed by Felicis, Khosla Ventures, Initialized Capital, and Y Combinator. The platform spans UI-based AI agents (Computer Use RPA), AI document extraction (IDP), API-based automations (iPaaS), and a managed forward-deployed-engineer service. Its public developer surface is the Automat Document Extraction API, a single synchronous /api/extract operation that turns PDFs and images into structured JSON matching a configured extractor, authenticated with an organization API key.
 finops:
@@ -198,7 +227,7 @@ overview: 'Runautomat publishes 1 API contract indexed on the [APIs.io](https://
   The Runautomat catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Runautomat''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 19 more developer resources.'
+  Runautomat''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 24 more developer resources.'
 plans:
 - name: Runautomat Plans Pricing
   plan_count: 2
@@ -206,7 +235,7 @@ plans:
 - name: Runautomat Price Estimates
   plan_count: 0
   slug: runautomat-price-estimates
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -221,24 +250,41 @@ rules:
     warn: 1
   slug: runautomat-rules
 score:
-  band: developing
-  composite: 53.6
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 52.4
+    contract_quality: 59.3
     developer_ergonomics: 55.4
     discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 52.3
+    operational_transparency: 11.9
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -260,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

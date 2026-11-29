@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 89
   human_in_the_loop: 0
-  name: Webflow Api And Documentation Webflow Agentic Access
+  name: Webflow API and Documentation Agentic Access
   operation_count: 153
   slug: webflow-api-and-documentation-webflow-agentic-access
   summary_line: 153 operations · 89 acting
@@ -455,323 +459,343 @@ common:
   title: ''
   type: LlmsText
   url: https://webflow.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/terms/webflow-api-and-documentation-webflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webflow-api-and-documentation-webflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/privacy/webflow-api-and-documentation-webflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webflow-api-and-documentation-webflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/eligibility/webflow-api-and-documentation-webflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webflow-api-and-documentation-webflow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/webflow-api-and-documentation-webflow/data-license/webflow-api-and-documentation-webflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webflow-api-and-documentation-webflow-data-license.yml
 created: '2026-03-16'
 description: Webflow provides a visual web development platform with a comprehensive REST API for programmatically managing sites, CMS collections, ecommerce, assets, users, and forms. The Webflow Data API v2 enables developers to build integrations, automate content workflows, and extend Webflow's core functionality. All V2 API endpoints start with https://api.webflow.com/v2 and support OAuth 2.0 and API key authentication.
 examples:
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Add Custom Code To Page Example
+  name: Webflow API and Documentation Add Custom Code To Page Example
   slug: webflow-api-and-documentation-webflow-add-custom-code-to-page-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Add Custom Code Tosite Example
+  name: Webflow API and Documentation Add Custom Code Tosite Example
   slug: webflow-api-and-documentation-webflow-add-custom-code-tosite-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Authorized By Example
+  name: Webflow API and Documentation Authorized By Example
   slug: webflow-api-and-documentation-webflow-authorized-by-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Collection Details Example
+  name: Webflow API and Documentation Collection Details Example
   slug: webflow-api-and-documentation-webflow-collection-details-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Asset Example
+  name: Webflow API and Documentation Create Asset Example
   slug: webflow-api-and-documentation-webflow-create-asset-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Asset Folder Example
+  name: Webflow API and Documentation Create Asset Folder Example
   slug: webflow-api-and-documentation-webflow-create-asset-folder-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Collection Example
+  name: Webflow API and Documentation Create Collection Example
   slug: webflow-api-and-documentation-webflow-create-collection-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Field Example
+  name: Webflow API and Documentation Create Field Example
   slug: webflow-api-and-documentation-webflow-create-field-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Item Example
+  name: Webflow API and Documentation Create Item Example
   slug: webflow-api-and-documentation-webflow-create-item-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Item Live Example
+  name: Webflow API and Documentation Create Item Live Example
   slug: webflow-api-and-documentation-webflow-create-item-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Items Example
+  name: Webflow API and Documentation Create Items Example
   slug: webflow-api-and-documentation-webflow-create-items-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Product Example
+  name: Webflow API and Documentation Create Product Example
   slug: webflow-api-and-documentation-webflow-create-product-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Redirect Example
+  name: Webflow API and Documentation Create Redirect Example
   slug: webflow-api-and-documentation-webflow-create-redirect-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Site Example
+  name: Webflow API and Documentation Create Site Example
   slug: webflow-api-and-documentation-webflow-create-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Skus Example
+  name: Webflow API and Documentation Create Skus Example
   slug: webflow-api-and-documentation-webflow-create-skus-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Create Webhook Example
+  name: Webflow API and Documentation Create Webhook Example
   slug: webflow-api-and-documentation-webflow-create-webhook-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Asset Example
+  name: Webflow API and Documentation Delete Asset Example
   slug: webflow-api-and-documentation-webflow-delete-asset-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Collection Example
+  name: Webflow API and Documentation Delete Collection Example
   slug: webflow-api-and-documentation-webflow-delete-collection-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Field Example
+  name: Webflow API and Documentation Delete Field Example
   slug: webflow-api-and-documentation-webflow-delete-field-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Form Submission By Site Example
+  name: Webflow API and Documentation Delete Form Submission By Site Example
   slug: webflow-api-and-documentation-webflow-delete-form-submission-by-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Form Submission Example
+  name: Webflow API and Documentation Delete Form Submission Example
   slug: webflow-api-and-documentation-webflow-delete-form-submission-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Item Example
+  name: Webflow API and Documentation Delete Item Example
   slug: webflow-api-and-documentation-webflow-delete-item-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Item Live Example
+  name: Webflow API and Documentation Delete Item Live Example
   slug: webflow-api-and-documentation-webflow-delete-item-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Items Example
+  name: Webflow API and Documentation Delete Items Example
   slug: webflow-api-and-documentation-webflow-delete-items-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Items Live Example
+  name: Webflow API and Documentation Delete Items Live Example
   slug: webflow-api-and-documentation-webflow-delete-items-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Page Custom Code Example
+  name: Webflow API and Documentation Delete Page Custom Code Example
   slug: webflow-api-and-documentation-webflow-delete-page-custom-code-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Redirects Example
+  name: Webflow API and Documentation Delete Redirects Example
   slug: webflow-api-and-documentation-webflow-delete-redirects-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Robots Txt Example
+  name: Webflow API and Documentation Delete Robots Txt Example
   slug: webflow-api-and-documentation-webflow-delete-robots-txt-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Site Custom Code Example
+  name: Webflow API and Documentation Delete Site Custom Code Example
   slug: webflow-api-and-documentation-webflow-delete-site-custom-code-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Site Example
+  name: Webflow API and Documentation Delete Site Example
   slug: webflow-api-and-documentation-webflow-delete-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Delete Well Known Example
+  name: Webflow API and Documentation Delete Well Known Example
   slug: webflow-api-and-documentation-webflow-delete-well-known-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Ecommerce Settings Example
+  name: Webflow API and Documentation Ecommerce Settings Example
   slug: webflow-api-and-documentation-webflow-ecommerce-settings-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Fulfill Order Example
+  name: Webflow API and Documentation Fulfill Order Example
   slug: webflow-api-and-documentation-webflow-fulfill-order-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Asset Example
+  name: Webflow API and Documentation Get Asset Example
   slug: webflow-api-and-documentation-webflow-get-asset-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Asset Folder Example
+  name: Webflow API and Documentation Get Asset Folder Example
   slug: webflow-api-and-documentation-webflow-get-asset-folder-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Comment Thread Example
+  name: Webflow API and Documentation Get Comment Thread Example
   slug: webflow-api-and-documentation-webflow-get-comment-thread-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Component Content Example
+  name: Webflow API and Documentation Get Component Content Example
   slug: webflow-api-and-documentation-webflow-get-component-content-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Component Properties Example
+  name: Webflow API and Documentation Get Component Properties Example
   slug: webflow-api-and-documentation-webflow-get-component-properties-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Custom Domains Example
+  name: Webflow API and Documentation Get Custom Domains Example
   slug: webflow-api-and-documentation-webflow-get-custom-domains-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Form Schema Example
+  name: Webflow API and Documentation Get Form Schema Example
   slug: webflow-api-and-documentation-webflow-get-form-schema-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Form Submission By Site Example
+  name: Webflow API and Documentation Get Form Submission By Site Example
   slug: webflow-api-and-documentation-webflow-get-form-submission-by-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Form Submission Example
+  name: Webflow API and Documentation Get Form Submission Example
   slug: webflow-api-and-documentation-webflow-get-form-submission-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Item Example
+  name: Webflow API and Documentation Get Item Example
   slug: webflow-api-and-documentation-webflow-get-item-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Item Live Example
+  name: Webflow API and Documentation Get Item Live Example
   slug: webflow-api-and-documentation-webflow-get-item-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Order Example
+  name: Webflow API and Documentation Get Order Example
   slug: webflow-api-and-documentation-webflow-get-order-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Page Custom Code Example
+  name: Webflow API and Documentation Get Page Custom Code Example
   slug: webflow-api-and-documentation-webflow-get-page-custom-code-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Page Metadata Example
+  name: Webflow API and Documentation Get Page Metadata Example
   slug: webflow-api-and-documentation-webflow-get-page-metadata-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Product Example
+  name: Webflow API and Documentation Get Product Example
   slug: webflow-api-and-documentation-webflow-get-product-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Redirects Example
+  name: Webflow API and Documentation Get Redirects Example
   slug: webflow-api-and-documentation-webflow-get-redirects-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Robots Txt Example
+  name: Webflow API and Documentation Get Robots Txt Example
   slug: webflow-api-and-documentation-webflow-get-robots-txt-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Scripts Example
+  name: Webflow API and Documentation Get Scripts Example
   slug: webflow-api-and-documentation-webflow-get-scripts-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Site Activity Logs Example
+  name: Webflow API and Documentation Get Site Activity Logs Example
   slug: webflow-api-and-documentation-webflow-get-site-activity-logs-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Site Custom Code Blocks Example
+  name: Webflow API and Documentation Get Site Custom Code Blocks Example
   slug: webflow-api-and-documentation-webflow-get-site-custom-code-blocks-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Site Custom Code Example
+  name: Webflow API and Documentation Get Site Custom Code Example
   slug: webflow-api-and-documentation-webflow-get-site-custom-code-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Site Example
+  name: Webflow API and Documentation Get Site Example
   slug: webflow-api-and-documentation-webflow-get-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Site Plan Example
+  name: Webflow API and Documentation Get Site Plan Example
   slug: webflow-api-and-documentation-webflow-get-site-plan-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Static Content Example
+  name: Webflow API and Documentation Get Static Content Example
   slug: webflow-api-and-documentation-webflow-get-static-content-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Webhook Example
+  name: Webflow API and Documentation Get Webhook Example
   slug: webflow-api-and-documentation-webflow-get-webhook-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Get Workspace Audit Logs Example
+  name: Webflow API and Documentation Get Workspace Audit Logs Example
   slug: webflow-api-and-documentation-webflow-get-workspace-audit-logs-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Introspect Example
+  name: Webflow API and Documentation Introspect Example
   slug: webflow-api-and-documentation-webflow-introspect-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Asset Folders Example
+  name: Webflow API and Documentation List Asset Folders Example
   slug: webflow-api-and-documentation-webflow-list-asset-folders-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Assets Example
+  name: Webflow API and Documentation List Assets Example
   slug: webflow-api-and-documentation-webflow-list-assets-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Collection Items Example
+  name: Webflow API and Documentation List Collection Items Example
   slug: webflow-api-and-documentation-webflow-list-collection-items-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Collection Items Live Example
+  name: Webflow API and Documentation List Collection Items Live Example
   slug: webflow-api-and-documentation-webflow-list-collection-items-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Collections Example
+  name: Webflow API and Documentation List Collections Example
   slug: webflow-api-and-documentation-webflow-list-collections-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Comment Replies Example
+  name: Webflow API and Documentation List Comment Replies Example
   slug: webflow-api-and-documentation-webflow-list-comment-replies-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Comment Threads Example
+  name: Webflow API and Documentation List Comment Threads Example
   slug: webflow-api-and-documentation-webflow-list-comment-threads-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Components Example
+  name: Webflow API and Documentation List Components Example
   slug: webflow-api-and-documentation-webflow-list-components-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Forms Example
+  name: Webflow API and Documentation List Forms Example
   slug: webflow-api-and-documentation-webflow-list-forms-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Inventory Example
+  name: Webflow API and Documentation List Inventory Example
   slug: webflow-api-and-documentation-webflow-list-inventory-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Orders Example
+  name: Webflow API and Documentation List Orders Example
   slug: webflow-api-and-documentation-webflow-list-orders-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Pages Example
+  name: Webflow API and Documentation List Pages Example
   slug: webflow-api-and-documentation-webflow-list-pages-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Products Example
+  name: Webflow API and Documentation List Products Example
   slug: webflow-api-and-documentation-webflow-list-products-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Sites Example
+  name: Webflow API and Documentation List Sites Example
   slug: webflow-api-and-documentation-webflow-list-sites-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Submissions By Site Example
+  name: Webflow API and Documentation List Submissions By Site Example
   slug: webflow-api-and-documentation-webflow-list-submissions-by-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Submissions Example
+  name: Webflow API and Documentation List Submissions Example
   slug: webflow-api-and-documentation-webflow-list-submissions-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow List Webhooks Example
+  name: Webflow API and Documentation List Webhooks Example
   slug: webflow-api-and-documentation-webflow-list-webhooks-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Modify Form Submission By Site Example
+  name: Webflow API and Documentation Modify Form Submission By Site Example
   slug: webflow-api-and-documentation-webflow-modify-form-submission-by-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Modify Form Submission Example
+  name: Webflow API and Documentation Modify Form Submission Example
   slug: webflow-api-and-documentation-webflow-modify-form-submission-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Patch Asset Example
+  name: Webflow API and Documentation Patch Asset Example
   slug: webflow-api-and-documentation-webflow-patch-asset-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Post Hosted Script Example
+  name: Webflow API and Documentation Post Hosted Script Example
   slug: webflow-api-and-documentation-webflow-post-hosted-script-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Post Inline Scripts Example
+  name: Webflow API and Documentation Post Inline Scripts Example
   slug: webflow-api-and-documentation-webflow-post-inline-scripts-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Publish Item Example
+  name: Webflow API and Documentation Publish Item Example
   slug: webflow-api-and-documentation-webflow-publish-item-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Refund Order Example
+  name: Webflow API and Documentation Refund Order Example
   slug: webflow-api-and-documentation-webflow-refund-order-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Remove Webhook Example
+  name: Webflow API and Documentation Remove Webhook Example
   slug: webflow-api-and-documentation-webflow-remove-webhook-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Replace Robots Txt Example
+  name: Webflow API and Documentation Replace Robots Txt Example
   slug: webflow-api-and-documentation-webflow-replace-robots-txt-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Set Well Known Example
+  name: Webflow API and Documentation Set Well Known Example
   slug: webflow-api-and-documentation-webflow-set-well-known-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Site Publish Example
+  name: Webflow API and Documentation Site Publish Example
   slug: webflow-api-and-documentation-webflow-site-publish-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Unfulfill Order Example
+  name: Webflow API and Documentation Unfulfill Order Example
   slug: webflow-api-and-documentation-webflow-unfulfill-order-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Component Content Example
+  name: Webflow API and Documentation Update Component Content Example
   slug: webflow-api-and-documentation-webflow-update-component-content-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Component Properties Example
+  name: Webflow API and Documentation Update Component Properties Example
   slug: webflow-api-and-documentation-webflow-update-component-properties-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Field Example
+  name: Webflow API and Documentation Update Field Example
   slug: webflow-api-and-documentation-webflow-update-field-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Inventory Example
+  name: Webflow API and Documentation Update Inventory Example
   slug: webflow-api-and-documentation-webflow-update-inventory-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Item Example
+  name: Webflow API and Documentation Update Item Example
   slug: webflow-api-and-documentation-webflow-update-item-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Item Live Example
+  name: Webflow API and Documentation Update Item Live Example
   slug: webflow-api-and-documentation-webflow-update-item-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Items Example
+  name: Webflow API and Documentation Update Items Example
   slug: webflow-api-and-documentation-webflow-update-items-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Items Live Example
+  name: Webflow API and Documentation Update Items Live Example
   slug: webflow-api-and-documentation-webflow-update-items-live-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Order Example
+  name: Webflow API and Documentation Update Order Example
   slug: webflow-api-and-documentation-webflow-update-order-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Page Settings Example
+  name: Webflow API and Documentation Update Page Settings Example
   slug: webflow-api-and-documentation-webflow-update-page-settings-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Product Example
+  name: Webflow API and Documentation Update Product Example
   slug: webflow-api-and-documentation-webflow-update-product-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Redirect Example
+  name: Webflow API and Documentation Update Redirect Example
   slug: webflow-api-and-documentation-webflow-update-redirect-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Robots Txt Example
+  name: Webflow API and Documentation Update Robots Txt Example
   slug: webflow-api-and-documentation-webflow-update-robots-txt-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Site Example
+  name: Webflow API and Documentation Update Site Example
   slug: webflow-api-and-documentation-webflow-update-site-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Sku Example
+  name: Webflow API and Documentation Update Sku Example
   slug: webflow-api-and-documentation-webflow-update-sku-example
 - key_count: 6
-  name: Webflow Api And Documentation Webflow Update Static Content Example
+  name: Webflow API and Documentation Update Static Content Example
   slug: webflow-api-and-documentation-webflow-update-static-content-example
 - key_count: 7
   name: Webflow Collection Item Example
@@ -805,7 +829,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Webflow Api And Documentation Webflow Finops
+  name: Webflow API and Documentation Finops
   primary_unit: ''
   service_category: Web Publishing / CMS
   slug: webflow-api-and-documentation-webflow-finops
@@ -825,7 +849,7 @@ json_schemas:
   property_count: 8
   slug: webflow-webhook
 json_structures:
-- name: Webflow Api And Documentation Webflow Structure
+- name: Webflow API and Documentation Structure
   property_count: 0
   slug: webflow-api-and-documentation-webflow-structure
 - name: Webflow Collection Item Structure
@@ -850,21 +874,21 @@ modified: '2026-05-19'
 name: Webflow API and Documentation
 nav: Providers
 network: true
-overview: 'Webflow API and Documentation publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Folders API, Assets API, Collections API, and 16 more. Tagged areas include CMS, Content Management, E-Commerce, No-Code, and Publishing.
+overview: 'Webflow API and Documentation publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Asset Folders API, Assets API, Collections API, and 16 more. Tagged areas include CMS, Content Management, E-Commerce, No-Code, and Publishing.
 
 
   The Webflow API and Documentation catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Webflow API and Documentation''s developer surface includes authentication, developer portal, getting-started guide, changelog, engineering blog, support, academy / training, and 33 more developer resources.'
+  Webflow API and Documentation''s developer surface includes authentication, developer portal, getting-started guide, changelog, engineering blog, support, academy / training, and 37 more developer resources.'
 plans:
-- name: Webflow Api And Documentation Webflow Plans Pricing
+- name: Webflow API and Documentation Plans Pricing
   plan_count: 5
   slug: webflow-api-and-documentation-webflow-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Webflow Api And Documentation Webflow Rate Limits
+  name: Webflow API and Documentation Rate Limits
   slug: webflow-api-and-documentation-webflow-rate-limits
 rules:
 - authorship: generated
@@ -902,15 +926,32 @@ rules:
     warn: 10
   slug: webflow-spectral-rules
 scopes:
-- name: Webflow Api And Documentation Webflow Scopes
+- name: Webflow API and Documentation Scopes
   scope_count: 29
   slug: webflow-api-and-documentation-webflow-scopes
   summary_line: 29 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.1
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.43
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -918,18 +959,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 63.3
+    contract_quality: 70.9
     developer_ergonomics: 58.3
     discoverability: 69.6
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 56.1
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     contracts:
@@ -943,8 +984,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -952,19 +993,19 @@ score:
 screenshot: https://apis.io/screenshots/webflow-api-and-documentation-webflow/webflow-api-and-documentation-webflow-2026-06-20T201331.png
 security:
 - kind: authentication
-  name: Webflow Api And Documentation Webflow Authentication
+  name: Webflow API and Documentation Authentication
   slug: webflow-api-and-documentation-webflow-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Webflow Api And Documentation Webflow Domain Security
+  name: Webflow API and Documentation Domain Security
   slug: webflow-api-and-documentation-webflow-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Webflow Api And Documentation Webflow Vulnerability Disclosure
+  name: Webflow API and Documentation Vulnerability Disclosure
   slug: webflow-api-and-documentation-webflow-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Webflow Api And Documentation Webflow Trust Center
+  name: Webflow API and Documentation Trust Center
   slug: webflow-api-and-documentation-webflow-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, GDPR
 slug: webflow-api-and-documentation-webflow

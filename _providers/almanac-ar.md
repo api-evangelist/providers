@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Almanac commercial API for reports and datasets
@@ -44,6 +48,7 @@ apis:
   slug: almanac-api
 - baseURL: https://api.almanac.ar
   baseurl_source: declared
+  conformant_ops: 1
   description: 'API comercial de Almanac — Informe por CUIT (Reports/Account) + Datasets (catálogo público y descarga de snapshots). Autenticación por API key (`Authorization: Bearer alm_`, generada en https://almana'
   name: Almanac API V1 API
   slug: almanac-api-v1-api
@@ -188,14 +193,14 @@ modified: '2026-11-01'
 name: Almanac
 nav: Providers
 network: true
-overview: 'Almanac publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API V1 API, and 1 more. Tagged areas include Company.
+overview: 'Almanac publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API V1 API, and 1 more. Tagged areas include Company.
 
 
   The Almanac catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Almanac''s developer surface includes documentation, API reference, getting-started guide, pricing, and 19 more developer resources.'
-random_paper: 13
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -211,23 +216,46 @@ rules:
   slug: almanac-ar-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.89
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 25.5
     contract_governance: 19.7
-    contract_quality: 50.7
-    developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 37.5
+    contract_quality: 60.3
+    developer_ergonomics: 38.1
+    discoverability: 67.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.9
   provenance:
     conformance: derived
     mcp: derived
@@ -236,21 +264,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Almanac Ar Domain Security
+  name: Almanac Domain Security
   slug: almanac-ar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Almanac Ar Vulnerability Disclosure
+  name: Almanac Vulnerability Disclosure
   slug: almanac-ar-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: almanac-ar
