@@ -198704,14 +198704,6 @@
    "url": "https://providers.apis.io/providers/kimnchai-com/"
   },
   {
-   "description": "Kimola is a market research automation platform that turns customer feedback into research insights. It tracks feedback from social media, reviews, and direct uploads; analyzes it with AI to detect themes, sentiment, and patterns across 30+ languages; and generates executive summaries, customer personas, pain points, and journey maps. Kimola exposes a public REST API for presets (pre-trained classification and entity-extraction models), reports, feedback feeds, query consumption, and subscription usage, plus the Kimola Cognitive API for running text through custom and pre-built classification models and returning tagged predictions with probabilities. Official Python, Node.js, and C# SDKs are published. Kimola is backed by 500 Global.",
-   "name": "Kimola",
-   "screenshot": "https://artifacts.apis.io/kimola/screenshots/kimola-2026-07-25T223754.png",
-   "slug": "kimola",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/kimola/"
-  },
-  {
    "description": "Kimono Labs was a developer-tools startup that let users turn any website into a structured API without writing code, using a visual point-and-click tool to define data selectors that Kimono would crawl on a schedule and expose as JSON/CSV endpoints and RSS feeds. Founded in 2014 by Pratap Ranade and Ryan Rowe and backed by Cowboy Ventures, the company was acquired by Palantir Technologies in February 2016, after which the hosted cloud service at kimonolabs.com was shut down on 29 February 2016; a downloadable Kimono Desktop application was released as a farewell so existing scrapers could continue running locally. The company is defunct and operates no live API today; this profile is retained for historical and network completeness.",
    "name": "Kimono Labs",
    "slug": "kimono-labs",
