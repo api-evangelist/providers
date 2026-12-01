@@ -255,8 +255,8 @@ common:
   type: Support
   url: https://datasportsapi.com/contact
 created: '2026-11-12'
-description: DataSportsAPI provides live sports data across 24 sports, offering real-time scores, fixtures, lineups, statistics and standings via a simple JSON API and WebSocket streams. The platform supports football, tennis, basketball, ice hockey, esports, volleyball, handball, baseball, American football, rugby, cricket, MMA, table tennis, darts, snooker, futsal, badminton, water polo, cycling, motorsport and more, enabling developers to build live score apps, media integrations, fantasy platforms, AI data products, and website widgets.
-image: https://datasportsapi.com/opengraph-image?38edc71c77436faa
+description: DataSportsAPI provides live sports data across 25 sports, offering real-time scores, fixtures, lineups, statistics and standings via a simple JSON API and WebSocket streams. The platform supports football, tennis, basketball, ice hockey, esports, volleyball, handball, baseball, American football, rugby, cricket, MMA, table tennis, darts, snooker, futsal, badminton, water polo, cycling, motorsport and more, enabling developers to build live score apps, media integrations, fantasy platforms, AI data products, and website widgets.
+image: https://datasportsapi.com/icon/512
 json_schemas:
 - name: FighterCareerStatistics
   property_count: 50
