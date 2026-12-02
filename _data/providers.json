@@ -315073,13 +315073,6 @@
    "url": "https://providers.apis.io/providers/shortdramakit-com/"
   },
   {
-   "description": "Shortform Kit provides free downloader and creator tools for Instagram, TikTok, YouTube and other platforms. Built by video editors, the suite includes Reel, TikTok, video‑to‑text, screenshot, trimming and other utilities that run without login, watermark or cost. The service is offered as‑is, with rate‑limits for abusive use, and is not affiliated with the platforms it supports.",
-   "name": "Shortform Kit",
-   "slug": "shortformkit-com",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/shortformkit-com/"
-  },
-  {
    "description": "ShortGenius is an AI-powered video, ads and media creation platform that automates short-form content generation and publishing across TikTok, YouTube, Instagram, Facebook, and X. It offers scriptwriting, video and image creation, voiceover, editing tools, and auto‑posting, targeting creators and teams. The service supports multiple languages, integrates with Claude, Codex, Cursor, and OpenCode, and provides a marketplace of models, voices, and stock assets. Pricing starts at $39/month with higher tiers offering more credits, advanced models, and priority support. ShortGenius aims to streamline social media content workflows for over 100,000 creators.",
    "name": "ShortGenius",
    "slug": "shortgenius-com",

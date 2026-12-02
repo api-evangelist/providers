@@ -1,12 +1,12 @@
 {
- "total": 7655,
+ "total": 7654,
  "bands": [
   {
    "band": "thin",
    "label": "Thin",
    "range": "26.2 – 39.2",
    "blurb": "Limited machine-readable signal beyond documentation a human can read.",
-   "count": 7655,
+   "count": 7654,
    "providers": [
     {
      "name": "Agent Toolbox",
@@ -381138,64 +381138,6 @@
       "unattended_agent_grants": "na"
      },
      "rank": 6434
-    },
-    {
-     "name": "Shortform Kit",
-     "slug": "shortformkit-com",
-     "url": "https://providers.apis.io/providers/shortformkit-com/",
-     "type": "API Provider",
-     "description": "Shortform Kit provides free downloader and creator tools for Instagram, TikTok, YouTube and other platforms. Built by video editors, the suite includes Reel, TikTok, video‑to‑text, screenshot, trimming and other utilities that run without login, watermark or cost. The service is offered as‑is, with rate‑limits for abusive use, and is not affiliated with the platforms it supports.",
-     "score": 28.1,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 75.0,
-      "contract_quality": 58.8,
-      "contract_governance": 22.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 4.8,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 12.7,
-      "matched_via": "fallback"
-     },
-     "agent_score": 22.4,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": "verified",
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": false,
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 6435
     },
     {
      "name": "SmartMoving",
