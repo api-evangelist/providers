@@ -167,7 +167,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://dev.frameo.ai/
+  url: https://frameo.ai/user-guide
 - group: docs
   title: ''
   type: APIReference
