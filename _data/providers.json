@@ -355078,14 +355078,6 @@
    "url": "https://providers.apis.io/providers/tre-se/"
   },
   {
-   "description": "Tread (tread.io / tread.ai) is the operating system for bulk materials hauling — a dispatch and logistics TMS for construction-materials producers, contractors, and haulers. The Tread Horizon platform unifies order management, truck dispatching, route and driver tracking, e-ticketing, driver timesheets, settlements, and billing across web and a mobile driver/foreman app. Its public Horizon API V1 is a REST/JSON API (OpenAPI 3.0.3, 562 paths, 732 operations) covering Projects, Orders, Jobs, Loads, Tickets, Sites, Materials, Equipment, Settlements, and Invoices, with HMAC-signed webhooks, bearer-JWT / OAuth2 client-credentials auth, cursor pagination, and integrations to QuickBooks, Sage, Vista, Foundation, Spectrum, HCSS, Samsara/Geotab telematics, and Agave.",
-   "name": "tread.io",
-   "screenshot": "https://artifacts.apis.io/treadio/screenshots/treadio-2026-08-17T082430.png",
-   "slug": "treadio",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/treadio/"
-  },
-  {
    "description": "Treadwell Therapeutics is a clinical-stage, multi-modality oncology company developing novel small-molecule therapeutics for highly aggressive cancers by targeting tumor-specific vulnerabilities such as aneuploidy and immunogenicity. Co-founded by Tak Wah Mak, PhD and Mark R. Bray, PhD, the company keeps drug discovery and clinical development under one roof and works out of Toronto (with a research footprint at the University Health Network), New York and Hong Kong. Its internally developed pipeline includes CFI-400945, an oral PLK4 inhibitor in Phase 1/2 studies across triple-negative breast cancer, prostate cancer and acute myeloid leukemia (FDA Fast Track designation); CFI-402257, a TTK inhibitor in Phase 1b/2; and CFI-402411, a first-in-class HPK1 inhibitor. Treadwell is a therapeutics developer, not a software vendor - it publishes no developer program, no public API, and no machine-readable API contract. Profiled by API Evangelist from its own public corporate site.",
    "name": "Treadwell Therapeutics",
    "screenshot": "https://artifacts.apis.io/treadwell-therapeutics/screenshots/treadwell-therapeutics-2026-09-02T164156.png",
