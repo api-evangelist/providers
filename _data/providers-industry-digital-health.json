@@ -1,6 +1,6 @@
 {
- "total": 2421,
- "shown": 1000,
+ "total": 2420,
+ "shown": 999,
  "limit": 1000,
  "bands": [
   {
@@ -23372,63 +23372,6 @@
       "unattended_agent_grants": "na"
      },
      "rank": 396
-    },
-    {
-     "name": "Photon Health",
-     "slug": "photon-health",
-     "description": "Photon Health is a modern e-prescribing (eRx) platform that lets digital-health organizations create patients, write prescriptions, route orders to pharmacies, and manage fulfillment through a single GraphQL Clinical API. The platform pairs the API with embeddable Elements UI components, webhooks, and a transparent prescription marketplace for pharmacy price and fulfillment comparison.",
-     "screenshot": "https://artifacts.apis.io/photon-health/screenshots/photon-health-2026-09-02T151156.png",
-     "score": 30.4,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 60.0,
-      "contract_governance": 13.6,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 31.0,
-      "access_clarity": 4.3
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 4.7,
-      "matched_via": "tags"
-     },
-     "agent_score": 23.5,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 397
     },
     {
      "name": "Adjuvo Motion",

@@ -1,5 +1,5 @@
 {
- "total": 7654,
+ "total": 7652,
  "bands": [
   {
    "band": "thin",
@@ -206797,64 +206797,6 @@
      "rank": 3490
     },
     {
-     "name": "Quiet Stance",
-     "slug": "quietstance",
-     "url": "https://providers.apis.io/providers/quietstance/",
-     "type": "API Provider",
-     "description": "Quiet Stance provides a platform for infrastructure project development and co-development, enabling owners, sponsors, and partners to submit sanitized, permission‑aware productive opportunities. The service records initial opportunity states, ensuring that only authorized parties can engage, and facilitates transparent collaboration without creating mandates or financial commitments.",
-     "score": 32.9,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 58.3,
-      "contract_quality": 53.3,
-      "contract_governance": 22.0,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 28.6,
-      "access_clarity": 17.0
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 24.5,
-      "matched_via": "fallback"
-     },
-     "agent_score": 28.4,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": "documented",
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": "conformant",
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 3491
-    },
-    {
      "name": "Random IBAN Generator",
      "slug": "generaterandomiban-com",
      "url": "https://providers.apis.io/providers/generaterandomiban-com/",
@@ -294331,65 +294273,6 @@
       "unattended_agent_grants": "na"
      },
      "rank": 4968
-    },
-    {
-     "name": "Photon Health",
-     "slug": "photon-health",
-     "url": "https://providers.apis.io/providers/photon-health/",
-     "type": "API Provider",
-     "description": "Photon Health is a modern e-prescribing (eRx) platform that lets digital-health organizations create patients, write prescriptions, route orders to pharmacies, and manage fulfillment through a single GraphQL Clinical API. The platform pairs the API with embeddable Elements UI components, webhooks, and a transparent prescription marketplace for pharmacy price and fulfillment comparison.",
-     "screenshot": "https://artifacts.apis.io/photon-health/screenshots/photon-health-2026-09-02T151156.png",
-     "score": 30.4,
-     "band": "thin",
-     "band_label": "Thin",
-     "facets": {
-      "discoverability": 73.2,
-      "contract_quality": 60.0,
-      "contract_governance": 13.6,
-      "operational_transparency": 9.5,
-      "developer_ergonomics": 31.0,
-      "access_clarity": 4.3
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 4.7,
-      "matched_via": "tags"
-     },
-     "agent_score": 23.5,
-     "agent_band": "agent-aware",
-     "agent_dims": {
-      "spec_presence": true,
-      "agentic_access": "derived",
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": "bearer",
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": "verified",
-      "rate_limit_signal": "derived",
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 4969
     },
     {
      "name": "Qeen.AI",

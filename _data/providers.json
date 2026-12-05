@@ -191130,14 +191130,6 @@
    "url": "https://providers.apis.io/providers/jam-gg/"
   },
   {
-   "description": "Jama Software is the maker of Jama Connect, a requirements management and live-traceability platform used by teams building complex products, systems, and software in regulated industries such as medical devices, automotive, aerospace and defense, semiconductor, and industrial. Jama Connect exposes a versioned REST API (v1) at https://{instance}.jamacloud.com/rest/v1/ covering items, projects, relationships, item types, baselines, test plans, test cycles, test runs, users, user groups, tags, attachments, and activities. The API supports HTTP Basic authentication and OAuth 2.0 client-credentials, ships official Python, Java, Node.js, and Ruby clients, and is documented through an interactive Swagger reference with a dated changelog and versioning policy.",
-   "name": "Jama Software",
-   "screenshot": "https://artifacts.apis.io/jama-software/screenshots/jama-software-2026-07-25T223048.png",
-   "slug": "jama-software",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/jama-software/"
-  },
-  {
    "description": "Jamba (formerly Jamba Juice) is an American quick-service restaurant chain that blends fruit-and-vegetable smoothies, fresh juices, bowls, and boosts. Founded in 1990 in San Luis Obispo, California, it operates hundreds of locations and is owned by GoTo Foods (formerly Focus Brands). The brand runs a consumer website, mobile ordering apps, and a rewards program; it publishes no public developer API. Surfaced in the API Evangelist network as a trinity-ventures portfolio company.",
    "name": "Jamba Juice",
    "screenshot": "https://artifacts.apis.io/jamba-juice/screenshots/jamba-juice-2026-07-25T223049.png",
@@ -269369,14 +269361,6 @@
    "url": "https://providers.apis.io/providers/photonengine/"
   },
   {
-   "description": "Photon Health is a modern e-prescribing (eRx) platform that lets digital-health organizations create patients, write prescriptions, route orders to pharmacies, and manage fulfillment through a single GraphQL Clinical API. The platform pairs the API with embeddable Elements UI components, webhooks, and a transparent prescription marketplace for pharmacy price and fulfillment comparison.",
-   "name": "Photon Health",
-   "screenshot": "https://artifacts.apis.io/photon-health/screenshots/photon-health-2026-09-02T151156.png",
-   "slug": "photon-health",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/photon-health/"
-  },
-  {
    "description": "Photoneo is a Slovak (Bratislava, founded 2013) machine-vision company and a global pioneer of high-resolution structured-light 3D measurement. Its flagship products are the PhoXi 3D Scanner family and the MotionCam-3D, a parallel structured-light camera that captures moving scenes in real-time 3D, together with AI-enabled software such as Bin Picking Studio, Locator, and Palletizing for robotic automation. Rather than a hosted web/REST API, Photoneo exposes a developer surface through the PhoXi Control software and its official C++, C#, and Python device APIs, GenICam/GigE Vision standard connectivity, TCP/IP robot interfaces (UR, ABB, FANUC, Staubli, Mitsubishi, Kawasaki, Yaskawa), and a set of BSD-licensed example repositories on GitHub. Documentation lives in the Photoneo Knowledge Base (docs.photoneo.com) and the 3D scanning wiki. Photoneo (now part of the Brightpick Group) was acquired by Zebra Technologies.",
    "name": "Photoneo",
    "screenshot": "https://artifacts.apis.io/photoneo/screenshots/photoneo-2026-09-02T151157.png",
@@ -286554,13 +286538,6 @@
    "slug": "quietfailures-com",
    "type": "API Provider",
    "url": "https://providers.apis.io/providers/quietfailures-com/"
-  },
-  {
-   "description": "Quiet Stance provides a platform for infrastructure project development and co-development, enabling owners, sponsors, and partners to submit sanitized, permission‑aware productive opportunities. The service records initial opportunity states, ensuring that only authorized parties can engage, and facilitates transparent collaboration without creating mandates or financial commitments.",
-   "name": "Quiet Stance",
-   "slug": "quietstance",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/quietstance/"
   },
   {
    "description": "getquieta-app is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.",
