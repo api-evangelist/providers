@@ -34326,14 +34326,6 @@
    "url": "https://providers.apis.io/providers/arctic-qpon/"
   },
   {
-   "description": "Arctic Health provides AI-native provider credentialing and payer enrollment for healthcare organizations, handling the workflow end to end — from CAQH management and primary source verification to payer applications, contracting, and ongoing follow-up. The company collects and validates organization and provider data to each state and payer's requirements, submits on the organization's behalf across hundreds of payer portals, and monitors status and compliance on an ongoing basis. It serves medical practices, telehealth groups, RCM companies, and CVOs across all 50 states plus DC, offering both standard and white-label (\"For Scale\") solutions with AI-powered document extraction and error detection. Arctic Health is a Y Combinator (Spring 2026) company based in New York City, also backed by Menlo Ventures and Fortitude Ventures.",
-   "name": "Arctic Health",
-   "screenshot": "https://artifacts.apis.io/arctic-health/screenshots/arctic-health-2026-07-25T201100.png",
-   "slug": "arctic-health",
-   "type": "API Provider",
-   "url": "https://providers.apis.io/providers/arctic-health/"
-  },
-  {
    "description": "Arctic Wolf is a security operations company delivering 24x7 AI-driven managed detection and response (MDR), managed risk, incident response, and endpoint security through its cloud-native Aurora Platform and Concierge Security Team. For developers and OEM partners, Arctic Wolf exposes a set of REST and standards-based APIs via docs.arcticwolf.com and the Unified Portal: a Ticket API for programmatically listing, commenting on, and closing security tickets; a User API and Aurora Endpoint Defense API for user and endpoint management; and Threat Intelligence feed APIs (TAXII 1.1, TAXII 2.1, and a Blocklist API) for consuming indicators into your own security tooling. Authentication uses bearer JWT tokens generated from Personal API Keys in the Unified Portal, with regional service endpoints (US, EU, AU, CA pods).",
    "name": "Arctic Wolf",
    "screenshot": "https://artifacts.apis.io/arctic-wolf/screenshots/arctic-wolf-2026-07-25T201101.png",

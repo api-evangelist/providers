@@ -1,5 +1,5 @@
 {
- "total": 13033,
+ "total": 13032,
  "bands": [
   {
    "band": "emerging",
@@ -714669,65 +714669,6 @@
       "unattended_agent_grants": "na"
      },
      "rank": 12095
-    },
-    {
-     "name": "Arctic Health",
-     "slug": "arctic-health",
-     "url": "https://providers.apis.io/providers/arctic-health/",
-     "type": "API Provider",
-     "description": "Arctic Health provides AI-native provider credentialing and payer enrollment for healthcare organizations, handling the workflow end to end — from CAQH management and primary source verification to payer applications, contracting, and ongoing follow-up. The company collects and validates organization and provider data to each state and payer's requirements, submits on the organization's behalf across hundreds of payer portals, and monitors status and compliance on an ongoing basis. It serves medical practices, telehealth groups, RCM companies, and CVOs across all 50 states plus DC, offering both standard and white-label (\"For Scale\") solutions with AI-powered document extraction and error detection. Arctic Health is a Y Combinator (Spring 2026) company based in New York City, also backed by Menlo Ventures and Fortitude Ventures.",
-     "screenshot": "https://artifacts.apis.io/arctic-health/screenshots/arctic-health-2026-07-25T201100.png",
-     "score": 11.5,
-     "band": "emerging",
-     "band_label": "Emerging",
-     "facets": {
-      "discoverability": 55.4,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
-      "access_clarity": 31.9
-     },
-     "scored_at": "2026-11-28",
-     "schema_version": "0.30.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Health",
-      "regime_id": "health",
-      "score": 5.9,
-      "matched_via": "tags"
-     },
-     "agent_score": 1.1,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": "signal",
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na",
-      "onboarding_descriptor": false,
-      "dns_aid_index": "na",
-      "markdown_negotiation": "na",
-      "unattended_agent_grants": "na"
-     },
-     "rank": 12096
     },
     {
      "name": "ARX Robotics",
